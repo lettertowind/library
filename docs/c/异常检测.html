@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从大量数据中识别出与常规模式显著不同的罕见事件的无监督方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>异常检测 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>机器学习</span></nav><article class="card"><h1>异常检测</h1><div class="aliases">Anomaly Detection · 异常值检测 · outlier detection</div><p class="lede">从大量数据中识别出与常规模式显著不同的罕见事件的无监督方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它不学“异常长什么样”，而是刻画正常数据的分布，把偏离该分布的样本判为可疑。吴恩达把它与聚类、降维并列为无监督学习三大类型，本节只给定位，算法细节留到后续课程。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>金融交易中的欺诈识别</li><li>设备故障与工业质检预警</li><li>网络安全入侵监测</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>属于无监督学习，训练数据通常不带标签 y</li><li>核心思路是建模“正常”，再用偏离程度打分</li><li>异常稀少、形态未知，难以用普通分类穷举</li><li>本课程后续会专门展开其算法细节</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若已积累充足且稳定的正负标注，可退化为监督分类；异常是“相对正常而言”的，正常模式变化后模型需重训。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">无监督学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%AC%BA%E8%AF%88%E6%A3%80%E6%B5%8B.html">欺诈检测</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html">聚类算法</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%88%86%E7%B1%BB.html">分类</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么异常检测通常不直接训练一个“异常/正常”二分类器？</summary><div class="quiz-a">因为异常样本极少且形态不断变化，难以收集均衡、覆盖全面的标注；建模正常分布再找偏离更现实。</div></details>
+<details class="quiz"><summary>异常检测中的“异常”是绝对属性吗？</summary><div class="quiz-a">不是，它依赖于当前数据的正常模式，人群或业务变化后同一笔交易可能从正常变为异常。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=7" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p07 2.5 无监督学习-part-2</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%AC%BA%E8%AF%88%E6%A3%80%E6%B5%8B.html">欺诈检测</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%A4%9A%E5%88%86%E7%B1%BB.html"><small>上一张</small>多分类</a><a class="next" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>下一张</small>强化学习</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 18:16</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

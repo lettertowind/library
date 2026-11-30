@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="识别交易、账户或理赔中欺诈行为的应用，是异常检测最典型的落地场景。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>欺诈检测 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E5%95%86%E4%B8%9A.html" title="返回商业"><span aria-hidden="true">↑</span>商业</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E5%95%86%E4%B8%9A.html">商业</a> <span class="sep">/</span> <span>金融</span> <span class="sep">/</span> <span>风控</span></nav><article class="card"><h1>欺诈检测</h1><div class="aliases">Fraud Detection · 反欺诈</div><p class="lede">识别交易、账户或理赔中欺诈行为的应用，是异常检测最典型的落地场景。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>金融系统里正常交易占绝大多数、欺诈极少且手法持续演化，导致标注样本又少又不稳定。常见做法是给正常行为建模，把显著偏离的交易标为可疑再人工核查。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>信用卡盗刷与账户盗用识别</li><li>保险理赔造假筛查</li><li>洗钱等异常资金流监测</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>正负样本极度不平衡，欺诈只占极少数</li><li>欺诈模式会演化，模型与规则需持续迭代</li><li>常用异常检测思路：建模正常交易再找偏离</li><li>误报有业务成本，通常配人工复核流程</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若欺诈标注充足且稳定，也可用监督分类；选异常检测还是分类取决于标签可得性，而非问题名称。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">异常检测</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%88%86%E7%B1%BB.html">分类</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">无监督学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么欺诈检测不能只追求“召回率拉满”的模型？</summary><div class="quiz-a">因为误报会带来人工审核与客户体验成本，需要在高召回与可承受的误报量之间权衡。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=7" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p07 2.5 无监督学习-part-2</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">异常检测</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%B8%82%E5%9C%BA%E7%BB%86%E5%88%86.html"><small>上一张</small>市场细分</a><a class="next" href="../c/Power%20BI.html"><small>下一张</small>Power BI</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 18:16</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>
