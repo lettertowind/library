@@ -34,11 +34,17 @@
 <p>- w 控制直线斜率，b 控制 y 轴截距</p>
 <p>- w=0 时退化为水平线，任意输入的预测都等于 b</p>
 <details class="quiz"><summary>w=0、b=1.5 的线性模型对所有输入预测什么？图像是什么形状？</summary><div class="quiz-a">恒预测 1.5，图像是一条水平线。</div></details>
-<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=11" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p11 3.3 代价函数公式</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=9" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p09 3.1 线性回归模型-part-1</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">平方误差代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8B%9F%E5%90%88.html">拟合</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B.html">机器学习模型</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html"><small>上一张</small>监督学习</a><a class="next" href="../c/%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html"><small>下一张</small>聚类算法</a></nav></article>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=11" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p11 3.3 代价函数公式</a> · 2026-11-30</p>
+<p>线性回归假设输出可由输入特征的线性组合近似，单变量形式为 f_{W,B}(x)=Wx+B。训练时通过最小化代价函数选择 W 和 B。</p>
+<p>- 单变量模型 f_{W,B}(x)=Wx+B</p>
+<p>- W 是斜率，B 是截距</p>
+<p>- 令 B=0 得到过原点的简化模型 f_W(x)=Wx</p>
+<details class="quiz"><summary>完整单变量线性回归模型中的 B 控制什么？</summary><div class="quiz-a">截距，即直线与 y 轴交点位置。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=12" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p12 3.4 理解代价函数</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=9" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p09 3.1 线性回归模型-part-1</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0%E9%80%89%E6%8B%A9.html">参数选择</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">平方误差代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8B%9F%E5%90%88.html">拟合</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B.html">机器学习模型</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%AE%80%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B.html">简化线性回归模型</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%AE%80%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E6%A8%A1%E5%9E%8B.html"><small>上一张</small>简化线性回归模型</a><a class="next" href="../c/%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html"><small>下一张</small>聚类算法</a></nav></article>
 </main>
 <footer class="foot">
   <span>知识库</span>
-  <span>更新于 2026-11-30 18:21</span>
+  <span>更新于 2026-11-30 18:23</span>
 </footer>
 <script src="../assets/app.js?v=c99d81a0" defer></script>
 </body>
