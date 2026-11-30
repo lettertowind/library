@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="20 世纪 50 年代通过数万局自我对弈学会判断棋盘局面好坏的跳棋程序。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Arthur Samuel 跳棋程序 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>基础</span></nav><article class="card"><h1>Arthur Samuel 跳棋程序</h1><div class="aliases">checkers playing program · 跳棋对弈程序 · self-play checkers</div><p class="lede">20 世纪 50 年代通过数万局自我对弈学会判断棋盘局面好坏的跳棋程序。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>程序并不知道“好局面”的定义，它从自我对弈的胜负中统计出哪些棋盘局面常导向胜利、哪些常导向失败，之后在对弈中趋向好局面、避开坏局面。因为计算机有耐心完成数万局，它积累了超过编写者的经验。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为“从经验中学习”的标准教学案例</li><li>说明自我对弈式训练与经验规模的作用</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>训练方式是自我对弈数万局，无需人工标注</li><li>学习信号是棋盘局面与最终胜负的统计关联</li><li>策略改进方式：趋向高胜率局面、避开低胜率局面</li><li>最终棋力超过编写者 Samuel 本人</li><li>经验越多表现越好，样本不足则性能受限</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>依赖可重复模拟、能自动获得胜负反馈的环境；在没有明确胜负信号或无法大量试错的场景不适用。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Arthur%20Samuel.html">Arthur Samuel</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html">学习算法</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>跳棋程序没有被教“什么是好局面”，它是怎么学会判断的？</summary><div class="quiz-a">通过大量自我对弈，统计哪些局面经常导致胜利、哪些经常导致失败，从中归纳出好坏局面的判断依据。</div></details>
+<details class="quiz"><summary>这个案例说明学习效果依赖什么前提？</summary><div class="quiz-a">依赖足够多的经验样本和可自动获得的反馈；对弈局数太少，学到的判断就不可靠。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=3" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p03 2.1 机器学习定义</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Arthur%20Samuel.html">Arthur Samuel</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Arthur%20Samuel.html"><small>上一张</small>Arthur Samuel</a><a class="next" href="../c/%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html"><small>下一张</small>学习算法</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 18:04</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>
