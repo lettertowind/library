@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Notebook 里可单独编辑或运行的块，分为文本块与代码块两类。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Cell（单元格） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>工具</span> <span class="sep">/</span> <span>开发环境</span></nav><article class="card"><h1>Cell（单元格）</h1><div class="aliases">cell · 单元格 · Notebook 块</div><p class="lede">Notebook 里可单独编辑或运行的块，分为文本块与代码块两类。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Cell 是 Jupyter Notebook 的基本组织单位，每个 cell 独立编辑、独立执行，输出显示在它自己下方。按内容分为 Markdown cell（说明文字）和 Code cell（可执行代码），两者可以混排。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把长代码拆成可分段验证的小块</li><li>在代码旁写解释文字</li><li>只重跑修改过的那一小段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每个 cell 独立执行，输出紧跟在 cell 下方</li><li>类型决定它是文本还是代码，两类可交替排布</li><li>通常从上到下逐个运行，便于分段理解</li><li>修改后重跑同一 cell 即可看到结果变化</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>cell 之间共享同一运行时状态，跳着运行或顺序错乱会导致结果与预期不符。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Jupyter%20Notebook.html">Jupyter Notebook</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/Markdown%20cell.html">Markdown cell</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/Code%20cell.html">Code cell</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>同一 Notebook 中，两个代码 cell 的执行顺序会影响结果吗？</summary><div class="quiz-a">会，它们共享变量状态，先跑哪个决定后续 cell 看到的是什么值。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=8" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Code%20cell.html">Code cell</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/Markdown%20cell.html">Markdown cell</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/cmd%20%E5%91%BD%E4%BB%A4%E8%A1%8C.html"><small>上一张</small>cmd 命令行</a><a class="next" href="../c/Code%20cell.html"><small>下一张</small>Code cell</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 18:17</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>
