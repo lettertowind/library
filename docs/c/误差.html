@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="单个样本上模型预测值与真实目标值之差，记作 ŷ−y。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>误差 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>机器学习</span></nav><article class="card"><h1>误差</h1><div class="aliases">error · 预测误差 · residual</div><p class="lede">单个样本上模型预测值与真实目标值之差，记作 ŷ−y。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>误差衡量模型在一条样本上偏离正确答案有多远，是构造代价函数的基本单元。单个误差可正可负，必须平方或取绝对值后才能累加成整体指标。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断单条样本的预测偏差</li><li>作为代价函数的构成单元</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>记作 ŷ⁽ⁱ⁾−y⁽ⁱ⁾，有的教材写 y−ŷ</li><li>因为随后要平方，误差取哪个方向不影响平方误差代价函数</li><li>回归语境下常与“残差”混用，残差多指训练集上的误差</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>单个误差不能直接求和当作整体指标，正负会互相抵消。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%A2%84%E6%B5%8B%E5%80%BC%EF%BC%88%C5%B7%EF%BC%89.html">预测值（ŷ）</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%A0%87%E7%AD%BE.html">标签</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">平方误差代价函数</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>两个样本误差分别是 +3 和 −3，直接相加得多少？说明什么问题？</summary><div class="quiz-a">和为 0，说明正负误差会抵消，不能直接相加作为整体指标。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=11" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p11 3.3 代价函数公式</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">平方误差代价函数</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html"><small>上一张</small>训练集</a><a class="next" href="../c/%E8%BE%93%E5%87%BA%E5%8F%98%E9%87%8F.html"><small>下一张</small>输出变量</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 18:21</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>
