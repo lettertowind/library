@@ -44,6 +44,18 @@ Practice labs 与 optional labs 形成递进：不再只是运行现成代码，
 
 为什么课程把“自己写代码”的环节放在可选实验之后？::先通过运行现成代码建立对输出和结构的直觉，再动手写时才知道要写什么、结果对不对。
 
+
+### 补充 · 2026-11-30
+
+Practice Lab 是 Optional Lab 之后的进阶环节，提供真正动手写代码的机会。当前这一周还不涉及，学习者只需先完成手头的 Optional Lab 和本周其余内容。二者构成「先读现成代码，再自己写代码」的学习递进。
+
+- 需要学习者自行编写部分代码，而非只运行现成代码
+- 从下一周开始提供，本节所在周无需准备
+- 与 Optional Labs 构成「读代码 → 写代码」的递进
+Optional Labs 和 Practice Labs 的核心区别是什么？::Optional 只需运行已提供的代码，Practice 要求自己编写部分代码。
+本周需要为 Practice Labs 做准备吗？::不需要，Practice Labs 从下一周才开始。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
+
 ## 出处
 
 - [(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30

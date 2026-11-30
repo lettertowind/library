@@ -44,6 +44,18 @@ Shift+Enter 是 Jupyter Notebook 最核心的操作：在 Code cell 上执行代
 
 在 Code cell 上按 Shift+Enter 后页面报错，第一步应先怀疑什么？::先怀疑前面依赖的 cell 没有运行，导致变量未定义，而不是代码本身写错。
 
+
+### 补充 · 2026-11-30
+
+Shift+Enter 是 Notebook 里最高频的操作。对 Code Cell，它执行代码并显示输出；对处于编辑状态的 Markdown Cell，它结束编辑并恢复渲染后的文本显示。同一个键承担两种语义，取决于当前单元格的类型和状态。
+
+- 对 Code Cell：执行代码并输出结果
+- 对编辑中的 Markdown Cell：恢复渲染显示
+- 学习建议：先读代码、预测输出，再按下去对照
+光标停在 Markdown Cell 的编辑状态时按 Shift+Enter 会发生什么？::结束编辑，把原始格式标记转换回渲染后的文本显示。
+为什么「先预测输出再按 Shift+Enter」比直接运行更有学习效果？::预测与实际结果的差异会暴露理解漏洞，直接运行只是看到结果而没有对照。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
+
 ## 出处
 
 - [(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30

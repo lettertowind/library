@@ -44,6 +44,18 @@ Markdown cell 用 Markdown 语法写标题、列表、说明，用来解释相�
 
 在 Markdown cell 上按 Shift+Enter 和按住 Enter 换行有什么区别？::Shift+Enter 是结束编辑并渲染成排版文本；单纯换行只是继续写文字。
 
+
+### 补充 · 2026-11-30
+
+Markdown Cell 基本就是一个文本块，写的是对代码的解释、步骤说明或结论。平时看到的是渲染后的排版效果，点击后才会显示原始的格式标记。它本身不能执行，只承担说明职责。
+
+- 主要承载文本说明，不执行代码
+- 默认显示渲染后的排版效果
+- 点击后显示原始格式标记，可编辑文本
+点击 Markdown Cell 后为什么文字「变形」了？::进入编辑态，显示的是原始 Markdown 格式标记；按 Shift+Enter 即可恢复渲染效果。
+Markdown Cell 能运行代码吗？::不能，它只承载文本说明。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
+
 ## 出处
 
 - [(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30

@@ -55,6 +55,15 @@ Jupyter Notebook 把代码、说明文字和运行输出放在同一个页面里
 如果一个 Notebook 里有多个代码 cell，只运行最后一个，前面 cell 定义的变量还能用吗？::不能，除非前面 cell 已在本会话中运行过；cell 之间有共享的执行状态。
 - 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
 
+Jupyter Notebook 是机器学习与数据科学实践者最常用的实验环境之一。它把可执行代码、说明文本和运行结果放进同一份文档，按单元格（cell）逐块运行，适合边看边试、边改边验证。课程使用的就是开发者日常用的同一套环境，不是专门做的教学简化版。
+
+- 直接在网页浏览器中使用，无需本地安装配置
+- 课程环境与许多公司开发者日常使用的是同一个工具
+- 代码、Markdown 文本与运行输出混排在同一文档
+为什么说课程里的 Notebook 不是「教学简化版」？::它与许多公司开发者当前使用的是同一个工具、同一套 Jupyter Notebook 环境。
+在 Notebook 里改了一个变量的值，想立刻看到结果变化，怎么做？::修改该 Code Cell 后重新按 Shift+Enter 运行，观察新的输出。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
+
 ## 出处
 
 - [(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p07 2.5 无监督学习-part-2](https://www.bilibili.com/video/BV1Pa411X76s?p=7) · 2026-11-30

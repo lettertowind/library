@@ -45,6 +45,18 @@ Code cell 里写 Python 代码，按 Shift+Enter 执行，输出直接显示在�
 
 为什么课程建议“先运行、看输出，再改代码重跑”？::先建立对正常输出的直觉，改动后的差异才有参照，能反推出每个改动的作用。
 
+
+### 补充 · 2026-11-30
+
+Code Cell 是 Notebook 里真正执行的部分，外观上与 Markdown Cell 明显不同。选中它并按 Shift+Enter 即执行代码并显示结果。课程实验中要观察代码行为、修改代码验证想法，都是通过 Code Cell 完成。
+
+- 存放可执行代码，运行后输出直接显示在单元格下方
+- 选中后按 Shift+Enter 运行
+- 外观与 Markdown Cell 明显不同，便于区分
+如何运行一个 Code Cell 并看到结果？::选中该单元格后按 Shift+Enter，输出显示在单元格下方。
+为什么建议运行前先读一遍代码？::先读并预测输出，再对照实际结果，才能发现自己理解上的偏差。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
+
 ## 出处
 
 - [(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p08 2.6 Jupyter notebooks](https://www.bilibili.com/video/BV1Pa411X76s?p=8) · 2026-11-30
