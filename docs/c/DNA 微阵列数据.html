@@ -20,11 +20,19 @@
 </header>
 <main>
 <nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E7%94%9F%E7%89%A9%E4%BF%A1%E6%81%AF.html">生物信息</a> <span class="sep">/</span> <span>基因表达</span> <span class="sep">/</span> <span>微阵列</span></nav><article class="card"><h1>DNA 微阵列数据</h1><div class="aliases">DNA microarray data · 基因芯片数据 · 微阵列</div><p class="lede">以网格形式记录每个个体各基因表达水平的实验数据</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>微阵列图像形似一张小表格：每一列代表一个人的 DNA 活动，每一行代表一个具体基因（如影响眼睛颜色或身高的基因），格子的颜色（红、绿、灰）表示该基因在该个体中是否活跃及活跃程度。对这样的矩阵跑聚类，可以把个体按基因表达模式分成若干类型。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>按基因表达模式给人群自动分型</li><li>在不知道分型标准时探索潜在的亚群体</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>列 = 个体，行 = 基因，颜色 = 表达活跃程度</li><li>算法事先不知道存在哪几种人群类型，需自行发现</li><li>研究者不预先定义 type 1/2/3 的特征，正体现无监督性质</li><li>结论仍需领域专家解释各类型的生物学含义</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>聚类得到的「类型」是统计分组，不等于已证实的疾病亚型，需要后续实验验证。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html">聚类算法</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">无监督学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>在微阵列案例中，如果说「算法把人群分成三类」，为什么不能直接宣称发现三种疾病？</summary><div class="quiz-a">聚类只按表达模式相似度分组，组的生物学意义未经验证，可能只是技术噪声或与疾病无关的差异。</div></details>
-<details class="quiz"><summary>如果把每个个体的分型标签提前告诉算法，任务性质会怎样变化？</summary><div class="quiz-a">那就变成监督学习的分类型任务，不再属于无监督聚类。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=6" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p06 2.4 无监督学习-part-1</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%A2%91%E6%95%B0%E5%AF%86%E5%BA%A6.html"><small>上一张</small>频数密度</a><a class="next" href="../c/%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91.html"><small>下一张</small>第二大脑</a></nav></article>
+<details class="quiz"><summary>如果把每个个体的分型标签提前告诉算法，任务性质会怎样变化？</summary><div class="quiz-a">那就变成监督学习的分类型任务，不再属于无监督聚类。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>微阵列外观像一张很小的电子表格：每一列来自一个人的 DNA，代表该个体的基因活动；每一行对应一个物理基因，比如影响眼睛颜色或身高的基因。格子的红、绿、灰等颜色表示该基因在这个人体内是否活跃、活跃到什么程度。对这类数据跑聚类，可以把个体自动分成 type 1、type 2、type 3 等亚型。</p>
+<p>- 列 = 一个个体（一个人的 DNA 活动），行 = 一个物理基因</p>
+<p>- 红、绿、灰等颜色编码该基因在该个体中的表达活跃程度</p>
+<p>- 聚类可把个体分成 type 1/2/3 等亚型，事先并不知道各型特征</p>
+<details class="quiz"><summary>微阵列里某一行代表什么，某一列代表什么？</summary><div class="quiz-a">一行是一个物理基因，一列是一个个体（该个体的 DNA/基因活动）。格子颜色表示该基因在该个体中的表达活跃程度。</div></details>
+<details class="quiz"><summary>为什么把患者按微阵列数据聚成 type 1/2/3 属于无监督学习？</summary><div class="quiz-a">因为事先没有告诉算法各类型有哪些特征，也没有给定每个样本的正确类型标签，算法只是自行发现数据中的分组结构。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=6" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p06 2.4 无监督学习-part-1</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=6" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p06 2.4 无监督学习-part-1</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%9F%BA%E5%9B%A0%E8%A1%A8%E8%BE%BE.html">基因表达</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%9F%BA%E5%9B%A0%E8%A1%A8%E8%BE%BE.html"><small>上一张</small>基因表达</a><a class="next" href="../c/%E7%AC%AC%E4%BA%8C%E5%A4%A7%E8%84%91.html"><small>下一张</small>第二大脑</a></nav></article>
 </main>
 <footer class="foot">
   <span>知识库</span>
-  <span>更新于 2026-11-30 18:14</span>
+  <span>更新于 2026-11-30 18:15</span>
 </footer>
 <script src="../assets/app.js?v=c99d81a0" defer></script>
 </body>
