@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="精确率与召回率通常此消彼长、难以同时达到最优的现象。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>精确率-召回率权衡 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>精确率-召回率权衡</h1><div class="aliases">precision-recall trade-off · P-R trade-off · precision/recall 权衡</div><p class="lede">精确率与召回率通常此消彼长、难以同时达到最优的现象。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在多数学习算法中，想让判为正类的样本都靠谱（高精确率），就得少判正类，于是漏掉更多真实正例（低召回率）；反之亦然。二者的取舍通过移动分类阈值来实现，因此不存在脱离应用场景的“最佳模型”。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>评估不平衡分类任务中模型的实际可用性</li><li>指导阈值与模型的选择</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>极端高阈值：精确率接近 1，召回率极低</li><li>极端低阈值：召回率高，精确率可能极低</li><li>取舍依据是假阳性与假阴性的相对代价</li><li>医学筛查偏召回，确认性诊断偏精确率</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>当模型在精确率和召回率上同时优于对手时不存在权衡，可直接选优；权衡讨论只发生在互有胜负的情形。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%98%88%E5%80%BC.html">阈值</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/P-R%20%E6%9B%B2%E7%BA%BF.html">P-R 曲线</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个模型在精确率和召回率上都比另一个模型高，还需要做权衡吗？</summary><div class="quiz-a">不需要，直接选更好的那个；权衡只在两指标互有胜负时才需要讨论。</div></details>
+<details class="quiz"><summary>为什么说“阈值越高模型越好”是错的？</summary><div class="quiz-a">提高阈值只是用召回率换精确率，是否更好取决于漏诊与误诊哪个代价更大，不存在绝对的好坏。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=91" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p91 4.2 精确率与召回率的权衡</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/P-R%20%E6%9B%B2%E7%BA%BF.html">P-R 曲线</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%98%88%E5%80%BC.html">阈值</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html"><small>上一张</small>精确率</a><a class="next" href="../c/%E7%BA%AF%E5%BA%A6.html"><small>下一张</small>纯度</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,1081 @@
+{
+  "language": "en",
+  "full_text": "Now you've seen a couple of different learning algorithms, linear regression and logistic regression. They work well for many tasks, but sometimes, in an application, the algorithm can run into a problem called overfitting, which can cause it to perform poorly. What I'd like to do in this video is to show you what is overfitting, as well as a closely related opposite problem called underfitting. And in the next videos after this, I'll share a few sun techniques for accuracy overfitting. In particular, this method called regularization. Very useful technique, I use it all the time, but regularization will help you minimise this overfitting problem and get your learning algorithms to work much better. So, let's take a look at what is overfitting. To help us understand what is overfitting, let's take a look at a few examples. Let's go back to our original example of predicting housing prices with linear regression, where you want to predict the price as a function of the size of a house. To help us understand what is overfitting, let's take a look at a linear regression example. And I'm going to go back to our original running example of predicting housing prices with linear regression. Suppose your data set looks like this with the input feature X being the size of the house and the value Y they're trying to predict the price of the house. One thing you could do is fit a linear function to this data. And if you do that, you get a straight life fit to the data that maybe looks like this, but this isn't a very good model. Looking at the data, it seems pretty clear that as a size of the house increases, the housing prices kind of flatten out. So, this algorithm does not fit the training data very well. The technical term for this is the model is underfitting the training data. Another term is the algorithm has high bias. You may have read in the news about some learning algorithms, really unfortunately, demonstrating bias against certain ethnicities or certain genders. In machine learning, the term bias has multiple meanings. Checking learning algorithms for bias based on characteristics such as gender or ethnicity is absolutely critical. But the term bias has a second technical meaning as well, which is the one I'm using here, which is if the algorithm has undefeated the data meaning that it's just not even able to fit the training set that will. That there's a clear pattern in the training data that the algorithm is just unable to capture. Another way to think of this form of bias is as if the learning algorithm has a very strong pre-conception, or we say a very strong bias, that the housing prices are going to be a completely linear function of the size, despite data to the contrary. So, this pre-conception that the data is linear causes it to fit a straight line that fits the data poorly, leading it to undefeated data. Now, let's look at a second variation of a model, which is if you instant fit a quadratic function to the data with two features x and x squared, then when you fit the parameters w1 and w2, you can get a curve that fits the data somewhere better, maybe it looks like this. Also, if you were to get a new house that's not in the set of five training examples, this model would probably do quite well on that new house. So, if you're a real estate agent, the idea that you want your learning algorithm to do well, even on examples that are not on the training set, that's called generalization. Technically, we say that you want your learning algorithm to generalize well, which means to make good predictions, even on brand new examples that it has never seen before. So, this quadratic model seems to fit the training set not perfectly, but pretty well, and I think a generalize well to new examples. Now, let's look at the other extreme. What if you were to fit a fourth order polynomial to the data? So, you have x squared, x cubed, and x the fourth, all as features. With this fourth order polynomial, you can actually fit the curve that passes through all five of the training examples exactly. And you might get a curve that looks like this. This, on one hand, seems to do an extremely good job fitting the training data, because it passes through all of the training data perfectly. In fact, you'd be able to choose parameters that were result in the cost function being exactly equal to zero, because the errors are zero on all five training examples. But this is a very, you know, weekly curve. It's going up and down all over the place. And if you have this whole size right here, the model would predict that this houses cheaper than houses that are smaller than it. So, we don't think that this is a particularly good model for predicting housing prices. The technical term is that we'll say this model has overfit the data, or this model has an overfitting problem. Because even though a fits the training set very well, it has fit the data almost too well, hence it's overfit. And it does not look like this model will generalize to new examples that has never seen before. And now the term for this is that the Avrum has high variance. In machine learning, many people will use the terms overfit and high variance almost interchangeably, and will use the terms undefit and high bias almost interchangeably. The intuition behind overfitting or high variance is that the Avrum is trying very, very, very hard to fit every single training example. And it turns out that if your training set were just even a little bit different, say one house was priced just a little bit more a little bit less, then the function that the Avrum fits could end up being totally different. So, if two different machine learning engineers were to fit this fourth order polynomial model, to just slightly different data says they could end up with totally different predictions or highly variable predictions, and that's why we say the Avrum has high variance. Contrasting this right-most model with the one in the middle, for the same house, it seems the middle model gives the much more reasonable prediction for price. There isn't really a name for this case in the middle, but I'm just going to call this just right because it is neither undefit nor overfit. So, you can say that the goal of machine learning is to find a model that hopefully is neither undefitting nor overfitting. In other words, hopefully a model that has neither high bias nor high variance. When I think about undefitting and overfitting high bias and high variance, I'm sometimes reminded of the Trojan's story of Goldilots and the three bears. In this Trojan's tale, a girl called Goldilots, this is the home of a bear family. There's a bow of porridge that's too cold to taste, and so that's no good. There's also a bow of porridge that's too hot to eat. So, that's no good either, but there's a bow of porridge that is neither too cold nor too hot. The temperature is in the middle, which is just right to eat. So, the recap, if you have too many features like the four of what a polynomial on the right, then the model may fit the training set well, but almost too well or overfit in the high variance. On the fifth side, if you have two few features, then in this example, like the one on the left, it undefits and has high bias. And in this example, using quadratic features, X and X square, that seems to be just right. So far, we've looked at undefitting and overfitting for linear regression model, similarly overfitting applies to classification as well. Here's a classification example with two features, X1 and X2, where X1 is maybe the tumor size and X2 is the age of a patient, and we're trying to classify if a tumor is malignant or benign, as they noted by these crosses and circles. One thing you can do is fit a logistic regression model, just a simple model, like this, where as usual, G is the sigma function, and this term here inside is Z. So, if you do that, you end up with a straight line as the decision boundary, this is the line where Z is equal to 0, that separates the positive and negative examples. This straight line doesn't look terrible, it looks kind of okay, but it doesn't look like a very good fit to the data either. So, this is an example of undefitting or of high bias. Let's look at another example. If you were to add to your features these quadratic terms, then Z becomes this new term in the middle, and the decision boundary that is where Z equal 0 can look more like this, more like an ellipse or part of an ellipse. And this is a pretty good fit to the data, even though it does not perfectly classify every single training sample in the training set. Notice how some of these crosses get classified among the circles, but this model looks pretty good. I'm going to call it just right, and it looks like this will generalize pretty well to new patients. And finally, at the other extreme, if you were to fit a very high order polynomial, with many many features like these, then the model may try really hard and contoured or twisted self to find a decision boundary that fits your training data perfectly. Having all these higher order polynomial features allows the algorithm to choose this really overly complex decision boundary. If the features are too much size in age, and they're trying to classify tumors as malignant or benign, then this doesn't really look like a very good model for making predictions. So once again, this is an instance of overfitting and high variance, because this model, despite doing very well on the training set, doesn't look like a generalized well to new examples. So now you've seen how an algorithm can undefeat or have high bias or overfit and have high variance. You may want to know how you can get a model that is just right. In the next video, we'll look at some ways so you can actually see an issue of overfitting. And we'll also touch on some ideas relevant for accessing undefeat. Let's go on to the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.48,
+      "text": "Now you've seen a couple of different learning algorithms, linear regression and logistic regression."
+    },
+    {
+      "start": 8.48,
+      "end": 13.84,
+      "text": "They work well for many tasks, but sometimes, in an application, the algorithm can run"
+    },
+    {
+      "start": 13.84,
+      "end": 19.52,
+      "text": "into a problem called overfitting, which can cause it to perform poorly."
+    },
+    {
+      "start": 19.52,
+      "end": 25.52,
+      "text": "What I'd like to do in this video is to show you what is overfitting, as well as a closely related"
+    },
+    {
+      "start": 25.52,
+      "end": 31.2,
+      "text": "opposite problem called underfitting. And in the next videos after this, I'll share"
+    },
+    {
+      "start": 31.2,
+      "end": 37.44,
+      "text": "a few sun techniques for accuracy overfitting. In particular, this method called regularization."
+    },
+    {
+      "start": 37.44,
+      "end": 42.96,
+      "text": "Very useful technique, I use it all the time, but regularization will help you minimise this"
+    },
+    {
+      "start": 42.96,
+      "end": 48.879999999999995,
+      "text": "overfitting problem and get your learning algorithms to work much better. So, let's take a look"
+    },
+    {
+      "start": 48.96,
+      "end": 56.96,
+      "text": "at what is overfitting. To help us understand what is overfitting, let's take a look at a few"
+    },
+    {
+      "start": 56.96,
+      "end": 64.08,
+      "text": "examples. Let's go back to our original example of predicting housing prices with linear regression,"
+    },
+    {
+      "start": 64.72,
+      "end": 71.44,
+      "text": "where you want to predict the price as a function of the size of a house. To help us understand what"
+    },
+    {
+      "start": 71.52,
+      "end": 79.12,
+      "text": "is overfitting, let's take a look at a linear regression example. And I'm going to go back"
+    },
+    {
+      "start": 79.12,
+      "end": 83.6,
+      "text": "to our original running example of predicting housing prices with linear regression."
+    },
+    {
+      "start": 84.96,
+      "end": 91.36,
+      "text": "Suppose your data set looks like this with the input feature X being the size of the house"
+    },
+    {
+      "start": 92.0,
+      "end": 98.0,
+      "text": "and the value Y they're trying to predict the price of the house. One thing you could do is"
+    },
+    {
+      "start": 98.0,
+      "end": 104.88,
+      "text": "fit a linear function to this data. And if you do that, you get a straight life fit to the"
+    },
+    {
+      "start": 104.88,
+      "end": 111.76,
+      "text": "data that maybe looks like this, but this isn't a very good model. Looking at the data, it seems"
+    },
+    {
+      "start": 111.76,
+      "end": 117.6,
+      "text": "pretty clear that as a size of the house increases, the housing prices kind of flatten out."
+    },
+    {
+      "start": 118.8,
+      "end": 127.03999999999999,
+      "text": "So, this algorithm does not fit the training data very well. The technical term for this is the model"
+    },
+    {
+      "start": 127.12,
+      "end": 134.96,
+      "text": "is underfitting the training data. Another term is the algorithm has high bias."
+    },
+    {
+      "start": 136.32,
+      "end": 140.88,
+      "text": "You may have read in the news about some learning algorithms, really unfortunately,"
+    },
+    {
+      "start": 141.6,
+      "end": 147.44,
+      "text": "demonstrating bias against certain ethnicities or certain genders. In machine learning,"
+    },
+    {
+      "start": 147.44,
+      "end": 155.04000000000002,
+      "text": "the term bias has multiple meanings. Checking learning algorithms for bias based on"
+    },
+    {
+      "start": 155.67999999999998,
+      "end": 159.84,
+      "text": "characteristics such as gender or ethnicity is absolutely critical."
+    },
+    {
+      "start": 160.88,
+      "end": 166.64,
+      "text": "But the term bias has a second technical meaning as well, which is the one I'm using here,"
+    },
+    {
+      "start": 167.28,
+      "end": 172.72,
+      "text": "which is if the algorithm has undefeated the data meaning that it's just not even able to fit"
+    },
+    {
+      "start": 172.72,
+      "end": 178.48,
+      "text": "the training set that will. That there's a clear pattern in the training data that the algorithm"
+    },
+    {
+      "start": 178.48,
+      "end": 186.32,
+      "text": "is just unable to capture. Another way to think of this form of bias is as if the learning"
+    },
+    {
+      "start": 186.32,
+      "end": 192.0,
+      "text": "algorithm has a very strong pre-conception, or we say a very strong bias, that the housing prices"
+    },
+    {
+      "start": 192.0,
+      "end": 199.6,
+      "text": "are going to be a completely linear function of the size, despite data to the contrary."
+    },
+    {
+      "start": 199.6,
+      "end": 206.32,
+      "text": "So, this pre-conception that the data is linear causes it to fit a straight line that fits the"
+    },
+    {
+      "start": 206.32,
+      "end": 214.64,
+      "text": "data poorly, leading it to undefeated data. Now, let's look at a second variation of a model,"
+    },
+    {
+      "start": 215.68,
+      "end": 223.68,
+      "text": "which is if you instant fit a quadratic function to the data with two features x and x squared,"
+    },
+    {
+      "start": 224.16,
+      "end": 232.56,
+      "text": "then when you fit the parameters w1 and w2, you can get a curve that fits the data somewhere better,"
+    },
+    {
+      "start": 232.64000000000001,
+      "end": 239.2,
+      "text": "maybe it looks like this. Also, if you were to get a new house that's not in the set of five"
+    },
+    {
+      "start": 239.2,
+      "end": 247.92000000000002,
+      "text": "training examples, this model would probably do quite well on that new house. So, if you're a"
+    },
+    {
+      "start": 247.92000000000002,
+      "end": 253.76,
+      "text": "real estate agent, the idea that you want your learning algorithm to do well, even on examples"
+    },
+    {
+      "start": 253.76,
+      "end": 260.4,
+      "text": "that are not on the training set, that's called generalization. Technically, we say that you want your"
+    },
+    {
+      "start": 260.47999999999996,
+      "end": 265.84,
+      "text": "learning algorithm to generalize well, which means to make good predictions, even on brand new"
+    },
+    {
+      "start": 265.84,
+      "end": 272.0,
+      "text": "examples that it has never seen before. So, this quadratic model seems to fit the training set"
+    },
+    {
+      "start": 272.0,
+      "end": 277.59999999999997,
+      "text": "not perfectly, but pretty well, and I think a generalize well to new examples."
+    },
+    {
+      "start": 278.71999999999997,
+      "end": 284.71999999999997,
+      "text": "Now, let's look at the other extreme. What if you were to fit a fourth order polynomial to the"
+    },
+    {
+      "start": 285.68,
+      "end": 293.12,
+      "text": "data? So, you have x squared, x cubed, and x the fourth, all as features. With this fourth order"
+    },
+    {
+      "start": 293.12,
+      "end": 297.76000000000005,
+      "text": "polynomial, you can actually fit the curve that passes through all five of the training examples"
+    },
+    {
+      "start": 297.76000000000005,
+      "end": 305.36,
+      "text": "exactly. And you might get a curve that looks like this. This, on one hand, seems to do an"
+    },
+    {
+      "start": 305.36,
+      "end": 311.04,
+      "text": "extremely good job fitting the training data, because it passes through all of the training data"
+    },
+    {
+      "start": 311.36,
+      "end": 316.40000000000003,
+      "text": "perfectly. In fact, you'd be able to choose parameters that were result in the"
+    },
+    {
+      "start": 316.40000000000003,
+      "end": 322.72,
+      "text": "cost function being exactly equal to zero, because the errors are zero on all five training"
+    },
+    {
+      "start": 322.72,
+      "end": 328.64000000000004,
+      "text": "examples. But this is a very, you know, weekly curve. It's going up and down all over the place."
+    },
+    {
+      "start": 329.52000000000004,
+      "end": 334.72,
+      "text": "And if you have this whole size right here, the model would predict that this"
+    },
+    {
+      "start": 334.72,
+      "end": 342.48,
+      "text": "houses cheaper than houses that are smaller than it. So, we don't think that this is a"
+    },
+    {
+      "start": 342.48,
+      "end": 348.96000000000004,
+      "text": "particularly good model for predicting housing prices. The technical term is that we'll say this"
+    },
+    {
+      "start": 348.96000000000004,
+      "end": 355.44000000000005,
+      "text": "model has overfit the data, or this model has an overfitting problem. Because even though"
+    },
+    {
+      "start": 355.44000000000005,
+      "end": 361.44000000000005,
+      "text": "a fits the training set very well, it has fit the data almost too well, hence it's overfit."
+    },
+    {
+      "start": 361.84,
+      "end": 367.04,
+      "text": "And it does not look like this model will generalize to new examples that has never seen before."
+    },
+    {
+      "start": 368.08,
+      "end": 375.76,
+      "text": "And now the term for this is that the Avrum has high variance. In machine learning,"
+    },
+    {
+      "start": 375.76,
+      "end": 380.64,
+      "text": "many people will use the terms overfit and high variance almost interchangeably,"
+    },
+    {
+      "start": 380.64,
+      "end": 384.4,
+      "text": "and will use the terms undefit and high bias almost interchangeably."
+    },
+    {
+      "start": 386.08,
+      "end": 390.56,
+      "text": "The intuition behind overfitting or high variance is that the Avrum is trying very,"
+    },
+    {
+      "start": 390.56,
+      "end": 397.12,
+      "text": "very, very hard to fit every single training example. And it turns out that if your training set"
+    },
+    {
+      "start": 397.12,
+      "end": 402.32,
+      "text": "were just even a little bit different, say one house was priced just a little bit more"
+    },
+    {
+      "start": 402.32,
+      "end": 408.08,
+      "text": "a little bit less, then the function that the Avrum fits could end up being totally different."
+    },
+    {
+      "start": 408.96,
+      "end": 415.04,
+      "text": "So, if two different machine learning engineers were to fit this fourth order polynomial"
+    },
+    {
+      "start": 415.04,
+      "end": 419.6,
+      "text": "model, to just slightly different data says they could end up with totally different"
+    },
+    {
+      "start": 419.6,
+      "end": 425.92,
+      "text": "predictions or highly variable predictions, and that's why we say the Avrum has high variance."
+    },
+    {
+      "start": 427.92,
+      "end": 433.68,
+      "text": "Contrasting this right-most model with the one in the middle, for the same house,"
+    },
+    {
+      "start": 433.68,
+      "end": 438.08000000000004,
+      "text": "it seems the middle model gives the much more reasonable prediction for price."
+    },
+    {
+      "start": 438.88,
+      "end": 443.6,
+      "text": "There isn't really a name for this case in the middle, but I'm just going to call this just"
+    },
+    {
+      "start": 443.6,
+      "end": 450.24,
+      "text": "right because it is neither undefit nor overfit. So, you can say that the goal of machine learning"
+    },
+    {
+      "start": 450.24,
+      "end": 456.40000000000003,
+      "text": "is to find a model that hopefully is neither undefitting nor overfitting. In other words,"
+    },
+    {
+      "start": 456.40000000000003,
+      "end": 463.68,
+      "text": "hopefully a model that has neither high bias nor high variance. When I think about"
+    },
+    {
+      "start": 464.40000000000003,
+      "end": 469.52000000000004,
+      "text": "undefitting and overfitting high bias and high variance, I'm sometimes reminded of the"
+    },
+    {
+      "start": 469.52,
+      "end": 477.68,
+      "text": "Trojan's story of Goldilots and the three bears. In this Trojan's tale, a girl called Goldilots,"
+    },
+    {
+      "start": 477.68,
+      "end": 484.15999999999997,
+      "text": "this is the home of a bear family. There's a bow of porridge that's too cold to taste,"
+    },
+    {
+      "start": 484.15999999999997,
+      "end": 489.44,
+      "text": "and so that's no good. There's also a bow of porridge that's too hot to eat."
+    },
+    {
+      "start": 490.24,
+      "end": 495.76,
+      "text": "So, that's no good either, but there's a bow of porridge that is neither too cold nor too hot."
+    },
+    {
+      "start": 495.76,
+      "end": 502.32,
+      "text": "The temperature is in the middle, which is just right to eat. So, the recap, if you have"
+    },
+    {
+      "start": 502.32,
+      "end": 507.59999999999997,
+      "text": "too many features like the four of what a polynomial on the right, then the model may fit the"
+    },
+    {
+      "start": 507.59999999999997,
+      "end": 513.68,
+      "text": "training set well, but almost too well or overfit in the high variance. On the fifth side, if you have"
+    },
+    {
+      "start": 513.68,
+      "end": 519.68,
+      "text": "two few features, then in this example, like the one on the left, it undefits and has high bias."
+    },
+    {
+      "start": 520.32,
+      "end": 525.9200000000001,
+      "text": "And in this example, using quadratic features, X and X square, that seems to be just right."
+    },
+    {
+      "start": 527.5200000000001,
+      "end": 533.5200000000001,
+      "text": "So far, we've looked at undefitting and overfitting for linear regression model, similarly"
+    },
+    {
+      "start": 533.5200000000001,
+      "end": 539.2,
+      "text": "overfitting applies to classification as well. Here's a classification example with two features,"
+    },
+    {
+      "start": 539.2,
+      "end": 545.36,
+      "text": "X1 and X2, where X1 is maybe the tumor size and X2 is the age of a patient,"
+    },
+    {
+      "start": 546.0,
+      "end": 551.84,
+      "text": "and we're trying to classify if a tumor is malignant or benign, as they noted by these"
+    },
+    {
+      "start": 551.84,
+      "end": 559.28,
+      "text": "crosses and circles. One thing you can do is fit a logistic regression model, just a simple model,"
+    },
+    {
+      "start": 559.28,
+      "end": 570.88,
+      "text": "like this, where as usual, G is the sigma function, and this term here inside is Z. So, if you do that,"
+    },
+    {
+      "start": 571.84,
+      "end": 579.2,
+      "text": "you end up with a straight line as the decision boundary, this is the line where Z is equal to 0,"
+    },
+    {
+      "start": 579.2,
+      "end": 584.0,
+      "text": "that separates the positive and negative examples. This straight line doesn't look terrible,"
+    },
+    {
+      "start": 584.0,
+      "end": 588.16,
+      "text": "it looks kind of okay, but it doesn't look like a very good fit to the data either."
+    },
+    {
+      "start": 588.88,
+      "end": 596.24,
+      "text": "So, this is an example of undefitting or of high bias. Let's look at another example."
+    },
+    {
+      "start": 596.8,
+      "end": 603.12,
+      "text": "If you were to add to your features these quadratic terms, then Z becomes this new term in the"
+    },
+    {
+      "start": 603.12,
+      "end": 610.08,
+      "text": "middle, and the decision boundary that is where Z equal 0 can look more like this, more like"
+    },
+    {
+      "start": 610.08,
+      "end": 616.72,
+      "text": "an ellipse or part of an ellipse. And this is a pretty good fit to the data, even though it does"
+    },
+    {
+      "start": 616.72,
+      "end": 622.4,
+      "text": "not perfectly classify every single training sample in the training set. Notice how some of these"
+    },
+    {
+      "start": 622.48,
+      "end": 628.9599999999999,
+      "text": "crosses get classified among the circles, but this model looks pretty good. I'm going to call it"
+    },
+    {
+      "start": 628.9599999999999,
+      "end": 632.88,
+      "text": "just right, and it looks like this will generalize pretty well to new patients."
+    },
+    {
+      "start": 634.3199999999999,
+      "end": 641.04,
+      "text": "And finally, at the other extreme, if you were to fit a very high order polynomial, with many"
+    },
+    {
+      "start": 641.04,
+      "end": 648.88,
+      "text": "many features like these, then the model may try really hard and contoured or twisted self to"
+    },
+    {
+      "start": 648.88,
+      "end": 655.28,
+      "text": "find a decision boundary that fits your training data perfectly. Having all these higher order"
+    },
+    {
+      "start": 655.28,
+      "end": 662.4,
+      "text": "polynomial features allows the algorithm to choose this really overly complex decision boundary."
+    },
+    {
+      "start": 663.68,
+      "end": 668.8,
+      "text": "If the features are too much size in age, and they're trying to classify tumors as"
+    },
+    {
+      "start": 668.8,
+      "end": 674.48,
+      "text": "malignant or benign, then this doesn't really look like a very good model for making predictions."
+    },
+    {
+      "start": 675.36,
+      "end": 681.04,
+      "text": "So once again, this is an instance of overfitting and high variance, because this model,"
+    },
+    {
+      "start": 681.04,
+      "end": 686.4,
+      "text": "despite doing very well on the training set, doesn't look like a generalized well to new examples."
+    },
+    {
+      "start": 687.6800000000001,
+      "end": 693.6800000000001,
+      "text": "So now you've seen how an algorithm can undefeat or have high bias or overfit and have high"
+    },
+    {
+      "start": 693.6800000000001,
+      "end": 700.16,
+      "text": "variance. You may want to know how you can get a model that is just right. In the next video,"
+    },
+    {
+      "start": 700.24,
+      "end": 703.68,
+      "text": "we'll look at some ways so you can actually see an issue of overfitting."
+    },
+    {
+      "start": 704.48,
+      "end": 710.7199999999999,
+      "text": "And we'll also touch on some ideas relevant for accessing undefeat. Let's go on to the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9947686195373535,
+    "duration": 712.3185625,
+    "duration_after_vad": 712.3185625,
+    "all_language_probs": [
+      [
+        "en",
+        0.9947686195373535
+      ],
+      [
+        "zh",
+        0.0008509196923114359
+      ],
+      [
+        "ms",
+        0.0007381688919849694
+      ],
+      [
+        "la",
+        0.0005706422962248325
+      ],
+      [
+        "cy",
+        0.0005608873325400054
+      ],
+      [
+        "th",
+        0.00031538272742182016
+      ],
+      [
+        "ja",
+        0.0002474122156854719
+      ],
+      [
+        "fr",
+        0.00022096987231634557
+      ],
+      [
+        "nn",
+        0.0001897340698633343
+      ],
+      [
+        "ar",
+        0.00016927746764849871
+      ],
+      [
+        "ko",
+        0.00013927678810432553
+      ],
+      [
+        "km",
+        0.00013369742373470217
+      ],
+      [
+        "sv",
+        0.0001230492489412427
+      ],
+      [
+        "nl",
+        0.00012198460171930492
+      ],
+      [
+        "de",
+        7.92602586443536e-05
+      ],
+      [
+        "vi",
+        6.658501661149785e-05
+      ],
+      [
+        "pt",
+        5.977243563393131e-05
+      ],
+      [
+        "tl",
+        5.7898854720406234e-05
+      ],
+      [
+        "bo",
+        5.0589263992151245e-05
+      ],
+      [
+        "fi",
+        4.529501893557608e-05
+      ],
+      [
+        "da",
+        4.15503018302843e-05
+      ],
+      [
+        "pl",
+        3.1817944545764476e-05
+      ],
+      [
+        "es",
+        3.0332648748299107e-05
+      ],
+      [
+        "fa",
+        2.8156680855317973e-05
+      ],
+      [
+        "id",
+        2.797995875880588e-05
+      ],
+      [
+        "no",
+        2.5332907171105035e-05
+      ],
+      [
+        "ru",
+        2.4627648599562235e-05
+      ],
+      [
+        "jw",
+        2.1270972865750082e-05
+      ],
+      [
+        "haw",
+        2.060134102066513e-05
+      ],
+      [
+        "sl",
+        1.7154463421320543e-05
+      ],
+      [
+        "af",
+        1.666739808570128e-05
+      ],
+      [
+        "it",
+        1.652473110880237e-05
+      ],
+      [
+        "uk",
+        1.464787965232972e-05
+      ],
+      [
+        "hu",
+        1.39707735797856e-05
+      ],
+      [
+        "hi",
+        1.093593891710043e-05
+      ],
+      [
+        "ur",
+        1.0814944289450068e-05
+      ],
+      [
+        "el",
+        1.0631111763359513e-05
+      ],
+      [
+        "my",
+        1.0168723747483455e-05
+      ],
+      [
+        "mi",
+        9.665309335105121e-06
+      ],
+      [
+        "he",
+        8.898709893401247e-06
+      ],
+      [
+        "yo",
+        8.527816135028843e-06
+      ],
+      [
+        "bn",
+        8.249448910646606e-06
+      ],
+      [
+        "ml",
+        7.05822094460018e-06
+      ],
+      [
+        "ta",
+        6.852149454061873e-06
+      ],
+      [
+        "sw",
+        6.3455840972892474e-06
+      ],
+      [
+        "tr",
+        6.290656529017724e-06
+      ],
+      [
+        "cs",
+        6.220458089956082e-06
+      ],
+      [
+        "mt",
+        5.265899289952358e-06
+      ],
+      [
+        "sn",
+        4.532761977316113e-06
+      ],
+      [
+        "sa",
+        3.840351382677909e-06
+      ],
+      [
+        "ro",
+        3.360187974976725e-06
+      ],
+      [
+        "si",
+        3.3036571949196514e-06
+      ],
+      [
+        "bg",
+        2.899772653108812e-06
+      ],
+      [
+        "sq",
+        2.8482077141234186e-06
+      ],
+      [
+        "lv",
+        2.2403817183658248e-06
+      ],
+      [
+        "mn",
+        2.1819562334712828e-06
+      ],
+      [
+        "br",
+        2.023865590672358e-06
+      ],
+      [
+        "is",
+        1.997398840103415e-06
+      ],
+      [
+        "yi",
+        1.9631754639704013e-06
+      ],
+      [
+        "fo",
+        1.9071896986133652e-06
+      ],
+      [
+        "ht",
+        1.8736843685474014e-06
+      ],
+      [
+        "hy",
+        7.476493806279905e-07
+      ],
+      [
+        "oc",
+        6.15695000760752e-07
+      ],
+      [
+        "bs",
+        6.043163125468709e-07
+      ],
+      [
+        "ps",
+        5.498046107277332e-07
+      ],
+      [
+        "hr",
+        5.20752053034812e-07
+      ],
+      [
+        "az",
+        5.159452030056855e-07
+      ],
+      [
+        "et",
+        5.115991825732635e-07
+      ],
+      [
+        "lo",
+        4.976373588760907e-07
+      ],
+      [
+        "lt",
+        4.94251366944809e-07
+      ],
+      [
+        "te",
+        4.5876646481701755e-07
+      ],
+      [
+        "gl",
+        4.0900192743720254e-07
+      ],
+      [
+        "ne",
+        3.689320067223889e-07
+      ],
+      [
+        "ca",
+        3.060015387745807e-07
+      ],
+      [
+        "pa",
+        3.011864748714288e-07
+      ],
+      [
+        "sr",
+        2.772070502032875e-07
+      ],
+      [
+        "am",
+        2.748067515767616e-07
+      ],
+      [
+        "eu",
+        2.429978849249892e-07
+      ],
+      [
+        "mr",
+        2.4044049951044144e-07
+      ],
+      [
+        "mk",
+        2.398564902250655e-07
+      ],
+      [
+        "sk",
+        2.322688033018494e-07
+      ],
+      [
+        "as",
+        2.1822464191245672e-07
+      ],
+      [
+        "sd",
+        1.0634355618321933e-07
+      ],
+      [
+        "kk",
+        9.843277837262576e-08
+      ],
+      [
+        "gu",
+        9.305715309437801e-08
+      ],
+      [
+        "be",
+        9.23092073890075e-08
+      ],
+      [
+        "so",
+        5.2965667407534056e-08
+      ],
+      [
+        "ln",
+        3.413575200283958e-08
+      ],
+      [
+        "kn",
+        2.3907350765739466e-08
+      ],
+      [
+        "ka",
+        2.364983409108845e-08
+      ],
+      [
+        "lb",
+        2.313770508521884e-08
+      ],
+      [
+        "tg",
+        1.7729469448113377e-08
+      ],
+      [
+        "tt",
+        1.6993999096825974e-08
+      ],
+      [
+        "ha",
+        1.415918138292227e-08
+      ],
+      [
+        "su",
+        3.59991347842481e-09
+      ],
+      [
+        "mg",
+        2.0801347311305562e-09
+      ],
+      [
+        "ba",
+        1.1136283006862868e-09
+      ],
+      [
+        "tk",
+        1.0553056206674682e-09
+      ],
+      [
+        "uz",
+        3.1943797607070223e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

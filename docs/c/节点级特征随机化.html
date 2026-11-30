@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每个节点从 n 个特征中随机抽 k 个，只在这 k 个里选分裂特征">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>节点级特征随机化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>节点级特征随机化</h1><div class="aliases">feature randomization at node · 随机特征子集 · random subset of features</div><p class="lede">每个节点从 n 个特征中随机抽 k 个，只在这 k 个里选分裂特征</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>这是随机森林区别于袋装决策树的关键改动：树在每个节点先随机抽一个大小为 k 的特征子集（k&lt;n），再仅在该子集内按信息增益选分裂特征。目的是压低不同树在根节点和近根节点选到同一特征的概率。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>特征维度较高时提升树间多样性</li><li>缓解重采样不足以拉开树差异的问题</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>k 必须小于 n；n 较大时典型取 k=√n</li><li>随机性作用在特征维度，与有放回采样的样本维度随机性叠加</li><li>n 很小时（如 3 个特征）意义有限，主要用于特征多的大问题</li><li>与样本重采样共同构成随机森林鲁棒性的两个来源</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>特征数很少时随机子集几乎等于全特征集，收益很小；k 取值过小又会削弱单棵树的拟合能力。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">随机森林</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>如果 n=100，k 一般取多少？为什么取这个量级？</summary><div class="quiz-a">取约 10（√100）。既保留足够的候选让节点找到好分裂，又迫使不同树使用不同特征子集。</div></details>
+<details class="quiz"><summary>只做有放回采样、不做特征随机化，会缺什么？</summary><div class="quiz-a">树之间仍高度相关：强特征会被所有树在顶部反复选中，投票难以纠错，稳健性提升有限。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=102" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p102 3.3 随机森林</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">随机森林</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%87%AA%E9%80%82%E5%BA%94%E5%AD%A6%E4%B9%A0%E7%8E%87.html"><small>上一张</small>自适应学习率</a><a class="next" href="../c/%E8%8E%B7%E5%8F%96%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html"><small>下一张</small>获取更多训练样本</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

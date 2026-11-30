@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="神经元在应用激活函数之前的加权求和结果 z=wᵀx+b。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>预激活值 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>预激活值</h1><div class="aliases">z · pre-activation · z = wᵀx + b · 线性组合输出</div><p class="lede">神经元在应用激活函数之前的加权求和结果 z=wᵀx+b。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>每个节点分两步：先把输入按权重加权、加偏置得到 z，再把 z 送进激活函数 g 得到输出 a=g(z)。把 z 和 a 区分开，才能说清「换激活函数」改的到底是哪一环——权重和偏置的算法不变，变的只是 z→a 的映射。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>描述神经元内部两步计算：线性组合 + 激活</li><li>分析激活函数选择对输出的影响</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>z=wᵀx+b，w 为权重、b 为偏置、x 为输入向量</li><li>a=g(z)，z 是激活的输入，a 是该节点的输出</li><li>换激活函数不改变 z 的计算，只改变 z→a 的映射</li><li>ReLU 对 z 逐元素取 max(0,z)，z 为负则该节点输出 0</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>z 是单个节点的标量中间量，不要与整个网络的层输出向量 a^[l] 混淆。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E5%85%83.html">人工神经元</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">激活函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%80%BC.html">激活值</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把某隐藏单元的激活函数从 sigmoid 换成 ReLU，z 的计算需要改吗？</summary><div class="quiz-a">不需要。w 与 b 的加权求和方式不变，改的只是 z 到 a 的映射。</div></details>
+<details class="quiz"><summary>某节点 z=-2，分别用 ReLU 与线性激活，输出各是多少？</summary><div class="quiz-a">ReLU 输出 0；线性激活输出 -2。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>神经元的输出分两步：先算权重与输入的线性组合得到 z，再套激活函数得 a = g(z)。向量化后整层的 z 拼成矩阵 Z，形状与输出激活矩阵 A_out 完全一致。</p>
+<p>- 矩阵形式：Z = A_in·W + b</p>
+<p>- Z 与 A_out 形状相同，a = g(Z) 逐元素对应</p>
+<p>- z 是纯线性量，非线性全部来自 g</p>
+<details class="quiz"><summary>为什么说网络的非线性能力全部来自激活函数？</summary><div class="quiz-a">z 是输入与权重的线性组合，无论叠多少层，若没有非线性 g，整体仍是输入的线性变换。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=56" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p56 6.1 神经网络为何如此高效</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=62" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p62 2.1 Sigmoid激活函数的替代方案</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/ReLU%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">ReLU 激活函数</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html"><small>上一张</small>非线性激活函数</a><a class="next" href="../c/%E9%A5%B1%E5%92%8C%EF%BC%88%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%EF%BC%89.html"><small>下一张</small>饱和（激活函数）</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

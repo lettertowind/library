@@ -1,0 +1,896 @@
+{
+  "language": "en",
+  "full_text": "The choice of the learning-ray alpha will have a huge impact on the efficiency of your implementation of gradient descent, and if alpha the learning rate is chosen poorly, gradient descent may not even work at all. In this video, let's take a deeper look at the learning rate. This will also help you choose that the learning rates for your limitations of gradient descent. So here again is the gradient descent rule. W is updated to be W minus the learning-ray alpha times the derivative term. To learn more about what the learning-ray alpha is doing, let's see what could happen that the learning-ray alpha is either too small or if it is too large. For the case with the learning rate is too small, here's a graph where the horizontal axis is W and the vertical axis is the cos j, and here's a graph of the function j of W. Let's start gradient descent at this point here. If the learning rate is too small, then what happens is that you multiply your derivative term by some really, really, really small number. So you're going to be multiplying by number alpha, that's really small, like 0.0000001. And so you end up taking a very small baby step like that. Then from this point, you're going to take another, you know, tiny, tiny little baby step. But because the learning rate is so small, the second step is also just miniscule. The outcome of this process is that you do end up decreasing the cos j, but incredibly slowly. So here's another step, and another step, another tiny step until you finally approach the minimum. But as you may notice, you're going to need a lot of steps to get to the minimum. So to summarize, if the learning rate is too small, then gradient descent will work, but it will be slow. It will take a very long time, because it's going to take these tiny, tiny baby steps, and it's going to need a lot of steps before it gets anywhere close to the minimum. Now, let's look at a different case. What happens if the learning rate is too large? Here's another graph with a cos function. And let's say we saw gradient descent with W at this value here. So this actually already pretty close to the minimum. So to the derivative points to the right, but if the learning rate is too large, then you update W by a giant step to be all the way over here, and that's this point here on the function j. So you move from this point on the left all the way to this point on the right, and now the cos has actually gotten worse. It has increased because it has started out at this value here, and after one step it actually increased to this value here. Now, the derivative at this new point says to decrease W. But when the learning rate is too big, then you may take a huge step going from here all the way out here. So now you've gotten to this point here. And again, if the learning rate is too big, then you take another huge step for the next iteration and way over should the minimum gain. So now you're at this point on the right, and one more time you do another update and end up all the way here, and so you're now at this point here. So as you may notice, you're actually getting further and further away from the minimum. So if the learning rate is too large, then gradient descent may overshoot and may never reach the minimum. And another way to say that is that gradient descent may fail to converge, and may even dive each. So here's another question you may be wondering. One of your parameter W is already at this point here, so that your cost J is already at a local minimum. What do you think one step of gradient descent would do if you've already reached a minimum? So this is a tricky one. When I was first learning this stuff, it actually took me a long time to figure it out, but let's work through this together. Let's suppose you have some cost function J, and the one you see here isn't a square error cost function, and this cost function has two local minimum corresponding to two values that you see here. Now let's suppose that after some number steps of gradient descent, your parameter W is over here, say equal to 5, and so this is the current value of W. This means that you're at this point on the cost function J, and that happens to be a local minimum. Turns out, if you draw a tangent to the function at this point, the slope of this line is zero, and thus, the derivative term here is equal to zero for the current value of W, and so your gradient descent of day becomes W is updated to W minus the learning rate times zero, but here, that's because the derivative term is equal to zero, and this is the same as saying, let's say W to be equal to W. So, this means that if you're already at a local minimum, gradient descent leads W unchanged because it just updates the new value of W to be the exact same old value of W. So, concretely, let's say if the current value of W is 5, and alpha is 0.1, after one iteration, you update W as W minus alpha times zero, and it is still equal to 5. So, if your parameters have already brought you to a local minimum, then further gradient descent steps do absolutely nothing. It doesn't change the parameters, which is what you want, because it keeps the solution at that local minimum. This also explains why gradient descent can reach a local minimum even with a fixed learning rate alpha. Here's what I mean. To illustrate this, let's look at another example. Here's a cost function J of W that we want to minimize. Let's initialize gradient descent up here at this point. If we take one update step, maybe you'll take us to that point, and because this derivative is pretty large, gradient descent takes a relatively big step, right? Now, we're at this second point, where we take another step, and you may notice that the slope is not as steep as it was at the first point. So, the derivative isn't as large, and so the next update step will not be as large as that first step. Now, read this third point here, and the derivative is smaller than it was at the previous step, and we'll take an even smaller step. As we approach the minimum, the derivative gets closer and closer to zero, so as we run gradient descent, eventually, we're taking very small steps until you finally reach a local minimum. So, just a recap. As we get near a local minimum, gradient descent will automatically take small steps. And that's because, as we approach the local minimum, the derivative automatically gets smaller, and that means the update steps also automatically gets smaller, even if the learning layout for is kept at some fixed value. So, that's the gradient descent algorithm. You can use it to try to minimize any cross-function J, not just the mean squared every cross-function that we're using for linear regression. In the next video, we're going to take the function J, and set that back to be exactly the linear regression models' cost function. The mean squared error cost function that we come up with earlier, and putting together a gradient descent with this cost function that will give you your first learning algorithm, the linear regression algorithm.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "The choice of the learning-ray alpha will have a huge impact on the efficiency of your"
+    },
+    {
+      "start": 7.0,
+      "end": 13.0,
+      "text": "implementation of gradient descent, and if alpha the learning rate is chosen poorly,"
+    },
+    {
+      "start": 13.0,
+      "end": 18.0,
+      "text": "gradient descent may not even work at all. In this video, let's take a deeper look"
+    },
+    {
+      "start": 18.0,
+      "end": 24.0,
+      "text": "at the learning rate. This will also help you choose that the learning rates for your"
+    },
+    {
+      "start": 24.0,
+      "end": 31.0,
+      "text": "limitations of gradient descent. So here again is the gradient descent rule. W is updated"
+    },
+    {
+      "start": 31.0,
+      "end": 37.0,
+      "text": "to be W minus the learning-ray alpha times the derivative term. To learn more about what"
+    },
+    {
+      "start": 37.0,
+      "end": 42.0,
+      "text": "the learning-ray alpha is doing, let's see what could happen that the learning-ray alpha is either"
+    },
+    {
+      "start": 42.0,
+      "end": 50.0,
+      "text": "too small or if it is too large. For the case with the learning rate is too small, here's a graph"
+    },
+    {
+      "start": 50.0,
+      "end": 57.0,
+      "text": "where the horizontal axis is W and the vertical axis is the cos j, and here's a graph"
+    },
+    {
+      "start": 57.0,
+      "end": 66.0,
+      "text": "of the function j of W. Let's start gradient descent at this point here. If the learning"
+    },
+    {
+      "start": 66.0,
+      "end": 72.0,
+      "text": "rate is too small, then what happens is that you multiply your derivative term by"
+    },
+    {
+      "start": 72.0,
+      "end": 77.0,
+      "text": "some really, really, really small number. So you're going to be multiplying by number"
+    },
+    {
+      "start": 77.0,
+      "end": 86.0,
+      "text": "alpha, that's really small, like 0.0000001. And so you end up taking a very small"
+    },
+    {
+      "start": 86.0,
+      "end": 91.0,
+      "text": "baby step like that. Then from this point, you're going to take another, you know,"
+    },
+    {
+      "start": 91.0,
+      "end": 97.0,
+      "text": "tiny, tiny little baby step. But because the learning rate is so small, the second step"
+    },
+    {
+      "start": 97.0,
+      "end": 104.0,
+      "text": "is also just miniscule. The outcome of this process is that you do end up decreasing the"
+    },
+    {
+      "start": 104.0,
+      "end": 111.0,
+      "text": "cos j, but incredibly slowly. So here's another step, and another step, another tiny step"
+    },
+    {
+      "start": 111.0,
+      "end": 117.0,
+      "text": "until you finally approach the minimum. But as you may notice, you're going to need a"
+    },
+    {
+      "start": 117.0,
+      "end": 123.0,
+      "text": "lot of steps to get to the minimum. So to summarize, if the learning rate is too small,"
+    },
+    {
+      "start": 123.0,
+      "end": 129.0,
+      "text": "then gradient descent will work, but it will be slow. It will take a very long time,"
+    },
+    {
+      "start": 129.0,
+      "end": 134.0,
+      "text": "because it's going to take these tiny, tiny baby steps, and it's going to need a lot of"
+    },
+    {
+      "start": 134.0,
+      "end": 140.0,
+      "text": "steps before it gets anywhere close to the minimum. Now, let's look at a different case."
+    },
+    {
+      "start": 140.0,
+      "end": 146.0,
+      "text": "What happens if the learning rate is too large? Here's another graph with a cos function."
+    },
+    {
+      "start": 146.0,
+      "end": 153.0,
+      "text": "And let's say we saw gradient descent with W at this value here. So this actually"
+    },
+    {
+      "start": 153.0,
+      "end": 161.0,
+      "text": "already pretty close to the minimum. So to the derivative points to the right, but if the"
+    },
+    {
+      "start": 161.0,
+      "end": 171.0,
+      "text": "learning rate is too large, then you update W by a giant step to be all the way over here,"
+    },
+    {
+      "start": 171.0,
+      "end": 179.0,
+      "text": "and that's this point here on the function j. So you move from this point on the left"
+    },
+    {
+      "start": 179.0,
+      "end": 185.0,
+      "text": "all the way to this point on the right, and now the cos has actually gotten worse. It has"
+    },
+    {
+      "start": 185.0,
+      "end": 190.0,
+      "text": "increased because it has started out at this value here, and after one step it actually"
+    },
+    {
+      "start": 190.0,
+      "end": 198.0,
+      "text": "increased to this value here. Now, the derivative at this new point says to decrease"
+    },
+    {
+      "start": 198.0,
+      "end": 205.0,
+      "text": "W. But when the learning rate is too big, then you may take a huge step going from here"
+    },
+    {
+      "start": 205.0,
+      "end": 212.0,
+      "text": "all the way out here. So now you've gotten to this point here. And again, if the learning"
+    },
+    {
+      "start": 212.0,
+      "end": 217.0,
+      "text": "rate is too big, then you take another huge step for the next iteration and way over"
+    },
+    {
+      "start": 217.0,
+      "end": 223.0,
+      "text": "should the minimum gain. So now you're at this point on the right, and one more time you"
+    },
+    {
+      "start": 223.0,
+      "end": 231.0,
+      "text": "do another update and end up all the way here, and so you're now at this point here."
+    },
+    {
+      "start": 231.0,
+      "end": 238.0,
+      "text": "So as you may notice, you're actually getting further and further away from the minimum. So if the"
+    },
+    {
+      "start": 238.0,
+      "end": 245.0,
+      "text": "learning rate is too large, then gradient descent may overshoot and may never reach the minimum."
+    },
+    {
+      "start": 245.0,
+      "end": 253.0,
+      "text": "And another way to say that is that gradient descent may fail to converge, and may even dive"
+    },
+    {
+      "start": 254.0,
+      "end": 261.0,
+      "text": "each. So here's another question you may be wondering. One of your parameter W is already"
+    },
+    {
+      "start": 261.0,
+      "end": 270.0,
+      "text": "at this point here, so that your cost J is already at a local minimum. What do you think"
+    },
+    {
+      "start": 270.0,
+      "end": 278.0,
+      "text": "one step of gradient descent would do if you've already reached a minimum? So this is a tricky one."
+    },
+    {
+      "start": 279.0,
+      "end": 284.0,
+      "text": "When I was first learning this stuff, it actually took me a long time to figure it out, but"
+    },
+    {
+      "start": 284.0,
+      "end": 291.0,
+      "text": "let's work through this together. Let's suppose you have some cost function J, and the"
+    },
+    {
+      "start": 291.0,
+      "end": 297.0,
+      "text": "one you see here isn't a square error cost function, and this cost function has two local"
+    },
+    {
+      "start": 297.0,
+      "end": 306.0,
+      "text": "minimum corresponding to two values that you see here. Now let's suppose that after some number"
+    },
+    {
+      "start": 306.0,
+      "end": 315.0,
+      "text": "steps of gradient descent, your parameter W is over here, say equal to 5, and so this is the"
+    },
+    {
+      "start": 315.0,
+      "end": 323.0,
+      "text": "current value of W. This means that you're at this point on the cost function J, and that happens to be a local minimum."
+    },
+    {
+      "start": 323.0,
+      "end": 330.0,
+      "text": "Turns out, if you draw a tangent to the function at this point, the slope of this line is zero,"
+    },
+    {
+      "start": 330.0,
+      "end": 340.0,
+      "text": "and thus, the derivative term here is equal to zero for the current value of W, and so your gradient descent of day becomes"
+    },
+    {
+      "start": 340.0,
+      "end": 350.0,
+      "text": "W is updated to W minus the learning rate times zero, but here, that's because the derivative term is equal to zero,"
+    },
+    {
+      "start": 350.0,
+      "end": 356.0,
+      "text": "and this is the same as saying, let's say W to be equal to W."
+    },
+    {
+      "start": 357.0,
+      "end": 366.0,
+      "text": "So, this means that if you're already at a local minimum, gradient descent leads W unchanged because it just updates the new value of"
+    },
+    {
+      "start": 366.0,
+      "end": 378.0,
+      "text": "W to be the exact same old value of W. So, concretely, let's say if the current value of W is 5, and alpha is 0.1,"
+    },
+    {
+      "start": 378.0,
+      "end": 388.0,
+      "text": "after one iteration, you update W as W minus alpha times zero, and it is still equal to 5."
+    },
+    {
+      "start": 388.0,
+      "end": 397.0,
+      "text": "So, if your parameters have already brought you to a local minimum, then further gradient descent steps do absolutely nothing."
+    },
+    {
+      "start": 397.0,
+      "end": 404.0,
+      "text": "It doesn't change the parameters, which is what you want, because it keeps the solution at that local minimum."
+    },
+    {
+      "start": 404.0,
+      "end": 411.0,
+      "text": "This also explains why gradient descent can reach a local minimum even with a fixed learning rate alpha."
+    },
+    {
+      "start": 411.0,
+      "end": 417.0,
+      "text": "Here's what I mean. To illustrate this, let's look at another example."
+    },
+    {
+      "start": 417.0,
+      "end": 422.0,
+      "text": "Here's a cost function J of W that we want to minimize."
+    },
+    {
+      "start": 422.0,
+      "end": 427.0,
+      "text": "Let's initialize gradient descent up here at this point."
+    },
+    {
+      "start": 427.0,
+      "end": 441.0,
+      "text": "If we take one update step, maybe you'll take us to that point, and because this derivative is pretty large, gradient descent takes a relatively big step, right?"
+    },
+    {
+      "start": 441.0,
+      "end": 451.0,
+      "text": "Now, we're at this second point, where we take another step, and you may notice that the slope is not as steep as it was at the first point."
+    },
+    {
+      "start": 451.0,
+      "end": 459.0,
+      "text": "So, the derivative isn't as large, and so the next update step will not be as large as that first step."
+    },
+    {
+      "start": 459.0,
+      "end": 470.0,
+      "text": "Now, read this third point here, and the derivative is smaller than it was at the previous step, and we'll take an even smaller step."
+    },
+    {
+      "start": 470.0,
+      "end": 478.0,
+      "text": "As we approach the minimum, the derivative gets closer and closer to zero, so as we run gradient descent,"
+    },
+    {
+      "start": 478.0,
+      "end": 485.0,
+      "text": "eventually, we're taking very small steps until you finally reach a local minimum."
+    },
+    {
+      "start": 485.0,
+      "end": 493.0,
+      "text": "So, just a recap. As we get near a local minimum, gradient descent will automatically take small steps."
+    },
+    {
+      "start": 493.0,
+      "end": 499.0,
+      "text": "And that's because, as we approach the local minimum, the derivative automatically gets smaller,"
+    },
+    {
+      "start": 499.0,
+      "end": 508.0,
+      "text": "and that means the update steps also automatically gets smaller, even if the learning layout for is kept at some fixed value."
+    },
+    {
+      "start": 508.0,
+      "end": 521.0,
+      "text": "So, that's the gradient descent algorithm. You can use it to try to minimize any cross-function J, not just the mean squared every cross-function that we're using for linear regression."
+    },
+    {
+      "start": 521.0,
+      "end": 530.0,
+      "text": "In the next video, we're going to take the function J, and set that back to be exactly the linear regression models' cost function."
+    },
+    {
+      "start": 530.0,
+      "end": 543.0,
+      "text": "The mean squared error cost function that we come up with earlier, and putting together a gradient descent with this cost function that will give you your first learning algorithm, the linear regression algorithm."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9943751096725464,
+    "duration": 543.48625,
+    "duration_after_vad": 543.48625,
+    "all_language_probs": [
+      [
+        "en",
+        0.9943751096725464
+      ],
+      [
+        "zh",
+        0.0013075282331556082
+      ],
+      [
+        "la",
+        0.0010433098068460822
+      ],
+      [
+        "cy",
+        0.0004983847611583769
+      ],
+      [
+        "nn",
+        0.00024486141046509147
+      ],
+      [
+        "ms",
+        0.00023808315745554864
+      ],
+      [
+        "ko",
+        0.0002215841959696263
+      ],
+      [
+        "ja",
+        0.00018871073552872986
+      ],
+      [
+        "th",
+        0.00016939490160439163
+      ],
+      [
+        "fi",
+        0.00016562022210564464
+      ],
+      [
+        "de",
+        0.00014625191397499293
+      ],
+      [
+        "nl",
+        0.00014162843581289053
+      ],
+      [
+        "fr",
+        0.0001301928423345089
+      ],
+      [
+        "pt",
+        0.00011787185212597251
+      ],
+      [
+        "ar",
+        9.349879837827757e-05
+      ],
+      [
+        "tl",
+        9.039728320203722e-05
+      ],
+      [
+        "bo",
+        6.337430386338383e-05
+      ],
+      [
+        "km",
+        5.86009664402809e-05
+      ],
+      [
+        "vi",
+        5.175380647415295e-05
+      ],
+      [
+        "hu",
+        5.0165810534963384e-05
+      ],
+      [
+        "haw",
+        4.720522338175215e-05
+      ],
+      [
+        "sv",
+        4.585640272125602e-05
+      ],
+      [
+        "da",
+        4.362178151495755e-05
+      ],
+      [
+        "jw",
+        4.343978071119636e-05
+      ],
+      [
+        "es",
+        3.442621891736053e-05
+      ],
+      [
+        "ru",
+        3.395062230993062e-05
+      ],
+      [
+        "af",
+        3.100622052443214e-05
+      ],
+      [
+        "ur",
+        2.511046659492422e-05
+      ],
+      [
+        "id",
+        2.3130132831283845e-05
+      ],
+      [
+        "mi",
+        2.1515905245905742e-05
+      ],
+      [
+        "my",
+        2.0192226656945422e-05
+      ],
+      [
+        "it",
+        2.005020905926358e-05
+      ],
+      [
+        "hi",
+        1.7362122889608145e-05
+      ],
+      [
+        "pl",
+        1.553311631141696e-05
+      ],
+      [
+        "sl",
+        1.4704425666423049e-05
+      ],
+      [
+        "el",
+        1.2588366189447697e-05
+      ],
+      [
+        "mn",
+        1.1725145668606274e-05
+      ],
+      [
+        "fa",
+        1.0159866178582888e-05
+      ],
+      [
+        "sn",
+        9.429365491087083e-06
+      ],
+      [
+        "no",
+        8.651329153508414e-06
+      ],
+      [
+        "sa",
+        8.091781637631357e-06
+      ],
+      [
+        "tr",
+        7.772823664708994e-06
+      ],
+      [
+        "fo",
+        7.148167242121417e-06
+      ],
+      [
+        "ro",
+        6.726022093062056e-06
+      ],
+      [
+        "sw",
+        6.296371338976314e-06
+      ],
+      [
+        "br",
+        5.753719051426742e-06
+      ],
+      [
+        "yi",
+        5.5328123380604666e-06
+      ],
+      [
+        "ml",
+        5.0047992772306316e-06
+      ],
+      [
+        "mt",
+        4.8566548684902955e-06
+      ],
+      [
+        "he",
+        4.355487362772692e-06
+      ],
+      [
+        "uk",
+        4.17024057242088e-06
+      ],
+      [
+        "si",
+        4.101826107216766e-06
+      ],
+      [
+        "bn",
+        3.955499323637923e-06
+      ],
+      [
+        "te",
+        3.87595355277881e-06
+      ],
+      [
+        "yo",
+        3.7044437704025768e-06
+      ],
+      [
+        "lv",
+        3.378333076398121e-06
+      ],
+      [
+        "is",
+        2.934351869043894e-06
+      ],
+      [
+        "cs",
+        2.8258516522328136e-06
+      ],
+      [
+        "sq",
+        2.727617356867995e-06
+      ],
+      [
+        "ta",
+        2.5201761673088185e-06
+      ],
+      [
+        "bg",
+        2.3472396151191788e-06
+      ],
+      [
+        "hy",
+        1.7938291421160102e-06
+      ],
+      [
+        "oc",
+        1.6330726566593512e-06
+      ],
+      [
+        "gl",
+        1.44701948556758e-06
+      ],
+      [
+        "ht",
+        1.3468231827573618e-06
+      ],
+      [
+        "eu",
+        1.0366383094151388e-06
+      ],
+      [
+        "et",
+        1.002573526420747e-06
+      ],
+      [
+        "ps",
+        9.749876426212722e-07
+      ],
+      [
+        "lt",
+        8.778475262261054e-07
+      ],
+      [
+        "bs",
+        6.713170819239167e-07
+      ],
+      [
+        "pa",
+        6.094332434258831e-07
+      ],
+      [
+        "hr",
+        4.619842854935996e-07
+      ],
+      [
+        "lo",
+        4.6084545601843274e-07
+      ],
+      [
+        "az",
+        4.424660744462017e-07
+      ],
+      [
+        "ne",
+        4.4139935084785975e-07
+      ],
+      [
+        "sd",
+        4.219601237309689e-07
+      ],
+      [
+        "ca",
+        3.6206583331477304e-07
+      ],
+      [
+        "mr",
+        3.073355117066967e-07
+      ],
+      [
+        "sr",
+        2.3972253870852e-07
+      ],
+      [
+        "mk",
+        2.228602937748292e-07
+      ],
+      [
+        "sk",
+        2.2254702969348727e-07
+      ],
+      [
+        "am",
+        2.1960613594274037e-07
+      ],
+      [
+        "be",
+        2.0811192769087938e-07
+      ],
+      [
+        "as",
+        2.0229695962825645e-07
+      ],
+      [
+        "kk",
+        1.1551038880952547e-07
+      ],
+      [
+        "gu",
+        1.1290811841035975e-07
+      ],
+      [
+        "kn",
+        8.30906188298286e-08
+      ],
+      [
+        "so",
+        7.410501723370544e-08
+      ],
+      [
+        "ka",
+        5.4264909010726115e-08
+      ],
+      [
+        "ln",
+        3.1850721171622354e-08
+      ],
+      [
+        "lb",
+        2.3361405254718193e-08
+      ],
+      [
+        "tg",
+        1.241484159919537e-08
+      ],
+      [
+        "tt",
+        9.857393123979818e-09
+      ],
+      [
+        "ha",
+        6.600393565037166e-09
+      ],
+      [
+        "su",
+        2.9606632701018043e-09
+      ],
+      [
+        "mg",
+        1.908426083829795e-09
+      ],
+      [
+        "ba",
+        1.2024130580101655e-09
+      ],
+      [
+        "tk",
+        1.1507607089455973e-09
+      ],
+      [
+        "uz",
+        1.3766414397320403e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

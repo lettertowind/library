@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Keras 中登记损失函数、优化器等训练配置的步骤，本身不更新参数">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>model.compile · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习框架</span></nav><article class="card"><h1>model.compile</h1><div class="aliases">compile · 模型编译</div><p class="lede">Keras 中登记损失函数、优化器等训练配置的步骤，本身不更新参数</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>compile 不训练模型，只告诉框架用什么损失、用什么优化器。指定单样本损失后，TensorFlow 自动把代价函数理解成该损失在 m 个训练样本上的平均值。二分类传 binary cross entropy，回归传 mean squared error 或 squared error。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>在 fit 之前配置损失函数与优化器</li><li>任务类型变化时替换损失函数</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>只做配置，不产生任何参数更新</li><li>二分类使用 binary cross entropy</li><li>回归使用 mean squared error 或 squared error</li><li>损失与任务类型必须匹配，不能混用</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>compile 指定的 loss 是单样本损失，训练集代价由框架按样本平均自动得到</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1.html">二元交叉熵损失</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Keras.html">Keras</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%8D%95%E6%A0%B7%E6%9C%AC%E6%8D%9F%E5%A4%B1.html">单样本损失</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>compile 里指定的 loss 是单样本损失还是整个训练集的代价？</summary><div class="quiz-a">单样本损失；训练集代价由 TensorFlow 自动按 m 个样本取平均得到。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>compile 不训练模型，只是把「用什么衡量误差、用什么方法改参数、训练时报告什么指标」这些配置挂到模型上，为后续 fit 做准备。本节的关键信息是指定损失函数为 sparse categorical cross entropy；优化器与学习率本段未展开，通常也在这一步设定。</p>
+<p>- 核心参数是 loss；本例 loss 为 sparse categorical cross entropy</p>
+<p>- 同时可指定 optimizer、metrics，本视频未展开细节</p>
+<p>- compile 只做配置不计算，真正的参数更新发生在 fit</p>
+<details class="quiz"><summary>compile 阶段如果把 loss 换成不适合当前标签编码的函数，会在什么时候暴露问题？</summary><div class="quiz-a">fit 开始训练时（形状不匹配或损失值异常），compile 本身通常不报错。</div></details>
+<details class="quiz"><summary>compile 与 fit 的职责边界是什么？</summary><div class="quiz-a">compile 只登记损失/优化器/指标等配置，fit 才真正迭代数据、计算损失并更新参数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=60" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p60 第二周 1.1 Tensorflow实现</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=61" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p61 1.2 模型训练细节</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1.html">二元交叉熵损失</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E4%B8%89%E6%AD%A5%E6%B5%81%E7%A8%8B.html">训练三步流程</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Keras.html">Keras</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Keras%20%E5%87%BD%E6%95%B0%E5%BC%8F%20API.html">Keras 函数式 API</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/Keras%20%E5%BB%BA%E6%A8%A1%E5%B7%A5%E4%BD%9C%E6%B5%81.html">Keras 建模工作流</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/TensorFlow%20%E8%AE%AD%E7%BB%83%E4%B8%89%E6%AD%A5%E6%B5%81%E7%A8%8B.html">TensorFlow 训练三步流程</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/TensorFlow%20%E8%AE%AD%E7%BB%83%E4%B8%89%E6%AD%A5%E6%B5%81%E7%A8%8B.html"><small>上一张</small>TensorFlow 训练三步流程</a><a class="next" href="../c/model.fit.html"><small>下一张</small>model.fit</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

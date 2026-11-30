@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="隐藏层中独立完成一次「线性组合＋激活」计算的单个神经元。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>隐藏单元 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>隐藏单元</h1><div class="aliases">hidden unit · neuron · 神经元 · 单元 · unit</div><p class="lede">隐藏层中独立完成一次「线性组合＋激活」计算的单个神经元。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>每个隐藏单元接收前一层的整个激活向量，先做加权求和再加偏置，最后经激活函数输出一个标量激活值。整层所有单元的输出按顺序拼成这一层的激活向量。课程中 unit 与 neuron 可互换使用。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>理解一层网络内部到底在算什么</li><li>推导某层输出向量的维度</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>第 L 层第 j 个单元记作 a_j^[L]，输出是一个标量</li><li>每个单元拥有自己的一组参数 W_j^[L] 和 b_j^[L]</li><li>单元数决定该层输出向量的长度</li><li>unit 与 neuron 在本课程中完全同义</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>单元是层内的组成单位，不等于一层；输入层虽也用 a^[0] 表示，但其元素是原始特征，不是单元算出的激活值。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%80%BC.html">激活值</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>第 3 层有 3 个隐藏单元，这一层的输出是什么形式？</summary><div class="quiz-a">长度为 3 的激活向量 a^[3]，由 a_1^[3]、a_2^[3]、a_3^[3] 按顺序拼成。</div></details>
+<details class="quiz"><summary>第 3 层第 2 个单元的权重 W_2^[3] 应该和哪个向量做点积？</summary><div class="quiz-a">与前一层输出 a^[2] 做点积，而不是与 a^[3]。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=48" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p48 2.2 更复杂的神经网络</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%80%90%E7%A5%9E%E7%BB%8F%E5%85%83%E7%A1%AC%E7%BC%96%E7%A0%81%E5%AE%9E%E7%8E%B0.html"><small>上一张</small>逐神经元硬编码实现</a><a class="next" href="../c/%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html"><small>下一张</small>非线性激活函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,1259 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=15\n\n# 梯度下降（Gradient Descent）课程笔记\n\n## 1. 主题定位与学习目标\n\n本节的主题是引入 **梯度下降（Gradient Descent）**，用系统化方法寻找使成本函数最小的参数取值，而不是仅靠手动尝试不同参数。梯度下降不仅用于线性回归，也广泛用于训练神经网络与深度学习模型；本节建立概念直觉，下一节再给出可实现的数学表达式。\n\n## 2. 问题形式与符号约定\n\n本节首先将参数选择问题表述为最小化成本函数的问题。视频中以线性回归为例，成本函数记为 \\(J(W,B)\\)，目标是通过选择参数 \\(W\\) 与 \\(B\\) 使 \\(J\\) 尽可能小：\n\n\\[\n\\min_{w,b} J(w,b)\n\\]\n\n其中：\n- \\(J\\)：成本函数（cost function），衡量参数取值对应的成本或误差水平。\n- \\(w,b\\)：模型参数。转录中写作大写 \\(W,B\\)，笔记中按常见数学记法写作小写 \\(w,b\\)，含义相同。\n- 对更一般的模型，参数可推广为 \\(w_1,w_2,\\ldots,w_n,b\\)，成本函数为：\n\n\\[\nJ(w_1,w_2,\\ldots,w_n,b)\n\\]\n\n对应目标为：\n\n\\[\n\\min_{w_1,\\ldots,w_n,b} J(w_1,\\ldots,w_n,b)\n\\]\n\n视频指出，梯度下降是一种可用于最小化任意函数的思想，并不局限于线性回归的平方误差成本函数；它也可用于具有两个以上参数的模型。对于线性回归的平方误差成本函数，成本曲面通常呈现 bow shape 或 hammer shape（按转录原文表述）；而复杂模型如神经网络可能产生更复杂的成本曲面。本视频未给出平方误差成本函数及梯度计算的具体公式。\n\n## 3. 算法组织：梯度下降\n\n### 3.1 目标\n\n梯度下降的目标是从某个初始参数出发，反复调整参数 \\(w,b\\)，使成本 \\(J(w,b)\\) 逐步下降，并最终稳定在或接近一个最小值。\n\n### 3.2 假设与前提（视频层面）\n\n本视频处于概念介绍层面，显式前提包括：\n- 存在可评估的成本函数 \\(J(w,b)\\)，其曲面高度代表成本值。\n- 可以从当前参数点出发，在局部选择使成本下降最快的方向，即最陡下降方向（steepest descent）。\n- 每次只迈出很小的步长，逐步迭代。\n- 成本函数不一定为凸函数；复杂函数可能存在多个局部最小值。\n- 视频未显式给出可微性条件、学习率符号、停止准则或参数更新公式，这些应在下一节数学表达中展开。\n\n### 3.3 步骤（概念流程）\n\n- 步骤 1：初始化参数。在线性回归中，初始值的选择“不会太重要”，常见做法是令 \\(w=0\\)、\\(b=0\\)：\n\n\\[\nw=0,\\quad b=0\n\\]\n\n- 步骤 2：在当前参数点观察成本曲面，寻找使成本下降最快的方向，即最陡下降方向。\n- 步骤 3：沿该方向迈出一个小步，更新参数位置，使成本值下降。\n- 步骤 4：在新的参数点重复“观察方向—迈小步”的过程。\n- 步骤 5：持续迭代，直到成本函数稳定在或接近某个最小值。\n\n视频用“站在山丘上环顾 360 度，选择下坡最快方向迈一小步”的比喻描述该过程，但未给出具体步长数值或更新公式。\n\n### 3.4 代价函数\n\n本视频中的核心代价函数为 \\(J(w,b)\\)，一般形式为 \\(J(w_1,\\ldots,w_n,b)\\)。成本曲面的高度表示在给定参数取值下的成本函数值。线性回归的平方误差成本函数与神经网络等复杂模型的成本函数在曲面形态上可能不同；后者可能具有多个谷底。\n\n### 3.5 适用条件\n\n- 适用于线性回归中寻找使 \\(J(w,b)\\) 最小的参数。\n- 适用于更一般的成本函数和参数数量大于 2 的模型。\n- 适用于训练深度神经网络等机器学习模型。\n- 对非凸或复杂成本曲面，结果可能依赖初始点，并可能收敛到局部最小值而非全局最小值。\n\n## 4. 几何直观：山丘与高尔夫球场比喻\n\n本节通过几何直观解释梯度下降：将成本曲面 \\(J(w,b)\\) 想象为有山丘和山谷的户外地形，底部横轴为参数 \\(w,b\\)，曲面高度为成本值。若人站在山坡某点，希望以最有效方式走到某个谷底，则应环顾四周，选择使下坡最快的方向迈出一小步；到达新位置后再次环顾并选择新的最陡下降方向。重复该过程后，最终到达某个谷底，即某个局部最小值。\n\n## 5. 局部最小值与初始点依赖\n\n视频强调，对于复杂成本函数，可能存在多个局部最小值。若从第一个初始点执行梯度下降，可能进入第一个谷底；若将初始点向右移动几步后重新执行梯度下降，则可能进入另一个完全不同的谷底。两个谷底都称为局部最小值（local minima）。如果从第一个山谷开始下降，梯度下降不会自动导向第二个山谷；反之亦然。这说明梯度下降的结果可能受初始参数选择影响。\n\n在线性回归的平方误差成本函数情形下，视频指出初始值选择通常不会太重要，常见选择是 \\(w=0,b=0\\)；但在更复杂函数中，起点可能显著影响最终到达的局部最小值。\n\n## 6. 常见误解、边界情况与对比\n\n- 误解：梯度下降只用于线性回归。视频明确指出，梯度下降广泛用于机器学习，包括训练神经网络和深度学习模型。\n- 误解：梯度下降总能找到全局最小值。视频指出，复杂函数可能存在多个局部最小值，算法可能停在某个局部最小值。\n- 边界情况：成本函数不是 bow shape 或 hammer shape 时，可能存在多个谷底；此时初始点不同可能导致不同结果。\n- 对比：手动尝试不同 \\(w,b\\) 可观察成本值，但缺乏系统性；梯度下降提供系统化迭代下坡方法。\n- 对比：线性回归平方误差成本函数曲面较规则；神经网络等复杂模型成本曲面可能更复杂。\n- 注意：本节仅给出概念流程，未给出学习率、偏导数、参数更新公式和收敛判据；这些属于下一节“数学表达式”的内容。\n\n## 7. 本视频未展开内容与下节预告\n\n本视频未显式给出梯度下降的数学更新公式、学习率符号、偏导数计算和停止条件，因此不在此处虚构推导。下一节将介绍使梯度下降真正可实现的数学表达式，包括如何计算下降方向并执行参数更新。\n\n## 8. 小结\n\n梯度下降是一种通过从初始参数出发、反复沿当前点的最陡下降方向迈小步来降低成本函数的优化算法。它可用于线性回归，也可推广到多参数模型和深度神经网络。对于复杂成本函数，可能存在多个局部最小值，初始点选择可能影响最终结果；线性回归中常见初始化是 \\(w=0,b=0\\)。本节建立了几何直觉，后续将进入具体数学实现。",
+  "transcript": {
+    "language": "en",
+    "full_text": "Welcome back. In the last video, we saw visualizations of the cost-function J, and how you can try different choices of the parameters W and B, as you would cost value that gets you. It would be nice if we had a more systematic way to find the values of W and B that result in the smallest possible cost J of W B. It turns out there's an algorithm called gradient descent that you can use to do that. Gradient descent is used all over the place in machine learning, not just for linear regression, but for training, for example, some of the most advanced neural network models, also called deep learning models. Deep learning models are something you learn about in the second course. So learning this two of gradient descent will set up with one of the most important building blocks in the machine learning. Here's an overview of what we'll do with gradient descent. You have the cost-function J of W B right here that you want to minimize. In the example we've seen so far, this is a cost-function for linear regression, but it turns out that gradient descent is an algorithm that you can use to try to minimize any function, not just a cost-function for linear regression. Just to make this discussion on gradient descent more general, it turns out that gradient descent applies to more general functions, including other cost functions that work with models that have more than two parameters. So for instance, if you have a cost-function J as a function of W1 W2 up to Wn and B, your objective is to minimize J over the parameters W1 to Wn and B. In other words, you want to pick values for W1 through Wn and B that gives you the smallest possible value of J. It turns out that gradient descent is an algorithm that you can apply to try to minimize this cost-function J as well. What you're going to do is just start off with some initial guesses or WnB. In linear regression it won't matter too much what the initial value are, so a common choice is to set them both to zero. So for example, you can set W to zero and B to zero as the initial guess. With the gradient descent algorithm, what you're going to do is, you'll keep on changing the parameters WnB a bit every time to try to reduce the cost J of WB until hopefully J settles at or near a minimum. One thing I should note is that for some functions J, that may not be a bow shape or a hammer shape, it is possible for there to be more than one possible minimum. Let's take a look at an example of a more complex surface part J to see what gradient descent is doing. This function is not a squared error cost function. For linear regression with the squared error cost function, you always end up with a bow shape or a hammer shape. But this is a type of cost function you might get if you're training in your network model. Notice the axis, that is W and B on the bottom axis. For different values of W and B, you get different points on this surface J of WB, where the height of the surface at some point is the value of the cost function. Now, let's imagine that this surface part is actually a view of a slightly hilly outdoor park or a golf course with a high points at hills and low points at valleys like so. And I'd like you to imagine, if you will, that you're physically standing at this point on the hill. And if it helps you to relax, imagine that this loss of really nice screen drawn and butterflies and flowers is a really nice hill. And your go is to start up here and get to the bottom of one of these valleys as efficiently as possible. So what the gradient descent algorithm does is they're going to spin around 360 degrees and look around and else yourself. If I were to take a tiny little baby step in one direction, and I want to go downhill as quickly as possible to a one of these valleys. What direction do I choose to take that baby step? Well, if you want to walk down this hill as efficiently as possible, it turns out that if you're standing at this point in the hill and you look around, you may notice the best direction to take your next step downhill is roughly that direction. Met massively, this is the direction of steepest descent. And it means that when you take a tiny baby little step, this takes you down hill faster than a tiny little baby step you could have taken in any other direction. So after taking this first step, you're now at this point on the hill over here. Now let's repeat the process. Standing at this new point, you're going to again spin around 360 degrees and else yourself in what direction would I take the next little baby step in order to move downhill. And if you do that and take another step, you end up moving a bit in that direction and you can keep going. From this new point, you can again look around and decide what direction would take you down hill most quickly. Take another step and other step and so on until you find yourself at the bottom of this valley at this local minimum right here. What you just did was go through multiple steps of gradient descent. It turns out, gradient descent has an interesting property. Remember that you can choose a starting point at the surface by choosing starting values for the parameters W and B. When you perform gradient descent a moment ago, you have started at this point over here. Now imagine if you try gradient descent again, but this time you choose a different starting point by choosing parameters that place your starting point just a couple steps to the right over here. If you then repeat the gradient descent process, which means you look around, take a little step in the direction of the steepest descent. So you end up here, then you're getting look around, take another step and so on. And if you were to run gradient descent this second time, starting just a couple steps to the right of where we did it the first time, then you will end up in a totally different valley. This different minimum over here on the right. The bottoms of both the first and the second values are called local minima, because if you start going down the first valley, gradient descent won't lead you to the second valley, and the same is true if you start going down the second valley. You sustain that second minimum and not find your way into the first local minimum. So this is an interesting property of the gradient descent algorithm and you see more about this later. So in this video, you saw how a gradient descent helps you go downhill. In the next video, let's look at the mathematical expressions that you can implement to make gradient descent work. Let's go on to the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.5600000000000005,
+        "text": "Welcome back. In the last video, we saw visualizations of the cost-function J, and how"
+      },
+      {
+        "start": 7.5600000000000005,
+        "end": 12.86,
+        "text": "you can try different choices of the parameters W and B, as you would cost value that"
+      },
+      {
+        "start": 12.86,
+        "end": 19.400000000000002,
+        "text": "gets you. It would be nice if we had a more systematic way to find the values of W and B"
+      },
+      {
+        "start": 19.400000000000002,
+        "end": 26.12,
+        "text": "that result in the smallest possible cost J of W B. It turns out there's an algorithm"
+      },
+      {
+        "start": 26.12,
+        "end": 31.64,
+        "text": "called gradient descent that you can use to do that. Gradient descent is used all over"
+      },
+      {
+        "start": 31.64,
+        "end": 37.36,
+        "text": "the place in machine learning, not just for linear regression, but for training, for example,"
+      },
+      {
+        "start": 37.36,
+        "end": 43.64,
+        "text": "some of the most advanced neural network models, also called deep learning models. Deep"
+      },
+      {
+        "start": 43.64,
+        "end": 49.120000000000005,
+        "text": "learning models are something you learn about in the second course. So learning this"
+      },
+      {
+        "start": 49.120000000000005,
+        "end": 54.16,
+        "text": "two of gradient descent will set up with one of the most important building blocks in the"
+      },
+      {
+        "start": 54.160000000000004,
+        "end": 60.080000000000005,
+        "text": "machine learning. Here's an overview of what we'll do with gradient descent. You have the"
+      },
+      {
+        "start": 60.080000000000005,
+        "end": 68.32000000000001,
+        "text": "cost-function J of W B right here that you want to minimize. In the example we've seen so far,"
+      },
+      {
+        "start": 68.32000000000001,
+        "end": 73.72,
+        "text": "this is a cost-function for linear regression, but it turns out that gradient descent is an"
+      },
+      {
+        "start": 73.72,
+        "end": 80.68,
+        "text": "algorithm that you can use to try to minimize any function, not just a cost-function for linear"
+      },
+      {
+        "start": 80.68,
+        "end": 87.24000000000001,
+        "text": "regression. Just to make this discussion on gradient descent more general, it turns out that"
+      },
+      {
+        "start": 87.24000000000001,
+        "end": 93.24000000000001,
+        "text": "gradient descent applies to more general functions, including other cost functions that work"
+      },
+      {
+        "start": 93.24000000000001,
+        "end": 100.56,
+        "text": "with models that have more than two parameters. So for instance, if you have a cost-function"
+      },
+      {
+        "start": 100.56,
+        "end": 112.16,
+        "text": "J as a function of W1 W2 up to Wn and B, your objective is to minimize J over the parameters"
+      },
+      {
+        "start": 112.16,
+        "end": 123.44,
+        "text": "W1 to Wn and B. In other words, you want to pick values for W1 through Wn and B that gives you the"
+      },
+      {
+        "start": 123.44,
+        "end": 129.52,
+        "text": "smallest possible value of J. It turns out that gradient descent is an algorithm that you can"
+      },
+      {
+        "start": 129.52,
+        "end": 138.32000000000002,
+        "text": "apply to try to minimize this cost-function J as well. What you're going to do is just start off with"
+      },
+      {
+        "start": 138.32000000000002,
+        "end": 145.36,
+        "text": "some initial guesses or WnB. In linear regression it won't matter too much what the initial"
+      },
+      {
+        "start": 145.36,
+        "end": 152.96,
+        "text": "value are, so a common choice is to set them both to zero. So for example, you can set W to zero"
+      },
+      {
+        "start": 152.96,
+        "end": 159.52,
+        "text": "and B to zero as the initial guess. With the gradient descent algorithm, what you're going to do is,"
+      },
+      {
+        "start": 159.52,
+        "end": 168.16,
+        "text": "you'll keep on changing the parameters WnB a bit every time to try to reduce the cost J of WB"
+      },
+      {
+        "start": 168.16,
+        "end": 175.52,
+        "text": "until hopefully J settles at or near a minimum. One thing I should note is that for some"
+      },
+      {
+        "start": 175.52,
+        "end": 181.84,
+        "text": "functions J, that may not be a bow shape or a hammer shape, it is possible for there to be"
+      },
+      {
+        "start": 181.84,
+        "end": 189.92000000000002,
+        "text": "more than one possible minimum. Let's take a look at an example of a more complex surface part"
+      },
+      {
+        "start": 189.92000000000002,
+        "end": 196.8,
+        "text": "J to see what gradient descent is doing. This function is not a squared error cost function."
+      },
+      {
+        "start": 197.36,
+        "end": 203.04000000000002,
+        "text": "For linear regression with the squared error cost function, you always end up with a bow shape"
+      },
+      {
+        "start": 203.04,
+        "end": 209.28,
+        "text": "or a hammer shape. But this is a type of cost function you might get if you're training"
+      },
+      {
+        "start": 209.28,
+        "end": 219.92,
+        "text": "in your network model. Notice the axis, that is W and B on the bottom axis. For different values"
+      },
+      {
+        "start": 219.92,
+        "end": 228.0,
+        "text": "of W and B, you get different points on this surface J of WB, where the height of the surface at"
+      },
+      {
+        "start": 228.0,
+        "end": 234.72,
+        "text": "some point is the value of the cost function. Now, let's imagine that this surface part"
+      },
+      {
+        "start": 234.72,
+        "end": 241.36,
+        "text": "is actually a view of a slightly hilly outdoor park or a golf course with a high points at"
+      },
+      {
+        "start": 241.36,
+        "end": 247.92000000000002,
+        "text": "hills and low points at valleys like so. And I'd like you to imagine, if you will,"
+      },
+      {
+        "start": 247.92000000000002,
+        "end": 254.32,
+        "text": "that you're physically standing at this point on the hill. And if it helps you to relax,"
+      },
+      {
+        "start": 254.4,
+        "end": 260.24,
+        "text": "imagine that this loss of really nice screen drawn and butterflies and flowers is a really nice"
+      },
+      {
+        "start": 260.24,
+        "end": 269.28,
+        "text": "hill. And your go is to start up here and get to the bottom of one of these valleys as efficiently"
+      },
+      {
+        "start": 269.28,
+        "end": 278.4,
+        "text": "as possible. So what the gradient descent algorithm does is they're going to spin around 360 degrees"
+      },
+      {
+        "start": 278.56000000000006,
+        "end": 284.56000000000006,
+        "text": "and look around and else yourself. If I were to take a tiny little baby step in one direction,"
+      },
+      {
+        "start": 285.12000000000006,
+        "end": 291.20000000000005,
+        "text": "and I want to go downhill as quickly as possible to a one of these valleys. What direction"
+      },
+      {
+        "start": 291.20000000000005,
+        "end": 297.36,
+        "text": "do I choose to take that baby step? Well, if you want to walk down this hill as efficiently as"
+      },
+      {
+        "start": 297.36,
+        "end": 302.72,
+        "text": "possible, it turns out that if you're standing at this point in the hill and you look around,"
+      },
+      {
+        "start": 302.72,
+        "end": 308.24,
+        "text": "you may notice the best direction to take your next step downhill is roughly that direction."
+      },
+      {
+        "start": 308.88000000000005,
+        "end": 315.20000000000005,
+        "text": "Met massively, this is the direction of steepest descent. And it means that when you take a tiny"
+      },
+      {
+        "start": 315.20000000000005,
+        "end": 320.56000000000006,
+        "text": "baby little step, this takes you down hill faster than a tiny little baby step you could have"
+      },
+      {
+        "start": 320.56000000000006,
+        "end": 328.08000000000004,
+        "text": "taken in any other direction. So after taking this first step, you're now at this point on the hill"
+      },
+      {
+        "start": 328.08000000000004,
+        "end": 335.28000000000003,
+        "text": "over here. Now let's repeat the process. Standing at this new point, you're going to again spin"
+      },
+      {
+        "start": 335.36,
+        "end": 341.92,
+        "text": "around 360 degrees and else yourself in what direction would I take the next little baby step"
+      },
+      {
+        "start": 341.92,
+        "end": 348.40000000000003,
+        "text": "in order to move downhill. And if you do that and take another step, you end up moving a bit"
+      },
+      {
+        "start": 348.40000000000003,
+        "end": 356.16,
+        "text": "in that direction and you can keep going. From this new point, you can again look around and decide"
+      },
+      {
+        "start": 356.16,
+        "end": 362.48,
+        "text": "what direction would take you down hill most quickly. Take another step and other step and so on"
+      },
+      {
+        "start": 363.12,
+        "end": 368.48,
+        "text": "until you find yourself at the bottom of this valley at this local minimum right here."
+      },
+      {
+        "start": 369.36,
+        "end": 374.96000000000004,
+        "text": "What you just did was go through multiple steps of gradient descent. It turns out,"
+      },
+      {
+        "start": 374.96000000000004,
+        "end": 382.40000000000003,
+        "text": "gradient descent has an interesting property. Remember that you can choose a starting point at the"
+      },
+      {
+        "start": 382.40000000000003,
+        "end": 388.8,
+        "text": "surface by choosing starting values for the parameters W and B. When you perform gradient descent"
+      },
+      {
+        "start": 388.88,
+        "end": 397.04,
+        "text": "a moment ago, you have started at this point over here. Now imagine if you try gradient descent"
+      },
+      {
+        "start": 397.04,
+        "end": 402.8,
+        "text": "again, but this time you choose a different starting point by choosing parameters that place"
+      },
+      {
+        "start": 402.8,
+        "end": 409.6,
+        "text": "your starting point just a couple steps to the right over here. If you then repeat the gradient"
+      },
+      {
+        "start": 409.6,
+        "end": 413.76,
+        "text": "descent process, which means you look around, take a little step in the direction of the"
+      },
+      {
+        "start": 413.76,
+        "end": 420.48,
+        "text": "steepest descent. So you end up here, then you're getting look around, take another step and so on."
+      },
+      {
+        "start": 421.28,
+        "end": 427.84,
+        "text": "And if you were to run gradient descent this second time, starting just a couple steps to the right"
+      },
+      {
+        "start": 427.84,
+        "end": 434.71999999999997,
+        "text": "of where we did it the first time, then you will end up in a totally different valley. This different"
+      },
+      {
+        "start": 434.71999999999997,
+        "end": 442.4,
+        "text": "minimum over here on the right. The bottoms of both the first and the second values are called"
+      },
+      {
+        "start": 442.48,
+        "end": 448.8,
+        "text": "local minima, because if you start going down the first valley, gradient descent won't lead you"
+      },
+      {
+        "start": 448.8,
+        "end": 455.12000000000006,
+        "text": "to the second valley, and the same is true if you start going down the second valley. You"
+      },
+      {
+        "start": 455.12000000000006,
+        "end": 462.32000000000005,
+        "text": "sustain that second minimum and not find your way into the first local minimum. So this is an"
+      },
+      {
+        "start": 462.32000000000005,
+        "end": 468.56000000000006,
+        "text": "interesting property of the gradient descent algorithm and you see more about this later. So in this"
+      },
+      {
+        "start": 468.56,
+        "end": 475.52,
+        "text": "video, you saw how a gradient descent helps you go downhill. In the next video, let's look at the"
+      },
+      {
+        "start": 475.52,
+        "end": 482.4,
+        "text": "mathematical expressions that you can implement to make gradient descent work. Let's go on to the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9943086504936218,
+      "duration": 483.509125,
+      "duration_after_vad": 483.509125,
+      "all_language_probs": [
+        [
+          "en",
+          0.9943086504936218
+        ],
+        [
+          "zh",
+          0.0012747786240652204
+        ],
+        [
+          "cy",
+          0.0009654228342697024
+        ],
+        [
+          "ms",
+          0.0006052187527529895
+        ],
+        [
+          "la",
+          0.0004526667180471122
+        ],
+        [
+          "ja",
+          0.00035242692683823407
+        ],
+        [
+          "ko",
+          0.00028082923381589353
+        ],
+        [
+          "pt",
+          0.00023052626056596637
+        ],
+        [
+          "fr",
+          0.00019949852139689028
+        ],
+        [
+          "nn",
+          0.00018476585682947189
+        ],
+        [
+          "ar",
+          9.883694292511791e-05
+        ],
+        [
+          "tl",
+          7.506729889428243e-05
+        ],
+        [
+          "th",
+          7.30937099433504e-05
+        ],
+        [
+          "vi",
+          6.426464824471623e-05
+        ],
+        [
+          "nl",
+          6.358975952025503e-05
+        ],
+        [
+          "bo",
+          6.0388607380446047e-05
+        ],
+        [
+          "hu",
+          5.8006131439469755e-05
+        ],
+        [
+          "sv",
+          5.3651558118872344e-05
+        ],
+        [
+          "es",
+          5.17387488798704e-05
+        ],
+        [
+          "pl",
+          4.398915189085528e-05
+        ],
+        [
+          "sl",
+          4.241852730046958e-05
+        ],
+        [
+          "km",
+          4.117960634175688e-05
+        ],
+        [
+          "ru",
+          2.9777895178995095e-05
+        ],
+        [
+          "de",
+          2.7277252229396254e-05
+        ],
+        [
+          "fa",
+          2.612866046547424e-05
+        ],
+        [
+          "haw",
+          2.370189395151101e-05
+        ],
+        [
+          "it",
+          2.261324698338285e-05
+        ],
+        [
+          "fi",
+          2.2105661628302187e-05
+        ],
+        [
+          "my",
+          2.0920258975820616e-05
+        ],
+        [
+          "jw",
+          1.9594039258663543e-05
+        ],
+        [
+          "id",
+          1.9525617972249165e-05
+        ],
+        [
+          "mi",
+          1.7979593394557014e-05
+        ],
+        [
+          "he",
+          1.4039238521945663e-05
+        ],
+        [
+          "no",
+          1.2406988389557227e-05
+        ],
+        [
+          "af",
+          1.0998074685630854e-05
+        ],
+        [
+          "yo",
+          1.0277940418745857e-05
+        ],
+        [
+          "tr",
+          1.0242460120934993e-05
+        ],
+        [
+          "ur",
+          9.186957868223544e-06
+        ],
+        [
+          "da",
+          9.143158422375564e-06
+        ],
+        [
+          "br",
+          8.396157682000194e-06
+        ],
+        [
+          "sw",
+          8.09804168966366e-06
+        ],
+        [
+          "el",
+          7.368212664005114e-06
+        ],
+        [
+          "bn",
+          7.269256457220763e-06
+        ],
+        [
+          "hi",
+          7.053934950818075e-06
+        ],
+        [
+          "sn",
+          6.7518831201596186e-06
+        ],
+        [
+          "uk",
+          6.4577689045108855e-06
+        ],
+        [
+          "mt",
+          5.535783657251159e-06
+        ],
+        [
+          "mn",
+          5.475068519444903e-06
+        ],
+        [
+          "si",
+          4.551314304990228e-06
+        ],
+        [
+          "sq",
+          3.922924406651873e-06
+        ],
+        [
+          "bg",
+          3.700686647789553e-06
+        ],
+        [
+          "cs",
+          3.172615151925129e-06
+        ],
+        [
+          "ml",
+          3.135527549602557e-06
+        ],
+        [
+          "yi",
+          3.116786956525175e-06
+        ],
+        [
+          "sa",
+          2.81861412076978e-06
+        ],
+        [
+          "lv",
+          2.558928144935635e-06
+        ],
+        [
+          "ta",
+          2.501992867109948e-06
+        ],
+        [
+          "ht",
+          2.0595930436684284e-06
+        ],
+        [
+          "fo",
+          2.045450628429535e-06
+        ],
+        [
+          "oc",
+          1.7293616565439152e-06
+        ],
+        [
+          "ro",
+          1.6502784774274915e-06
+        ],
+        [
+          "gl",
+          1.5409405023092404e-06
+        ],
+        [
+          "bs",
+          1.3939585414846078e-06
+        ],
+        [
+          "is",
+          1.1623901627899613e-06
+        ],
+        [
+          "eu",
+          9.629947044231812e-07
+        ],
+        [
+          "az",
+          9.101526075028232e-07
+        ],
+        [
+          "ps",
+          8.628582008896046e-07
+        ],
+        [
+          "hr",
+          7.134236170713848e-07
+        ],
+        [
+          "ca",
+          6.769668630113301e-07
+        ],
+        [
+          "lt",
+          6.42479108137195e-07
+        ],
+        [
+          "sr",
+          5.82758218570234e-07
+        ],
+        [
+          "te",
+          5.068956170362071e-07
+        ],
+        [
+          "hy",
+          4.7244895995390834e-07
+        ],
+        [
+          "as",
+          4.7071389985831047e-07
+        ],
+        [
+          "mk",
+          4.3815941808134085e-07
+        ],
+        [
+          "pa",
+          4.0795131894810766e-07
+        ],
+        [
+          "et",
+          3.8354886555680423e-07
+        ],
+        [
+          "ne",
+          2.9056951689199195e-07
+        ],
+        [
+          "sk",
+          2.37278783288275e-07
+        ],
+        [
+          "lo",
+          2.3010353800145822e-07
+        ],
+        [
+          "mr",
+          1.542761651762703e-07
+        ],
+        [
+          "be",
+          1.4686709448596957e-07
+        ],
+        [
+          "sd",
+          1.447298814127862e-07
+        ],
+        [
+          "kk",
+          1.2543029015432694e-07
+        ],
+        [
+          "am",
+          1.0417764428893861e-07
+        ],
+        [
+          "ka",
+          6.320911438706389e-08
+        ],
+        [
+          "ln",
+          6.233249649767458e-08
+        ],
+        [
+          "gu",
+          6.037118538415598e-08
+        ],
+        [
+          "so",
+          4.8189239265639117e-08
+        ],
+        [
+          "kn",
+          3.236691981101103e-08
+        ],
+        [
+          "tt",
+          1.8913446808710432e-08
+        ],
+        [
+          "tg",
+          1.389033776888482e-08
+        ],
+        [
+          "ha",
+          8.262971640249361e-09
+        ],
+        [
+          "lb",
+          7.765453169383818e-09
+        ],
+        [
+          "su",
+          2.577966284889044e-09
+        ],
+        [
+          "mg",
+          1.5475876136150646e-09
+        ],
+        [
+          "ba",
+          1.1166603197665381e-09
+        ],
+        [
+          "tk",
+          9.261130751170299e-10
+        ],
+        [
+          "uz",
+          1.4532243464149275e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p15.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p15 4.1 梯度下降",
+    "duration": 483.508,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p15",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "人工智能",
+        "PYTHON",
+        "AI",
+        "神经网络",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p15",
+      "_old_archive_ids": [
+        "bilibili 257977789_part15"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p15 4.1 梯度下降",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=estgcos&og=cos&uipk=5&deadline=1796041809&nbs=1&oi=0x2408864208914feeddf9014220fb3159&trid=3bce4d3020d44a3ba7abba768608295u&platform=pc&mid=0&upsig=e1b847d35be81dba1bda59dc82b6a64a&uparams=e,gen,os,og,uipk,deadline,nbs,oi,trid,platform,mid&bvc=vod&nettype=0&bw=67237&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.166,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.166,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 4059412,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=hwbv&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&trid=3bce4d3020d44a3ba7abba768608295u&gen=playurlv3&og=hw&platform=pc&nbs=1&mid=0&uipk=5&upsig=16f1dad5ea5c12013d20b389c7bfca6d&uparams=e,os,deadline,oi,trid,gen,og,platform,nbs,mid,uipk&bvc=vod&nettype=0&bw=120274&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.148,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.148,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 7261564,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&trid=3bce4d3020d44a3ba7abba768608295u&platform=pc&gen=playurlv3&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&mid=0&uipk=5&os=estgcos&og=hw&upsig=8e70c1d87f960f2b9562a208df6ff219&uparams=e,nbs,trid,platform,gen,deadline,oi,mid,uipk,os,og&bvc=vod&nettype=0&bw=120274&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.148,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.148,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 7261564,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&platform=pc&gen=playurlv3&deadline=1796041809&nbs=1&oi=0x2408864208914feeddf9014220fb3159&trid=3bce4d3020d44a3ba7abba768608295u&os=estgoss&og=ali&upsig=e88fca9aa304e73f9afd94e66a094bf9&uparams=e,mid,uipk,platform,gen,deadline,nbs,oi,trid,os,og&bvc=vod&nettype=0&bw=54399&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 54.35,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 54.35,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3284832,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/82/95/761199582/761199582-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=3bce4d3020d44a3ba7abba768608295u&mid=0&platform=pc&gen=playurlv3&og=hw&nbs=1&uipk=5&os=estgcos&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&upsig=e1e8c2f55399cff3b80b874b7b8eb58c&uparams=e,trid,mid,platform,gen,og,nbs,uipk,os,deadline,oi&bvc=vod&nettype=0&bw=82732&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 80.542,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 80.542,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4867837,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/82/95/761199582/761199582-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&platform=pc&gen=playurlv3&os=hwbv&og=hw&nbs=1&trid=3bce4d3020d44a3ba7abba768608295u&mid=0&upsig=27b10cc92130537cbfccbf1776c0fc2e&uparams=e,uipk,deadline,oi,platform,gen,os,og,nbs,trid,mid&bvc=vod&nettype=0&bw=110346&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 110.247,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 110.247,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 6663163,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&nbs=1&os=hwbv&mid=0&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&og=hw&trid=3bce4d3020d44a3ba7abba768608295u&upsig=bbe806eb05dd6a2b0c2863cfb0eaf8be&uparams=e,uipk,platform,nbs,os,mid,deadline,oi,gen,og,trid&bvc=vod&nettype=0&bw=91140&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 91.059,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 91.059,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5503469,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/82/95/761199582/761199582-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&og=ali&deadline=1796041809&nbs=1&oi=0x2408864208914feeddf9014220fb3159&trid=3bce4d3020d44a3ba7abba768608295u&mid=0&uipk=5&platform=pc&os=estgoss&upsig=0a344949b17182cbf7fc63858e3625e1&uparams=e,gen,og,deadline,nbs,oi,trid,mid,uipk,platform,os&bvc=vod&nettype=0&bw=111358&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 109.141,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 109.141,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6596318,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/82/95/761199582/761199582-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&trid=3bce4d3020d44a3ba7abba768608295u&mid=0&os=bdbv&uipk=5&platform=pc&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&og=hw&upsig=e0621cdc31ae07d41c18c66b2755ab07&uparams=e,nbs,trid,mid,os,uipk,platform,deadline,oi,gen,og&bvc=vod&nettype=0&bw=169810&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 169.658,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 169.658,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 10253875,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          }
+        }
+      ],
+      "duration": 483.508,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=15",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=15",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p15",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p15 4.1 梯度下降",
+      "duration_string": "8:03",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796034607,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=15"
+          },
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&trid=3bce4d3020d44a3ba7abba768608295u&platform=pc&gen=playurlv3&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&mid=0&uipk=5&os=estgcos&og=hw&upsig=8e70c1d87f960f2b9562a208df6ff219&uparams=e,nbs,trid,platform,gen,deadline,oi,mid,uipk,os,og&bvc=vod&nettype=0&bw=120274&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.148,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.148,
+          "resolution": "audio only",
+          "filesize_approx": 7261564,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p15.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p15.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p15.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/82/95/761199582/761199582_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&trid=3bce4d3020d44a3ba7abba768608295u&platform=pc&gen=playurlv3&deadline=1796041809&oi=0x2408864208914feeddf9014220fb3159&mid=0&uipk=5&os=estgcos&og=hw&upsig=8e70c1d87f960f2b9562a208df6ff219&uparams=e,nbs,trid,platform,gen,deadline,oi,mid,uipk,os,og&bvc=vod&nettype=0&bw=120274&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adf29138528c9b44002a014c6b0d5031&agrr=1&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 120.148,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 120.148,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 7261564,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

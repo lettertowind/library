@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型对训练集拟合得过于完美，导致在新样本上泛化能力变差。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>过拟合 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>过拟合</h1><div class="aliases">Overfitting · overfit · 过拟合问题</div><p class="lede">模型对训练集拟合得过于完美，导致在新样本上泛化能力变差。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当模型复杂度过高（特征过多、多项式阶数过高）时，算法会极力迎合每个训练样本的细节甚至噪声，训练误差可以压到接近零，但拟合曲线剧烈波动。这类模型在训练集上表现惊艳，在真实数据上却很糟，是机器学习最常见的失败模式之一。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>诊断「训练误差极低但验证/测试误差高」的模型</li><li>判断是否需要减少特征、增加数据或引入正则化</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>典型信号：训练误差极低（甚至 J(w)=0），但新样本预测很差</li><li>课程中 overfit 与 high variance 几乎可以互换使用</li><li>训练集轻微扰动就会让拟合出的函数大不相同，预测不稳定</li><li>房价例：四阶多项式穿过全部 5 个点，却可能预测大面积房屋更便宜</li><li>缓解方向：增加训练数据、减少特征、正则化</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>训练误差小本身不是过拟合的证据，必须对比训练集与未见样本的表现；参数多也不必然过拟合，还取决于数据量与正则化强度。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html">高方差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%B3%9B%E5%8C%96.html">泛化</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E7%89%B9%E5%BE%81.html">多项式特征</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某个四阶多项式模型的训练代价 J(w)=0，能否据此判断它是好模型？</summary><div class="quiz-a">不能。代价为零只说明它插值了全部训练点，曲线剧烈波动、违背常识（大面积反而更便宜），泛化能力差，这正是过拟合。</div></details>
+<details class="quiz"><summary>为什么说「训练集稍微变一点，过拟合模型就面目全非」？</summary><div class="quiz-a">因为模型极力贴合每个样本点，样本值的小改动会被高阶项放大，导致拟合出的参数和曲线形状大幅改变，这就是高方差的直观含义。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>模型复杂度越高越容易过拟合。决策树中表现为树太深、节点切得太细；防止手段是设置停止准则（最大深度、最小样本数、增益阈值），并用验证集/交叉验证检查泛化表现。</p>
+<p>- 复杂度旋钮包括树的最大深度、多项式次数、神经网络规模</p>
+<p>- 典型信号：训练误差很低而验证误差上升</p>
+<p>- 用停止准则、正则化和更多数据都可以缓解</p>
+<details class="quiz"><summary>为什么说“最大深度越大越好”是误解？</summary><div class="quiz-a">更深的树在训练集上拟合更细，但会把噪声也学进去，验证集表现反而可能变差，应结合验证结果或库的默认策略确定深度。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=96" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p96 2.3 整合</a> · 2026-11-30</p>
+<p>典型成因是模型复杂度过高而训练数据不足：高阶多项式曲线对训练点过度敏感、摆动大。识别出过拟合后有三类解法：收集更多训练数据、特征选择、正则化。</p>
+<p>- 判定特征：训练集表现远好于交叉验证集表现，即高方差</p>
+<p>- 三大解法：更多数据、特征选择、正则化</p>
+<p>- 更多训练数据是首选工具，能直接降低方差</p>
+<details class="quiz"><summary>除了「收集更多数据」，课程给出的另外两条解决过拟合的路线是什么？</summary><div class="quiz-a">特征选择（减少输入特征或高阶项）和正则化（保留全部特征但缩小参数）。</div></details>
+<details class="quiz"><summary>为什么说高阶多项式模型容易过拟合？</summary><div class="quiz-a">自由度太高，曲线会为贴合个别训练点而剧烈摆动，把噪声也学进去，导致方差大。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=38" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p38 4.2 解决过拟合</a> · 2026-11-30</p>
+<p>典型表现是训练误差极低而测试误差很高，函数曲线在数据点间剧烈抖动。模型评估中的训练/测试误差对比是诊断它最直接的手段。</p>
+<p>- 诊断信号：J_train 很低甚至近 0，同时 J_test 很高</p>
+<p>- 5 点拟合四次多项式是典型例子，曲线 wiggly</p>
+<p>- 缓解方向：加数据、减特征阶数、加大正则化 λ</p>
+<details class="quiz"><summary>除了看 J_train 与 J_test 的差距，还能用什么现象判断过拟合？</summary><div class="quiz-a">单特征时可看拟合曲线是否在数据点之间剧烈抖动（wiggly）；高维时只能靠训练与测试误差的显著差距。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=76" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p76 1.2 模型评估</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=37" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p37 4.1 过拟合问题</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%EF%BC%88Bias%EF%BC%89.html">偏差（Bias）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html">停止准则</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%88%86%E8%A3%82%E6%9D%A1%E4%BB%B6.html">停止分裂条件</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%86%BB%E7%BB%93%E5%B1%82.html">冻结层</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E7%89%B9%E5%BE%81.html">多项式特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E9%9B%86%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE.html">收集更多训练数据</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E6%BC%82%E7%A7%BB.html">数据漂移</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6.html">最大深度</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%A8%A1%E5%9E%8B%E5%A4%8D%E6%9D%82%E5%BA%A6.html">模型复杂度</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">正则化逻辑回归</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%B3%9B%E5%8C%96.html">泛化</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E6%95%B0%E9%87%8F%E8%B0%83%E6%95%B4.html">特征数量调整</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9.html">特征选择</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE.html">训练误差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88%E5%AE%9E%E9%AA%8C.html">过拟合实验</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html">高方差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%88%BF%E4%BB%B7%E9%A2%84%E6%B5%8B.html">房价预测</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BF%87%E5%86%B2.html"><small>上一张</small>过冲</a><a class="next" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88%E5%AE%9E%E9%AA%8C.html"><small>下一张</small>过拟合实验</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

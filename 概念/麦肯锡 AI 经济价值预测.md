@@ -4,6 +4,8 @@ aliases: [McKinsey AI report, AI 每年 13 万亿美元, 13 trillion US dollars]
 kind: metric
 domain: 商业/产业/AI
 tags: [概念/metric, 领域/商业]
+stage: "P2 · 1.2 机器学习应用"
+order: 2
 created: 2026-11-30
 updated: 2026-11-30
 ---

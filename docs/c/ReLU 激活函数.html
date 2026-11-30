@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="g(z)=max(0,z) 的分段激活函数：负值截断为 0，非负值原样输出。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>ReLU 激活函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>ReLU 激活函数</h1><div class="aliases">ReLU · Rectified Linear Unit · 修正线性单元 · max(0 · z)</div><p class="lede">g(z)=max(0,z) 的分段激活函数：负值截断为 0，非负值原样输出。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>ReLU 把 z&lt;0 的部分压成 0，z≥0 的部分保留为斜率 1 的直线，因此输出范围是 [0,∞)。它突破了 sigmoid 输出上限 1 的限制，适合表示「只能非负、且可能远大于 1」的量，如产品认知度、销量、计数类中间变量。它是隐藏层最常用的激活函数之一。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>隐藏层节点的默认激活选择</li><li>中间变量只能取非负值且可能远大于 1 的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>分段定义：z&lt;0 时为 0，z≥0 时为 z，g(0)=0</li><li>输出范围 [0,∞)，可为任意大的正值，无上界</li><li>非线性的来源就是负半轴的截断，去掉截断即为线性</li><li>相比 sigmoid 计算更简单，只需一次取最大值</li><li>无需深究 rectified/linear unit 字面含义，它是提出时的命名</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>负值区梯度为 0，可能出现神经元「死亡」；若目标量需要负值输出，ReLU 不适用，应改用线性激活。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">激活函数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html">Sigmoid 函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">线性激活函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E9%A2%84%E6%BF%80%E6%B4%BB%E5%80%BC.html">预激活值</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某隐藏单元表示「用户对产品的认知程度」，可能为 0 也可能极大，为什么用 ReLU 而不用 sigmoid？</summary><div class="quiz-a">sigmoid 把输出压在 0~1，无法表示「极其熟悉甚至病毒式传播」这类大正值；ReLU 输出非负且无上界。</div></details>
+<details class="quiz"><summary>ReLU 与线性激活函数的唯一区别在哪？</summary><div class="quiz-a">只差在 z&lt;0 区间的处理：ReLU 截断为 0，线性激活保留 z 本身；正是这一步带来非线性。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>ReLU 计算简单且能缓解梯度消失，是隐藏层常用激活函数。它的导数分段：z&gt;0 时为 1，z&lt;0 时为 0，反向经过它时梯度要么原样传回要么被截断。</p>
+<p>- g(z)=max(0,z)，负半轴输出恒为 0</p>
+<p>- z&gt;0 时导数为 1，z&lt;0 时导数为 0</p>
+<p>- 本例 z₁=2、z₂=7 均为正，故 g&#x27;(z)=1</p>
+<details class="quiz"><summary>若 ReLU 的输入 z=-3，反向传播经过它时梯度会怎样？</summary><div class="quiz-a">导数为 0，梯度被截断，不再向前传递。</div></details>
+<details class="quiz"><summary>本例中为什么可以取 g&#x27;(z₁)=g&#x27;(z₂)=1？</summary><div class="quiz-a">因为 z₁=2、z₂=7 都大于 0，ReLU 处于线性区，导数为 1。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=74" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p74 5.3 大型神经网络案例（选修）</a> · 2026-11-30</p>
+<p>ReLU 把负输入置零、正输入原样输出，因此输出范围是 [0,+∞)。它既是隐藏层的默认选择，也适合 y 非负的回归输出层。相比 sigmoid，它计算更快，且只在左侧平坦，更利于梯度下降。</p>
+<p>- g(z)=max(0,z)，输出非负、计算只需一次比较</p>
+<p>- 隐藏层的默认选择，实践中远多于 sigmoid</p>
+<p>- 输出层用于 y 非负的回归（如房价预测）</p>
+<details class="quiz"><summary>ReLU 相比 sigmoid 为什么通常训练更快？</summary><div class="quiz-a">ReLU 计算只需 max(0,z)，比含指数的 sigmoid 便宜；且只在左侧平坦，饱和区域少，梯度更大。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=63" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p63 2.2 如何选择激活函数</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=62" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p62 2.1 Sigmoid激活函数的替代方案</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/sigmoid%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">sigmoid 激活函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">线性激活函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">非线性激活函数</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E9%A5%B1%E5%92%8C%EF%BC%88%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%EF%BC%89.html">饱和（激活函数）</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/LSTM.html"><small>上一张</small>LSTM</a><a class="next" href="../c/Softmax%20%E8%BE%93%E5%87%BA%E5%B1%82.html"><small>下一张</small>Softmax 输出层</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

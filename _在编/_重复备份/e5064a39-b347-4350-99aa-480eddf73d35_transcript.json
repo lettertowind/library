@@ -1,0 +1,826 @@
+{
+  "language": "en",
+  "full_text": "Welcome to the third week of this course. By the end of this week, you have completed the first course of this specialization. So, let's jump in. Last week, you learned about linear regression, which predicts a number. This week, you learn about classification, where your output variable Y can take on only one of a small handful of possible values instead of any number in an infinite range of numbers. It turns out that linear regression is not a good algorithm for classification problems. Let's take a look at Y, and this will lead us into a different algorithm called logistic regression, which is one of the most popular and most widely used learning algorithms today. Here are some examples of classification problems. Recall the example of trying to figure out whether an email is spam. So, the answer you want to output is going to be either a no or a yes. Another example would be figuring out if an online financial transaction is fraudulent. Fiting online financial fraud is something I once worked on, and it was strangely exhilarating because I knew there were forces out there trying to steal money, and my team's job was to stop them. So, the problem is, given a financial transaction, can your learning algorithm figure out is this transaction fraudulent, such as what's the strategy called stolen. Another example with touched on before was trying to classify a tumor as the latent versus not. In each of these problems, the variable that you want to predict can only be one of two possible values, no or yes. This type of classification problem where there are only two possible outputs is called binary classification, where there were binary refers to there being only two possible classes or two possible categories. In these problems, I will use the terms class and category relatively interchangeably. They mean basically the same thing. By convention, we can refer it to these two classes or categories in a few common ways. We often designate classes as no or yes, or sometimes equivalently false or true, or very commonly using the numbers zero or one, following the common convention in computer science with zero denoting falls and one denoting true. I'm usually going to use the numbers zero and one to represent the answer why, because that would fit in most easily with the types of learning algorithms we want to implement. But when we talk about it, we'll often say no or yes, or false or true, as well. One of the technologies commonly used is to call the false or zero class the negative class and the true or the one class the positive class. For example, for spam classification and email that is not spam may be referred to as a negative example, because the output to the question of is the spam, the output is no or zero. In contrast, an email that is spam might be referred to as a positive training example, because the answer to is the spam is yes or true or one. To be clear, negative and positive do not necessarily mean bad versus good or evil versus good. It's just that negative and positive examples are used to convey the concepts of absence or zero or false versus a presence or true or one of something you might be looking for such as the absence or presence of the spam-iness or the spam property of an email or the absence of presence of fraud and activity or absence of presence of monolickness. Between non-s spam and spam emails, which one you call false or zero and which one you call true or one is a little bit arbitrary, often either choice could work. So different engineer might actually swap around and have the positive class be the presence of a good email or the positive class be the presence of a real financial transaction or a healthy patient. So, how do you build a classification algorithm? Here's the example of a training set for classifying if a tumor is malignant, a class one positive class, yes class or benign class zero or negative class. A plotted both the tumor size on the horizontal axis as well as the label Y on the vertical axis. By the way, in week one, when we first talked about classification, this is how we previously visualized it on the number line, except that now we're calling the classes zero and one and plotting them on the vertical axis. Now, one thing you could try on this training set is to apply the algorithm you already know, linear regression and try to find a straight line to the data. If you do that, maybe the straight line looks like this, right, and that's your f of x. Line regression predicts not just the values zero and one, but all numbers between zero and one or even less than zero or greater than one. But here, we want to predict categories. One thing you could try is to pick a threshold of say 0.5, so that if the model outputs the value below 0.5, then you predict why equals zero or not malignant. And if the model outputs the number equal to or greater than 0.5, then predict why equals one or malignant. Notice that this threshold value is 0.5 intersects the best fit straight line at this point. So if you draw this vertical line here, everything to the left ends up with a prediction of why equals zero and everything on the right ends up with a prediction of why equals one. Now, for this particular data set, it looks like linear regression could do something reasonable. But now, let's see what happens if your data set has one more training example. This one way over here on the right. Let's also extend the horizontal axis. Notice that this training example shouldn't really change how you classify the data points. This vertical dividing line that we drew just now still makes sense as the cut off where two miss smaller than this should be classified as zero and two miss greater than this should be classified as one. But once you've added this extra training example on the right, the best fit line for linear regression will shift over like this. And if you continue using the threshold of 0.5, you now notice that everything to the left of this point is predicted as zero, non malignant, and everything to the right of this point is predicted to be one or malignant. This isn't what we want, because adding that example way to the right shouldn't change any of our conclusions about how to classify malignant versus benign tumors. But if you try to do this with linear regression, adding this one example, which feels like it shouldn't be changing anything, it ends up with us learning a much worse function for this classification problem. Clearly, when the tumor is large, we want the algorithm to classify it as malignant. So what we just saw was linear regression causes the best fit line when we added one more example to the right, to shift over and thus the dividing line also called the decision boundary to shift over to the right. You learn more about the decision boundary in the next video. You also learn about an algorithm called logistic regression, where the output value of the outcome will always be between zero and one, and the algorithm will avoid these problems that we're seeing on the slide. By the way, one thing confusing about the name logistic regression is that even though it has the word regression in it, it's actually used for classification. Don't be confused by the name, which was given for historical reasons, it's actually used to solve binary classification problems with the output label y is either zero or one. In the upcoming optional lab, you also get to take a look at what happens when you try to use linear regression for classification. Sometimes you get lucky and it may work, but often it will not work well, which is why I don't use linear regression myself for classification. In the optional lab, you see an interactive plot that attempts to classify between two categories, and you hopefully notice how this often doesn't work very well. Which is okay, because at most of this need for a different model to do classification toss. So, please check out this optional lab, and after that, we'll go into the next video to look at logistic regression for classification.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.0,
+      "text": "Welcome to the third week of this course. By the end of this week, you have completed the first course of this specialization."
+    },
+    {
+      "start": 8.0,
+      "end": 10.0,
+      "text": "So, let's jump in."
+    },
+    {
+      "start": 10.0,
+      "end": 15.0,
+      "text": "Last week, you learned about linear regression, which predicts a number."
+    },
+    {
+      "start": 15.0,
+      "end": 26.0,
+      "text": "This week, you learn about classification, where your output variable Y can take on only one of a small handful of possible values instead of any number in an infinite range of numbers."
+    },
+    {
+      "start": 27.0,
+      "end": 43.0,
+      "text": "It turns out that linear regression is not a good algorithm for classification problems. Let's take a look at Y, and this will lead us into a different algorithm called logistic regression, which is one of the most popular and most widely used learning algorithms today."
+    },
+    {
+      "start": 43.0,
+      "end": 47.0,
+      "text": "Here are some examples of classification problems."
+    },
+    {
+      "start": 47.0,
+      "end": 52.0,
+      "text": "Recall the example of trying to figure out whether an email is spam."
+    },
+    {
+      "start": 52.0,
+      "end": 57.0,
+      "text": "So, the answer you want to output is going to be either a no or a yes."
+    },
+    {
+      "start": 57.0,
+      "end": 64.0,
+      "text": "Another example would be figuring out if an online financial transaction is fraudulent."
+    },
+    {
+      "start": 64.0,
+      "end": 77.0,
+      "text": "Fiting online financial fraud is something I once worked on, and it was strangely exhilarating because I knew there were forces out there trying to steal money, and my team's job was to stop them."
+    },
+    {
+      "start": 77.0,
+      "end": 89.0,
+      "text": "So, the problem is, given a financial transaction, can your learning algorithm figure out is this transaction fraudulent, such as what's the strategy called stolen."
+    },
+    {
+      "start": 89.0,
+      "end": 97.0,
+      "text": "Another example with touched on before was trying to classify a tumor as the latent versus not."
+    },
+    {
+      "start": 97.0,
+      "end": 106.0,
+      "text": "In each of these problems, the variable that you want to predict can only be one of two possible values, no or yes."
+    },
+    {
+      "start": 106.0,
+      "end": 121.0,
+      "text": "This type of classification problem where there are only two possible outputs is called binary classification, where there were binary refers to there being only two possible classes or two possible categories."
+    },
+    {
+      "start": 122.0,
+      "end": 132.0,
+      "text": "In these problems, I will use the terms class and category relatively interchangeably. They mean basically the same thing."
+    },
+    {
+      "start": 132.0,
+      "end": 138.0,
+      "text": "By convention, we can refer it to these two classes or categories in a few common ways."
+    },
+    {
+      "start": 138.0,
+      "end": 158.0,
+      "text": "We often designate classes as no or yes, or sometimes equivalently false or true, or very commonly using the numbers zero or one, following the common convention in computer science with zero denoting falls and one denoting true."
+    },
+    {
+      "start": 159.0,
+      "end": 170.0,
+      "text": "I'm usually going to use the numbers zero and one to represent the answer why, because that would fit in most easily with the types of learning algorithms we want to implement."
+    },
+    {
+      "start": 170.0,
+      "end": 177.0,
+      "text": "But when we talk about it, we'll often say no or yes, or false or true, as well."
+    },
+    {
+      "start": 177.0,
+      "end": 189.0,
+      "text": "One of the technologies commonly used is to call the false or zero class the negative class and the true or the one class the positive class."
+    },
+    {
+      "start": 189.0,
+      "end": 203.0,
+      "text": "For example, for spam classification and email that is not spam may be referred to as a negative example, because the output to the question of is the spam, the output is no or zero."
+    },
+    {
+      "start": 203.0,
+      "end": 216.0,
+      "text": "In contrast, an email that is spam might be referred to as a positive training example, because the answer to is the spam is yes or true or one."
+    },
+    {
+      "start": 216.0,
+      "end": 223.0,
+      "text": "To be clear, negative and positive do not necessarily mean bad versus good or evil versus good."
+    },
+    {
+      "start": 223.0,
+      "end": 245.0,
+      "text": "It's just that negative and positive examples are used to convey the concepts of absence or zero or false versus a presence or true or one of something you might be looking for such as the absence or presence of the spam-iness or the spam property of an email or the absence of presence of fraud and activity or absence of presence of monolickness."
+    },
+    {
+      "start": 245.0,
+      "end": 260.0,
+      "text": "Between non-s spam and spam emails, which one you call false or zero and which one you call true or one is a little bit arbitrary, often either choice could work."
+    },
+    {
+      "start": 260.0,
+      "end": 273.0,
+      "text": "So different engineer might actually swap around and have the positive class be the presence of a good email or the positive class be the presence of a real financial transaction or a healthy patient."
+    },
+    {
+      "start": 274.0,
+      "end": 278.0,
+      "text": "So, how do you build a classification algorithm?"
+    },
+    {
+      "start": 278.0,
+      "end": 291.0,
+      "text": "Here's the example of a training set for classifying if a tumor is malignant, a class one positive class, yes class or benign class zero or negative class."
+    },
+    {
+      "start": 291.0,
+      "end": 299.0,
+      "text": "A plotted both the tumor size on the horizontal axis as well as the label Y on the vertical axis."
+    },
+    {
+      "start": 299.0,
+      "end": 314.0,
+      "text": "By the way, in week one, when we first talked about classification, this is how we previously visualized it on the number line, except that now we're calling the classes zero and one and plotting them on the vertical axis."
+    },
+    {
+      "start": 315.0,
+      "end": 325.0,
+      "text": "Now, one thing you could try on this training set is to apply the algorithm you already know, linear regression and try to find a straight line to the data."
+    },
+    {
+      "start": 325.0,
+      "end": 332.0,
+      "text": "If you do that, maybe the straight line looks like this, right, and that's your f of x."
+    },
+    {
+      "start": 332.0,
+      "end": 342.0,
+      "text": "Line regression predicts not just the values zero and one, but all numbers between zero and one or even less than zero or greater than one."
+    },
+    {
+      "start": 342.0,
+      "end": 346.0,
+      "text": "But here, we want to predict categories."
+    },
+    {
+      "start": 346.0,
+      "end": 361.0,
+      "text": "One thing you could try is to pick a threshold of say 0.5, so that if the model outputs the value below 0.5, then you predict why equals zero or not malignant."
+    },
+    {
+      "start": 361.0,
+      "end": 370.0,
+      "text": "And if the model outputs the number equal to or greater than 0.5, then predict why equals one or malignant."
+    },
+    {
+      "start": 370.0,
+      "end": 378.0,
+      "text": "Notice that this threshold value is 0.5 intersects the best fit straight line at this point."
+    },
+    {
+      "start": 378.0,
+      "end": 390.0,
+      "text": "So if you draw this vertical line here, everything to the left ends up with a prediction of why equals zero and everything on the right ends up with a prediction of why equals one."
+    },
+    {
+      "start": 391.0,
+      "end": 397.0,
+      "text": "Now, for this particular data set, it looks like linear regression could do something reasonable."
+    },
+    {
+      "start": 397.0,
+      "end": 402.0,
+      "text": "But now, let's see what happens if your data set has one more training example."
+    },
+    {
+      "start": 402.0,
+      "end": 405.0,
+      "text": "This one way over here on the right."
+    },
+    {
+      "start": 405.0,
+      "end": 409.0,
+      "text": "Let's also extend the horizontal axis."
+    },
+    {
+      "start": 409.0,
+      "end": 415.0,
+      "text": "Notice that this training example shouldn't really change how you classify the data points."
+    },
+    {
+      "start": 415.0,
+      "end": 427.0,
+      "text": "This vertical dividing line that we drew just now still makes sense as the cut off where two miss smaller than this should be classified as zero and two miss greater than this should be classified as one."
+    },
+    {
+      "start": 427.0,
+      "end": 435.0,
+      "text": "But once you've added this extra training example on the right, the best fit line for linear regression will shift over like this."
+    },
+    {
+      "start": 436.0,
+      "end": 453.0,
+      "text": "And if you continue using the threshold of 0.5, you now notice that everything to the left of this point is predicted as zero, non malignant, and everything to the right of this point is predicted to be one or malignant."
+    },
+    {
+      "start": 453.0,
+      "end": 464.0,
+      "text": "This isn't what we want, because adding that example way to the right shouldn't change any of our conclusions about how to classify malignant versus benign tumors."
+    },
+    {
+      "start": 465.0,
+      "end": 477.0,
+      "text": "But if you try to do this with linear regression, adding this one example, which feels like it shouldn't be changing anything, it ends up with us learning a much worse function for this classification problem."
+    },
+    {
+      "start": 477.0,
+      "end": 483.0,
+      "text": "Clearly, when the tumor is large, we want the algorithm to classify it as malignant."
+    },
+    {
+      "start": 483.0,
+      "end": 501.0,
+      "text": "So what we just saw was linear regression causes the best fit line when we added one more example to the right, to shift over and thus the dividing line also called the decision boundary to shift over to the right."
+    },
+    {
+      "start": 501.0,
+      "end": 519.0,
+      "text": "You learn more about the decision boundary in the next video. You also learn about an algorithm called logistic regression, where the output value of the outcome will always be between zero and one, and the algorithm will avoid these problems that we're seeing on the slide."
+    },
+    {
+      "start": 519.0,
+      "end": 529.0,
+      "text": "By the way, one thing confusing about the name logistic regression is that even though it has the word regression in it, it's actually used for classification."
+    },
+    {
+      "start": 529.0,
+      "end": 541.0,
+      "text": "Don't be confused by the name, which was given for historical reasons, it's actually used to solve binary classification problems with the output label y is either zero or one."
+    },
+    {
+      "start": 541.0,
+      "end": 550.0,
+      "text": "In the upcoming optional lab, you also get to take a look at what happens when you try to use linear regression for classification."
+    },
+    {
+      "start": 550.0,
+      "end": 561.0,
+      "text": "Sometimes you get lucky and it may work, but often it will not work well, which is why I don't use linear regression myself for classification."
+    },
+    {
+      "start": 561.0,
+      "end": 572.0,
+      "text": "In the optional lab, you see an interactive plot that attempts to classify between two categories, and you hopefully notice how this often doesn't work very well."
+    },
+    {
+      "start": 572.0,
+      "end": 578.0,
+      "text": "Which is okay, because at most of this need for a different model to do classification toss."
+    },
+    {
+      "start": 578.0,
+      "end": 587.0,
+      "text": "So, please check out this optional lab, and after that, we'll go into the next video to look at logistic regression for classification."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9963985681533813,
+    "duration": 587.6041875,
+    "duration_after_vad": 587.6041875,
+    "all_language_probs": [
+      [
+        "en",
+        0.9963985681533813
+      ],
+      [
+        "cy",
+        0.0005621911841444671
+      ],
+      [
+        "la",
+        0.00052300636889413
+      ],
+      [
+        "ja",
+        0.000441588053945452
+      ],
+      [
+        "zh",
+        0.00042922154534608126
+      ],
+      [
+        "pt",
+        0.00014001227100379765
+      ],
+      [
+        "fr",
+        0.0001226481981575489
+      ],
+      [
+        "ms",
+        0.00012173228606116027
+      ],
+      [
+        "ar",
+        0.00011716439621523023
+      ],
+      [
+        "nn",
+        0.00011441710375947878
+      ],
+      [
+        "nl",
+        0.00010759548604255542
+      ],
+      [
+        "ko",
+        0.00010314449900761247
+      ],
+      [
+        "hu",
+        5.8295488997828215e-05
+      ],
+      [
+        "km",
+        5.6956261687446386e-05
+      ],
+      [
+        "tl",
+        5.59575273655355e-05
+      ],
+      [
+        "vi",
+        5.3024105000076815e-05
+      ],
+      [
+        "es",
+        4.9603429943090305e-05
+      ],
+      [
+        "pl",
+        4.623988934326917e-05
+      ],
+      [
+        "haw",
+        4.252244616509415e-05
+      ],
+      [
+        "sv",
+        4.186095975455828e-05
+      ],
+      [
+        "de",
+        3.410322096897289e-05
+      ],
+      [
+        "sl",
+        3.3172269468195736e-05
+      ],
+      [
+        "fa",
+        3.256865602452308e-05
+      ],
+      [
+        "th",
+        2.5385210392414592e-05
+      ],
+      [
+        "ru",
+        2.3737016817904077e-05
+      ],
+      [
+        "fi",
+        2.3569504264742136e-05
+      ],
+      [
+        "no",
+        2.0202754967613146e-05
+      ],
+      [
+        "he",
+        1.7645843399805017e-05
+      ],
+      [
+        "id",
+        1.6636346117593348e-05
+      ],
+      [
+        "jw",
+        1.5457759218406864e-05
+      ],
+      [
+        "bo",
+        1.4772026588616427e-05
+      ],
+      [
+        "it",
+        1.2889355275547132e-05
+      ],
+      [
+        "af",
+        9.829879672906827e-06
+      ],
+      [
+        "hi",
+        9.81313223746838e-06
+      ],
+      [
+        "el",
+        9.646475518820807e-06
+      ],
+      [
+        "tr",
+        8.55469534144504e-06
+      ],
+      [
+        "br",
+        7.801880201441236e-06
+      ],
+      [
+        "yo",
+        6.572373877133941e-06
+      ],
+      [
+        "sw",
+        6.422935712180333e-06
+      ],
+      [
+        "ur",
+        6.351200681820046e-06
+      ],
+      [
+        "mt",
+        6.11849509368767e-06
+      ],
+      [
+        "uk",
+        5.672363386111101e-06
+      ],
+      [
+        "bg",
+        4.786513272847515e-06
+      ],
+      [
+        "sq",
+        4.757682745548664e-06
+      ],
+      [
+        "sn",
+        4.73314958071569e-06
+      ],
+      [
+        "mi",
+        4.6990217015263624e-06
+      ],
+      [
+        "ro",
+        4.673534022003878e-06
+      ],
+      [
+        "yi",
+        4.104309482499957e-06
+      ],
+      [
+        "si",
+        3.6657179407484364e-06
+      ],
+      [
+        "da",
+        3.504273081489373e-06
+      ],
+      [
+        "my",
+        3.406052883292432e-06
+      ],
+      [
+        "sa",
+        3.1602241961081745e-06
+      ],
+      [
+        "bn",
+        2.9491129680536687e-06
+      ],
+      [
+        "cs",
+        2.5306735551566817e-06
+      ],
+      [
+        "lv",
+        2.0792190298379865e-06
+      ],
+      [
+        "fo",
+        1.6780527403170709e-06
+      ],
+      [
+        "ml",
+        1.443870473849529e-06
+      ],
+      [
+        "is",
+        1.3710255188925657e-06
+      ],
+      [
+        "mn",
+        1.321105287388491e-06
+      ],
+      [
+        "ta",
+        1.308356445406389e-06
+      ],
+      [
+        "ps",
+        1.020635409076931e-06
+      ],
+      [
+        "hy",
+        1.0019660976468003e-06
+      ],
+      [
+        "hr",
+        9.098789632844273e-07
+      ],
+      [
+        "oc",
+        8.204024197766557e-07
+      ],
+      [
+        "ca",
+        7.155110779422102e-07
+      ],
+      [
+        "eu",
+        6.96251902354561e-07
+      ],
+      [
+        "bs",
+        6.494419153568742e-07
+      ],
+      [
+        "te",
+        6.426315053431608e-07
+      ],
+      [
+        "gl",
+        6.12853057191387e-07
+      ],
+      [
+        "ht",
+        5.506644811248407e-07
+      ],
+      [
+        "mk",
+        5.398829330260924e-07
+      ],
+      [
+        "az",
+        4.942069153912598e-07
+      ],
+      [
+        "lt",
+        4.0674962065168074e-07
+      ],
+      [
+        "sk",
+        3.2054643384071824e-07
+      ],
+      [
+        "et",
+        2.9085333608236397e-07
+      ],
+      [
+        "pa",
+        2.6354308602094534e-07
+      ],
+      [
+        "sr",
+        2.633870508361724e-07
+      ],
+      [
+        "be",
+        1.4297262396212318e-07
+      ],
+      [
+        "ne",
+        1.397824576088169e-07
+      ],
+      [
+        "am",
+        1.2995378995128704e-07
+      ],
+      [
+        "mr",
+        1.1235381691676594e-07
+      ],
+      [
+        "lo",
+        1.0335723032994792e-07
+      ],
+      [
+        "as",
+        9.84672112736007e-08
+      ],
+      [
+        "kk",
+        5.5589264746913614e-08
+      ],
+      [
+        "ka",
+        5.5151616606963216e-08
+      ],
+      [
+        "sd",
+        5.077472664538618e-08
+      ],
+      [
+        "gu",
+        3.976735740707227e-08
+      ],
+      [
+        "so",
+        3.076648624755762e-08
+      ],
+      [
+        "kn",
+        2.4429077427612356e-08
+      ],
+      [
+        "ln",
+        2.3364158607819263e-08
+      ],
+      [
+        "tt",
+        1.6100104360816658e-08
+      ],
+      [
+        "lb",
+        1.1973508406981637e-08
+      ],
+      [
+        "tg",
+        1.0292634300412828e-08
+      ],
+      [
+        "ha",
+        5.949436943097908e-09
+      ],
+      [
+        "su",
+        1.5413802456620829e-09
+      ],
+      [
+        "mg",
+        1.177739683555501e-09
+      ],
+      [
+        "ba",
+        8.02673927324804e-10
+      ],
+      [
+        "tk",
+        6.93047119693091e-10
+      ],
+      [
+        "uz",
+        1.5393228358639988e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

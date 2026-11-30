@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="梯度下降更新时误用加号，使参数沿梯度正方向远离最小值。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>参数更新符号错误 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>参数更新符号错误</h1><div class="aliases">更新式符号错 · plus sign bug · 符号写反</div><p class="lede">梯度下降更新时误用加号，使参数沿梯度正方向远离最小值。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>梯度指向代价函数增加最快的方向，所以更新应使用负号。若写成 w:=w+α∂J/∂w，参数会往 J 增大的方向走，常导致 J 每次迭代持续上升。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>排查梯度下降代价函数持续上升</li><li>代码审查参数更新式</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>正确式：w:=w-α∂J/∂w</li><li>错误加号会让 J 远离全局最小值</li><li>典型表现是 J 每次迭代持续增加</li><li>小学习率调试仍异常时要重点查符号</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>J 持续上升也可能是 α 过大；符号错是常见但非唯一原因。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%B0%8F%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E8%AF%95%E6%B3%95.html">小学习率调试法</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E8%BF%AD%E4%BB%A3%E6%9B%B2%E7%BA%BF.html">代价函数迭代曲线</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>更新式写成 w:=w+α∂J/∂w 会有什么后果？</summary><div class="quiz-a">沿梯度正方向更新，J 远离最小值，常持续上升。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=28" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B0%8F%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E8%AF%95%E6%B3%95.html">小学习率调试法</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8F%82%E6%95%B0%E5%88%9D%E5%A7%8B%E5%8C%96.html"><small>上一张</small>参数初始化</a><a class="next" href="../c/%E5%8F%82%E6%95%B0%E9%80%89%E6%8B%A9.html"><small>下一张</small>参数选择</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

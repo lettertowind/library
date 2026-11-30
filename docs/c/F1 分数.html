@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="精确率与召回率的调和平均，用于合成单一评估指标。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>F1 分数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>F1 分数</h1><div class="aliases">F1 score · F1 · F1值</div><p class="lede">精确率与召回率的调和平均，用于合成单一评估指标。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>F1 = 2PR/(P+R)。它把两个互相牵制的指标压成一个数，正好满足『单一实数评估』的需要：调阈值、选特征时只看 F1 的升降即可判断优劣。调和平均意味着任一项很低都会把 F1 拉低。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>在交叉验证集上选择异常检测的阈值和特征</li><li>类别不平衡任务中做模型比较</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>计算式 2·P·R/(P+R)，本质是调和平均</li><li>偏向两者兼顾，P 或 R 极低时 F1 也很低</li><li>适合作为调参的统一目标，但不反映业务代价差异</li><li>任取一种固定阈值下的 F1 才能横向比较模型</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>当误报与漏报的业务代价悬殊时，F1 的等权假设不合适，应改用加权指标或直接按代价选阈值。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8D%95%E4%B8%80%E5%AE%9E%E6%95%B0%E8%AF%84%E4%BC%B0.html">单一实数评估</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么用调和平均而不是算术平均？</summary><div class="quiz-a">调和平均对短板更敏感，能防止『一项高一项极低』的模型拿到高分。</div></details>
+<details class="quiz"><summary>F1 在异常检测开发流程里主要服务于什么？</summary><div class="quiz-a">充当单一实数评估指标，用来比较不同阈值与特征组合的优劣。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>F1 = 2PR/(P+R)，等价于先取 P、R 倒数的平均再取倒数。它把两个指标压缩成一个数，便于在多个算法或多个阈值之间直接比较，且对较低的那一项更敏感。</p>
+<p>- 任一项极低时 F1 会非常低，比算术平均更严厉</p>
+<p>- 用于模型选择、阈值选择、算法比较</p>
+<p>- 不是训练用的代价函数，不做梯度优化</p>
+<details class="quiz"><summary>把所有人判为患病时，算术平均可能到 0.5，F1 却只有约 0.04，说明了什么？</summary><div class="quiz-a">算术平均会被极高的召回率掩盖极低的精确率，F1 因取调和平均而对短板项敏感，能揭示这种策略不可用。</div></details>
+<details class="quiz"><summary>F1 分数能当训练时的损失函数用吗？</summary><div class="quiz-a">不建议。它是不可微的评估指标，用于模型/阈值选择，训练仍需代价函数配合梯度下降。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=91" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p91 4.2 精确率与召回率的权衡</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=116" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p116 3.4 开发与评估异常检测系统</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%B0%83%E5%92%8C%E5%B9%B3%E5%9D%87%E6%95%B0.html">调和平均数</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E5%8D%95%E4%B8%80%E5%AE%9E%E6%95%B0%E8%AF%84%E4%BC%B0.html">单一实数评估</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5.html">混淆矩阵</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html">精确率-召回率权衡</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/DQN%EF%BC%88Deep%20Q-Network%EF%BC%89.html"><small>上一张</small>DQN（Deep Q-Network）</a><a class="next" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html"><small>下一张</small>K-means 代价函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

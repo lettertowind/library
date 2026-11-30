@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="未来只依赖当前状态与动作，与到达该状态之前的历史无关。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>马尔可夫性质 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>概率论</span> <span class="sep">/</span> <span>随机过程</span></nav><article class="card"><h1>马尔可夫性质</h1><div class="aliases">Markov property · Markov 性质 · 无后效性</div><p class="lede">未来只依赖当前状态与动作，与到达该状态之前的历史无关。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>形式上写为 P(S_{t+1}|S_t,A_t,…,S_0,A_0)=P(S_{t+1}|S_t,A_t)。它不是说过去不重要，而是说过去的有用信息已经被当前状态概括。如果状态表示不充分，性质就不成立，决策会因缺失信息而变差。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断一个状态表示是否够用</li><li>决定能否直接用 MDP 建模</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>未来取决于「你现在在哪里」，而非「你怎么来的」</li><li>过去信息被当前状态压缩概括，而非被丢弃</li><li>状态设计不充分时性质失效（如只看位置的棋局）</li><li>满足该性质才能用 Bellman 递推</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>容易误解为「历史完全无用」。实际要求是把必要历史编码进状态（如堆叠多帧画面）以满足该性质。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B%EF%BC%88MDP%EF%BC%89.html">马尔可夫决策过程（MDP）</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%EF%BC%88state%EF%BC%89.html">状态（state）</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个只看单帧画面的自动驾驶状态表示，为什么不满足 Markov 性质？</summary><div class="quiz-a">单帧无法反映前车速度等信息，同样的画面可能对应不同的未来，需要堆叠多帧或加入速度量才能概括历史。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=138" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p138 1.5 审查关键概念</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html">状态转移概率</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%EF%BC%88state%EF%BC%89.html">状态（state）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B%EF%BC%88MDP%EF%BC%89.html">马尔可夫决策过程（MDP）</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BB%9F%E8%AE%A1%E7%8B%AC%E7%AB%8B.html"><small>上一张</small>统计独立</a><a class="next" href="../c/%E5%A4%9A%E9%87%8D%E9%9B%86%E5%90%88.html"><small>下一张</small>多重集合</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

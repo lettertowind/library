@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把价值函数写成“即时奖励 + 折扣后的下一状态价值”的自洽递推方程。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>贝尔曼方程 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>贝尔曼方程</h1><div class="aliases">Bellman equation · 贝尔曼期望方程</div><p class="lede">把价值函数写成“即时奖励 + 折扣后的下一状态价值”的自洽递推方程。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它把无穷期的回报求和折叠成一步递归关系，是计算与学习 Q(s,a) 的核心方程。本节只提到它是最重要的方程之一，具体展开在后续视频。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把价值函数的定义转化为可迭代求解的递推式</li><li>价值迭代、Q-learning 等算法的理论基础</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>形式：Q(s,a) = E[ R + γ·max_a&#x27; Q(s&#x27;,a&#x27;) ]</li><li>把无限期求和变成一步递推，可用迭代逼近求解</li><li>策略评估、价值迭代、Q-learning 都建立在它之上</li><li>本节仅点名，尚未展开</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>它是价值函数的自洽条件，不是训练用的代价函数；别与代价函数混为一谈。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>贝尔曼方程为什么能把无限期回报变成可计算的量？</summary><div class="quiz-a">它把“未来的全部回报”整体替换为下一状态的（最优）价值，于是只需处理一步加递归。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>确定性环境中下一状态由 (s,a) 唯一确定；随机环境中下一状态是随机变量，因此贝尔曼方程要对 s&#x27; 按 P(s&#x27;|s,a) 求期望。它把长期价值分解为一步奖励与后继状态价值的折扣和，是策略评估和最优控制的基础。</p>
+<p>- 随机情形下含 Σ_s&#x27; P(s&#x27;|s,a) 或期望算子</p>
+<p>- V_π(s)=Σ_a π(a|s)[R(s,a)+γΣ_s&#x27;P(s&#x27;|s,a)V_π(s&#x27;)]</p>
+<p>- Q*(s,a)=R(s,a)+γΣ_s&#x27;P(s&#x27;|s,a)max_a&#x27;Q*(s&#x27;,a&#x27;)</p>
+<details class="quiz"><summary>随机 MDP 的贝尔曼方程比确定性版本多出了什么结构？</summary><div class="quiz-a">对下一状态 s&#x27; 按转移概率求期望（或求和）。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=142" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p142 2.4 random stochastic environment（可选）</a> · 2026-11-30</p>
+<p>它说明 Q(s,a) 应等于即时奖励加上折扣后的下一状态最优 Q 值。在 DQN 中，这条方程被直接拿来构造回归目标 Y，是「值函数可以迭代学习」的理论依据。</p>
+<p>- 形式：Q(s,a)=R(s)+γ·max_a&#x27; Q(s&#x27;,a&#x27;)</p>
+<p>- max 项体现「下一状态按最优动作继续走」</p>
+<p>- 右端整体作为监督回归的目标值 Y</p>
+<details class="quiz"><summary>Bellman 方程里的 max 如果换成「按当前策略采样一个动作」，方程描述的是什么？</summary><div class="quiz-a">那就不再是最优贝尔曼方程，而是策略评估用的贝尔曼期望方程。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=145" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p145 3.3 学习状态值函数</a> · 2026-11-30</p>
+<p>贝尔曼方程把一条轨迹的折扣回报拆成当前即时奖励与未来回报两部分，从而用下一状态的最优 Q 值表示当前 Q 值。它给出了 Q(S,A) 必须满足的递归一致性关系，是后续迭代计算 Q 值的核心依据。</p>
+<p>- 形式：Q(S,A)=R(S)+γ max_{A&#x27;} Q(S&#x27;,A&#x27;)</p>
+<p>- max 对下一状态的动作 A&#x27; 取，当前动作 A 已固定</p>
+<p>- 终端状态无下一状态，退化为 Q(S,A)=R(S)</p>
+<details class="quiz"><summary>贝尔曼方程中 max 是对当前动作 A 还是下一动作 A&#x27; 取？</summary><div class="quiz-a">对下一状态 S&#x27; 下的动作 A&#x27; 取；当前动作 A 在 Q(S,A) 中已固定。</div></details>
+<details class="quiz"><summary>为什么终端状态的 Q(S,A) 等于 R(S)？</summary><div class="quiz-a">终端状态执行动作后没有下一状态 S&#x27;，方程中的折扣未来项消失。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=141" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p141 2.3 贝尔曼方程</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=140" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p140 2.2 状态-动作价值函数示例</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Bellman%20%E7%9B%AE%E6%A0%87%E5%80%BC.html">Bellman 目标值</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/Bootstrapping%EF%BC%88%E8%87%AA%E4%B8%BE%EF%BC%89.html">Bootstrapping（自举）</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/DQN%EF%BC%88Deep%20Q-Network%EF%BC%89.html">DQN（Deep Q-Network）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8D%B3%E6%97%B6%E5%A5%96%E5%8A%B1.html">即时奖励</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0%EF%BC%88Q%E5%87%BD%E6%95%B0%EF%BC%89.html">状态-动作价值函数（Q函数）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%A1%AE%E5%AE%9A%E6%80%A7%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html">确定性马尔可夫决策过程</a><span class="rel rel-plain">适用条件</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html"><small>上一张</small>误差分析</a><a class="next" href="../c/%E8%B4%9F%E5%AF%B9%E6%95%B0%E6%8D%9F%E5%A4%B1.html"><small>下一张</small>负对数损失</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

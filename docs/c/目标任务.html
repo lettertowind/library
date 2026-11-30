@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="最终要解决但标注数据较少的任务，是迁移学习的收益方。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>目标任务 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>目标任务</h1><div class="aliases">target task · 目标领域任务</div><p class="lede">最终要解决但标注数据较少的任务，是迁移学习的收益方。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>目标任务接收源任务迁移来的参数：复制前几层、替换输出层为目标类别数，再用自己有限的标注数据训练。它的数据量直接决定用哪种训练方案。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>定义迁移学习的问题设定</li><li>决定冻结层还是全参数微调</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>标注数据稀缺，是迁移学习存在的理由</li><li>输出单元数等于自己的类别数（如手写数字为 10 个）</li><li>数据极少→只训练输出层；数据稍多→微调全部参数</li><li>输入类型须与源任务一致才能直接迁移</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>目标数据并非越少越好用迁移：几十张图有时可行，但不能保证每个应用都成功。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%BA%90%E4%BB%BB%E5%8A%A1.html">源任务</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0.html">迁移学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BE%AE%E8%B0%83.html">微调</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>目标任务是 10 类手写数字识别，网络输出层应有多少个单元？</summary><div class="quiz-a">10 个，输出单元数等于目标任务的类别数。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=87" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p87 3.4 迁移学习-使用其他任务中的数据</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%BA%90%E4%BB%BB%E5%8A%A1.html">源任务</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%9B%91%E7%9D%A3%E9%A2%84%E8%AE%AD%E7%BB%83.html"><small>上一张</small>监督预训练</a><a class="next" href="../c/%E7%A1%AC%E5%88%86%E9%85%8D.html"><small>下一张</small>硬分配</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="各子分支的熵按分支样本占总样本的比例加权求和得到的整体不纯度。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>加权平均熵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>加权平均熵</h1><div class="aliases">Weighted average entropy · weighted entropy · 拆分后加权熵</div><p class="lede">各子分支的熵按分支样本占总样本的比例加权求和得到的整体不纯度。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>拆分后不能把左右子节点的熵直接相加或简单平均，因为各分支的样本量不同。样本多的分支若还很杂，对整体不纯度的贡献更大，所以要用 W_k = N_k / N_root 作权重，公式为 E = Σ_k W_k·H(p₁^k)。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>评价一次拆分后子节点的整体纯度</li><li>作为信息增益公式中被减掉的那一项</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>E = Σ_k (N_k / N_root)·H(p₁^k)，二路拆分满足 W_left + W_right = 1</li><li>常见误解：只看左右熵大小而不加权，会得出错误结论</li><li>例：Face shape 左 7 个样本熵 0.99、右 3 个样本熵 0.92，E ≈ 0.969，而不是 (0.99+0.92)/2</li><li>同一父节点下比较才有意义，跨节点比较无意义</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>加权平均熵只反映拆分后的纯度，不含「拆分本身是否值得」的信息，因此需与父节点熵相减才得到信息增益。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%86%B5.html">熵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某拆分把 10 个样本分成 9 个和 1 个两支，小分支熵为 0、大分支熵为 1，加权平均熵是多少？</summary><div class="quiz-a">0.9×1 + 0.1×0 = 0.9。仅 1 个样本的纯分支对整体几乎没贡献。</div></details>
+<details class="quiz"><summary>为什么不能直接比较两个拆分的「左右子节点熵之和」？</summary><div class="quiz-a">样本分布不同的分支影响不同，分支样本越多权重越大；不加权会高估小分支的作用。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=95" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p95 2.2 选择拆分信息增益</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8A%A0%E6%9D%83%E5%B9%B3%E5%9D%87%E6%96%B9%E5%B7%AE.html">加权平均方差</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8A%A0%E6%9D%83%E5%B9%B3%E5%9D%87%E6%96%B9%E5%B7%AE.html"><small>上一张</small>加权平均方差</a><a class="next" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88.html"><small>下一张</small>动作集合</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

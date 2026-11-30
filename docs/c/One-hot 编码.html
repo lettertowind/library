@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把离散类别表示成只有一个位置为 1 的定长向量">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>One-hot 编码 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>One-hot 编码</h1><div class="aliases">one-hot encoding · 独热编码 · one-hot 向量 · 哑变量编码</div><p class="lede">把离散类别表示成只有一个位置为 1 的定长向量</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>若有 k 个互斥类别，就用 k 维向量表示，所属类别位置为 1，其余为 0。这样避免了用 1、2、3 编号引入虚假的大小关系，让神经网络能把每个类别当作独立输入处理。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把离散动作输入神经网络（如 4 个动作 → 4 维向量）</li><li>把类别特征转成数值特征</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>维度等于类别数，任意两个向量内积为 0，彼此正交</li><li>避免序数编码带来的虚假大小与距离</li><li>Lunar Lander 中 8 维状态 + 4 维动作编码 = 12 维输入</li><li>类别极多时维度膨胀，需改用嵌入（embedding）</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适合互斥的单标签类别；多标签或多类别共现场景需用多热编码。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88%EF%BC%88action%20set%EF%BC%89.html">动作集合（action set）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/get_dummies.html">get_dummies（Pandas）</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么不能直接用 1、2、3、4 表示 4 个动作喂给网络？</summary><div class="quiz-a">数值大小会被网络理解为存在顺序和距离关系，而动作之间本无这种关系。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=145" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p145 3.3 学习状态值函数</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%A6%BB%E6%95%A3%E7%89%B9%E5%BE%81.html">离散特征</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/MNIST%20%E6%95%B0%E6%8D%AE%E9%9B%86.html"><small>上一张</small>MNIST 数据集</a><a class="next" href="../c/Optional%20labs.html"><small>下一张</small>Optional labs</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

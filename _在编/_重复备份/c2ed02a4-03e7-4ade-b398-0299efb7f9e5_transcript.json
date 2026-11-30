@@ -1,0 +1,1031 @@
+{
+  "language": "en",
+  "full_text": "Later in the specialization, we'll talk about debugging and diagnosing things that can go wrong with learning algorithms. You also learn about specific tools to recognize when overfitting and underfitting may be occurring. But now, when you think overfitting has occurred, let's talk about what you can do to address it. Let's say you fit the model and it has high variance in the overfitting. Here's our overfitting house price prediction model. One way to address this problem is to collect more training data, so that's one option. If you're able to get more data that is more training examples on sizes and prices of houses, then with the larger training set, the learning algorithm will learn to fit a function that is less weekly. So you can continue to fit a high-order polynomial, or some of the functions with a lot of features, and if you have enough training examples, it will still do okay. So to summarize, the number one tool you can use against overfitting is to get more training data. Now, getting more data isn't always an option, maybe only so many houses have been sold in this location, so maybe they just isn't more data to be had. So when the data is available, this can work really well. A second option for agiosing overfitting is to see if you can use fewer features. In the previous video, our model's features included the size X, as was the size squared and the sixth squared, and Xq, and X4, and so on. These were a lot of polynomial features, so in that case, one way to reduce overfitting is to just not use so many of these polynomial features. But now let's look at a different example. Maybe you have a lot of different features of the house, with which to try to predict its price, ranging from a size, number of bedrooms, number of floors, the age, average income of the neighborhood, and so on and so forth to the distance to the nearest coffee shop. It turns out that if you have a lot of features like these, but don't have enough training data, then your learning algorithm may also overfits to your training set. Now it's not using all 100 features, if we were to pick just a subset of the most useful ones. Maybe size, bedrooms, and the age of the house. If you think those are the most relevant features, then using just that smaller subset of features, you may find that your model no longer overfits as badly. Using the most appropriate set of features to use is sometimes also called feature selection. One way you could do so is to use your intuition to choose what you think is the best set of features, what's most relevant for predicting the price. Now, one disadvantage of feature selection is that by using only a subset of the features, the algorithm is throwing away some of the information that you have about the houses. For example, maybe all of these features, all 100 of them, are actually useful for predicting the price of the house, so maybe you don't want to throw away some of the information by throwing away some of the features. Later in course too, you also see some algorithms for automatically choosing the most appropriate set of features you use for prediction tasks. Now this takes us to the third option for reducing overfitting. This technique, which we'll look at in even greater depth in the next video, is called regularization. If you look at an overfitting model, here's a model using polynomial features xx squared execute and so on, you find that the parameters are often relatively large. Now if you were to eliminate some of these features, say if you were to eliminate the feature x4, that corresponds to setting this parameter to 0. So setting a parameter to 0 is equivalent to eliminating a feature, which is what we saw on the previous slide. It turns out that regularization is a way to more gently reduce the impact of some of the features without doing something as harsh as eliminating it outright. Regularization does is encourage the learning algorithm to shrink the values of the parameters without necessary demanding that the parameters set exactly 0. And it turns out that even if you fit a higher order polynomial like this, so long as you can get the algorithm to use smaller parameter values, W1, W2, W3, W4, you end up with a curve that ends up fitting the training data much better. So what regularization does is it lets you keep all of your features, but they just prevents the features from having a overly large effect, which is what sometimes can cause overfitting. By the way, by convention, we normally just reduce the size of the WJ parameters that is W1 through Wn. It kind of doesn't make a huge difference whether you regularize the parameters B as well. You could do so if you want or not if you don't, I usually don't, and it's just fine to regularize W1, W2, all the way to Wn, but not really encourage B to become smaller. Impractors should make very little difference whether you also regularize B or not. So to recap, these are the three ways you saw in this video for Adjusting Overfitting. One, collect more data. If you can get more data, this can really help reduce overfitting. Sometimes there's not possible, in which case, some eruptions are two, try selecting and using only a subset of the features. You learn more about feature selection in course two. Three would be to reduce the size of the parameters using regularization. This would be the subject of the next video as well. Just for myself, I used regularization all the time, so there's a very useful technique for training learning algorithms, including neural networks specifically, which you see later in this specialization as well. I hope you also check out the optional lab on Overfitting. In the lab, you can see different examples of Overfitting and adjust those examples by clicking on options in the plot. You also be able to add your own data points by clicking on the plot and see how that changes the curve that is fit. You can also try examples for both regression and classification, and you will change the degree of the polynomial to be x, x squared, x cubed, and so on. The lab also lets you play with two different options for Adjusting Overfitting. You can add additional training data to reduce overfitting, and you can also select which features to include or to exclude as another way to try to reduce overfitting. So please take a look at the lab, which I hope will help you build your intuition about overfitting as well as some methods for addressing it. In this video, you also saw the idea of regularization at a relatively high level. I realized that all of these details on regularization may not fully make sense to you yet, but in the next video, we'll start to formulate exactly how to apply regularization and exactly why regularization means. And then we'll start to figure out how to make this work with our learning algorithms, to make linear regression and logistic regression, and in the future other algorithms as well, avoid overfitting. Let's take a look at that in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.24,
+      "text": "Later in the specialization, we'll talk about debugging and diagnosing things that can"
+    },
+    {
+      "start": 7.24,
+      "end": 9.52,
+      "text": "go wrong with learning algorithms."
+    },
+    {
+      "start": 9.52,
+      "end": 15.16,
+      "text": "You also learn about specific tools to recognize when overfitting and underfitting may be"
+    },
+    {
+      "start": 15.16,
+      "end": 16.16,
+      "text": "occurring."
+    },
+    {
+      "start": 16.16,
+      "end": 21.44,
+      "text": "But now, when you think overfitting has occurred, let's talk about what you can do to address"
+    },
+    {
+      "start": 21.44,
+      "end": 22.44,
+      "text": "it."
+    },
+    {
+      "start": 22.44,
+      "end": 27.76,
+      "text": "Let's say you fit the model and it has high variance in the overfitting."
+    },
+    {
+      "start": 27.76,
+      "end": 32.28,
+      "text": "Here's our overfitting house price prediction model."
+    },
+    {
+      "start": 32.28,
+      "end": 39.160000000000004,
+      "text": "One way to address this problem is to collect more training data, so that's one option."
+    },
+    {
+      "start": 39.160000000000004,
+      "end": 44.6,
+      "text": "If you're able to get more data that is more training examples on sizes and prices"
+    },
+    {
+      "start": 44.6,
+      "end": 51.24,
+      "text": "of houses, then with the larger training set, the learning algorithm will learn to fit a"
+    },
+    {
+      "start": 51.24,
+      "end": 54.120000000000005,
+      "text": "function that is less weekly."
+    },
+    {
+      "start": 54.120000000000005,
+      "end": 58.84,
+      "text": "So you can continue to fit a high-order polynomial, or some of the functions with a lot"
+    },
+    {
+      "start": 58.84,
+      "end": 64.84,
+      "text": "of features, and if you have enough training examples, it will still do okay."
+    },
+    {
+      "start": 64.84,
+      "end": 70.88000000000001,
+      "text": "So to summarize, the number one tool you can use against overfitting is to get more training"
+    },
+    {
+      "start": 70.88000000000001,
+      "end": 71.88000000000001,
+      "text": "data."
+    },
+    {
+      "start": 71.88000000000001,
+      "end": 77.84,
+      "text": "Now, getting more data isn't always an option, maybe only so many houses have been sold in"
+    },
+    {
+      "start": 77.84,
+      "end": 81.76,
+      "text": "this location, so maybe they just isn't more data to be had."
+    },
+    {
+      "start": 81.76,
+      "end": 84.88000000000001,
+      "text": "So when the data is available, this can work really well."
+    },
+    {
+      "start": 84.88000000000001,
+      "end": 91.60000000000001,
+      "text": "A second option for agiosing overfitting is to see if you can use fewer features."
+    },
+    {
+      "start": 91.60000000000001,
+      "end": 98.48,
+      "text": "In the previous video, our model's features included the size X, as was the size squared"
+    },
+    {
+      "start": 98.48,
+      "end": 104.44,
+      "text": "and the sixth squared, and Xq, and X4, and so on."
+    },
+    {
+      "start": 104.44,
+      "end": 110.92,
+      "text": "These were a lot of polynomial features, so in that case, one way to reduce overfitting"
+    },
+    {
+      "start": 110.92,
+      "end": 115.56,
+      "text": "is to just not use so many of these polynomial features."
+    },
+    {
+      "start": 115.56,
+      "end": 118.36,
+      "text": "But now let's look at a different example."
+    },
+    {
+      "start": 118.36,
+      "end": 122.16,
+      "text": "Maybe you have a lot of different features of the house, with which to try to predict"
+    },
+    {
+      "start": 122.16,
+      "end": 127.76,
+      "text": "its price, ranging from a size, number of bedrooms, number of floors, the age, average income"
+    },
+    {
+      "start": 127.76,
+      "end": 133.24,
+      "text": "of the neighborhood, and so on and so forth to the distance to the nearest coffee shop."
+    },
+    {
+      "start": 133.24,
+      "end": 138.8,
+      "text": "It turns out that if you have a lot of features like these, but don't have enough training"
+    },
+    {
+      "start": 138.8,
+      "end": 144.24,
+      "text": "data, then your learning algorithm may also overfits to your training set."
+    },
+    {
+      "start": 144.24,
+      "end": 149.72,
+      "text": "Now it's not using all 100 features, if we were to pick just a subset of the most useful"
+    },
+    {
+      "start": 149.72,
+      "end": 150.72,
+      "text": "ones."
+    },
+    {
+      "start": 150.72,
+      "end": 156.32000000000002,
+      "text": "Maybe size, bedrooms, and the age of the house."
+    },
+    {
+      "start": 156.32000000000002,
+      "end": 161.04000000000002,
+      "text": "If you think those are the most relevant features, then using just that smaller subset"
+    },
+    {
+      "start": 161.04000000000002,
+      "end": 166.56,
+      "text": "of features, you may find that your model no longer overfits as badly."
+    },
+    {
+      "start": 166.56,
+      "end": 172.8,
+      "text": "Using the most appropriate set of features to use is sometimes also called feature selection."
+    },
+    {
+      "start": 172.8,
+      "end": 177.6,
+      "text": "One way you could do so is to use your intuition to choose what you think is the best"
+    },
+    {
+      "start": 177.6,
+      "end": 181.68,
+      "text": "set of features, what's most relevant for predicting the price."
+    },
+    {
+      "start": 181.68,
+      "end": 188.36,
+      "text": "Now, one disadvantage of feature selection is that by using only a subset of the features,"
+    },
+    {
+      "start": 188.36,
+      "end": 193.32,
+      "text": "the algorithm is throwing away some of the information that you have about the houses."
+    },
+    {
+      "start": 193.32,
+      "end": 198.79999999999998,
+      "text": "For example, maybe all of these features, all 100 of them, are actually useful for predicting"
+    },
+    {
+      "start": 198.79999999999998,
+      "end": 203.12,
+      "text": "the price of the house, so maybe you don't want to throw away some of the information"
+    },
+    {
+      "start": 203.12,
+      "end": 206.51999999999998,
+      "text": "by throwing away some of the features."
+    },
+    {
+      "start": 206.51999999999998,
+      "end": 211.56,
+      "text": "Later in course too, you also see some algorithms for automatically choosing the most"
+    },
+    {
+      "start": 211.56,
+      "end": 215.72,
+      "text": "appropriate set of features you use for prediction tasks."
+    },
+    {
+      "start": 215.72,
+      "end": 219.64,
+      "text": "Now this takes us to the third option for reducing overfitting."
+    },
+    {
+      "start": 219.72000000000003,
+      "end": 227.08,
+      "text": "This technique, which we'll look at in even greater depth in the next video, is called regularization."
+    },
+    {
+      "start": 227.08,
+      "end": 234.28000000000003,
+      "text": "If you look at an overfitting model, here's a model using polynomial features xx squared"
+    },
+    {
+      "start": 234.28000000000003,
+      "end": 240.32000000000002,
+      "text": "execute and so on, you find that the parameters are often relatively large."
+    },
+    {
+      "start": 240.32000000000002,
+      "end": 246.04000000000002,
+      "text": "Now if you were to eliminate some of these features, say if you were to eliminate the feature"
+    },
+    {
+      "start": 246.04,
+      "end": 253.04,
+      "text": "x4, that corresponds to setting this parameter to 0."
+    },
+    {
+      "start": 253.04,
+      "end": 259.15999999999997,
+      "text": "So setting a parameter to 0 is equivalent to eliminating a feature, which is what we saw on"
+    },
+    {
+      "start": 259.15999999999997,
+      "end": 261.08,
+      "text": "the previous slide."
+    },
+    {
+      "start": 261.08,
+      "end": 266.76,
+      "text": "It turns out that regularization is a way to more gently reduce the impact of some of"
+    },
+    {
+      "start": 266.76,
+      "end": 272.4,
+      "text": "the features without doing something as harsh as eliminating it outright."
+    },
+    {
+      "start": 272.4,
+      "end": 278.64,
+      "text": "Regularization does is encourage the learning algorithm to shrink the values of the parameters"
+    },
+    {
+      "start": 278.64,
+      "end": 284.0,
+      "text": "without necessary demanding that the parameters set exactly 0."
+    },
+    {
+      "start": 284.0,
+      "end": 289.35999999999996,
+      "text": "And it turns out that even if you fit a higher order polynomial like this, so long as"
+    },
+    {
+      "start": 289.35999999999996,
+      "end": 296.12,
+      "text": "you can get the algorithm to use smaller parameter values, W1, W2, W3, W4, you end up with"
+    },
+    {
+      "start": 296.12,
+      "end": 300.79999999999995,
+      "text": "a curve that ends up fitting the training data much better."
+    },
+    {
+      "start": 300.8,
+      "end": 305.36,
+      "text": "So what regularization does is it lets you keep all of your features, but they just"
+    },
+    {
+      "start": 305.36,
+      "end": 314.44,
+      "text": "prevents the features from having a overly large effect, which is what sometimes can cause overfitting."
+    },
+    {
+      "start": 314.44,
+      "end": 321.2,
+      "text": "By the way, by convention, we normally just reduce the size of the WJ parameters that"
+    },
+    {
+      "start": 321.2,
+      "end": 323.44,
+      "text": "is W1 through Wn."
+    },
+    {
+      "start": 323.44,
+      "end": 329.12,
+      "text": "It kind of doesn't make a huge difference whether you regularize the parameters B as well."
+    },
+    {
+      "start": 329.12,
+      "end": 334.0,
+      "text": "You could do so if you want or not if you don't, I usually don't, and it's just fine"
+    },
+    {
+      "start": 334.0,
+      "end": 341.84000000000003,
+      "text": "to regularize W1, W2, all the way to Wn, but not really encourage B to become smaller."
+    },
+    {
+      "start": 341.84000000000003,
+      "end": 347.96,
+      "text": "Impractors should make very little difference whether you also regularize B or not."
+    },
+    {
+      "start": 347.96,
+      "end": 354.92,
+      "text": "So to recap, these are the three ways you saw in this video for Adjusting Overfitting."
+    },
+    {
+      "start": 354.92,
+      "end": 357.24,
+      "text": "One, collect more data."
+    },
+    {
+      "start": 357.24,
+      "end": 362.44,
+      "text": "If you can get more data, this can really help reduce overfitting."
+    },
+    {
+      "start": 362.44,
+      "end": 369.04,
+      "text": "Sometimes there's not possible, in which case, some eruptions are two, try selecting and"
+    },
+    {
+      "start": 369.04,
+      "end": 372.20000000000005,
+      "text": "using only a subset of the features."
+    },
+    {
+      "start": 372.20000000000005,
+      "end": 377.28000000000003,
+      "text": "You learn more about feature selection in course two."
+    },
+    {
+      "start": 377.28000000000003,
+      "end": 383.76,
+      "text": "Three would be to reduce the size of the parameters using regularization."
+    },
+    {
+      "start": 383.76,
+      "end": 387.15999999999997,
+      "text": "This would be the subject of the next video as well."
+    },
+    {
+      "start": 387.15999999999997,
+      "end": 391.59999999999997,
+      "text": "Just for myself, I used regularization all the time, so there's a very useful technique"
+    },
+    {
+      "start": 391.59999999999997,
+      "end": 396.71999999999997,
+      "text": "for training learning algorithms, including neural networks specifically, which you see later"
+    },
+    {
+      "start": 396.71999999999997,
+      "end": 398.84,
+      "text": "in this specialization as well."
+    },
+    {
+      "start": 398.84,
+      "end": 404.36,
+      "text": "I hope you also check out the optional lab on Overfitting."
+    },
+    {
+      "start": 404.36,
+      "end": 410.64,
+      "text": "In the lab, you can see different examples of Overfitting and adjust those examples by clicking"
+    },
+    {
+      "start": 410.64,
+      "end": 413.2,
+      "text": "on options in the plot."
+    },
+    {
+      "start": 413.28,
+      "end": 418.15999999999997,
+      "text": "You also be able to add your own data points by clicking on the plot and see how that"
+    },
+    {
+      "start": 418.15999999999997,
+      "end": 421.44,
+      "text": "changes the curve that is fit."
+    },
+    {
+      "start": 421.44,
+      "end": 427.48,
+      "text": "You can also try examples for both regression and classification, and you will change"
+    },
+    {
+      "start": 427.48,
+      "end": 433.91999999999996,
+      "text": "the degree of the polynomial to be x, x squared, x cubed, and so on."
+    },
+    {
+      "start": 433.91999999999996,
+      "end": 439.32,
+      "text": "The lab also lets you play with two different options for Adjusting Overfitting."
+    },
+    {
+      "start": 439.36,
+      "end": 444.52,
+      "text": "You can add additional training data to reduce overfitting, and you can also select which"
+    },
+    {
+      "start": 444.52,
+      "end": 451.2,
+      "text": "features to include or to exclude as another way to try to reduce overfitting."
+    },
+    {
+      "start": 451.2,
+      "end": 455.96,
+      "text": "So please take a look at the lab, which I hope will help you build your intuition about"
+    },
+    {
+      "start": 455.96,
+      "end": 460.2,
+      "text": "overfitting as well as some methods for addressing it."
+    },
+    {
+      "start": 460.2,
+      "end": 466.0,
+      "text": "In this video, you also saw the idea of regularization at a relatively high level."
+    },
+    {
+      "start": 466.04,
+      "end": 471.92,
+      "text": "I realized that all of these details on regularization may not fully make sense to you yet,"
+    },
+    {
+      "start": 471.92,
+      "end": 477.28,
+      "text": "but in the next video, we'll start to formulate exactly how to apply regularization"
+    },
+    {
+      "start": 477.28,
+      "end": 480.0,
+      "text": "and exactly why regularization means."
+    },
+    {
+      "start": 480.0,
+      "end": 484.96,
+      "text": "And then we'll start to figure out how to make this work with our learning algorithms,"
+    },
+    {
+      "start": 484.96,
+      "end": 490.32,
+      "text": "to make linear regression and logistic regression, and in the future other algorithms as well,"
+    },
+    {
+      "start": 490.32,
+      "end": 492.0,
+      "text": "avoid overfitting."
+    },
+    {
+      "start": 492.0,
+      "end": 495.2,
+      "text": "Let's take a look at that in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9942817687988281,
+    "duration": 495.1655625,
+    "duration_after_vad": 495.1655625,
+    "all_language_probs": [
+      [
+        "en",
+        0.9942817687988281
+      ],
+      [
+        "zh",
+        0.0010001461487263441
+      ],
+      [
+        "la",
+        0.0008393993484787643
+      ],
+      [
+        "cy",
+        0.0008269801619462669
+      ],
+      [
+        "nn",
+        0.00047667702892795205
+      ],
+      [
+        "ms",
+        0.00038694628165103495
+      ],
+      [
+        "ja",
+        0.00032016378827393055
+      ],
+      [
+        "fr",
+        0.0003012230445165187
+      ],
+      [
+        "nl",
+        0.0002661810431163758
+      ],
+      [
+        "ko",
+        0.00018130238458979875
+      ],
+      [
+        "sv",
+        0.00016530834545847028
+      ],
+      [
+        "ar",
+        9.918060823110864e-05
+      ],
+      [
+        "km",
+        8.868694567354396e-05
+      ],
+      [
+        "th",
+        8.322663779836148e-05
+      ],
+      [
+        "hu",
+        6.345367000903934e-05
+      ],
+      [
+        "vi",
+        6.328108429443091e-05
+      ],
+      [
+        "no",
+        5.701332338503562e-05
+      ],
+      [
+        "fi",
+        5.5497075663879514e-05
+      ],
+      [
+        "pt",
+        3.764535722439177e-05
+      ],
+      [
+        "fa",
+        2.949885129055474e-05
+      ],
+      [
+        "id",
+        2.902872256527189e-05
+      ],
+      [
+        "pl",
+        2.90260086330818e-05
+      ],
+      [
+        "af",
+        2.7825904908240773e-05
+      ],
+      [
+        "haw",
+        2.739481715252623e-05
+      ],
+      [
+        "da",
+        2.5714982257341035e-05
+      ],
+      [
+        "jw",
+        1.864668411144521e-05
+      ],
+      [
+        "mt",
+        1.8446782632963732e-05
+      ],
+      [
+        "ru",
+        1.654478364798706e-05
+      ],
+      [
+        "cs",
+        1.5357443771790713e-05
+      ],
+      [
+        "tl",
+        1.4475164789473638e-05
+      ],
+      [
+        "sl",
+        1.4064359675103333e-05
+      ],
+      [
+        "de",
+        1.3606019820144866e-05
+      ],
+      [
+        "es",
+        1.020428680931218e-05
+      ],
+      [
+        "it",
+        8.930418516683858e-06
+      ],
+      [
+        "uk",
+        8.653718396089971e-06
+      ],
+      [
+        "bo",
+        8.462466212222353e-06
+      ],
+      [
+        "hi",
+        7.907672625151463e-06
+      ],
+      [
+        "el",
+        6.608626790693961e-06
+      ],
+      [
+        "br",
+        6.597744686587248e-06
+      ],
+      [
+        "tr",
+        5.692213107977295e-06
+      ],
+      [
+        "ur",
+        5.503429292730289e-06
+      ],
+      [
+        "my",
+        5.255447376839584e-06
+      ],
+      [
+        "is",
+        5.2126797527307644e-06
+      ],
+      [
+        "lv",
+        4.579456344799837e-06
+      ],
+      [
+        "yo",
+        4.459321644390002e-06
+      ],
+      [
+        "ml",
+        3.902523076249054e-06
+      ],
+      [
+        "sq",
+        3.323659939269419e-06
+      ],
+      [
+        "sn",
+        2.979940290970262e-06
+      ],
+      [
+        "mi",
+        2.5342044409626396e-06
+      ],
+      [
+        "fo",
+        2.4954290438472526e-06
+      ],
+      [
+        "he",
+        2.0737809336424107e-06
+      ],
+      [
+        "bg",
+        1.82605378995504e-06
+      ],
+      [
+        "bn",
+        1.6640352669128333e-06
+      ],
+      [
+        "sw",
+        1.6055089417932322e-06
+      ],
+      [
+        "ta",
+        1.5316966255340958e-06
+      ],
+      [
+        "sa",
+        1.4662989542557625e-06
+      ],
+      [
+        "yi",
+        1.2682017995757633e-06
+      ],
+      [
+        "ht",
+        1.2184912066004472e-06
+      ],
+      [
+        "oc",
+        1.075744421541458e-06
+      ],
+      [
+        "hy",
+        1.0025884193964885e-06
+      ],
+      [
+        "mn",
+        9.325387395620055e-07
+      ],
+      [
+        "si",
+        8.731673233342008e-07
+      ],
+      [
+        "ro",
+        7.99983638444246e-07
+      ],
+      [
+        "ps",
+        7.532816539423948e-07
+      ],
+      [
+        "gl",
+        4.914377313980367e-07
+      ],
+      [
+        "sk",
+        4.838307177124079e-07
+      ],
+      [
+        "et",
+        4.5419361072163156e-07
+      ],
+      [
+        "lt",
+        4.314464661092643e-07
+      ],
+      [
+        "az",
+        3.795591965172207e-07
+      ],
+      [
+        "lo",
+        3.3499847518214665e-07
+      ],
+      [
+        "ca",
+        3.218473523247667e-07
+      ],
+      [
+        "pa",
+        2.0939731371072412e-07
+      ],
+      [
+        "eu",
+        1.971722412008603e-07
+      ],
+      [
+        "bs",
+        1.9373382542653417e-07
+      ],
+      [
+        "mk",
+        1.824858486543235e-07
+      ],
+      [
+        "ne",
+        1.7949672326267319e-07
+      ],
+      [
+        "hr",
+        1.698607974276456e-07
+      ],
+      [
+        "te",
+        1.6884909825876093e-07
+      ],
+      [
+        "as",
+        1.3257808006983396e-07
+      ],
+      [
+        "mr",
+        1.2624438738839672e-07
+      ],
+      [
+        "am",
+        1.150058182020075e-07
+      ],
+      [
+        "kk",
+        8.968928000285814e-08
+      ],
+      [
+        "be",
+        8.661339023774417e-08
+      ],
+      [
+        "sr",
+        8.262216510956932e-08
+      ],
+      [
+        "sd",
+        7.704524307428073e-08
+      ],
+      [
+        "gu",
+        6.434031973867604e-08
+      ],
+      [
+        "so",
+        3.182404739732192e-08
+      ],
+      [
+        "lb",
+        2.4844986512562173e-08
+      ],
+      [
+        "tt",
+        2.1484694912032865e-08
+      ],
+      [
+        "tg",
+        1.1214266848469379e-08
+      ],
+      [
+        "ka",
+        1.0547394069249094e-08
+      ],
+      [
+        "ln",
+        9.741506268312605e-09
+      ],
+      [
+        "kn",
+        5.107239520185658e-09
+      ],
+      [
+        "ha",
+        4.839035838699601e-09
+      ],
+      [
+        "mg",
+        1.1193510562890197e-09
+      ],
+      [
+        "ba",
+        9.121703392622749e-10
+      ],
+      [
+        "su",
+        8.429971720680385e-10
+      ],
+      [
+        "tk",
+        6.716141531803999e-10
+      ],
+      [
+        "uz",
+        1.3351567074160187e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

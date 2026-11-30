@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用一次矩阵乘法就完成整层所有神经元的前向计算">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>向量化前向传播 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>向量化前向传播</h1><div class="aliases">vectorized forward propagation · 向量化 dense layer 前向计算 · Z = A_in·W + b</div><p class="lede">用一次矩阵乘法就完成整层所有神经元的前向计算</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把输入、权重、偏置全部写成二维数组，先算 Z = A_in·W + b，再对 Z 逐元素套激活函数得到 A_out。原本对每个神经元写一次的内层循环被压缩成两三行代码，计算交给高度优化的矩阵乘法例程和并行硬件。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>实现 Dense 层的单步前向计算</li><li>在大规模网络上做推理与训练的前向阶段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>三步走：矩阵乘法 → 加偏置 → 逐元素激活</li><li>Z 与 A_out 都是二维数组，一列对应一个神经元</li><li>偏置写成 1×3 二维数组，靠广播加到 Z 的每一行</li><li>循环版直观但慢；矩阵版把工作交给 BLAS/GPU</li><li>偏置位置不可省：少了 b，所有神经元共享同一超平面</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只描述前向计算，不含代价函数、梯度与参数更新；要求 A_in 与 W 维数匹配、b 能与 Z 广播，否则计算无法执行。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E5%8C%96%E8%AE%A1%E7%AE%97.html">向量化计算</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%9F%A9%E9%98%B5%E4%B9%98%E6%B3%95.html">矩阵乘法</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Dense%20%E5%B1%82.html">Dense 层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%B9%BF%E6%92%AD%E6%9C%BA%E5%88%B6.html">广播机制</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">激活函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>三个神经元的层，为什么向量化版本里看不到对神经元的循环？</summary><div class="quiz-a">三个神经元的权重被并排成 W 的三列，一次矩阵乘法就同时算出三个 z，循环被「折叠」进矩阵维度里。</div></details>
+<details class="quiz"><summary>如果偏置 b 仍写成标量而不是 1×3 数组，结果会怎样？</summary><div class="quiz-a">所有神经元被加同一个数，等于整层共享一个偏置，神经元之间的输出差异被抹掉一部分，不再是独立的 b_i。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=56" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p56 6.1 神经网络为何如此高效</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%90%91%E9%87%8F%20L2%20%E5%BD%92%E4%B8%80%E5%8C%96.html"><small>上一张</small>向量 L2 归一化</a><a class="next" href="../c/%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html"><small>下一张</small>多层感知机</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用部分用户对电影的评分预测未评分电影评分的推荐系统示例。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>电影评分预测 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>电影评分预测</h1><div class="aliases">Movie rating prediction · 电影评分预测示例</div><p class="lede">用部分用户对电影的评分预测未评分电影评分的推荐系统示例。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>以 4 位用户、5 部电影的星级评分为运行示例，展示推荐系统如何从稀疏评分中学习并预测缺失评分。用户未观看的电影记为 ?，不是 0 分；目标是对 ? 位置预测评分并据此推荐。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>讲解推荐系统问题形式化</li><li>演示评分预测与推荐排序</li><li>作为推荐算法开发的贯穿案例</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>示例含 Alice、Bob、Carol 等用户，评分范围 0–5 星。</li><li>未观看或未评价电影记为 ?，不是 0 分。</li><li>目标：预测 ? 位置的评分，并推荐预测高分电影。</li><li>下一阶段临时假设拥有电影类型等物品特征来构建算法。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>示例中的电影名称来自语音转录，部分可能有误；本节未给出完整推荐算法或代价函数。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F.html">推荐系统</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%94%A8%E6%88%B7-%E7%89%A9%E5%93%81%E8%AF%84%E5%88%86%E7%9F%A9%E9%98%B5.html">用户-物品评分矩阵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%A9%E5%93%81%E7%89%B9%E5%BE%81.html">物品特征</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>电影评分预测示例中，为什么要预测 ? 位置？</summary><div class="quiz-a">因为 ? 表示用户未评价，推荐系统需要估计这些缺失评分以决定推荐什么。</div></details>
+<details class="quiz"><summary>示例中 5 星和 0 星分别代表什么？</summary><div class="quiz-a">5 星表示用户很喜欢，0 星表示用户明确给出最低评分；二者都是真实观测值。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=119" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p119 第二周 1.1 提出建议</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%89%A9%E5%93%81%E7%89%B9%E5%BE%81.html">物品特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%94%A8%E6%88%B7-%E7%89%A9%E5%93%81%E8%AF%84%E5%88%86%E7%9F%A9%E9%98%B5.html">用户-物品评分矩阵</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%94%A8%E6%88%B7%E7%89%B9%E5%BE%81.html"><small>上一张</small>用户特征</a><a class="next" href="../c/%E7%9B%B8%E4%BC%BC%E7%89%A9%E5%93%81%E6%A3%80%E7%B4%A2.html"><small>下一张</small>相似物品检索</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

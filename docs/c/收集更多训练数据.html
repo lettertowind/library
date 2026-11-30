@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="通过扩充训练集样本量来降低方差、缓解过拟合的方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>收集更多训练数据 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>收集更多训练数据</h1><div class="aliases">Collect more training data · more training data · 增加训练样本</div><p class="lede">通过扩充训练集样本量来降低方差、缓解过拟合的方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>样本越多，模型越难「记住」每个点，即使仍用高阶多项式，学到的函数摆动也会更少（less wiggly），泛化更好。讲师把它称为对抗过拟合的头号工具（number one tool），但前提是数据真的能拿到。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>已确认过拟合、且能获得同分布新样本时</li><li>希望保留复杂模型和全部特征时</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>核心机制是增大样本量 m，直接压低高方差</li><li>数据足够多时，高阶多项式模型也能表现良好</li><li>前提：新样本来自同一任务分布</li><li>数据常常不可得，如某地已售房屋数量有限，此时方法失效</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>加噪声样本或不同分布的样本不算「更多训练数据」，反而有害。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html">训练集</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html">高方差</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么增加训练数据能缓解过拟合，即使模型复杂度不变？</summary><div class="quiz-a">样本量增大后，高复杂度模型难以同时贴合所有点，被迫学出更平滑的函数，方差下降。</div></details>
+<details class="quiz"><summary>这个方法最主要的现实限制是什么？</summary><div class="quiz-a">数据不一定可得，很多场景下无法再收集到更多同分布样本。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>这是误差不可接受时最直觉的候选动作：更多数据可能提升性能。但吴恩达强调它有时帮助很大、有时几乎没用——有团队花了许多个月收集样本，效果并不稳定。因此值不值得收集应由诊断先行判断。</p>
+<p>- 更多样本有时帮助很大，有时几乎无效</p>
+<p>- 有团队耗费数月收集数据，效果并不稳定</p>
+<p>- 是否值得收集应由诊断（如学习曲线）先判断</p>
+<details class="quiz"><summary>为什么不能把“更多数据总是更好”当作默认假设？</summary><div class="quiz-a">若瓶颈在特征或模型结构而非数据量，加数据收益极小；有团队为此浪费了数月时间。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=75" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p75 第三周 1.1 决定下一步做什么</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=38" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p38 4.2 解决过拟合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E5%86%B3%E7%AD%96.html">机器学习项目决策</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%94%B6%E7%BC%A9%E5%8F%82%E6%95%B0.html"><small>上一张</small>收缩参数</a><a class="next" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E6%9F%A5.html"><small>下一张</small>数值梯度检查</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

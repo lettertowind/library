@@ -13,17 +13,43 @@
 <body>
 <header class="top">
   <a class="brand" href="../index.html">知识库</a>
-  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
   <nav class="topnav">
     <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
   </nav>
 </header>
 <main>
-<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>机器学习</span></nav><article class="card"><h1>决策边界</h1><div class="aliases">Decision boundary · 决策边界线 · decision boundary line</div><p class="lede">分类器在特征空间中划出的、用来区分不同类别的界线或曲面。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>学习算法在样本分布中拟合一条边界，把不同类别的样本分开；新样本落在边界哪一侧，就被判为哪一类。只用肿瘤大小时，边界是一个切分点；再用年龄时，边界是一条线。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释分类器如何做判断</li><li>二维特征下可视化分类结果</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>一维输入时边界是一个切分点，二维特征时是一条线</li><li>边界由学习算法从带标签数据中拟合得到，不是人工画定</li><li>作用是对新样本做判别，辅助医生等使用者决策</li><li>特征越多，边界所在空间维度越高、形状越复杂</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本课示例只展示线性边界；真实边界的形状取决于所选模型，不能默认一定是直线。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%88%86%E7%B1%BB.html">分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么加入“年龄”这个特征后，决策边界从点变成了线？</summary><div class="quiz-a">因为特征空间从一维（肿瘤大小）扩展到二维（大小 + 年龄），切分点相应扩展为二维平面中的一条线。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=5" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p05 2.3 监督学习-part-2</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B9%B3%E8%85%BA%E7%99%8C%E6%A3%80%E6%B5%8B.html">乳腺癌检测</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E5%9B%BE%E5%83%8F.html"><small>上一张</small>代价函数图像</a><a class="next" href="../c/%E5%88%86%E7%B1%BB.html"><small>下一张</small>分类</a></nav></article>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>决策边界</h1><div class="aliases">Decision boundary · 决策边界线 · decision boundary line</div><p class="lede">分类器在特征空间中划出的、用来区分不同类别的界线或曲面。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>学习算法在样本分布中拟合一条边界，把不同类别的样本分开；新样本落在边界哪一侧，就被判为哪一类。只用肿瘤大小时，边界是一个切分点；再用年龄时，边界是一条线。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释分类器如何做判断</li><li>二维特征下可视化分类结果</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>一维输入时边界是一个切分点，二维特征时是一条线</li><li>边界由学习算法从带标签数据中拟合得到，不是人工画定</li><li>作用是对新样本做判别，辅助医生等使用者决策</li><li>特征越多，边界所在空间维度越高、形状越复杂</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本课示例只展示线性边界；真实边界的形状取决于所选模型，不能默认一定是直线。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%88%86%E7%B1%BB.html">分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么加入“年龄”这个特征后，决策边界从点变成了线？</summary><div class="quiz-a">因为特征空间从一维（肿瘤大小）扩展到二维（大小 + 年龄），切分点相应扩展为二维平面中的一条线。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>逻辑回归中，决策边界由 z=0 给出（此时 sigmoid 输出概率恰为 0.5）。边界可以是直线、椭圆或任意扭曲的曲线，其形状完全由模型使用的特征复杂度决定，因此它也是判断拟合状态的直观窗口。</p>
+<p>- 逻辑回归中边界满足 z=0，等价于预测概率 0.5</p>
+<p>- 只用线性项 → 直线边界，常对应欠拟合/高偏差</p>
+<p>- 加入 x₁²、x₂² → 椭圆边界，本例中为 just right</p>
+<details class="quiz"><summary>逻辑回归里决策边界为什么对应 z=0？</summary><div class="quiz-a">因为 sigmoid 在 z=0 处取值为 0.5，即正负类概率相等，正是分类的临界点。</div></details>
+<details class="quiz"><summary>看到一条高度扭曲、把每个训练点都分开的决策边界，你会怀疑什么？</summary><div class="quiz-a">怀疑过拟合/高方差：模型用了过高阶特征去贴合个别样本，虽然训练集完美分类，但泛化到新样本很可能出错。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=37" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p37 4.1 过拟合问题</a> · 2026-11-30</p>
+<p>学习算法在特征平面上确定一条（或多条）分界线，线两侧/各区域对应不同类别的预测结果。二分类只有一条把空间切成两块的边界；多分类需要把空间切成 K 个区域，例如四类二维数据会把 x1-x2 平面分成四块。</p>
+<p>- 二分类：一条边界把平面分成两个区域。</p>
+<p>- 多分类：边界把平面划分成 K 个类别区域。</p>
+<p>- 边界的形状由模型假设（线性/非线性）决定。</p>
+<details class="quiz"><summary>四类多分类任务的决策边界把特征平面分成几块？</summary><div class="quiz-a">四块，每个区域对应一个预测类别。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=65" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p65 3.1 多分类问题</a> · 2026-11-30</p>
+<p>决策边界是概率输出经阈值化后，预测结果发生翻转的那条线或曲面。在标准 sigmoid 与 0.5 阈值下，它对应 w·x+b=0，此时 f(x)=0.5。边界的形状不由算法名字决定，而由所用特征（是否含高阶项）和参数取值共同决定。</p>
+<p>- 默认阈值下边界就是 w·x+b=0，此处 f(x)=0.5</p>
+<p>- 只含一次特征时边界是直线或高维超平面</p>
+<p>- 引入 x₁²、x₂² 等多项式特征后，边界可成圆或椭圆</p>
+<details class="quiz"><summary>只用 x₁、x₂ 两个一次特征，逻辑回归能画出圆形决策边界吗？为什么？</summary><div class="quiz-a">不能。一次特征的组合 w₁x₁+w₂x₂+b=0 只能表示直线；要得到圆，必须引入 x₁²、x₂² 这类多项式特征。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=33" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p33 1.3 决策边界</a> · 2026-11-30</p>
+<p>在阈值化方法中，边界位置由 f(x)=阈值 的解确定，例如 f(x)=0.5 对应的 x 就是分界点，过该点作垂直线即可得到分类分界。边界的稳定性直接决定分类是否可靠：线性回归拟合线一移动，边界就跟着移动。</p>
+<p>- 由 f(x)=阈值（如 0.5）的位置决定</p>
+<p>- 一维特征时是一条竖直线，把左侧判 0、右侧判 1</p>
+<p>- 拟合函数改变时边界随之移动，可能造成误判</p>
+<details class="quiz"><summary>拟合直线不变，把阈值从 0.5 改成 0.3，决策边界会怎样？</summary><div class="quiz-a">会移动。边界是 f(x)=阈值 的交点，阈值降低后交点位置改变，分界随之平移。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=31" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p31 第三周 1.1 动机与目的</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=5" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p05 2.3 监督学习-part-2</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%86%E7%B1%BB%E9%98%88%E5%80%BC.html">分类阈值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%88%86%E7%B1%BB%E9%97%AE%E9%A2%98.html">多分类问题</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%94%A8%E4%BA%8E%E5%88%86%E7%B1%BB.html">线性回归用于分类</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%A2%84%E6%B5%8B%E6%A6%82%E7%8E%87.html">预测概率</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%B9%B3%E8%85%BA%E7%99%8C%E6%A3%80%E6%B5%8B.html">乳腺癌检测</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html"><small>上一张</small>决策树学习算法</a><a class="next" href="../c/%E5%86%BB%E7%BB%93%E5%B1%82.html"><small>下一张</small>冻结层</a></nav></article>
 </main>
 <footer class="foot">
   <span>知识库</span>
-  <span>更新于 2026-11-30 18:24</span>
+  <span>更新于 2026-11-30 22:38</span>
 </footer>
 <script src="../assets/app.js?v=c99d81a0" defer></script>
 </body>

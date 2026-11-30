@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="判断 J_train、J_cv 是“高”还是“低”时参照的误差水平。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>基准性能水平 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>基准性能水平</h1><div class="aliases">baseline level performance · baseline · 基线水平</div><p class="lede">判断 J_train、J_cv 是“高”还是“低”时参照的误差水平。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>误差数值本身没有绝对高低，要有一个参照：人类在该任务上的表现、专家水平或理论最优误差。有了基线，就能把“与基线的差距”解读为可消除的偏差，把“J_cv 与 J_train 的差距”解读为方差。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>规范化诊断偏差与方差</li><li>判断继续优化是否还有空间</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>基线可来自人类表现、专家水平或理论最优误差</li><li>J_train 与基线的差距 ≈ 偏差（可继续降低的部分）</li><li>J_cv 与 J_train 的差距 ≈ 方差</li><li>没有基线时只能说 J_train “高”，无法判断是否还值得改进</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>任务本身噪声大、或人类也做不好时，基线难以确定；此时基线应取已知最优模型的表现而非人类水平。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%EF%BC%88Bias%EF%BC%89.html">偏差（Bias）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE.html">方差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE%20J_train.html">训练误差 J_train</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%8A%E6%96%AD.html">诊断</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>J_train=10%，J_cv=11%，基线是 1%——问题在偏差还是方差？</summary><div class="quiz-a">偏差。训练误差离基线还差 9 个百分点，可提升空间在拟合能力；两者差距只有 1 个点，方差不是主要矛盾。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>J_train 的绝对值无法说明问题，必须与 J_target 比较才能判断是否高偏差。人类水平表现是最常见的基准，也可用业务要求或已有模型成绩代替。</p>
+<p>- J_target 常取人类水平表现（human-level performance）</p>
+<p>- 诊断逻辑：J_train 明显高于 J_target → 高偏差</p>
+<p>- 没有基准时，误差数字本身几乎不提供信息</p>
+<details class="quiz"><summary>训练误差 8% 算高吗？</summary><div class="quiz-a">不能脱离基准回答：若人类水平约 1%，8% 属高偏差；若基准本身是 8%，则偏差已可接受。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=83" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p83 2.6 方差与偏差</a> · 2026-11-30</p>
+<p>baseline 是诊断高偏差的参照系，而不是固定为 0。对含噪声语音等任务，人类水平或已有算法性能常被用作 baseline，训练误差只有相对它才有诊断意义。</p>
+<p>- 建立方式：人类水平、已有算法、经验估计、设计目标</p>
+<p>- 可完美完成的任务 baseline 可为 0%</p>
+<p>- 含噪声任务 baseline 可能远高于 0%</p>
+<details class="quiz"><summary>为什么不能把所有任务的 baseline 都设为 0%？</summary><div class="quiz-a">语音等含噪声任务中人类也会出错，合理可达到的错误率远高于 0%，用 0% 作 baseline 会误判为高偏差。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=80" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p80 2.3 制定一个用于性能评估的基准</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%BA%E7%B1%BB%E6%B0%B4%E5%B9%B3%E6%80%A7%E8%83%BD.html">人类水平性能</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD%E9%85%8D%E6%96%B9.html">偏差-方差诊断配方</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E5%B7%AE%E8%B7%9D.html">偏差差距</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%9E%83%E5%9C%BE%E9%82%AE%E4%BB%B6%E5%88%86%E7%B1%BB.html"><small>上一张</small>垃圾邮件分类</a><a class="next" href="../c/%E5%9F%BA%E5%B0%BC%E5%87%86%E5%88%99.html"><small>下一张</small>基尼准则</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

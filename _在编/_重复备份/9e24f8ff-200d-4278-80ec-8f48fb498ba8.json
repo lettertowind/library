@@ -1,0 +1,1269 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=30\n\n# 多项式回归（Polynomial Regression）课程笔记\n\n## 1. 主题定位与定义\n\n本节从多元线性回归（multiple linear regression）与特征工程（feature engineering）出发，引入多项式回归（polynomial regression），使线性模型能够拟合非线性曲线。\n\n**严格定义**：多项式回归指对原始特征 \\(x\\) 构造幂次项或其他非线性变换，例如 \\(x^2,x^3,\\sqrt{x}\\)，再以线性回归形式学习参数。其预测函数对参数仍是线性的，但对原始特征 \\(x\\) 是非线性的。\n\n符号约定：\n\n- \\(x\\)：原始输入特征，本课示例中为房屋面积，单位平方英尺（square feet）。\n- \\(y\\)：目标值，本课示例中为房价。\n- \\(m\\)：训练样本数。\n- \\(x^{(i)},y^{(i)}\\)：第 \\(i\\) 个训练样本的特征与目标值。\n- \\(w_j\\)：第 \\(j\\) 个特征对应的权重参数。\n- \\(b\\)：偏置项。\n- \\(d\\)：多项式阶数或构造特征的最高幂次。\n- \\(h_{w,b}(x)\\)：模型预测值。\n- \\(\\phi(x)\\)：特征映射，例如 \\(\\phi(x)=[x,x^2,x^3]^\\top\\)。\n\n## 2. 动机：直线模型不足与非线性的拟合\n\n主题句：当数据关系明显非线性时，直接用直线拟合会产生欠拟合，因此需要构造非线性特征来拟合曲线。\n\n课程示例：\n\n- 数据集特征 \\(X\\) 为房屋面积，单位为平方英尺。\n- 目标值为房价。\n- 对该数据直接拟合直线效果不佳，说明简单线性模型不足以描述面积与房价之间的关系。\n- 可尝试二次函数（quadratic function）拟合，模型形式为：\n\n\\[\nh_{w,b}(x)=w_1x+w_2x^2+b\n\\]\n\n该模型同时包含面积 \\(x\\) 与面积平方 \\(x^2\\)，可能比直线更好地拟合数据。\n\n但二次函数存在边界问题：\n\n- 二次函数最终会向下弯曲。\n- 从业务常识看，房屋面积增加时房价通常不应下降。\n- 大房子通常应更贵，因此二次模型可能在较大面积区间产生不符合领域知识的预测。\n\n因此可进一步选择三次函数（cubic function），模型形式为：\n\n\\[\nh_{w,b}(x)=w_1x+w_2x^2+w_3x^3+b\n\\]\n\n三次函数可能产生更合适的曲线，因为当面积增大时，预测值最终会重新上升。\n\n## 3. 多项式回归的特征构造\n\n二次模型与三次模型都属于多项式回归，因为都对原始特征 \\(X\\) 构造了幂次项：\n\n- 二次模型使用 \\(x\\) 与 \\(x^2\\)。\n- 三次模型使用 \\(x\\)、\\(x^2\\) 与 \\(x^3\\)。\n- 一般地，可将原始特征提升到任意幂次，例如 \\(x^2,x^3,\\ldots,x^d\\)。\n\n三次模型中：\n\n- 第一个特征是房屋面积 \\(x\\)。\n- 第二个特征是房屋面积的平方 \\(x^2\\)。\n- 第三个特征是房屋面积的立方 \\(x^3\\)。\n\n一般多项式模型可写为：\n\n\\[\nh_{\\mathbf w,b}(x)=\\sum_{j=1}^{d}w_jx^j+b\n\\]\n\n或写成向量形式：\n\n\\[\nh_{\\mathbf w,b}(x)=\\mathbf w^\\top\\phi(x)+b\n\\]\n\n其中三次情形的特征映射为：\n\n\\[\n\\phi(x)=\n\\begin{bmatrix}\nx\\\\\nx^2\\\\\nx^3\n\\end{bmatrix},\n\\quad\n\\mathbf w=\n\\begin{bmatrix}\nw_1\\\\\nw_2\\\\\nw_3\n\\end{bmatrix}\n\\]\n\n## 4. 特征缩放的重要性\n\n主题句：构造幂次特征后，不同特征的数量级可能差异巨大，因此使用梯度下降（gradient descent）时，特征缩放（feature scaling）变得更加重要。\n\n课程给出的数值示例：\n\n- 假设房屋面积 \\(x\\) 的范围为 \\(1\\) 到 \\(1000\\) 平方英尺，即 \\(x\\in[1,1000]\\)。\n- 则 \\(x^2\\) 的范围为：\n\n\\[\nx^2\\in[1^2,1000^2]=[1,1{,}000{,}000]\n\\]\n\n即从 \\(1\\) 到一百万。\n\n- 则 \\(x^3\\) 的范围为：\n\n\\[\nx^3\\in[1^3,1000^3]=[1,1{,}000{,}000{,}000]\n\\]\n\n即从 \\(1\\) 到十亿。\n\n转录说明：视频口述或转录中在此处出现“1 to a million”的描述；按 \\(1000^3\\) 的数学计算，结果应为 \\(1{,}000{,}000{,}000\\)，即十亿。本笔记采用数学计算结果。\n\n结论：\n\n- \\(x\\)、\\(x^2\\)、\\(x^3\\) 的取值范围差异极大。\n- 若使用梯度下降，必须对特征进行缩放，使不同特征处于可比较的数值范围。\n- 否则优化过程可能变慢或不稳定。\n\n## 5. 可选替代特征：平方根函数\n\n主题句：多项式回归并不限于幂次项，也可以使用其他合理的非线性变换。\n\n课程给出的替代方案是使用 \\(x\\) 的平方根：\n\n\\[\nh_{w,b}(x)=w_1x+w_2\\sqrt{x}+b\n\\]\n\n平方根函数的特点：\n\n- 随 \\(x\\) 增大，函数增长逐渐变缓。\n- 不会完全变平。\n- 不会像二次函数那样最终下降。\n\n因此，\\(\\sqrt{x}\\) 也可能是适合该数据集的候选特征之一。\n\n## 6. 算法视角：目标、假设、步骤、代价函数与适用条件\n\n### 6.1 目标\n\n在保持模型对参数线性的前提下，通过构造多项式特征或其他非线性特征，使线性回归能够拟合非线性关系。\n\n### 6.2 假设\n\n- 原始特征与目标之间可能存在非线性关系。\n- 可以预先构造特征映射 \\(\\phi(x)\\)，例如 \\(\\phi(x)=[x,x^2,x^3]^\\top\\) 或 \\(\\phi(x)=[x,\\sqrt{x}]^\\top\\)。\n- 模型对参数仍是线性的：\n\n\\[\nh_{\\mathbf w,b}(x)=\\mathbf w^\\top\\phi(x)+b\n\\]\n\n- 若使用梯度下降，构造后的特征应进行特征缩放。\n- 对固定的特征映射，平方误差代价函数关于参数 \\(\\mathbf w,b\\) 是凸的；在合适学习率下，梯度下降可收敛到全局最优。\n\n### 6.3 步骤\n\n- 观察数据，判断直线模型是否明显欠拟合。\n- 根据领域知识与数据形态选择候选特征，例如 \\(x,x^2,x^3\\) 或 \\(x,\\sqrt{x}\\)。\n- 构造多项式特征或非线性特征。\n- 对构造后的特征进行特征缩放，使 \\(x,x^2,x^3\\) 等处于可比范围。\n- 使用线性回归方法训练参数 \\(\\mathbf w,b\\)，例如梯度下降。\n- 评估不同特征组合与不同模型的性能，选择合适模型。课程指出，模型与特征选择流程将在专项课程第二门课中进一步讨论。\n\n### 6.4 代价函数\n\n沿用线性回归的平方误差代价函数。设训练集有 \\(m\\) 个样本，则：\n\n\\[\nJ(\\mathbf w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\n\\left(\nh_{\\mathbf w,b}(x^{(i)})-y^{(i)}\n\\right)^2\n\\]\n\n对于三次多项式：\n\n\\[\nh_{\\mathbf w,b}(x^{(i)})\n=\nw_1x^{(i)}+w_2(x^{(i)})^2+w_3(x^{(i)})^3+b\n\\]\n\n写成一般特征映射形式：\n\n\\[\nJ(\\mathbf w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\n\\left(\n\\mathbf w^\\top\\phi(x^{(i)})+b-y^{(i)}\n\\right)^2\n\\]\n\n梯度下降更新形式为：\n\n\\[\nw_j:=w_j-\\alpha\\frac{\\partial J}{\\partial w_j},\n\\quad\nb:=b-\\alpha\\frac{\\partial J}{\\partial b}\n\\]\n\n其中\n\n\\[\n\\frac{\\partial J}{\\partial w_j}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(\nh_{\\mathbf w,b}(x^{(i)})-y^{(i)}\n\\right)\n\\phi_j(x^{(i)})\n\\]\n\n\\[\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(\nh_{\\mathbf w,b}(x^{(i)})-y^{(i)}\n\\right)\n\\]\n\n对于 \\(x,x^2,x^3\\) 特征，\\(\\phi_j(x^{(i)})=(x^{(i)})^j\\)，因此：\n\n\\[\n\\frac{\\partial J}{\\partial w_j}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(\nh_{\\mathbf w,b}(x^{(i)})-y^{(i)}\n\\right)\n(x^{(i)})^j\n\\]\n\n### 6.5 适用条件\n\n- 数据存在明显非线性趋势，直线模型欠拟合。\n- 需要保持线性回归的可解释性与优化便利性，同时增强拟合能力。\n- 使用梯度下降时，应对不同数量级的特征进行缩放。\n- 高阶多项式可提高拟合灵活性，但也可能带来数值范围过大与模型复杂度过高的问题，需要结合验证与模型选择。\n- 多项式模型在训练区间外可能产生不稳定外推，尤其高阶项应谨慎使用。\n\n## 7. 常见误解、边界情况与方法对比\n\n- **误解：多项式回归是一种完全不同的非线性优化算法。**  \n  实际上，多项式回归通常只是对原始特征做非线性变换，模型对参数仍是线性的，因此仍可使用线性回归、平方误差代价函数与梯度下降。\n\n- **边界：二次函数最终会下降。**  \n  课程明确指出，二次函数最终向下弯曲，而房价通常不应随面积增加而下降，因此二次模型可能与领域知识冲突。\n\n- **边界：三次函数更灵活，但参数更多。**  \n  三次函数可让曲线在面积增大时最终重新上升，但模型复杂度高于二次模型。\n\n- **边界：平方根函数增长变缓但不会下降。**  \n  \\(\\sqrt{x}\\) 是另一种候选特征，其曲线逐渐变缓，不会完全变平，也不会最终下降。\n\n- **对比：直线、二次、三次、平方根模型。**  \n  直线模型简单但可能欠拟合；二次模型能弯曲但最终下降；三次模型更灵活且最终可能上升；平方根模型增长递减但不会下降。\n\n- **常见问题：如何选择特征？**  \n  课程指出，后续专项课程第二门课会介绍如何选择不同特征与不同模型，并通过测量模型性能来决定包含或不包含哪些特征。本节只需建立“特征可以选择、可以通过特征工程改善模型”的意识。\n\n## 8. 实践环节与课程延伸\n\n- 后续可选实验（optional lab）将实现多项式回归，使用类似 \\(x,x^2,x^3\\) 的特征。转录中出现的 “X, X, X, and X cubed” 按上下文应理解为 \\(x,x^2,x^3\\) 等多项式特征。\n- 另一个可选实验展示如何使用流行开源工具包实现线性回归。转录中的 “Second learn” 或 “cycle learning” 按上下文应指 **scikit-learn**。\n- scikit-learn 是广泛使用的开源机器学习库，被许多顶级 AI、互联网与机器学习公司的从业者使用。实际工作中很可能使用类似 scikit-learn 的工具训练模型。\n- 课程强调：一方面应理解线性回归的内部实现，而不是只把 scikit-learn 当作黑箱函数调用；另一方面，scikit-learn 在现代机器学习实践中具有重要作用。\n- 本周实践实验要求实现线性回归。课程后续将从回归（预测数值）进入第一个分类算法（classification），用于预测类别。",
+  "transcript": {
+    "language": "en",
+    "full_text": "So far, we've just been fitting straight lines to our data. Let's take the ideas of multiple linear regression and feature engineering to come up with a new algorithm called polynomial regression, which will let you fit curves, non-linear functions, geodata. Let's say you have a whole thing data set that looks like this, where a feature X is the size in square feet. It doesn't look like a straight line fits this data set very well. So maybe you want to fill a curve, maybe a quadratic function to the data like this, which includes a size X and also, X squared, which decides raised to the power of 2, and maybe that'll give you a better fit to the data. But then you may decide that your quadratic model doesn't really make sense, because a quadratic function eventually comes back down, and well, we wouldn't really expect housing prices to go down when the size increases, right? Big houses seem like they should usually cost more. So then you may choose a cubic function, where we now have not only X squared, but X cubed. So maybe this model produces this curve here, which is a somewhat better fit to the data, because the size does eventually come back up as the size increases. These are both examples of polynomial regression, because you took your optional feature X and raised it to the power of 2, or 3, or any other power. And in the case of the cubic function, the first feature is the size, the second feature is the size squared, and the third feature is the size cubed. I just want to point out one more thing. Which is that if you create features that are these powers, like the square of the arsenal features like this, then feature scaling becomes increasingly important. So if the size of the house ranges from say 1 to 1,000 square feet, then the second feature, which is the size squared, will range from 1 to a million, and the third feature, which is size cubed, ranges from 1 to a million. So these two features, X squared and X cubed, take on very different ranges of values compared to the optional feature X, and if you're using gradient descent, is important to apply feature scaling to get your features into comparable ranges of values. Finally, just one last example of how you really have a wide range of choices of features to use. Another reasonable alternative to taking the size squared and size cubed is to say use the square root of X. So your model may look like W1 times X plus W2 times the square root of X plus B. The square root function looks like this, and it becomes a bit less steep as X increases, but it doesn't ever completely fatten out, and it certainly never ever comes back down. So this would be another choice of features that might work well for this data set as well. So you may ask yourself, how do I decide what features to use? Later, in the second course in the specialization, you see how you can choose different features and different models that include or don't include these features, and you have a process for measuring how well these different models perform to help you decide which features include or not include. But now, I just want you to be aware that you have a choice in what features you use and by using feature engineering and polynomial functions, you can potentially get a much better model for your data. In the optional lab that follows this video, you will see some code that implements polynomial regression using features like X, X, X, and X cubed. So please take a look and run the code and see how it works. This also another optional lab after that one that shows how to use a popular open source toolkit that implements linear regression. Second learn is a very widely used open source machine learning library that is used by many practitioners in many of the top AI, internet, machine learning companies in the world. So if either now or in the future you're using machine learning in your job, there's a very pretty chance you'll be using tools like cycle learning to train your models. And so working through that optional lab will give you a chance to not only better understand linear regression but also see how this can be done in just a few lines of code using a library like cycle learning. For you to have a solid understanding of these algorithms and be able to apply them, I do think it's important that you know how to implement linear regression yourself and not just call some cycle learning function that is a black box, but cycle learning also has an important role in the way machine learning is done in practice today. So we're just about at the end of this week. Congratulations on finishing all of this week's videos. Please do take a look at the practice quizzes and also the practice lab which I hope will let you try out and practice ideas that we've discussed. In this week's practice lab you implement linear regression. I hope you have a lot of fun getting this learning algorithm to work for yourself. Best of luck with that and I also look forward to seeing you in next week's videos where we'll go beyond regression that is predicting numbers to talk about our first classification algorithm which can predict categories I'll see you next week.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.48,
+        "text": "So far, we've just been fitting straight lines to our data."
+      },
+      {
+        "start": 7.48,
+        "end": 12.48,
+        "text": "Let's take the ideas of multiple linear regression and feature engineering to come up with"
+      },
+      {
+        "start": 12.48,
+        "end": 17.2,
+        "text": "a new algorithm called polynomial regression, which will let you fit curves, non-linear"
+      },
+      {
+        "start": 17.2,
+        "end": 19.2,
+        "text": "functions, geodata."
+      },
+      {
+        "start": 19.2,
+        "end": 24.0,
+        "text": "Let's say you have a whole thing data set that looks like this, where a feature X is"
+      },
+      {
+        "start": 24.0,
+        "end": 26.32,
+        "text": "the size in square feet."
+      },
+      {
+        "start": 26.32,
+        "end": 30.32,
+        "text": "It doesn't look like a straight line fits this data set very well."
+      },
+      {
+        "start": 30.32,
+        "end": 36.96,
+        "text": "So maybe you want to fill a curve, maybe a quadratic function to the data like this,"
+      },
+      {
+        "start": 36.96,
+        "end": 44.6,
+        "text": "which includes a size X and also, X squared, which decides raised to the power of 2, and"
+      },
+      {
+        "start": 44.6,
+        "end": 48.24,
+        "text": "maybe that'll give you a better fit to the data."
+      },
+      {
+        "start": 48.24,
+        "end": 51.760000000000005,
+        "text": "But then you may decide that your quadratic model doesn't really make sense, because"
+      },
+      {
+        "start": 51.76,
+        "end": 57.0,
+        "text": "a quadratic function eventually comes back down, and well, we wouldn't really expect"
+      },
+      {
+        "start": 57.0,
+        "end": 61.0,
+        "text": "housing prices to go down when the size increases, right?"
+      },
+      {
+        "start": 61.0,
+        "end": 64.88,
+        "text": "Big houses seem like they should usually cost more."
+      },
+      {
+        "start": 64.88,
+        "end": 70.56,
+        "text": "So then you may choose a cubic function, where we now have not only X squared, but"
+      },
+      {
+        "start": 70.56,
+        "end": 72.68,
+        "text": "X cubed."
+      },
+      {
+        "start": 72.68,
+        "end": 77.88,
+        "text": "So maybe this model produces this curve here, which is a somewhat better fit to the"
+      },
+      {
+        "start": 77.88,
+        "end": 83.8,
+        "text": "data, because the size does eventually come back up as the size increases."
+      },
+      {
+        "start": 83.8,
+        "end": 88.84,
+        "text": "These are both examples of polynomial regression, because you took your optional feature"
+      },
+      {
+        "start": 88.84,
+        "end": 94.8,
+        "text": "X and raised it to the power of 2, or 3, or any other power."
+      },
+      {
+        "start": 94.8,
+        "end": 99.6,
+        "text": "And in the case of the cubic function, the first feature is the size, the second feature"
+      },
+      {
+        "start": 99.6,
+        "end": 104.44,
+        "text": "is the size squared, and the third feature is the size cubed."
+      },
+      {
+        "start": 104.44,
+        "end": 107.44,
+        "text": "I just want to point out one more thing."
+      },
+      {
+        "start": 107.44,
+        "end": 111.8,
+        "text": "Which is that if you create features that are these powers, like the square of the"
+      },
+      {
+        "start": 111.8,
+        "end": 117.67999999999999,
+        "text": "arsenal features like this, then feature scaling becomes increasingly important."
+      },
+      {
+        "start": 117.67999999999999,
+        "end": 124.75999999999999,
+        "text": "So if the size of the house ranges from say 1 to 1,000 square feet, then the second feature,"
+      },
+      {
+        "start": 124.75999999999999,
+        "end": 130.8,
+        "text": "which is the size squared, will range from 1 to a million, and the third feature, which"
+      },
+      {
+        "start": 130.8,
+        "end": 135.2,
+        "text": "is size cubed, ranges from 1 to a million."
+      },
+      {
+        "start": 135.2,
+        "end": 140.95999999999998,
+        "text": "So these two features, X squared and X cubed, take on very different ranges of values"
+      },
+      {
+        "start": 140.95999999999998,
+        "end": 146.04,
+        "text": "compared to the optional feature X, and if you're using gradient descent, is important"
+      },
+      {
+        "start": 146.04,
+        "end": 152.0,
+        "text": "to apply feature scaling to get your features into comparable ranges of values."
+      },
+      {
+        "start": 152.0,
+        "end": 158.07999999999998,
+        "text": "Finally, just one last example of how you really have a wide range of choices of features"
+      },
+      {
+        "start": 158.07999999999998,
+        "end": 159.07999999999998,
+        "text": "to use."
+      },
+      {
+        "start": 159.20000000000002,
+        "end": 164.52,
+        "text": "Another reasonable alternative to taking the size squared and size cubed is to say"
+      },
+      {
+        "start": 164.52,
+        "end": 166.92000000000002,
+        "text": "use the square root of X."
+      },
+      {
+        "start": 166.92000000000002,
+        "end": 175.88000000000002,
+        "text": "So your model may look like W1 times X plus W2 times the square root of X plus B."
+      },
+      {
+        "start": 175.88000000000002,
+        "end": 181.96,
+        "text": "The square root function looks like this, and it becomes a bit less steep as X increases,"
+      },
+      {
+        "start": 181.96,
+        "end": 187.8,
+        "text": "but it doesn't ever completely fatten out, and it certainly never ever comes back down."
+      },
+      {
+        "start": 187.8,
+        "end": 193.16000000000003,
+        "text": "So this would be another choice of features that might work well for this data set as well."
+      },
+      {
+        "start": 193.16000000000003,
+        "end": 197.84,
+        "text": "So you may ask yourself, how do I decide what features to use?"
+      },
+      {
+        "start": 197.84,
+        "end": 202.64000000000001,
+        "text": "Later, in the second course in the specialization, you see how you can choose different"
+      },
+      {
+        "start": 202.64000000000001,
+        "end": 207.56,
+        "text": "features and different models that include or don't include these features, and you"
+      },
+      {
+        "start": 207.56,
+        "end": 212.88000000000002,
+        "text": "have a process for measuring how well these different models perform to help you decide"
+      },
+      {
+        "start": 212.88000000000002,
+        "end": 215.84,
+        "text": "which features include or not include."
+      },
+      {
+        "start": 215.84,
+        "end": 220.88,
+        "text": "But now, I just want you to be aware that you have a choice in what features you use"
+      },
+      {
+        "start": 220.88,
+        "end": 225.84,
+        "text": "and by using feature engineering and polynomial functions, you can potentially get a much"
+      },
+      {
+        "start": 225.84,
+        "end": 228.96,
+        "text": "better model for your data."
+      },
+      {
+        "start": 228.96,
+        "end": 234.48000000000002,
+        "text": "In the optional lab that follows this video, you will see some code that implements polynomial"
+      },
+      {
+        "start": 234.48000000000002,
+        "end": 238.68,
+        "text": "regression using features like X, X, X, and X cubed."
+      },
+      {
+        "start": 238.68,
+        "end": 243.76,
+        "text": "So please take a look and run the code and see how it works."
+      },
+      {
+        "start": 243.76,
+        "end": 248.72,
+        "text": "This also another optional lab after that one that shows how to use a popular open source"
+      },
+      {
+        "start": 248.72,
+        "end": 253.64,
+        "text": "toolkit that implements linear regression."
+      },
+      {
+        "start": 253.64,
+        "end": 259.24,
+        "text": "Second learn is a very widely used open source machine learning library that is used by many"
+      },
+      {
+        "start": 259.24,
+        "end": 266.84,
+        "text": "practitioners in many of the top AI, internet, machine learning companies in the world."
+      },
+      {
+        "start": 266.84,
+        "end": 271.64,
+        "text": "So if either now or in the future you're using machine learning in your job, there's a very"
+      },
+      {
+        "start": 271.64,
+        "end": 277.76,
+        "text": "pretty chance you'll be using tools like cycle learning to train your models."
+      },
+      {
+        "start": 277.76,
+        "end": 282.59999999999997,
+        "text": "And so working through that optional lab will give you a chance to not only better understand"
+      },
+      {
+        "start": 282.59999999999997,
+        "end": 288.03999999999996,
+        "text": "linear regression but also see how this can be done in just a few lines of code using"
+      },
+      {
+        "start": 288.03999999999996,
+        "end": 291.32,
+        "text": "a library like cycle learning."
+      },
+      {
+        "start": 291.32,
+        "end": 296.28,
+        "text": "For you to have a solid understanding of these algorithms and be able to apply them,"
+      },
+      {
+        "start": 296.28,
+        "end": 300.88,
+        "text": "I do think it's important that you know how to implement linear regression yourself"
+      },
+      {
+        "start": 300.88,
+        "end": 305.88,
+        "text": "and not just call some cycle learning function that is a black box, but cycle learning"
+      },
+      {
+        "start": 305.88,
+        "end": 312.0,
+        "text": "also has an important role in the way machine learning is done in practice today."
+      },
+      {
+        "start": 312.0,
+        "end": 315.0,
+        "text": "So we're just about at the end of this week."
+      },
+      {
+        "start": 315.0,
+        "end": 318.32,
+        "text": "Congratulations on finishing all of this week's videos."
+      },
+      {
+        "start": 318.32,
+        "end": 323.2,
+        "text": "Please do take a look at the practice quizzes and also the practice lab which I hope"
+      },
+      {
+        "start": 323.2,
+        "end": 327.68,
+        "text": "will let you try out and practice ideas that we've discussed."
+      },
+      {
+        "start": 327.68,
+        "end": 331.56,
+        "text": "In this week's practice lab you implement linear regression."
+      },
+      {
+        "start": 331.56,
+        "end": 336.56,
+        "text": "I hope you have a lot of fun getting this learning algorithm to work for yourself."
+      },
+      {
+        "start": 336.56,
+        "end": 342.0,
+        "text": "Best of luck with that and I also look forward to seeing you in next week's videos where"
+      },
+      {
+        "start": 342.0,
+        "end": 346.96000000000004,
+        "text": "we'll go beyond regression that is predicting numbers to talk about our first classification"
+      },
+      {
+        "start": 346.96,
+        "end": 350.91999999999996,
+        "text": "algorithm which can predict categories I'll see you next week."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9968225955963135,
+      "duration": 351.944875,
+      "duration_after_vad": 351.944875,
+      "all_language_probs": [
+        [
+          "en",
+          0.9968225955963135
+        ],
+        [
+          "zh",
+          0.0007098933565430343
+        ],
+        [
+          "cy",
+          0.00047703273594379425
+        ],
+        [
+          "ja",
+          0.0004149404994677752
+        ],
+        [
+          "nn",
+          0.0003382120339665562
+        ],
+        [
+          "ms",
+          0.00028750693309120834
+        ],
+        [
+          "la",
+          0.00022047117818146944
+        ],
+        [
+          "ko",
+          0.0001103863978642039
+        ],
+        [
+          "km",
+          7.170235767262056e-05
+        ],
+        [
+          "fr",
+          6.718517397530377e-05
+        ],
+        [
+          "th",
+          6.479498551925644e-05
+        ],
+        [
+          "vi",
+          6.0246569773880765e-05
+        ],
+        [
+          "nl",
+          4.360034654382616e-05
+        ],
+        [
+          "tl",
+          2.6410749342176132e-05
+        ],
+        [
+          "sv",
+          2.4853514332789928e-05
+        ],
+        [
+          "haw",
+          1.813009293982759e-05
+        ],
+        [
+          "mi",
+          1.7714772184262984e-05
+        ],
+        [
+          "pt",
+          1.4513248970615678e-05
+        ],
+        [
+          "sl",
+          1.3701767784368712e-05
+        ],
+        [
+          "fi",
+          1.3245855370769277e-05
+        ],
+        [
+          "jw",
+          1.3238190149422735e-05
+        ],
+        [
+          "my",
+          1.3098442650516517e-05
+        ],
+        [
+          "bo",
+          1.2460025573091116e-05
+        ],
+        [
+          "es",
+          1.2009161764581222e-05
+        ],
+        [
+          "de",
+          1.1944410289288498e-05
+        ],
+        [
+          "ar",
+          1.0375495548942126e-05
+        ],
+        [
+          "pl",
+          9.458688509766944e-06
+        ],
+        [
+          "uk",
+          7.669907972740475e-06
+        ],
+        [
+          "hu",
+          7.261224709509406e-06
+        ],
+        [
+          "da",
+          6.196200047270395e-06
+        ],
+        [
+          "it",
+          6.158561518532224e-06
+        ],
+        [
+          "yo",
+          4.952952622261364e-06
+        ],
+        [
+          "sn",
+          4.618456387106562e-06
+        ],
+        [
+          "id",
+          4.603255092661129e-06
+        ],
+        [
+          "af",
+          4.122664904571138e-06
+        ],
+        [
+          "el",
+          3.994441158283735e-06
+        ],
+        [
+          "he",
+          3.909471161023248e-06
+        ],
+        [
+          "no",
+          3.535866198944859e-06
+        ],
+        [
+          "mn",
+          3.1289969228964765e-06
+        ],
+        [
+          "ru",
+          2.915519871748984e-06
+        ],
+        [
+          "cs",
+          2.899183300542063e-06
+        ],
+        [
+          "br",
+          2.8744964311044896e-06
+        ],
+        [
+          "ro",
+          2.741765001701424e-06
+        ],
+        [
+          "hi",
+          2.716495600907365e-06
+        ],
+        [
+          "fa",
+          2.685917934286408e-06
+        ],
+        [
+          "bn",
+          2.0214174583088607e-06
+        ],
+        [
+          "bg",
+          1.9655954019981436e-06
+        ],
+        [
+          "tr",
+          1.8439159248373471e-06
+        ],
+        [
+          "sw",
+          1.7892413097797544e-06
+        ],
+        [
+          "si",
+          1.7446060383008444e-06
+        ],
+        [
+          "ur",
+          1.295494826081267e-06
+        ],
+        [
+          "ta",
+          1.136278797275736e-06
+        ],
+        [
+          "lv",
+          1.1124431011921843e-06
+        ],
+        [
+          "yi",
+          1.0741412097559078e-06
+        ],
+        [
+          "sa",
+          9.273869636672316e-07
+        ],
+        [
+          "mt",
+          9.037329959937779e-07
+        ],
+        [
+          "fo",
+          9.019962590173236e-07
+        ],
+        [
+          "sq",
+          8.78013906913111e-07
+        ],
+        [
+          "hy",
+          5.217721081862692e-07
+        ],
+        [
+          "oc",
+          4.979477239430707e-07
+        ],
+        [
+          "ht",
+          4.945733280692366e-07
+        ],
+        [
+          "is",
+          4.262854531589255e-07
+        ],
+        [
+          "ml",
+          3.4199499054921034e-07
+        ],
+        [
+          "eu",
+          3.1331191507888434e-07
+        ],
+        [
+          "bs",
+          3.051453347779898e-07
+        ],
+        [
+          "hr",
+          2.9509405408134626e-07
+        ],
+        [
+          "ps",
+          2.594701129510213e-07
+        ],
+        [
+          "gl",
+          2.3408155414017529e-07
+        ],
+        [
+          "te",
+          2.2571637714463577e-07
+        ],
+        [
+          "as",
+          2.2240799069095374e-07
+        ],
+        [
+          "lo",
+          2.0516733911790652e-07
+        ],
+        [
+          "ca",
+          1.5489489157971548e-07
+        ],
+        [
+          "pa",
+          1.4805735304435075e-07
+        ],
+        [
+          "sk",
+          1.4429461714371428e-07
+        ],
+        [
+          "mr",
+          1.314005544372776e-07
+        ],
+        [
+          "mk",
+          1.2818844652429107e-07
+        ],
+        [
+          "et",
+          1.2723116071811091e-07
+        ],
+        [
+          "ne",
+          1.1459615478770502e-07
+        ],
+        [
+          "az",
+          1.1266391908293372e-07
+        ],
+        [
+          "lt",
+          1.0731147881415382e-07
+        ],
+        [
+          "sr",
+          1.047914253149429e-07
+        ],
+        [
+          "am",
+          7.549254377181569e-08
+        ],
+        [
+          "gu",
+          4.372474649017022e-08
+        ],
+        [
+          "be",
+          3.260428727003273e-08
+        ],
+        [
+          "sd",
+          3.03619742680894e-08
+        ],
+        [
+          "ka",
+          2.6547374076812957e-08
+        ],
+        [
+          "kk",
+          2.1091985047405615e-08
+        ],
+        [
+          "ln",
+          1.8502573695400315e-08
+        ],
+        [
+          "so",
+          1.1685128420424462e-08
+        ],
+        [
+          "kn",
+          9.332576489384792e-09
+        ],
+        [
+          "lb",
+          6.037263577951535e-09
+        ],
+        [
+          "tt",
+          5.5606528270857325e-09
+        ],
+        [
+          "ha",
+          3.504672552168131e-09
+        ],
+        [
+          "tg",
+          2.632318807371803e-09
+        ],
+        [
+          "su",
+          8.404510420945144e-10
+        ],
+        [
+          "mg",
+          7.338154528468976e-10
+        ],
+        [
+          "ba",
+          5.021750792977286e-10
+        ],
+        [
+          "tk",
+          3.443189899865473e-10
+        ],
+        [
+          "uz",
+          5.292654509103656e-11
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p30.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p30 2.6 多项式回归",
+    "duration": 351.944,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p30",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33341,
+      "tags": [
+        "人工智能",
+        "神经网络",
+        "AI",
+        "PYTHON",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p30",
+      "_old_archive_ids": [
+        "bilibili 257977789_part30"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p30 2.6 多项式回归",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=estghw&og=hw&uipk=5&trid=99e0dd2f64ad425a923f38a5a48a660u&mid=0&deadline=1796043053&platform=pc&nbs=1&oi=0x2408864208914feeddf9014220fb3159&upsig=4a5cb1ca4f137299e283032b7e918d0d&uparams=e,gen,os,og,uipk,trid,mid,deadline,platform,nbs,oi&bvc=vod&nettype=0&bw=67357&lrs=-1&V=v3.1.3.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.176,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.176,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 2955273,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&platform=pc&gen=playurlv3&og=ali&uipk=5&trid=99e0dd2f64ad425a923f38a5a48a660u&deadline=1796043053&nbs=1&oi=0x2408864208914feeddf9014220fb3159&os=estgoss&upsig=23344d65b77c06fca09934eef0d53755&uparams=e,mid,platform,gen,og,uipk,trid,deadline,nbs,oi,os&bvc=vod&nettype=0&bw=119564&lrs=-1&V=v3.1.3.3&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.243,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.243,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5245857,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=hwbv&og=hw&uipk=5&mid=0&deadline=1796043053&nbs=1&oi=0x2408864208914feeddf9014220fb3159&trid=99e0dd2f64ad425a923f38a5a48a660u&platform=pc&gen=playurlv3&upsig=7ad15cf474a2ed6219848f32387159bf&uparams=e,os,og,uipk,mid,deadline,nbs,oi,trid,platform,gen&bvc=vod&nettype=0&bw=119564&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.243,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.243,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5245857,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=hwbv&trid=99e0dd2f64ad425a923f38a5a48a660u&mid=0&og=hw&uipk=5&deadline=1796043053&nbs=1&platform=pc&upsig=0d1551137cf318a08c098be1336a4f67&uparams=e,oi,gen,os,trid,mid,og,uipk,deadline,nbs,platform&bvc=vod&nettype=0&bw=70830&lrs=-1&V=v3.1.3.3&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 70.656,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 70.656,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3108369,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/00/13/761201300/761201300-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&trid=99e0dd2f64ad425a923f38a5a48a660u&deadline=1796043053&platform=pc&oi=0x2408864208914feeddf9014220fb3159&os=estgoss&og=ali&mid=0&nbs=1&gen=playurlv3&upsig=e366b6b3070de459a10bb7f67cd4188c&uparams=e,uipk,trid,deadline,platform,oi,os,og,mid,nbs,gen&bvc=vod&nettype=0&bw=98140&lrs=-1&V=v3.1.3.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 95.772,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 95.772,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4213297,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/00/13/761201300/761201300-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043053&platform=pc&og=ali&uipk=5&trid=99e0dd2f64ad425a923f38a5a48a660u&nbs=1&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgoss&mid=0&upsig=d5a88ca7b62ed515e6c58349ab630f04&uparams=e,deadline,platform,og,uipk,trid,nbs,oi,gen,os,mid&bvc=vod&nettype=0&bw=112138&lrs=-1&V=v3.1.3.3&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 111.862,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 111.862,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4921144,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=99e0dd2f64ad425a923f38a5a48a660u&mid=0&os=estgoss&deadline=1796043053&nbs=1&gen=playurlv3&og=ali&platform=pc&oi=0x2408864208914feeddf9014220fb3159&uipk=5&upsig=0cc9c53fd7ce3c058c18c47691bea001&uparams=e,trid,mid,os,deadline,nbs,gen,og,platform,oi,uipk&bvc=vod&nettype=0&bw=117218&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 116.93,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 116.93,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5144101,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/00/13/761201300/761201300-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&mid=0&nbs=1&og=cos&trid=99e0dd2f64ad425a923f38a5a48a660u&deadline=1796043053&platform=pc&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=cosbv&upsig=59e57cc832ed0a2ff5d80343ff156fe1&uparams=e,uipk,mid,nbs,og,trid,deadline,platform,oi,gen,os&bvc=vod&nettype=0&bw=127204&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 124.763,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 124.763,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5488698,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/00/13/761201300/761201300-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&mid=0&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&trid=99e0dd2f64ad425a923f38a5a48a660u&deadline=1796043053&nbs=1&platform=pc&os=estgoss&og=ali&upsig=f972180c77a828e822cf79df6345fda0&uparams=e,uipk,mid,oi,gen,trid,deadline,nbs,platform,os,og&bvc=vod&nettype=0&bw=166006&lrs=-1&V=v3.1.3.3&qn_dyeid=adc44eef5076406700520a086b0d550d&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 165.598,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 165.598,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 7285152,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          }
+        }
+      ],
+      "duration": 351.944,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=30",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=30",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p30",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p30 2.6 多项式回归",
+      "duration_string": "5:51",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035851,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=30"
+          },
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=hwbv&og=hw&uipk=5&mid=0&deadline=1796043053&nbs=1&oi=0x2408864208914feeddf9014220fb3159&trid=99e0dd2f64ad425a923f38a5a48a660u&platform=pc&gen=playurlv3&upsig=7ad15cf474a2ed6219848f32387159bf&uparams=e,os,og,uipk,mid,deadline,nbs,oi,trid,platform,gen&bvc=vod&nettype=0&bw=119564&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.243,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.243,
+          "resolution": "audio only",
+          "filesize_approx": 5245857,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p30.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p30.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p30.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/00/13/761201300/761201300_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=hwbv&og=hw&uipk=5&mid=0&deadline=1796043053&nbs=1&oi=0x2408864208914feeddf9014220fb3159&trid=99e0dd2f64ad425a923f38a5a48a660u&platform=pc&gen=playurlv3&upsig=7ad15cf474a2ed6219848f32387159bf&uparams=e,os,og,uipk,mid,deadline,nbs,oi,trid,platform,gen&bvc=vod&nettype=0&bw=119564&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=adc44eef5076406700520a086b0d550d&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.243,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.243,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 5245857,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="最常用的聚类算法，把无标签数据划分为 k 个簇。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>K-means 算法 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>K-means 算法</h1><div class="aliases">K-means · K-means algorithm · k均值算法</div><p class="lede">最常用的聚类算法，把无标签数据划分为 k 个簇。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>视频在结尾预告下一节将介绍 K-means 算法及其工作原理；本节只说明它是最常用的聚类算法，未展开步骤、代价函数或参数取值。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>无标签数据的簇划分</li><li>作为聚类入门的基准算法</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>属于无监督学习</li><li>输出 k 个簇</li><li>本节仅预告，未给出算法细节</li><li>常与硬聚类形式对应</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节没有给出 K-means 的步骤、代价函数、k 的选取和数值演算，不能据此认为已掌握其训练过程。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html">聚类算法</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%A1%AC%E8%81%9A%E7%B1%BB.html">硬聚类</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87.html">簇</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>K-means 算法在本节中讲到了什么程度？</summary><div class="quiz-a">只作为下一节预告，说明它是最常用的聚类算法，未展开步骤和代价函数。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>给定簇数 K 后，先随机初始化 K 个与样本同维的簇中心，然后反复执行两步：每个样本归到最近的中心（得到簇索引 c_i），每个中心移到被分配到该簇的样本均值处。两步交替等价于对代价函数做坐标下降，直到分配不再变化。</p>
+<p>- 步骤：初始化 K 个中心 → 分配样本 → 移动中心 → 重复</p>
+<p>- μ_k 是与样本同维的向量，c_i 只是簇索引</p>
+<p>- 分配用平方 L2 距离，避免开方且不改变 argmin</p>
+<details class="quiz"><summary>分配步骤和更新步骤分别在固定什么、优化什么？</summary><div class="quiz-a">分配步骤固定簇中心、为每个样本选最优 c_i；更新步骤固定分配、为每个簇选最优 μ_k（即簇内均值）。</div></details>
+<details class="quiz"><summary>为什么 K-means 跑两次可能得到不同的分组结果？</summary><div class="quiz-a">因为簇中心是随机初始化的，目标函数非凸，不同起点会收敛到不同的局部最优。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=109" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p109 2.3 K-means算法</a> · 2026-11-30</p>
+<p>K-means 先初始化 K 个簇中心，反复把样本分配给最近中心、再把中心更新为簇内均值，直到收敛。它最小化簇内平方失真 J，但簇数 K 必须由外部给定。</p>
+<p>- 需预先给定簇数 K；K 是超参数，不是算法学出来的。</p>
+<p>- 两步迭代：簇分配步骤与簇中心更新步骤。</p>
+<p>- 目标是最小化 K-means 代价函数 J。</p>
+<details class="quiz"><summary>K-means 中的 K 是模型学习得到还是预先给定？</summary><div class="quiz-a">预先给定，是超参数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=112" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p112 2.6 选择聚类数量</a> · 2026-11-30</p>
+<p>算法不是一次算出结果，而是用两个互相配合的步骤反复改进：先固定中心划分样本，再固定划分优化中心。每执行一轮，样本到所属中心的平方距离之和都不会增大，因此最终会稳定下来。示例中 30 个点被它干净地分成上下两组。</p>
+<p>- 两个步骤交替：分配样本（固定 μ）、移动中心（固定 c）</p>
+<p>- 终止条件是样本归属与中心位置都不再变化</p>
+<p>- 需预先给定 K，且对初始中心敏感，可能停在局部最优</p>
+<details class="quiz"><summary>为什么 K-means 一轮迭代里两个步骤不能同时做？</summary><div class="quiz-a">因为分配需要中心已知、更新需要归属已知；必须固定其中一个才能优化另一个，这也是它能保证目标函数不增的原因。</div></details>
+<details class="quiz"><summary>K-means 收敛后，能否保证是全局最好的划分？</summary><div class="quiz-a">不能。目标函数整体非凸，结果依赖初始化，通常只是局部最优。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=108" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p108 2.2 K-means直观理解</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=107" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p107 2.1 什么是聚类</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E6%9B%BF%E4%BC%98%E5%8C%96.html">交替优化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">K-means 代价函数</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/K-means%20%E5%88%9D%E5%A7%8B%E5%8C%96.html">K-means 初始化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%9D%E5%A7%8B%E5%8C%96%E7%B0%87%E4%B8%AD%E5%BF%83.html">初始化簇中心</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%A4%9A%E6%AC%A1%E9%9A%8F%E6%9C%BA%E5%88%9D%E5%A7%8B%E5%8C%96.html">多次随机初始化</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%97%A0%E6%A0%87%E7%AD%BE%E6%A0%B7%E6%9C%AC.html">无标签样本</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%A1%AC%E5%88%86%E9%85%8D.html">硬分配</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%A1%AC%E8%81%9A%E7%B1%BB.html">硬聚类</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%A9%BA%E7%B0%87.html">空簇</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83.html">簇中心</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83%E6%9B%B4%E6%96%B0%E6%AD%A5%E9%AA%A4.html">簇中心更新步骤</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E6%AD%A5%E9%AA%A4.html">簇分配步骤</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87%E6%95%B0%E9%87%8F%20K.html">簇数量 K</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%80%89%E6%8B%A9%E8%81%9A%E7%B1%BB%E6%95%B0%E9%87%8F.html">选择聚类数量</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/K-means%20%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9.html">K-means 图像压缩</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/T%20%E6%81%A4%E5%B0%BA%E7%A0%81%E8%AE%BE%E8%AE%A1.html">T 恤尺码设计</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/K-means%20%E5%88%9D%E5%A7%8B%E5%8C%96.html"><small>上一张</small>K-means 初始化</a><a class="next" href="../c/L2%20%E6%AD%A3%E5%88%99%E5%8C%96.html"><small>下一张</small>L2 正则化</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

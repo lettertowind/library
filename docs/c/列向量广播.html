@@ -44,11 +44,24 @@ print(col.reshape(-1, 1) + a)       # 列向量广播：第 0 行加 10，第 1 
 <p>- 每一列都使用同一列向量值</p>
 <details class="quiz"><summary>np.array([[1],[2]]) 的 shape 是什么？</summary><div class="quiz-a">(2,1)，二维列向量。</div></details>
 <details class="quiz"><summary>列向量 (2,1) 与 (2,5) 运算时如何扩展？</summary><div class="quiz-a">横向复制成 (2,5)，每列使用同一列值。</div></details>
-<p>- 出处：<a href="https://www.bilibili.com/video/BV1ji4y157uB?p=6" target="_blank" rel="noopener noreferrer">孙兴华中文讲Python数据分析三部曲入门篇 Numpy教程 Pandas教程 Matplotlib教程 p06 S01E05.数组计算</a> · 2026-11-17</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li>孙兴华《Python 数据分析三部曲》p2–p46（B站）· https://www.bilibili.com/video/BV1ji4y157uB · 2026-11-17</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B9%BF%E6%92%AD%E5%85%BC%E5%AE%B9%E8%A7%84%E5%88%99.html">广播兼容规则</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E9%80%90%E5%85%83%E7%B4%A0%E8%BF%90%E7%AE%97.html">逐元素运算</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BA%8C%E7%BB%B4%E6%95%B0%E7%BB%84%E5%88%87%E7%89%87.html"><small>上一张</small>二维数组切片</a><a class="next" href="../c/%E5%8F%96%E6%89%80%E6%9C%89%E8%A1%8C%E7%9A%84%E6%8C%87%E5%AE%9A%E5%88%97.html"><small>下一张</small>取所有行的指定列</a></nav></article>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1ji4y157uB?p=6" target="_blank" rel="noopener noreferrer">孙兴华中文讲Python数据分析三部曲入门篇 Numpy教程 Pandas教程 Matplotlib教程 p06 S01E05.数组计算</a> · 2026-11-17</p>
+<p>### 补充 · 2026-11-30</p>
+<p>写成 np.array([[200], [17]])，每个内层列表代表一行且只含一个数，所以形状是 (2, 1)。它与行向量含同样的数值，只是排列方向不同。</p>
+<p>- 形状为 m×1，仍是有两个维度的二维结构</p>
+<p>- 双层方括号，每个内层列表只放一个数</p>
+<p>- 与一维向量的关键区别是它确实有行、列两个维度</p>
+<details class="quiz"><summary>为什么 np.array([200, 17]) 不能算作列向量？</summary><div class="quiz-a">它只有一层方括号，是一维数组，没有行和列两个维度；列向量必须是 2×1 的二维结构。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=51" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p51 3.2 Tensorflow中数据形式</a> · 2026-11-30</p>
+<p>列向量是线性代数与机器学习中的默认向量记法：n 个数竖排成一列，形状 n×1。矩阵可以看作若干列向量并排堆叠，所以列向量是理解矩阵与矩阵乘法的基本构件。若要用它做矩阵乘法中的「行」角色，必须先转置成 1×n 的行向量。</p>
+<p>- 形状 n×1，竖排书写；转置后成为 1×n 行向量</p>
+<p>- 矩阵 W 可拆成若干列向量 w_1,…,w_p 并排堆叠</p>
+<p>- a^T w 中 a 本身是列向量，转置后才成为行向量</p>
+<details class="quiz"><summary>为什么 a^T w 里的 a 要先转置？</summary><div class="quiz-a">因为 a 默认是列向量 n×1，只有转成 1×n 的行向量，才能按矩阵乘法规则与 n×1 的 w 相乘得到一个标量。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=57" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p57 6.2 矩阵乘法</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li>孙兴华《Python 数据分析三部曲》p2–p46（B站）· https://www.bilibili.com/video/BV1ji4y157uB · 2026-11-17</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B9%BF%E6%92%AD%E5%85%BC%E5%AE%B9%E8%A7%84%E5%88%99.html">广播兼容规则</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E9%80%90%E5%85%83%E7%B4%A0%E8%BF%90%E7%AE%97.html">逐元素运算</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%B8%80%E7%BB%B4%E5%90%91%E9%87%8F.html">一维向量</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E2%80%94%E7%9F%A9%E9%98%B5%E4%B9%98%E6%B3%95.html">向量—矩阵乘法</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%A1%8C%E5%90%91%E9%87%8F.html">行向量</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BA%8C%E7%BB%B4%E6%95%B0%E7%BB%84%E5%88%87%E7%89%87.html"><small>上一张</small>二维数组切片</a><a class="next" href="../c/%E5%8F%96%E6%89%80%E6%9C%89%E8%A1%8C%E7%9A%84%E6%8C%87%E5%AE%9A%E5%88%97.html"><small>下一张</small>取所有行的指定列</a></nav></article>
 </main>
 <footer class="foot">
   <span>知识库</span>
-  <span>更新于 2026-11-30 18:24</span>
+  <span>更新于 2026-11-30 22:38</span>
 </footer>
 <script src="../assets/app.js?v=c99d81a0" defer></script>
 </body>

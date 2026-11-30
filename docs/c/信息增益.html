@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用某特征分裂后节点不确定性下降的幅度，等于父节点熵减去各子节点熵的样本比例加权和。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>信息增益 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>信息增益</h1><div class="aliases">Information gain · information gain · IG</div><p class="lede">用某特征分裂后节点不确定性下降的幅度，等于父节点熵减去各子节点熵的样本比例加权和。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>IG(S,A) = H(S) - Σ_v (|S_v|/|S|)·H(S_v)。因为各子节点样本数不同，必须按样本比例加权，得到分裂后的整体剩余不确定性，再与父节点熵相减。决策树在每个节点选 argmax IG 的特征。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>在单节点上选择最佳分裂特征</li><li>判断某特征对当前节点是否还有区分能力</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>IG = 父节点熵 - 分裂后加权熵</li><li>子节点熵按样本占比加权，体现各分支的重要性</li><li>选择信息增益最高的特征作为当前节点分裂特征</li><li>IG 为 0 说明该特征无法再降低当前节点的不确定性</li><li>逐节点局部贪心，不保证全局最优树</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节只把信息增益用作节点级划分准则，没有给出整棵树的显式全局损失函数。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%86%B5.html">熵</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html">停止准则</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么不能直接用父节点熵减去某个子节点熵来算信息增益？</summary><div class="quiz-a">分裂会产生多个子节点且样本数不同，必须先按 |S_v|/|S| 加权求和得到分裂后的整体熵，再与父节点熵相减。</div></details>
+<details class="quiz"><summary>左子树中所有样本 Ear shape 都是 pointy，为什么它不会被选为分裂特征？</summary><div class="quiz-a">按它分裂后子节点与原节点类别分布相同、熵不变，信息增益为 0，是所有候选中最差的。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>信息增益衡量一次拆分把节点「变纯」了多少：先算父节点熵，再减去拆分后各子节点熵按样本占比的加权平均。它把「选哪个特征拆分」变成可比较的数值，取增益最大者即可。</p>
+<p>- 公式：IG = H(p₁_root) − [W_left·H(p₁_left) + W_right·H(p₁_right)]</p>
+<p>- 父节点熵对所有候选特征相同，故 max IG 等价于 min 拆分后加权平均熵</p>
+<p>- 多路拆分时减项写成 Σ_k W_k·H(p₁^k)，W_k = N_k / N_root</p>
+<details class="quiz"><summary>为什么「最大化信息增益」和「最小化拆分后加权平均熵」选出的特征必然相同？</summary><div class="quiz-a">因为父节点熵 H(p₁_root) 对当前节点所有候选特征都是同一个常数，减掉它不改变排序。</div></details>
+<details class="quiz"><summary>某特征拆分后左分支 7 个样本、熵 0.99，右分支 3 个样本、熵 0.92，父节点熵为 1，信息增益约是多少？</summary><div class="quiz-a">加权平均熵 ≈ 0.7×0.99 + 0.3×0.92 ≈ 0.969，信息增益 ≈ 0.03。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=95" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p95 2.2 选择拆分信息增益</a> · 2026-11-30</p>
+<p>信息增益等于父节点的熵减去各子节点熵按样本比例加权的和：IG(S,j)=H(S)−Σ(|S_v|/|S|)H(S_v)。决策树的每个节点选使 IG 最大的特征分裂；随机森林只是把候选特征限制在随机子集内。</p>
+<p>- IG 越大，说明用该特征分裂后纯度提升越多</p>
+<p>- 加权系数 |S_v|/|S| 反映子节点样本占比</p>
+<p>- 随机森林中改为在随机子集 K_b(v) 内取 IG 最大者</p>
+<details class="quiz"><summary>某特征分裂后各子节点都很纯，它的信息增益大概是什么水平？</summary><div class="quiz-a">很高。子节点熵接近 0，加权和很小，父节点熵减去它后 IG 接近父节点熵。</div></details>
+<details class="quiz"><summary>把所有候选特征的 IG 都算一遍再选最大，与随机森林的做法差在哪？</summary><div class="quiz-a">随机森林先随机抽 k 个特征，只在其中比 IG，因此可能错过全局 IG 最高的特征，换来树间更大的差异性。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=102" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p102 3.3 随机森林</a> · 2026-11-30</p>
+<p>对连续特征，信息增益不再只依赖特征 j，还要依赖阈值 t：IG(D,j,t)=H(p_D)−[|D_L|/|D|·H(p_L)+|D_R|/|D|·H(p_R)]。选分裂就是在所有 (特征, 阈值) 组合上取最大值，等价于最小化左右子节点熵的样本加权和。</p>
+<p>- 连续特征版本需对 (j,t) 联合最大化 IG(D,j,t)</p>
+<p>- 子节点熵用 |D_L|/|D|、|D_R|/|D| 加权，避免偏向小分支</p>
+<p>- 等价形式：最小化左右子节点加权熵之和</p>
+<details class="quiz"><summary>为什么信息增益要按子节点样本比例加权，而不是直接平均两个子节点的熵？</summary><div class="quiz-a">不加权会让只剩 2 个样本的「纯净」小分支显得很划算，从而选出几乎没有泛化价值的分裂。</div></details>
+<details class="quiz"><summary>「最大化信息增益」和「最小化子节点加权熵」是什么关系？</summary><div class="quiz-a">父节点熵对该次比较是常数，所以两者等价。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=98" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p98 2.5 连续有价值的功能</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=96" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p96 2.3 整合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%98%88%E5%80%BC.html">候选阈值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html">停止准则</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8A%A0%E6%9D%83%E5%B9%B3%E5%9D%87%E7%86%B5.html">加权平均熵</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92%E6%A0%91.html">回归树</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%A4%9A%E8%B7%AF%E6%8B%86%E5%88%86.html">多路拆分</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE%E5%87%8F%E5%B0%91%E9%87%8F.html">方差减少量</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%86%B5.html">熵</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%86%B5%E5%87%86%E5%88%99.html">熵准则</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%8A%82%E7%82%B9%E7%BA%A7%E7%89%B9%E5%BE%81%E9%9A%8F%E6%9C%BA%E5%8C%96.html">节点级特征随机化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%B2%81%E6%A3%92%E6%80%A7.html">鲁棒性</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BC%98%E5%8C%96%E5%99%A8.html"><small>上一张</small>优化器</a><a class="next" href="../c/%E5%80%99%E9%80%89%E9%98%88%E5%80%BC.html"><small>下一张</small>候选阈值</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

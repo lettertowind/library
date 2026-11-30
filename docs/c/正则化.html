@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="通过在代价函数中加入参数惩罚项来压低参数规模、抑制过拟合的一类方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>正则化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>正则化</h1><div class="aliases">Regularization · regularization</div><p class="lede">通过在代价函数中加入参数惩罚项来压低参数规模、抑制过拟合的一类方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>过拟合往往伴随部分参数取值过大、曲线过度弯曲。正则化在原代价函数后追加对参数大小的惩罚，使模型在「拟合数据」和「保持参数小」之间权衡，从而自动削弱那些只对噪声有用的高阶项。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>在特征较多、样本较少时控制过拟合</li><li>作为比「删特征」更平滑的复杂度控制手段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>本课程在此仅作预告，具体推导在后续视频展开</li><li>基本思路：代价函数 + 参数大小的惩罚项</li><li>惩罚越强，模型越简单，过拟合↓但欠拟合风险↑</li><li>相比直接删特征，正则化是连续、可调的收缩方式</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>正则化主要针对过拟合/高方差；若模型本身欠拟合，加正则化只会更糟。素材中本节未展开具体公式与调参方法。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么正则化能缓解过拟合？</summary><div class="quiz-a">它惩罚过大的参数，迫使模型不去过度利用那些只为贴合个别样本的高阶项，等价于降低模型有效复杂度，使曲线更平滑。</div></details>
+<details class="quiz"><summary>一个明显欠拟合的模型应该加大正则化强度吗？</summary><div class="quiz-a">不应该。欠拟合时模型已经太简单，再加正则化会进一步压制表达能力，恶化问题。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>正则化不删除特征，而是在训练时惩罚过大的参数，让高阶项的存在感变弱、曲线更平滑。按惯例只缩小 w_1 到 w_n，是否也约束偏置 b 影响很小，讲师通常不正则化 b。具体公式与实现将在下一节展开。</p>
+<p>- 保留全部特征，只是把参数压小，不强制等于 0</p>
+<p>- 与「消除特征」的区别：消除特征是令 w_j = 0，正则化只是缩小</p>
+<p>- 与特征选择对比：不丢信息，但需要额外的正则化系数来控制强度</p>
+<details class="quiz"><summary>正则化与「把 w_4 设为 0 来去掉 x_4」有何本质区别？</summary><div class="quiz-a">设 0 是彻底移除该特征的影响；正则化只是让参数变小，特征仍在模型中，只是影响被削弱。</div></details>
+<details class="quiz"><summary>为什么通常不正则化偏置 b？</summary><div class="quiz-a">因为 b 只控制整体平移，不影响曲线的摆动程度，正则化它对抑制过拟合几乎没有作用，正不正则化影响都很小。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=38" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p38 4.2 解决过拟合</a> · 2026-11-30</p>
+<p>它不删除特征，而是让权重 w_j 取较小值，使模型更简单。λ 控制惩罚强度：过大导致欠拟合，过小仍可能过拟合。</p>
+<p>- 核心做法是原始代价函数加参数惩罚项</p>
+<p>- 通常惩罚所有 w_j，按惯例不惩罚偏置 b</p>
+<p>- λ=0 等同不正则化，λ 极大导致欠拟合</p>
+<details class="quiz"><summary>λ=0 时正则化还在起作用吗？</summary><div class="quiz-a">不在，正则化项被乘以零，退化为原始代价函数，可能过拟合。</div></details>
+<details class="quiz"><summary>正则化会删掉 x³、x⁴ 特征吗？</summary><div class="quiz-a">不会，它压缩对应权重，使这些特征的影响变小，但特征形式仍保留。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=39" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p39 4.3 正则化</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=37" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p37 4.1 过拟合问题</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/L2%20%E6%AD%A3%E5%88%99%E5%8C%96.html">L2 正则化</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/XGBoost.html">XGBoost</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD.html">偏差-方差诊断</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E7%BD%AE%E5%8F%82%E6%95%B0.html">偏置参数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%A8%A1%E5%9E%8B%E5%A4%8D%E6%9D%82%E5%BA%A6.html">模型复杂度</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">正则化参数</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">正则化线性回归</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">正则化逻辑回归</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%A1%B9.html">正则化项</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9.html">特征选择</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%B6%85%E5%8F%82%E6%95%B0.html">超参数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html"><small>上一张</small>欠拟合</a><a class="next" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html"><small>下一张</small>正则化参数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

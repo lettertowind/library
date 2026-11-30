@@ -1,0 +1,691 @@
+{
+  "language": "en",
+  "full_text": "So previously, you took a look at the linear regression model and then the cost function and then the gradient descent algorithm. In this video, we're going to pull all together and use the square error cost function for the linear regression model with gradient descent. This will allow us to train the linear regression model to fit a straight line to a straight data. Let's get to it. Here's the linear regression model and to the right is the squared error cost function. And below is the gradient descent algorithm. It turns out if you calculate these derivatives, these are the terms you would get. The derivative with respect to W is this. One other M, some from I equals one through M, then the error term that is the difference between the predicted and the actual values times the input feature XI. And the derivative respect to B is this formula over here, which loves the same as the equation above except that it doesn't have that XI term at the end. And if you use these formulas to compute these two derivatives and implement straight into sense this way, it will work. Now, you may be wondering, where did I get these formulas from? They're derived using calculus. If you want to see the full derivation, I'll quickly run through the derivation on the next slide. But if you don't remember or aren't interested in the calculus, don't worry about it. You can skip the materials on the next slide entirely and still be able to implement gradient descent and finish the class and everything will work just fine. So, in this slide, which is one of the most mathematical slides of the entire specialization and again is completely optional, we'll show you how to calculate the derivative terms. Let's start with the first term. The derivative of the cos function J, we're respect to W. We'll start by plugging in the definition of the cos function J, so J of WB is this. So, one over two m times this sum of the squared error terms. And now, remember also that F of WB of x i is equal to this term over here, which is Wx i plus b. And so what we would like to do is compute the derivative, also called the partial derivative. We'll respect to W of this equation right here on the right. If you take a calculus class before and again is totally fine if you haven't, you may know that by the rules of calculus, the derivative is equal to this term over here, which is why the two here and the two here cancel out, leaving us with this equation that you saw on the previous slide. So, this, by the way, is why we had to find the cos function with the one half earlier this week, is because it makes the partial derivative meter. It cancels out the two that appears from computing the derivative. For the other derivative more perspective b, this is quite similar. I can write it out like this, and once again plug in the definition of F of x i, giving this equation. And by the rules of calculus, this is equal to this, where there's no x i anymore at the end, and so the two cancel once more, and you end up with this expression for the derivative with respect to b. And so now you have these two expressions for the derivatives, and you can plug them into the gradient's descent algorithm. So, here's the gradient descent algorithm for linear regression. You repeatedly carry out these updates to W and b until convergence. Remember that this F of x is a linear regression model, so it's equal to W times x plus b. This expression here is the derivative of the cos function with respect to W, and this expression is the derivative of the cos function with respect to b. And just as a reminder, you want to update W and b simultaneously on each step. Now, let's give the familiar with how gradient descent works. One issue we saw with gradient descent is that they can lead to a local minimum instead of a global minimum, where the global minimum means the point that has the lowest possible value for the cos function j, all of all possible points. You may recall this surface spot that looks like an outdoor park with a few hills with the cross and the birds is relaxing out the hill. This function has more than one local minimum. Remember, depending on where you initialize the parameters W and b, you can end up at different local minimum. You can end up here or you can end up here. But in terms of when you're using a square error cos function with linear regression, the cos function does not and will never have multiple local minimum. It has a single global minimum because of this bow shape. The technical term for this is that this cos function is a convex function. In formally, a convex function is a bow shaped function and it cannot have any local minimum other than the single global minimum. So, when you implement gradient descent on a convex function, one nice property is that, so long as you're learning rate, this chosen appropriately, it will always converge to the global minimum. Congratulations, you now know how to implement gradient descent for linear regression. We have just one last video for this week, and that video will see this error in action. Let's go to that last video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "So previously, you took a look at the linear regression model and then the cost function and then the gradient descent algorithm."
+    },
+    {
+      "start": 10.0,
+      "end": 19.0,
+      "text": "In this video, we're going to pull all together and use the square error cost function for the linear regression model with gradient descent."
+    },
+    {
+      "start": 19.0,
+      "end": 27.0,
+      "text": "This will allow us to train the linear regression model to fit a straight line to a straight data. Let's get to it."
+    },
+    {
+      "start": 27.0,
+      "end": 34.0,
+      "text": "Here's the linear regression model and to the right is the squared error cost function."
+    },
+    {
+      "start": 34.0,
+      "end": 45.0,
+      "text": "And below is the gradient descent algorithm. It turns out if you calculate these derivatives, these are the terms you would get."
+    },
+    {
+      "start": 45.0,
+      "end": 50.0,
+      "text": "The derivative with respect to W is this."
+    },
+    {
+      "start": 50.0,
+      "end": 63.0,
+      "text": "One other M, some from I equals one through M, then the error term that is the difference between the predicted and the actual values times the input feature XI."
+    },
+    {
+      "start": 63.0,
+      "end": 76.0,
+      "text": "And the derivative respect to B is this formula over here, which loves the same as the equation above except that it doesn't have that XI term at the end."
+    },
+    {
+      "start": 76.0,
+      "end": 84.0,
+      "text": "And if you use these formulas to compute these two derivatives and implement straight into sense this way, it will work."
+    },
+    {
+      "start": 84.0,
+      "end": 97.0,
+      "text": "Now, you may be wondering, where did I get these formulas from? They're derived using calculus. If you want to see the full derivation, I'll quickly run through the derivation on the next slide."
+    },
+    {
+      "start": 97.0,
+      "end": 110.0,
+      "text": "But if you don't remember or aren't interested in the calculus, don't worry about it. You can skip the materials on the next slide entirely and still be able to implement gradient descent and finish the class and everything will work just fine."
+    },
+    {
+      "start": 110.0,
+      "end": 124.0,
+      "text": "So, in this slide, which is one of the most mathematical slides of the entire specialization and again is completely optional, we'll show you how to calculate the derivative terms. Let's start with the first term."
+    },
+    {
+      "start": 124.0,
+      "end": 129.0,
+      "text": "The derivative of the cos function J, we're respect to W."
+    },
+    {
+      "start": 129.0,
+      "end": 145.0,
+      "text": "We'll start by plugging in the definition of the cos function J, so J of WB is this. So, one over two m times this sum of the squared error terms."
+    },
+    {
+      "start": 145.0,
+      "end": 168.0,
+      "text": "And now, remember also that F of WB of x i is equal to this term over here, which is Wx i plus b. And so what we would like to do is compute the derivative, also called the partial derivative."
+    },
+    {
+      "start": 168.0,
+      "end": 197.0,
+      "text": "We'll respect to W of this equation right here on the right. If you take a calculus class before and again is totally fine if you haven't, you may know that by the rules of calculus, the derivative is equal to this term over here, which is why the two here and the two here cancel out, leaving us with this equation that you saw on the previous slide."
+    },
+    {
+      "start": 199.0,
+      "end": 214.0,
+      "text": "So, this, by the way, is why we had to find the cos function with the one half earlier this week, is because it makes the partial derivative meter. It cancels out the two that appears from computing the derivative."
+    },
+    {
+      "start": 214.0,
+      "end": 229.0,
+      "text": "For the other derivative more perspective b, this is quite similar. I can write it out like this, and once again plug in the definition of F of x i, giving this equation."
+    },
+    {
+      "start": 230.0,
+      "end": 247.0,
+      "text": "And by the rules of calculus, this is equal to this, where there's no x i anymore at the end, and so the two cancel once more, and you end up with this expression for the derivative with respect to b."
+    },
+    {
+      "start": 247.0,
+      "end": 256.0,
+      "text": "And so now you have these two expressions for the derivatives, and you can plug them into the gradient's descent algorithm."
+    },
+    {
+      "start": 256.0,
+      "end": 276.0,
+      "text": "So, here's the gradient descent algorithm for linear regression. You repeatedly carry out these updates to W and b until convergence. Remember that this F of x is a linear regression model, so it's equal to W times x plus b."
+    },
+    {
+      "start": 276.0,
+      "end": 294.0,
+      "text": "This expression here is the derivative of the cos function with respect to W, and this expression is the derivative of the cos function with respect to b. And just as a reminder, you want to update W and b simultaneously on each step."
+    },
+    {
+      "start": 294.0,
+      "end": 313.0,
+      "text": "Now, let's give the familiar with how gradient descent works. One issue we saw with gradient descent is that they can lead to a local minimum instead of a global minimum, where the global minimum means the point that has the lowest possible value for the cos function j, all of all possible points."
+    },
+    {
+      "start": 313.0,
+      "end": 325.0,
+      "text": "You may recall this surface spot that looks like an outdoor park with a few hills with the cross and the birds is relaxing out the hill. This function has more than one local minimum."
+    },
+    {
+      "start": 325.0,
+      "end": 336.0,
+      "text": "Remember, depending on where you initialize the parameters W and b, you can end up at different local minimum. You can end up here or you can end up here."
+    },
+    {
+      "start": 337.0,
+      "end": 352.0,
+      "text": "But in terms of when you're using a square error cos function with linear regression, the cos function does not and will never have multiple local minimum. It has a single global minimum because of this bow shape."
+    },
+    {
+      "start": 352.0,
+      "end": 359.0,
+      "text": "The technical term for this is that this cos function is a convex function."
+    },
+    {
+      "start": 359.0,
+      "end": 369.0,
+      "text": "In formally, a convex function is a bow shaped function and it cannot have any local minimum other than the single global minimum."
+    },
+    {
+      "start": 369.0,
+      "end": 382.0,
+      "text": "So, when you implement gradient descent on a convex function, one nice property is that, so long as you're learning rate, this chosen appropriately, it will always converge to the global minimum."
+    },
+    {
+      "start": 382.0,
+      "end": 388.0,
+      "text": "Congratulations, you now know how to implement gradient descent for linear regression."
+    },
+    {
+      "start": 388.0,
+      "end": 396.0,
+      "text": "We have just one last video for this week, and that video will see this error in action. Let's go to that last video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9890261292457581,
+    "duration": 396.202125,
+    "duration_after_vad": 396.202125,
+    "all_language_probs": [
+      [
+        "en",
+        0.9890261292457581
+      ],
+      [
+        "zh",
+        0.006402358878403902
+      ],
+      [
+        "ms",
+        0.0006373260403051972
+      ],
+      [
+        "cy",
+        0.0004650378250516951
+      ],
+      [
+        "ja",
+        0.0004179845564067364
+      ],
+      [
+        "nn",
+        0.00034931846312247217
+      ],
+      [
+        "ko",
+        0.00029697376885451376
+      ],
+      [
+        "km",
+        0.0002942038991022855
+      ],
+      [
+        "la",
+        0.0002682637423276901
+      ],
+      [
+        "vi",
+        0.00019262224668636918
+      ],
+      [
+        "th",
+        0.00018173700664192438
+      ],
+      [
+        "ar",
+        0.00016046923701651394
+      ],
+      [
+        "fr",
+        0.00013910997950006276
+      ],
+      [
+        "nl",
+        0.00013030340778641403
+      ],
+      [
+        "haw",
+        0.00010875593579839915
+      ],
+      [
+        "bo",
+        9.489987132837996e-05
+      ],
+      [
+        "da",
+        8.340484055224806e-05
+      ],
+      [
+        "tl",
+        7.023390935501084e-05
+      ],
+      [
+        "jw",
+        6.456204573623836e-05
+      ],
+      [
+        "my",
+        5.880117168999277e-05
+      ],
+      [
+        "pt",
+        5.7571705838199705e-05
+      ],
+      [
+        "id",
+        5.582377707469277e-05
+      ],
+      [
+        "sv",
+        5.563653394347057e-05
+      ],
+      [
+        "fi",
+        3.805968663073145e-05
+      ],
+      [
+        "de",
+        3.1841176678426564e-05
+      ],
+      [
+        "es",
+        2.7725607651518658e-05
+      ],
+      [
+        "ru",
+        2.6126950615434907e-05
+      ],
+      [
+        "no",
+        2.4393253625021316e-05
+      ],
+      [
+        "pl",
+        1.976858220587019e-05
+      ],
+      [
+        "it",
+        1.8555532733444124e-05
+      ],
+      [
+        "sl",
+        1.806400359782856e-05
+      ],
+      [
+        "af",
+        1.449105820938712e-05
+      ],
+      [
+        "mi",
+        1.4482146980299149e-05
+      ],
+      [
+        "ml",
+        1.2569523278216366e-05
+      ],
+      [
+        "el",
+        9.522792424832005e-06
+      ],
+      [
+        "he",
+        9.299332305090502e-06
+      ],
+      [
+        "ur",
+        9.169376426143572e-06
+      ],
+      [
+        "fa",
+        8.37763673189329e-06
+      ],
+      [
+        "mn",
+        8.236300345743075e-06
+      ],
+      [
+        "br",
+        6.6632455855142325e-06
+      ],
+      [
+        "tr",
+        6.454981757997302e-06
+      ],
+      [
+        "hu",
+        6.239317826839397e-06
+      ],
+      [
+        "hi",
+        5.984703420836013e-06
+      ],
+      [
+        "ta",
+        5.937150035606464e-06
+      ],
+      [
+        "si",
+        5.466956736199791e-06
+      ],
+      [
+        "sn",
+        5.326799964677775e-06
+      ],
+      [
+        "yo",
+        5.081443305243738e-06
+      ],
+      [
+        "uk",
+        4.787196758115897e-06
+      ],
+      [
+        "sa",
+        4.252155576978112e-06
+      ],
+      [
+        "sw",
+        4.020346750621684e-06
+      ],
+      [
+        "fo",
+        3.6831536363024497e-06
+      ],
+      [
+        "sq",
+        2.939943442470394e-06
+      ],
+      [
+        "mt",
+        2.906626150434022e-06
+      ],
+      [
+        "ro",
+        2.6578140932542738e-06
+      ],
+      [
+        "is",
+        2.6547058951109648e-06
+      ],
+      [
+        "bn",
+        2.466219484631438e-06
+      ],
+      [
+        "cs",
+        2.1358459889597725e-06
+      ],
+      [
+        "yi",
+        2.0776385554199805e-06
+      ],
+      [
+        "bg",
+        1.7591052028365084e-06
+      ],
+      [
+        "lv",
+        1.7358159993818845e-06
+      ],
+      [
+        "ht",
+        1.6522585610800888e-06
+      ],
+      [
+        "oc",
+        1.0369203664595261e-06
+      ],
+      [
+        "te",
+        7.660551091248635e-07
+      ],
+      [
+        "gl",
+        7.61889850764419e-07
+      ],
+      [
+        "lo",
+        7.08819015926565e-07
+      ],
+      [
+        "hy",
+        6.352303785206459e-07
+      ],
+      [
+        "ne",
+        6.100555651755712e-07
+      ],
+      [
+        "ps",
+        5.704843601961329e-07
+      ],
+      [
+        "bs",
+        5.579614708040026e-07
+      ],
+      [
+        "eu",
+        5.47084482604987e-07
+      ],
+      [
+        "et",
+        5.106819571665255e-07
+      ],
+      [
+        "hr",
+        4.449708796983032e-07
+      ],
+      [
+        "pa",
+        4.283280929939792e-07
+      ],
+      [
+        "mr",
+        4.173923855432804e-07
+      ],
+      [
+        "lt",
+        3.69638257780025e-07
+      ],
+      [
+        "as",
+        3.516419155857875e-07
+      ],
+      [
+        "az",
+        3.354283535372815e-07
+      ],
+      [
+        "am",
+        3.339893908105296e-07
+      ],
+      [
+        "ca",
+        2.421406577468588e-07
+      ],
+      [
+        "sd",
+        2.1619902668135182e-07
+      ],
+      [
+        "mk",
+        2.12333418403432e-07
+      ],
+      [
+        "sr",
+        1.9429643316470901e-07
+      ],
+      [
+        "sk",
+        1.504260040974259e-07
+      ],
+      [
+        "gu",
+        1.3820172739542613e-07
+      ],
+      [
+        "be",
+        1.0994354937565731e-07
+      ],
+      [
+        "kk",
+        9.771645892442393e-08
+      ],
+      [
+        "so",
+        8.380895621939999e-08
+      ],
+      [
+        "kn",
+        6.17985023154688e-08
+      ],
+      [
+        "ln",
+        4.293674749078491e-08
+      ],
+      [
+        "ka",
+        2.1551771922645457e-08
+      ],
+      [
+        "lb",
+        1.3686342725804934e-08
+      ],
+      [
+        "tt",
+        1.1523011878011857e-08
+      ],
+      [
+        "tg",
+        7.492262810160355e-09
+      ],
+      [
+        "ha",
+        7.441391502993611e-09
+      ],
+      [
+        "su",
+        2.290260203707817e-09
+      ],
+      [
+        "mg",
+        1.6370248490105155e-09
+      ],
+      [
+        "ba",
+        1.059607068754076e-09
+      ],
+      [
+        "tk",
+        8.194633860370004e-10
+      ],
+      [
+        "uz",
+        1.7731605073123546e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

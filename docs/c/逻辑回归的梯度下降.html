@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用梯度下降最小化交叉熵成本函数，拟合逻辑回归的 w 与 b。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>逻辑回归的梯度下降 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>逻辑回归的梯度下降</h1><div class="aliases">Gradient descent for logistic regression · 逻辑回归梯度下降</div><p class="lede">用梯度下降最小化交叉熵成本函数，拟合逻辑回归的 w 与 b。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>先由 f(x)=σ(wᵀx+b) 得到每个样本的预测概率，再对交叉熵成本函数求偏导得到梯度，沿负梯度方向反复更新参数，直到收敛。它的更新式与线性回归的梯度下降写法几乎相同，但因为预测函数里多了 Sigmoid，两者是两个不同的算法。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练二分类逻辑回归模型</li><li>需要输出概率而非硬标签的拟合场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>梯度：∂J/∂w_j=(1/m)Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)x_j⁽ⁱ⁾，∂J/∂b=(1/m)Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)</li><li>更新式与线性回归同形，但 f 定义不同（含 Sigmoid），故属不同算法</li><li>每轮先算全部样本的 f，再同时覆盖所有参数，不能边算边更新</li><li>收敛监控、学习率选择、特征缩放的做法与线性回归一致</li><li>可把逐参数循环改为向量化计算以提速</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>仅适用于 Sigmoid 输出的二分类概率模型；归一化因子是样本数 m 而非特征数 n。不要因为公式外形相同就当成线性回归的梯度下降。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">逻辑回归代价函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0.html">同时更新</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%94%A8%E4%BA%8E%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">用于线性回归的梯度下降</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>逻辑回归与线性回归的梯度下降更新式看起来一样，为什么说它们是不同算法？</summary><div class="quiz-a">因为预测函数不同：线性回归 f=wᵀx+b，逻辑回归 f=σ(wᵀx+b)，梯度中的差值项含义随之改变。</div></details>
+<details class="quiz"><summary>如果先更新 w₁，再用新的 w₁ 去算 b 的梯度，会出什么问题？</summary><div class="quiz-a">违反同时更新，各参数的梯度基于不同版本的参数，下降方向不再是当前点的负梯度，可能不收敛。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=36" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p36 3.1 实现梯度下降</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html"><small>上一张</small>逻辑回归代价函数</a><a class="next" href="../c/%E9%80%BB%E8%BE%91%E6%8D%9F%E5%A4%B1.html"><small>下一张</small>逻辑损失</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

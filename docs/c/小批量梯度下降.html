@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每次参数更新只使用训练集中一小批样本计算梯度的梯度下降变体。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>小批量梯度下降 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>小批量梯度下降</h1><div class="aliases">Mini-batch Gradient Descent · mini-batch GD · 小批量梯度下降法</div><p class="lede">每次参数更新只使用训练集中一小批样本计算梯度的梯度下降变体。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把训练集切成若干小批，每批算一次梯度更新一次参数，在单步速度与梯度稳定性之间折中，是深度学习实践中的默认做法。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>大数据集与深度学习训练</li><li>想利用 GPU 并行、又不想每步遍历全量数据的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每步只看 b 个样本（如 32/64/256），而不是全部 m 个</li><li>单步快、迭代次数多，代价曲线比批量版更抖</li><li>b=1 退化为随机梯度下降，b=m 就是批量梯度下降</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本课仅用一句话作对比，未展开实现与调参；与批量梯度下降的差别只在每次更新用多少样本。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">批量梯度下降</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>小批量梯度下降与批量梯度下降唯一的本质区别是什么？</summary><div class="quiz-a">每次计算梯度所用的样本数：一个用一小批，一个用全部 m 个。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>小批量梯度下降把大数据集分成小批量逐批更新参数。单步计算成本低，可在一轮内做更多次更新；代价是梯度估计更嘈杂，但平均方向仍趋向较优解。</p>
+<p>- 核心是用较低单步成本换取更多更新次数，而非让每步梯度更精确</p>
+<p>- 强化学习中每次可从 replay buffer 采样约 1000 个经验元组</p>
+<p>- 小批量大小是超参数，示例取 1000；演示中的 5 不是推荐值</p>
+<details class="quiz"><summary>Mini-batch 的核心收益是什么？</summary><div class="quiz-a">用较低单步计算成本换取更多参数更新次数，而不是让每步梯度更精确。</div></details>
+<details class="quiz"><summary>Replay buffer 容量和 mini-batch 大小有何区别？</summary><div class="quiz-a">容量是存储经验总数，批量是每次采样用于训练的样本数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=148" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p148 3.6 算法改进：小批量和软更新（可选）</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=20" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p20 4.6 运行梯度下降</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F.html">小批量</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">批量梯度下降</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F.html"><small>上一张</small>小批量</a><a class="next" href="../c/%E5%B1%80%E9%83%A8%E6%9C%80%E5%B0%8F%E5%80%BC.html"><small>下一张</small>局部最小值</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

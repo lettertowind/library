@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="通过分析偏差与方差，判断增加数据或调整模型复杂度是否有帮助的诊断方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏差-方差诊断 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏差-方差诊断</h1><div class="aliases">bias/variance analysis · bias-variance analysis · 偏差方差分析</div><p class="lede">通过分析偏差与方差，判断增加数据或调整模型复杂度是否有帮助的诊断方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>偏差-方差诊断从宏观上解释模型误差来源：高偏差对应欠拟合，高方差对应过拟合。它回答“收集更多数据是否有用”“增加模型复杂度是否有用”这类方向性问题。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>决定是否收集更多训练数据</li><li>判断模型该简化还是该增加复杂度</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>课程将其视为诊断学习算法最重要的思想</li><li>高偏差通常对应欠拟合，高方差通常对应过拟合</li><li>回答宏观方向：更多数据/更复杂模型是否有帮助</li><li>与误差分析互补：一个给方向，一个给具体错误类型</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>课程本节只将其作为误差分析的对照背景；它不直接告诉你具体该收集哪类数据或设计哪个特征。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>偏差-方差诊断和误差分析各自回答什么问题？</summary><div class="quiz-a">偏差-方差诊断回答收集更多数据或调整模型复杂度是否有帮助；误差分析回答具体应收集哪类数据、设计哪类特征、优先修复哪类错误。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>模型首次训练后效果常不理想，诊断决定下一步该改什么。它比较 J_train 与 J_cv：J_train 高指向高偏差；J_cv 远大于 J_train 指向高方差。多特征无法可视化拟合函数时仍适用。</p>
+<p>- J_train 高是高偏差/欠拟合的强信号</p>
+<p>- J_cv ≫ J_train 是高方差/过拟合的强信号</p>
+<p>- 两者都低且接近说明拟合合适</p>
+<details class="quiz"><summary>J_train 低、J_cv 很高，诊断是什么？</summary><div class="quiz-a">高方差/过拟合：训练集表现好但泛化差。</div></details>
+<details class="quiz"><summary>J_train 高、J_cv 与 J_train 接近，诊断是什么？</summary><div class="quiz-a">高偏差/欠拟合：模型连训练集都没拟合好。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=78" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p78 2.1 通过偏差与方法进行诊断</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=85" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p85 3.2 误差分析</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%90%8C%E6%97%B6%E5%AD%98%E5%9C%A8%E9%AB%98%E5%81%8F%E5%B7%AE%E4%B8%8E%E9%AB%98%E6%96%B9%E5%B7%AE.html">同时存在高偏差与高方差</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%BC%80%E5%8F%91%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%BE%AA%E7%8E%AF.html">机器学习开发的迭代循环</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%8A%E6%96%AD.html">诊断</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html"><small>上一张</small>偏差-方差权衡</a><a class="next" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD%E9%85%8D%E6%96%B9.html"><small>下一张</small>偏差-方差诊断配方</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

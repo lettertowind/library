@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="让模型从手写数字图像判断数字类别的视觉识别任务。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>手写数字识别 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>应用</span></nav><article class="card"><h1>手写数字识别</h1><div class="aliases">handwritten digit recognition · 手写数字分类</div><p class="lede">让模型从手写数字图像判断数字类别的视觉识别任务。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>本节用它作为二分类例子：把 8×8 图像展平成 64 维向量，判断是否为数字 1。它是理解神经网络前向传播的入门应用场景。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为神经网络二分类示例</li><li>理解图像像素如何变成输入特征向量</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>8×8 图像共 64 个像素特征</li><li>像素值 0 表示黑，255 表示亮白，中间为灰度</li><li>本节任务是判断“是数字 1 / 不是数字 1”</li><li>输出层单单元加 sigmoid 给出预测概率</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节只做二分类简化版，不是完整的 0-9 多分类；未讨论像素归一化。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>8×8 图像为什么输入是 64 维向量？</summary><div class="quiz-a">因为把 8×8 共 64 个像素值展平成了 64 个输入特征。</div></details>
+<details class="quiz"><summary>本节输出 a^[3] 表示什么？</summary><div class="quiz-a">表示该图像是数字 1 的概率。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>课程用它演示二分类评估：只判断数字是 0 还是 1，模型输出概率 f(x)，按 0.5 阈值转成预测标签，再统计训练集与测试集上的误分类比例。</p>
+<p>- 二分类版本：类别只取 0 或 1</p>
+<p>- f(x)≥0.5 判为 1，否则判为 0</p>
+<p>- 真实 0 判成 1、真实 1 判成 0 都是误分类</p>
+<details class="quiz"><summary>在手写数字 0/1 任务中，模型对某张图输出 0.49，真实标签为 1，它算误分类吗？</summary><div class="quiz-a">算。按 0.5 阈值判为 0，与真实标签 1 不符，计入误分类率。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=76" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p76 1.2 模型评估</a> · 2026-11-30</p>
+<p>只区分 0 和 1 时是二分类；真正读取邮政编码这类场景需要识别 0–9 共 10 个类别，因此是多分类的标准示例。它在课程中反复出现，用来对比二分类与多分类的建模差异。</p>
+<p>- 只分 0/1 是二分类，识别 0–9 是 10 类多分类。</p>
+<p>- 邮政编码读取是需要 10 类的真实场景。</p>
+<p>- 输出类别数增加后，需为每类估计概率。</p>
+<details class="quiz"><summary>同一个手写数字模型，若只识别 0 和 1，与识别 0–9 在建模上有何本质不同？</summary><div class="quiz-a">前者只需估计 1 个概率，是二分类；后者要估计 10 个类别概率，是多分类。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=65" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p65 3.1 多分类问题</a> · 2026-11-30</p>
+<p>在 1980 年代至 1990 年代早期，神经网络在手写数字识别上表现出很强的吸引力，实际用途包括读取邮政编码完成邮件路由、读取手写支票上的金额数字。它因此成为神经网络第一次走入真实业务场景的代表案例。</p>
+<p>- 1990 年代前后神经网络最重要的落地应用之一</p>
+<p>- 真实业务价值来自邮政路由与银行支票处理</p>
+<p>- 任务本质是十类图像分类，边界清晰易评估</p>
+<details class="quiz"><summary>手写数字识别在神经网络史上为什么重要？</summary><div class="quiz-a">它是早期神经网络少数真正落地、并且效果显著的实际应用。</div></details>
+<details class="quiz"><summary>这个任务属于哪一类机器学习问题？</summary><div class="quiz-a">多类别图像分类（10 个数字类别）。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=44" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p44 1.2 神经元和大脑</a> · 2026-11-30</p>
+<p>作为多分类的入门示例，它把二分类版本扩展为 10 类：输出层从较少单元改为 10 个 Softmax 单元，每个单元给出对应数字的概率。标签在代码中通常为整数 0–9。</p>
+<p>- 10 个互斥类别，每张图只属于一个数字</p>
+<p>- 输出层 10 个单元，与类别数一致</p>
+<p>- 代码标签为 0–9，公式记法常写 1–10，需注意对应</p>
+<details class="quiz"><summary>把数字识别从二分类扩到 10 类，网络需要改动哪些地方？</summary><div class="quiz-a">输出层单元数改为 10、激活从 sigmoid 改为 Softmax、损失从二元交叉熵改为稀疏类别交叉熵，隐藏层可保持不变。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=67" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p67 3.3 神经网络的Softmax输出</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=49" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p49 2.3 神经网络前向传播</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%82%AE%E6%94%BF%E7%BC%96%E7%A0%81%E8%AF%86%E5%88%AB.html">邮政编码识别</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%88%BF%E4%BB%B7%E9%A2%84%E6%B5%8B.html"><small>上一张</small>房价预测</a><a class="next" href="../c/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html"><small>下一张</small>数据中心异常检测</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

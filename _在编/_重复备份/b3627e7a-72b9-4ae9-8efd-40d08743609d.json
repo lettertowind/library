@@ -1,0 +1,1184 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=24\n\n# 用于多元线性回归的梯度下降法 — 学术课程笔记\n\n## 1. 课程定位与符号约定\n\n本节的主题是将多元线性回归、梯度下降与向量化表示结合起来，形成可用于实现的多元线性回归梯度下降算法。视频在已有“多元线性回归”和“向量化”知识基础上，给出参数向量化的写法、梯度下降更新规则，并附带介绍 Normal Equation 这一备选求解方法。\n\n符号与记法如下：\n\n- \\(n\\)：特征数量；多元情形下 \\(n\\ge 2\\)，单特征情形可视为 \\(n=1\\) 的特例。\n- \\(x\\in\\mathbb{R}^n\\)：一个样本的特征向量；\\(x_j\\) 表示其第 \\(j\\) 个特征。\n- \\(x^{(i)}\\)：第 \\(i\\) 个训练样本的特征向量；\\(x_j^{(i)}\\) 表示第 \\(i\\) 个样本的第 \\(j\\) 个特征。转录中使用 \\(x_i\\) 表示第 \\(i\\) 个样本，为避免与特征下标混淆，笔记采用上标 \\((i)\\)。\n- \\(w\\in\\mathbb{R}^n\\)：参数向量，将 \\(w_1,\\dots,w_n\\) 收集为一个长度为 \\(n\\) 的向量。\n- \\(b\\in\\mathbb{R}\\)：偏置参数，仍为标量。\n- \\(\\alpha\\)：学习率。\n- \\(m\\)：训练样本数量。视频中以“导数项表达式”简写该部分；为完整写出偏导，笔记引入 \\(m\\)。\n- \\(f_{w,b}(x)\\)：多元线性回归模型预测值。\n- \\(J(w,b)\\)：代价函数，输入参数向量 \\(w\\) 与标量 \\(b\\)，输出标量。\n\n多元线性回归模型用向量写法表示为：\n\n\\[\nf_{w,b}(x)=w\\cdot x+b\n\\]\n\n其中“\\(\\cdot\\)”表示点积，即：\n\n\\[\nf_{w,b}(x)=\\sum_{j=1}^{n}w_jx_j+b\n\\]\n\n代价函数原先可写为：\n\n\\[\nJ(w_1,\\dots,w_n,b)\n\\]\n\n使用向量记法后简写为：\n\n\\[\nJ(w,b)\n\\]\n\n即 \\(J\\) 以参数向量 \\(w\\) 和标量 \\(b\\) 为输入，返回一个数值。\n\n## 2. 多元线性回归的向量化表示\n\n本节的主题是用向量形式紧凑地表示多元线性回归模型及其代价函数。视频指出，不必将 \\(w_1,\\dots,w_n\\) 视为彼此分离的多个数，而应将它们收集为参数向量 \\(w\\)，其长度为 \\(n\\)；\\(b\\) 仍然是数值标量。这样，模型可以写成向量点积形式：\n\n\\[\nf_{w,b}(x)=w\\cdot x+b\n\\]\n\n代价函数也由分别依赖 \\(w_1,\\dots,w_n,b\\) 的形式，改为依赖参数向量与标量的形式：\n\n\\[\nJ(w_1,\\dots,w_n,b)\\quad\\longrightarrow\\quad J(w,b)\n\\]\n\n该表示的意义在于：后续梯度下降可以对参数向量 \\(w\\) 统一描述，并便于使用 Python 的 NumPy 等库进行向量化实现。视频中的符号化示例为：单特征时使用 \\(w\\) 与 \\(x_i\\)；多特征时，对应地变为 \\(w_1\\) 与 \\(x_{i,1}\\)，并进一步对 \\(j=1,\\dots,n\\) 重复。\n\n## 3. 算法：多元线性回归的梯度下降法\n\n本节的主题是将梯度下降用于多元线性回归，并明确其目标、假设、更新步骤、代价函数与适用条件。视频强调：多元特征情形下的梯度下降与单特征情形相比“仅略有不同”，核心差别在于需要对每个特征参数 \\(w_j\\) 分别更新，而误差项形式保持一致。\n\n### 3.1 目标\n\n通过迭代优化参数向量 \\(w\\) 与标量 \\(b\\)，最小化代价函数 \\(J(w,b)\\)，从而得到多元线性回归模型参数。\n\n### 3.2 假设与前提\n\n- 模型为线性模型：\n\n\\[\nf_{w,b}(x)=w\\cdot x+b\n\\]\n\n- 参数向量与特征向量维度一致：\n\n\\[\nw\\in\\mathbb{R}^n,\\qquad x\\in\\mathbb{R}^n\n\\]\n\n- \\(b\\) 为标量。\n- 代价函数关于 \\(w_j\\) 与 \\(b\\) 可微。\n- 学习率 \\(\\alpha\\) 需要选择适当；视频在结尾指出，后续会讨论通过特征缩放和合适选择学习率来显著改善算法效果。\n- 采用本课程线性回归的平方误差代价形式：\n\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n\\]\n\n视频中未展开该代价函数的完整平方和表达式，但明确指出代价函数可写为 \\(J(w,b)\\)。\n\n### 3.3 梯度下降更新步骤\n\n对每个特征参数 \\(w_j\\)，其中 \\(j=1,\\dots,n\\)，使用如下更新规则：\n\n\\[\nw_j:=w_j-\\alpha\\frac{\\partial J(w,b)}{\\partial w_j}\n\\]\n\n对偏置 \\(b\\)，使用如下更新规则：\n\n\\[\nb:=b-\\alpha\\frac{\\partial J(w,b)}{\\partial b}\n\\]\n\n对于平方误差代价，偏导数为：\n\n\\[\n\\frac{\\partial J(w,b)}{\\partial w_j}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x_j^{(i)}\n\\]\n\n\\[\n\\frac{\\partial J(w,b)}{\\partial b}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n\\]\n\n因此完整更新式为：\n\n\\[\nw_j:=w_j-\\alpha\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x_j^{(i)}\n\\]\n\n\\[\nb:=b-\\alpha\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n\\]\n\n视频中的关键说明是：多特征情形下，误差项仍然是预测值减去目标值，即：\n\n\\[\nf_{w,b}(x)-y\n\\]\n\n与单特征情形相比，差异在于 \\(w\\) 变为具体的 \\(w_1\\)，\\(x_i\\) 变为 \\(x_{i,1}\\)，并且该规则需要从 \\(j=1\\) 一直扩展到 \\(j=n\\)。也就是说，需要更新：\n\n\\[\nw_1,w_2,\\dots,w_n\n\\]\n\n然后再按同样方式更新 \\(b\\)。\n\n### 3.4 向量化形式\n\n由上述逐特征更新公式可直接改写为向量化形式。令设计矩阵 \\(X\\in\\mathbb{R}^{m\\times n}\\) 的第 \\(i\\) 行为 \\((x^{(i)})^\\top\\)，目标向量为 \\(y\\in\\mathbb{R}^{m}\\)，并用全 1 向量 \\(\\mathbf{1}\\) 表示偏置项，则预测向量为：\n\n\\[\n\\hat{y}=Xw+b\\mathbf{1}\n\\]\n\n梯度为：\n\n\\[\n\\nabla_w J=\\frac{1}{m}X^\\top(\\hat{y}-y)\n\\]\n\n\\[\n\\nabla_b J=\\frac{1}{m}\\mathbf{1}^\\top(\\hat{y}-y)\n\\]\n\n对应更新为：\n\n\\[\nw:=w-\\alpha\\nabla_w J\n\\]\n\n\\[\nb:=b-\\alpha\\nabla_b J\n\\]\n\n视频标题与开头强调“with vectorization”，其核心即：将 \\(w\\) 和 \\(x\\) 视为向量，预测使用点积，并将逐特征更新规则组织为可向量化计算的实现。\n\n### 3.5 代价函数\n\n多元线性回归的代价函数为：\n\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n\\]\n\n其中：\n\n\\[\nf_{w,b}(x^{(i)})=w\\cdot x^{(i)}+b\n\\]\n\n视频中以 \\(J(w,b)\\) 作为统一记法，强调梯度下降的目标是最小化该代价函数。\n\n### 3.6 适用条件与边界情况\n\n- 单特征线性回归是 \\(n=1\\) 的特例；此时 \\(w\\) 退化为单个 \\(w_1\\)，更新规则与单变量梯度下降一致。\n- 多特征情形下，需要对 \\(j=1,\\dots,n\\) 的每个 \\(w_j\\) 使用同一规则更新，不能只更新 \\(w_1\\)。\n- 更新中应区分样本索引 \\(i\\) 与特征索引 \\(j\\)：\\(x_j^{(i)}\\) 表示第 \\(i\\) 个样本的第 \\(j\\) 个特征。\n- 参数 \\(w\\) 与输入 \\(x\\) 必须维度一致，否则点积 \\(w\\cdot x\\) 无定义。\n- 梯度下降是迭代算法，需要重复更新直到收敛或满足停止条件。\n- 学习率 \\(\\alpha\\) 的选择直接影响收敛效果；视频指出后续会讨论学习率选择等使多元线性回归工作更好的技巧。\n\n## 4. 单特征与多特征梯度下降的对比\n\n本节的主题是明确多特征梯度下降相对于单特征梯度下降的继承关系与差异。视频指出，多特征情形下 \\(w_1\\) 的导数公式与单特征情形“看起来非常相似”，误差项仍然为：\n\n\\[\nf(x)-y\n\\]\n\n单特征时仅有 \\(w\\) 与 \\(x_i\\)；多特征时，对 \\(j=1\\) 的更新中，\\(w\\) 对应变为 \\(w_1\\)，\\(x_i\\) 对应变为 \\(x_{i,1}\\)。对一般 \\(j\\)，则有：\n\n\\[\nw_j:=w_j-\\alpha\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x_j^{(i)}\n\\]\n\n偏置更新式不随特征数量增加而改变形式：\n\n\\[\nb:=b-\\alpha\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n\\]\n\n因此，多变量梯度下降可理解为：对每个特征维度重复单变量中的参数更新逻辑，并保留统一的偏置更新。\n\n## 5. 备选算法：Normal Equation\n\n本节的主题是介绍线性回归中除梯度下降之外的另一种参数求解方法，即 Normal Equation。视频将其作为“快速旁注”说明：Normal Equation 是仅适用于线性回归的求解方法，不需要迭代式梯度下降，可以借助高级线性代数库一次性求解 \\(w,b\\)。\n\n### 5.1 目标\n\n直接求解线性回归参数 \\(w,b\\)，使代价函数 \\(J(w,b)\\) 最小化，而不使用迭代式梯度下降。\n\n### 5.2 假设与前提\n\n- 仅适用于线性回归。\n- 使用成熟的高级线性代数库或机器学习库。\n- 特征数量 \\(n\\) 不应过大；视频明确指出，如果特征数量 \\(n\\) 很大，Normal Equation 会相当慢。\n- 视频不要求学习者掌握 Normal Equation 的内部细节，只需知道该术语及其用途。\n\n### 5.3 步骤\n\n- 不需要迭代执行梯度下降。\n- 使用高级线性代数库或成熟机器学习库，一次性求解 \\(w,b\\)。\n- 若调用成熟机器学习库中的 linear regression，其后端有可能使用 Normal Equation 来求解 \\(w,b\\)。\n\n### 5.4 代价函数\n\n仍以线性回归代价函数 \\(J(w,b)\\) 为目标；视频未展开 Normal Equation 的具体代数推导。\n\n### 5.5 适用条件与局限\n\n- Normal Equation 是专门用于线性回归的方法，不能推广到 logistic regression、neural networks 以及本课程后续的其他学习算法。\n- 当特征数量 \\(n\\) 很大时，Normal Equation 速度较慢。\n- 几乎不应由机器学习实践者自行实现 Normal Equation；更常见的是由成熟机器学习库在后台使用。\n- 视频建议：对于大多数学习算法，包括自己实现线性回归时，梯度下降通常是更好的完成任务的方法。\n- 在面试中听到 “Normal Equation” 时，应知道它指代这种一次性求解线性回归参数的方法；不必担心其复杂细节，只需知道某些机器学习库可能在后端使用它。\n\n## 6. 与梯度下降的对比及常见误解\n\n本节的主题是澄清 Normal Equation 与梯度下降的定位差异，并指出实践中的常见误解。\n\n- **泛化性对比**：梯度下降可推广到 logistic regression、neural networks 等后续算法；Normal Equation 基本只适用于线性回归。\n- **计算方式对比**：梯度下降是迭代算法；Normal Equation 不需要迭代，可用高级线性代数库一次性求解。\n- **规模边界**：特征数 \\(n\\) 很大时，Normal Equation 较慢；梯度下降通常更合适。\n- **实践建议**：不要自行实现 Normal Equation；成熟机器学习库的 linear regression 后端可能使用它。\n- **常见误解一**：认为 Normal Equation 是通用机器学习求解器。视频明确指出它几乎不适用于线性回归之外的其他算法。\n- **常见误解二**：认为必须掌握 Normal Equation 的复杂细节。视频明确表示无需担心其细节，只需知道术语与用途。\n- **常见误解三**：认为多变量梯度下降需要完全不同的公式。实际上误差项形式保持一致，主要变化是参数由 \\(w\\) 扩展为 \\(w_j\\)，特征由 \\(x_i\\) 扩展为 \\(x_{i,j}\\)，并对 \\(j=1,\\dots,n\\) 重复更新。\n\n## 7. 可选实验与实现要点\n\n本节的主题是将上述公式落实到代码实验。视频后的 optional lab 将展示：\n\n- 如何在代码中定义 multiple regression model；\n- 如何计算预测值 \\(f(x)\\)；\n- 如何计算代价；\n- 如何实现 multiple linear regression 的 gradient descent；\n- 使用 Python 的 NumPy 库进行向量化实现。\n\n如果代码中的 NumPy 用法看起来较新，视频建议复习前一个 optional lab；该 lab 介绍了 NumPy 与 vectorization，包括 NumPy 函数及代码实现方式。\n\n## 8. 小结\n\n本节的主题是总结多元线性回归梯度下降的核心结论。多元线性回归模型可写为：\n\n\\[\nf_{w,b}(x)=w\\cdot x+b\n\\]\n\n梯度下降通过重复执行以下更新来最小化 \\(J(w,b)\\)：\n\n\\[\nw_j:=w_j-\\alpha\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x_j^{(i)},\n\\quad j=1,\\dots,n\n\\]\n\n\\[\nb:=b-\\alpha\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n\\]\n\nNormal Equation 是线性回归的备选方法，可一次性求解参数，但不泛化到其他算法，且 \\(n\\) 很大时较慢。视频最后指出，多元线性回归可能是当今世界上使用最广泛的学习算法之一；通过特征缩放、合适选择学习率等技巧，可以显著改善其效果。",
+  "transcript": {
+    "language": "en",
+    "full_text": "So, you've learned about gradient descent about multiple linear regression and also vectorization. Let's put all together to implement gradient descent for multiple linear regression with vectorization. This would be cool. Let's quickly review what multiple linear regression looks like. Using our previous notation, let's see how you can write it more succinctly using vector notation. We have parameters w1 to wn as well as b. But instead of thinking of w1 to wn as separate numbers that is separate parameters, let's instead collect all of the w's into a vector w, so the now w is a vector of length n. So, we're just going to think of the parameters of this model as a vector w, as well as b where b is still a number same as before. Whereas before we had to find multiple linear regression like this, now using vector notation, we can write the model as f sub w b of x equals the vector w dot product with a vector x plus b. And remember that this dot here means dot product. Our cost function can be defined as j of w1 through wn comma b. But instead of just thinking of j as a function of these n different parameters wj as well as b, we're going to write j as a function of parameter vector w and the number b. So, this w1 through wn is replaced by this vector w and j now takes us input a vector w and a number b and returns a number. Here's why gradient descent looks like we're going to repeatedly update each parameter wj to be wj minus alpha times the derivative of the cost j. Where j has parameters w1 through wn and b and once again we just write this as j of vector w and number b. Let's see what this looks like when you implement gradient descent and in particular let's take a look at the derivative term. We'll see that gradient descent becomes just a little bit different with multiple features compared to just one feature. Here's what we had when we had gradient descent with one feature. We had an update rule for w and a separate update rule for b. So hopefully this looked familiar to you. And this term here is the derivative of the cost function j with respect to the parameter w. And similarly we have an update rule for parameter b with unique error regression we had only one feature. We call that feature x i without any subscript. Now here's the new notation for when we have n features where n is 2 or more. We get this update rule for gradient descent. Update w1 to be w1 minus alpha times this expression here. And this formula is actually the derivative of the cost j with respect to w1. The formula for the derivative of j with respect to w1 on the right looks very similar to the case of one feature on the left. The error terms still takes a prediction f of x minus the target y. One difference is that w and x are now vectors. And just as w on the left has now become w1 here on the right. x i here on the left is now instead x i subscript 1 here on the right. And this is just for j equals 1. For multiple linear regression, we have j ranging from 1 through n. And so we'll update the parameters w1, w2 all the way up to wn. And then as before we'll update b. And if you implement this, you get gradient descent for multiple regression. So that's it for gradient descent for multiple regression. Before moving on from this video, I want to make a quick aside or a quick side note on an alternative way for finding wnb for linear regression. And this method is called the normal equation. Whereas it turns out gradient descent is a great method for minimizing the cost function j to find wnb. There is one other algorithm that works only for linear regression and pretty much none of the other algorithms you see in this specialization for solving for wnb. And this other method does not need an iterative gradient descent algorithm. Called the normal equation method, it turns out to be possible to use an advanced linear algebra library to just solve for wnb all in one go without iterations. Some disadvantages of the normal equation method are. First, unlike gradient descent, this does not generalize to other learning algorithms such as the logistic regression algorithm that you learn about next week or the neural networks or other algorithms you see later in this specialization. The normal equation method is also quite slow if the number of features and is large. Almost no machine learning practitioners should implement the normal equation method themselves, but if you're using a mature machine learning library and call linear regression, there's a chance and on the back end it'll be using this to solve for wnb. So if you're ever the job interview and hear the term normal equation, that's what this refers to. Don't worry about the details of how the normal equation works, just be aware that some machine learning libraries may use this complicated method in the back end to solve for wnb. But for most learning algorithms, including how you implement linear regression yourself, gradient descent often a better way to get the job done. In the optional lab that follows this video, you see how to define a multiple regression model in code and also how to calculate the prediction f of x. You also see how to calculate the cost and implement straight into sense for a multiple linear regression model. This will be using Python's numpy library, so if any of the code looks very new, that's okay. But you should feel free also to take a look at the previous optional lab that introduces numpy and vectorization for a refresher of numpy functions and how to implement those in code. So that's it, you now know multiple linear regression. This is probably the single most widely used learning algorithm in the world today. But there's more, with just a few tricks such as picking and scaling features appropriately and also choosing the learning way out for properly you really made this work much better. So just a few more videos to go for this week, let's go on to the next video to see those little tricks that help you make multiple linear regression work much better.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "text": "So, you've learned about gradient descent about multiple linear regression and also vectorization."
+      },
+      {
+        "start": 8.0,
+        "end": 14.0,
+        "text": "Let's put all together to implement gradient descent for multiple linear regression with vectorization."
+      },
+      {
+        "start": 14.0,
+        "end": 18.0,
+        "text": "This would be cool. Let's quickly review what multiple linear regression looks like."
+      },
+      {
+        "start": 18.0,
+        "end": 24.0,
+        "text": "Using our previous notation, let's see how you can write it more succinctly using vector notation."
+      },
+      {
+        "start": 25.0,
+        "end": 29.0,
+        "text": "We have parameters w1 to wn as well as b."
+      },
+      {
+        "start": 29.0,
+        "end": 36.0,
+        "text": "But instead of thinking of w1 to wn as separate numbers that is separate parameters,"
+      },
+      {
+        "start": 36.0,
+        "end": 44.0,
+        "text": "let's instead collect all of the w's into a vector w, so the now w is a vector of length n."
+      },
+      {
+        "start": 44.0,
+        "end": 49.0,
+        "text": "So, we're just going to think of the parameters of this model as a vector w,"
+      },
+      {
+        "start": 49.0,
+        "end": 54.0,
+        "text": "as well as b where b is still a number same as before."
+      },
+      {
+        "start": 54.0,
+        "end": 58.0,
+        "text": "Whereas before we had to find multiple linear regression like this,"
+      },
+      {
+        "start": 58.0,
+        "end": 70.0,
+        "text": "now using vector notation, we can write the model as f sub w b of x equals the vector w dot product with a vector x plus b."
+      },
+      {
+        "start": 70.0,
+        "end": 75.0,
+        "text": "And remember that this dot here means dot product."
+      },
+      {
+        "start": 75.0,
+        "end": 81.0,
+        "text": "Our cost function can be defined as j of w1 through wn comma b."
+      },
+      {
+        "start": 81.0,
+        "end": 89.0,
+        "text": "But instead of just thinking of j as a function of these n different parameters wj as well as b,"
+      },
+      {
+        "start": 89.0,
+        "end": 96.0,
+        "text": "we're going to write j as a function of parameter vector w and the number b."
+      },
+      {
+        "start": 96.0,
+        "end": 110.0,
+        "text": "So, this w1 through wn is replaced by this vector w and j now takes us input a vector w and a number b and returns a number."
+      },
+      {
+        "start": 110.0,
+        "end": 121.0,
+        "text": "Here's why gradient descent looks like we're going to repeatedly update each parameter wj to be wj minus alpha times the derivative of the cost j."
+      },
+      {
+        "start": 121.0,
+        "end": 133.0,
+        "text": "Where j has parameters w1 through wn and b and once again we just write this as j of vector w and number b."
+      },
+      {
+        "start": 133.0,
+        "end": 141.0,
+        "text": "Let's see what this looks like when you implement gradient descent and in particular let's take a look at the derivative term."
+      },
+      {
+        "start": 141.0,
+        "end": 149.0,
+        "text": "We'll see that gradient descent becomes just a little bit different with multiple features compared to just one feature."
+      },
+      {
+        "start": 149.0,
+        "end": 153.0,
+        "text": "Here's what we had when we had gradient descent with one feature."
+      },
+      {
+        "start": 153.0,
+        "end": 161.0,
+        "text": "We had an update rule for w and a separate update rule for b. So hopefully this looked familiar to you."
+      },
+      {
+        "start": 161.0,
+        "end": 169.0,
+        "text": "And this term here is the derivative of the cost function j with respect to the parameter w."
+      },
+      {
+        "start": 169.0,
+        "end": 177.0,
+        "text": "And similarly we have an update rule for parameter b with unique error regression we had only one feature."
+      },
+      {
+        "start": 177.0,
+        "end": 189.0,
+        "text": "We call that feature x i without any subscript. Now here's the new notation for when we have n features where n is 2 or more."
+      },
+      {
+        "start": 189.0,
+        "end": 198.0,
+        "text": "We get this update rule for gradient descent. Update w1 to be w1 minus alpha times this expression here."
+      },
+      {
+        "start": 199.0,
+        "end": 207.0,
+        "text": "And this formula is actually the derivative of the cost j with respect to w1."
+      },
+      {
+        "start": 207.0,
+        "end": 216.0,
+        "text": "The formula for the derivative of j with respect to w1 on the right looks very similar to the case of one feature on the left."
+      },
+      {
+        "start": 216.0,
+        "end": 222.0,
+        "text": "The error terms still takes a prediction f of x minus the target y."
+      },
+      {
+        "start": 222.0,
+        "end": 232.0,
+        "text": "One difference is that w and x are now vectors. And just as w on the left has now become w1 here on the right."
+      },
+      {
+        "start": 232.0,
+        "end": 239.0,
+        "text": "x i here on the left is now instead x i subscript 1 here on the right."
+      },
+      {
+        "start": 239.0,
+        "end": 244.0,
+        "text": "And this is just for j equals 1."
+      },
+      {
+        "start": 244.0,
+        "end": 259.0,
+        "text": "For multiple linear regression, we have j ranging from 1 through n. And so we'll update the parameters w1, w2 all the way up to wn."
+      },
+      {
+        "start": 259.0,
+        "end": 269.0,
+        "text": "And then as before we'll update b. And if you implement this, you get gradient descent for multiple regression."
+      },
+      {
+        "start": 269.0,
+        "end": 274.0,
+        "text": "So that's it for gradient descent for multiple regression."
+      },
+      {
+        "start": 274.0,
+        "end": 287.0,
+        "text": "Before moving on from this video, I want to make a quick aside or a quick side note on an alternative way for finding wnb for linear regression."
+      },
+      {
+        "start": 287.0,
+        "end": 291.0,
+        "text": "And this method is called the normal equation."
+      },
+      {
+        "start": 291.0,
+        "end": 299.0,
+        "text": "Whereas it turns out gradient descent is a great method for minimizing the cost function j to find wnb."
+      },
+      {
+        "start": 299.0,
+        "end": 310.0,
+        "text": "There is one other algorithm that works only for linear regression and pretty much none of the other algorithms you see in this specialization for solving for wnb."
+      },
+      {
+        "start": 310.0,
+        "end": 315.0,
+        "text": "And this other method does not need an iterative gradient descent algorithm."
+      },
+      {
+        "start": 316.0,
+        "end": 327.0,
+        "text": "Called the normal equation method, it turns out to be possible to use an advanced linear algebra library to just solve for wnb all in one go without iterations."
+      },
+      {
+        "start": 327.0,
+        "end": 331.0,
+        "text": "Some disadvantages of the normal equation method are."
+      },
+      {
+        "start": 331.0,
+        "end": 344.0,
+        "text": "First, unlike gradient descent, this does not generalize to other learning algorithms such as the logistic regression algorithm that you learn about next week or the neural networks or other algorithms you see later in this specialization."
+      },
+      {
+        "start": 344.0,
+        "end": 350.0,
+        "text": "The normal equation method is also quite slow if the number of features and is large."
+      },
+      {
+        "start": 350.0,
+        "end": 368.0,
+        "text": "Almost no machine learning practitioners should implement the normal equation method themselves, but if you're using a mature machine learning library and call linear regression, there's a chance and on the back end it'll be using this to solve for wnb."
+      },
+      {
+        "start": 368.0,
+        "end": 375.0,
+        "text": "So if you're ever the job interview and hear the term normal equation, that's what this refers to."
+      },
+      {
+        "start": 375.0,
+        "end": 387.0,
+        "text": "Don't worry about the details of how the normal equation works, just be aware that some machine learning libraries may use this complicated method in the back end to solve for wnb."
+      },
+      {
+        "start": 387.0,
+        "end": 396.0,
+        "text": "But for most learning algorithms, including how you implement linear regression yourself, gradient descent often a better way to get the job done."
+      },
+      {
+        "start": 396.0,
+        "end": 408.0,
+        "text": "In the optional lab that follows this video, you see how to define a multiple regression model in code and also how to calculate the prediction f of x."
+      },
+      {
+        "start": 408.0,
+        "end": 415.0,
+        "text": "You also see how to calculate the cost and implement straight into sense for a multiple linear regression model."
+      },
+      {
+        "start": 415.0,
+        "end": 422.0,
+        "text": "This will be using Python's numpy library, so if any of the code looks very new, that's okay."
+      },
+      {
+        "start": 422.0,
+        "end": 435.0,
+        "text": "But you should feel free also to take a look at the previous optional lab that introduces numpy and vectorization for a refresher of numpy functions and how to implement those in code."
+      },
+      {
+        "start": 435.0,
+        "end": 444.0,
+        "text": "So that's it, you now know multiple linear regression. This is probably the single most widely used learning algorithm in the world today."
+      },
+      {
+        "start": 444.0,
+        "end": 455.0,
+        "text": "But there's more, with just a few tricks such as picking and scaling features appropriately and also choosing the learning way out for properly you really made this work much better."
+      },
+      {
+        "start": 455.0,
+        "end": 465.0,
+        "text": "So just a few more videos to go for this week, let's go on to the next video to see those little tricks that help you make multiple linear regression work much better."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9973281621932983,
+      "duration": 465.908375,
+      "duration_after_vad": 465.908375,
+      "all_language_probs": [
+        [
+          "en",
+          0.9973281621932983
+        ],
+        [
+          "zh",
+          0.0004464261292014271
+        ],
+        [
+          "la",
+          0.0004184844146948308
+        ],
+        [
+          "ja",
+          0.00032446891418658197
+        ],
+        [
+          "nn",
+          0.00016253606008831412
+        ],
+        [
+          "cy",
+          0.00014267832739278674
+        ],
+        [
+          "ms",
+          0.0001419204199919477
+        ],
+        [
+          "ko",
+          0.00014100209227763116
+        ],
+        [
+          "fr",
+          0.0001386657531838864
+        ],
+        [
+          "tl",
+          5.745899397879839e-05
+        ],
+        [
+          "sv",
+          5.739978951169178e-05
+        ],
+        [
+          "pt",
+          5.592540401266888e-05
+        ],
+        [
+          "km",
+          5.04965937579982e-05
+        ],
+        [
+          "nl",
+          3.760720937862061e-05
+        ],
+        [
+          "pl",
+          3.668254430522211e-05
+        ],
+        [
+          "vi",
+          3.595061207306571e-05
+        ],
+        [
+          "th",
+          3.516567448968999e-05
+        ],
+        [
+          "bo",
+          3.1618801585864276e-05
+        ],
+        [
+          "es",
+          2.8649728847085498e-05
+        ],
+        [
+          "ru",
+          2.8316273528616875e-05
+        ],
+        [
+          "id",
+          2.514212974347174e-05
+        ],
+        [
+          "ar",
+          2.4146067516994663e-05
+        ],
+        [
+          "de",
+          2.2304260710370727e-05
+        ],
+        [
+          "fi",
+          2.220762507931795e-05
+        ],
+        [
+          "jw",
+          2.124533784808591e-05
+        ],
+        [
+          "sl",
+          2.0290721295168623e-05
+        ],
+        [
+          "haw",
+          1.87305013241712e-05
+        ],
+        [
+          "no",
+          1.6305188182741404e-05
+        ],
+        [
+          "hu",
+          9.536625839245971e-06
+        ],
+        [
+          "tr",
+          7.306833140319213e-06
+        ],
+        [
+          "el",
+          6.9666525632783305e-06
+        ],
+        [
+          "uk",
+          6.174690952320816e-06
+        ],
+        [
+          "he",
+          6.076677436794853e-06
+        ],
+        [
+          "it",
+          5.789891019958304e-06
+        ],
+        [
+          "sw",
+          5.322434390109265e-06
+        ],
+        [
+          "my",
+          4.72604460810544e-06
+        ],
+        [
+          "mn",
+          4.599698968377197e-06
+        ],
+        [
+          "da",
+          4.4819089453085326e-06
+        ],
+        [
+          "fa",
+          4.454875124793034e-06
+        ],
+        [
+          "sn",
+          3.964054030802799e-06
+        ],
+        [
+          "mi",
+          3.7746315229014726e-06
+        ],
+        [
+          "br",
+          3.4593861073517473e-06
+        ],
+        [
+          "hi",
+          3.454444367889664e-06
+        ],
+        [
+          "cs",
+          3.2754278436186723e-06
+        ],
+        [
+          "yo",
+          3.099093419223209e-06
+        ],
+        [
+          "si",
+          3.001685399794951e-06
+        ],
+        [
+          "bn",
+          2.9808011277054902e-06
+        ],
+        [
+          "af",
+          2.8871606900793267e-06
+        ],
+        [
+          "bg",
+          2.8477879823185503e-06
+        ],
+        [
+          "mt",
+          2.817787617459544e-06
+        ],
+        [
+          "sq",
+          2.5966448902181583e-06
+        ],
+        [
+          "ml",
+          2.3920913463371107e-06
+        ],
+        [
+          "ro",
+          2.2761041691410355e-06
+        ],
+        [
+          "yi",
+          2.0352845240267925e-06
+        ],
+        [
+          "ur",
+          1.9632718704087893e-06
+        ],
+        [
+          "ta",
+          1.9587068891269155e-06
+        ],
+        [
+          "sa",
+          1.939755293278722e-06
+        ],
+        [
+          "lv",
+          1.8743465943771298e-06
+        ],
+        [
+          "is",
+          1.7207714790856699e-06
+        ],
+        [
+          "fo",
+          1.0791926570163923e-06
+        ],
+        [
+          "te",
+          7.830626032045984e-07
+        ],
+        [
+          "oc",
+          7.444700713676866e-07
+        ],
+        [
+          "ca",
+          6.58692670185701e-07
+        ],
+        [
+          "hy",
+          6.495891398117237e-07
+        ],
+        [
+          "hr",
+          6.284090545705112e-07
+        ],
+        [
+          "lt",
+          5.797081712444196e-07
+        ],
+        [
+          "ht",
+          4.803099500350072e-07
+        ],
+        [
+          "ps",
+          4.7378833301081613e-07
+        ],
+        [
+          "eu",
+          4.397738564421161e-07
+        ],
+        [
+          "bs",
+          4.221357698952488e-07
+        ],
+        [
+          "mk",
+          4.052967028655985e-07
+        ],
+        [
+          "gl",
+          3.4678799920584424e-07
+        ],
+        [
+          "az",
+          3.3337622085127805e-07
+        ],
+        [
+          "sk",
+          2.879042426684464e-07
+        ],
+        [
+          "as",
+          2.7069327757089923e-07
+        ],
+        [
+          "et",
+          2.4659104269630916e-07
+        ],
+        [
+          "ne",
+          2.446277278522757e-07
+        ],
+        [
+          "sr",
+          1.574196346609824e-07
+        ],
+        [
+          "mr",
+          1.5739846048745676e-07
+        ],
+        [
+          "be",
+          1.4118164415322099e-07
+        ],
+        [
+          "lo",
+          1.2221750012031407e-07
+        ],
+        [
+          "pa",
+          1.210750184554854e-07
+        ],
+        [
+          "am",
+          9.296336145325768e-08
+        ],
+        [
+          "kk",
+          7.922072597921215e-08
+        ],
+        [
+          "sd",
+          5.414402437509125e-08
+        ],
+        [
+          "ka",
+          4.22644319542087e-08
+        ],
+        [
+          "kn",
+          3.61862824149739e-08
+        ],
+        [
+          "so",
+          2.5037982354092492e-08
+        ],
+        [
+          "gu",
+          2.3650613911740948e-08
+        ],
+        [
+          "ln",
+          1.1733723326301515e-08
+        ],
+        [
+          "tt",
+          8.143975271934778e-09
+        ],
+        [
+          "tg",
+          4.807993558841872e-09
+        ],
+        [
+          "lb",
+          4.06304012656733e-09
+        ],
+        [
+          "ha",
+          1.917528358319487e-09
+        ],
+        [
+          "su",
+          6.93422541608868e-10
+        ],
+        [
+          "mg",
+          6.209803227186228e-10
+        ],
+        [
+          "ba",
+          4.858703994692348e-10
+        ],
+        [
+          "tk",
+          4.0945616341936386e-10
+        ],
+        [
+          "uz",
+          7.810554286669102e-11
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p24.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p24 1.4 用于多元线性回归的梯度下降法",
+    "duration": 465.907,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p24",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "神经网络",
+        "人工智能",
+        "AI",
+        "PYTHON",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p24",
+      "_old_archive_ids": [
+        "bilibili 257977789_part24"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p24 1.4 用于多元线性回归的梯度下降法",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=0x2408864208914feeddf9014220fb3159&mid=0&nbs=1&uipk=5&deadline=1796042644&os=hwbv&og=hw&trid=a783b68190874b93867f624b7fbd20au&gen=playurlv3&upsig=c23e51afb70536717545f5fdce25e166&uparams=e,platform,oi,mid,nbs,uipk,deadline,os,og,trid,gen&bvc=vod&nettype=0&bw=67292&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.161,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.161,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 3911347,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=a783b68190874b93867f624b7fbd20au&mid=0&uipk=5&oi=0x2408864208914feeddf9014220fb3159&os=estgcos&nbs=1&deadline=1796042644&platform=pc&gen=playurlv3&og=cos&upsig=f25924c52706237add90676b7db6e6ed&uparams=e,trid,mid,uipk,oi,os,nbs,deadline,platform,gen,og&bvc=vod&nettype=0&bw=119529&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.296,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.296,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6947605,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=a783b68190874b93867f624b7fbd20au&nbs=1&os=bdbv&platform=pc&mid=0&uipk=5&deadline=1796042644&gen=playurlv3&og=hw&oi=0x2408864208914feeddf9014220fb3159&upsig=b7dd148a83e3000d90a87ea196b6cc53&uparams=e,trid,nbs,os,platform,mid,uipk,deadline,gen,og,oi&bvc=vod&nettype=0&bw=119529&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.296,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.296,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6947605,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&nbs=1&uipk=5&os=estgcos&og=hw&mid=0&deadline=1796042644&platform=pc&oi=0x2408864208914feeddf9014220fb3159&trid=a783b68190874b93867f624b7fbd20au&upsig=cc9a9a4d336babe6a07f78aaac811d75&uparams=e,gen,nbs,uipk,os,og,mid,deadline,platform,oi,trid&bvc=vod&nettype=0&bw=51322&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 51.23,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 51.23,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 2983551,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/49/08/761200849/761200849-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=0x2408864208914feeddf9014220fb3159&trid=a783b68190874b93867f624b7fbd20au&mid=0&uipk=5&gen=playurlv3&os=estgoss&og=ali&nbs=1&deadline=1796042644&upsig=573df8706e33ac0a31e0c1b04410f372&uparams=e,platform,oi,trid,mid,uipk,gen,os,og,nbs,deadline&bvc=vod&nettype=0&bw=77141&lrs=-1&V=v3.1.3&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 74.886,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 74.886,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4361238,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/49/08/761200849/761200849-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&mid=0&nbs=1&platform=pc&trid=a783b68190874b93867f624b7fbd20au&uipk=5&deadline=1796042644&gen=playurlv3&os=estgcos&og=cos&upsig=3d23389e19d09420859cf927d867d596&uparams=e,oi,mid,nbs,platform,trid,uipk,deadline,gen,os,og&bvc=vod&nettype=0&bw=92715&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 92.549,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 92.549,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 5389903,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&gen=playurlv3&os=estgoss&og=ali&platform=pc&mid=0&uipk=5&deadline=1796042644&oi=0x2408864208914feeddf9014220fb3159&trid=a783b68190874b93867f624b7fbd20au&upsig=6b4e74d0e92d9d13bd6a21a9f005dfc3&uparams=e,nbs,gen,os,og,platform,mid,uipk,deadline,oi,trid&bvc=vod&nettype=0&bw=78671&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 78.53,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 78.53,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4573459,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/49/08/761200849/761200849-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&mid=0&gen=playurlv3&os=cosbv&trid=a783b68190874b93867f624b7fbd20au&og=cos&nbs=1&uipk=5&deadline=1796042644&platform=pc&upsig=96ae1f6dab3e459c5d42675407567a7d&uparams=e,oi,mid,gen,os,trid,og,nbs,uipk,deadline,platform&bvc=vod&nettype=0&bw=97413&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 95.12,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 95.12,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5539634,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/49/08/761200849/761200849-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&platform=pc&os=estgoss&mid=0&deadline=1796042644&oi=0x2408864208914feeddf9014220fb3159&trid=a783b68190874b93867f624b7fbd20au&gen=playurlv3&og=ali&upsig=44370538460ab7acfda53a5234147d6e&uparams=e,nbs,uipk,platform,os,mid,deadline,oi,trid,gen,og&bvc=vod&nettype=0&bw=132692&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 132.455,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 132.455,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 7713963,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          }
+        }
+      ],
+      "duration": 465.907,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=24",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=24",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p24",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p24 1.4 用于多元线性回归的梯度下降法",
+      "duration_string": "7:45",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035442,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=24"
+          },
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=a783b68190874b93867f624b7fbd20au&nbs=1&os=bdbv&platform=pc&mid=0&uipk=5&deadline=1796042644&gen=playurlv3&og=hw&oi=0x2408864208914feeddf9014220fb3159&upsig=b7dd148a83e3000d90a87ea196b6cc53&uparams=e,trid,nbs,os,platform,mid,uipk,deadline,gen,og,oi&bvc=vod&nettype=0&bw=119529&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.296,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.296,
+          "resolution": "audio only",
+          "filesize_approx": 6947605,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p24.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p24.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p24.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/49/08/761200849/761200849_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=a783b68190874b93867f624b7fbd20au&nbs=1&os=bdbv&platform=pc&mid=0&uipk=5&deadline=1796042644&gen=playurlv3&og=hw&oi=0x2408864208914feeddf9014220fb3159&upsig=b7dd148a83e3000d90a87ea196b6cc53&uparams=e,trid,nbs,os,platform,mid,uipk,deadline,gen,og,oi&bvc=vod&nettype=0&bw=119529&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=4e94e7e39ce1ce7600c59cd16b0d5374&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.296,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.296,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 6947605,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

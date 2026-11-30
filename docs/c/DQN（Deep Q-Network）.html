@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用深度神经网络近似状态-动作值函数 Q(s,a) 的强化学习算法">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>DQN（Deep Q-Network） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>DQN（Deep Q-Network）</h1><div class="aliases">DQN · Deep Q-Network · 深度 Q 网络 · 深度Q网络</div><p class="lede">用深度神经网络近似状态-动作值函数 Q(s,a) 的强化学习算法</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>DQN 把「学习 Q 函数」变成监督回归问题：网络输入状态-动作对 (s,a)，输出对应的 Q 值；训练目标由 Bellman 方程构造。它解决了状态空间连续或过大时，表格型 Q 学习无法存储的问题。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>离散动作空间的连续状态控制任务（如 Lunar Lander）</li><li>用神经网络替代 Q 表来估计动作价值</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>网络输入是 (s,a) 拼接向量，输出单个 Q 值，不是直接输出动作</li><li>选动作时对每个候选动作各做一次前向计算，取 Q 最大者（argmax）</li><li>训练目标 Y=R(s)+γ·max Q(s&#x27;,a&#x27;) 由当前网络自己产生，会随迭代变化</li><li>基础版可跑通但收敛慢，需配合 replay buffer、目标网络等改进</li><li>损失函数用均方误差衡量 Q(s,a) 与 Y 的差距</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适用于动作离散且可枚举的场景；动作连续时无法对所有动作求 max，需改用 actor-critic 等方法。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0%EF%BC%88Q%E5%87%BD%E6%95%B0%EF%BC%89.html">状态-动作价值函数（Q函数）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%B4%9D%E5%B0%94%E6%9B%BC%E6%96%B9%E7%A8%8B.html">贝尔曼方程</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%8F%E9%AA%8C%E5%9B%9E%E6%94%BE%E7%BC%93%E5%86%B2%E5%8C%BA.html">经验回放缓冲区</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%B9%B3%E5%9D%87%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE.html">平均平方误差</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么 DQN 选动作时要把同一个状态和 4 个动作分别拼起来做 4 次前向计算？</summary><div class="quiz-a">因为网络输出的是某个 (s,a) 的 Q 值，而不是动作分布；只有算出每个动作的 Q 值才能比较取最大。</div></details>
+<details class="quiz"><summary>DQN 的训练标签为什么每次训练都会变？</summary><div class="quiz-a">因为标签 Y 中含 max Q(s&#x27;,a&#x27;)，用的是当前网络自身的估计，网络更新后标签跟着变。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=145" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p145 3.3 学习状态值函数</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Bellman%20%E7%9B%AE%E6%A0%87%E5%80%BC.html">Bellman 目标值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E8%BE%93%E5%87%BA%20Q%20%E7%BD%91%E7%BB%9C.html">多输出 Q 网络</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0%EF%BC%88Q%E5%87%BD%E6%95%B0%EF%BC%89.html">状态-动作价值函数（Q函数）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%8F%E9%AA%8C%E5%9B%9E%E6%94%BE%E7%BC%93%E5%86%B2%E5%8C%BA.html">经验回放缓冲区</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/C4.5.html"><small>上一张</small>C4.5</a><a class="next" href="../c/F1%20%E5%88%86%E6%95%B0.html"><small>下一张</small>F1 分数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

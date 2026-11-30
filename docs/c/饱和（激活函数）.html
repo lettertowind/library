@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="激活函数在输入很大或很小时导数趋近 0 的区域。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>饱和（激活函数） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>饱和（激活函数）</h1><div class="aliases">saturation · 饱和区 · 平坦区域</div><p class="lede">激活函数在输入很大或很小时导数趋近 0 的区域。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>激活函数进入饱和区后，对输入的微小变化几乎不响应，反向传播时梯度很小，参数更新缓慢。sigmoid 两侧都饱和；ReLU 只在负半轴饱和。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>分析激活函数选择</li><li>解释训练慢或梯度小</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>饱和区导数接近 0，梯度小、学习慢</li><li>sigmoid 左右两侧都饱和，ReLU 仅左侧饱和</li><li>平坦区域少是 ReLU 优于 sigmoid 的原因之一</li><li>优化的是 J(w,b)，但激活函数饱和会让 J 的梯度也变小</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与「梯度消失」混淆：饱和是激活函数的局部性质，梯度消失是其在深层网络中累积的后果。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/sigmoid%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">sigmoid 激活函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/ReLU%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">ReLU 激活函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么激活函数的平坦区域多会拖慢梯度下降？</summary><div class="quiz-a">平坦区导数小，反向传播得到的梯度小，参数每次更新幅度小，训练变慢。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=63" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p63 2.2 如何选择激活函数</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%A2%84%E6%BF%80%E6%B4%BB%E5%80%BC.html"><small>上一张</small>预激活值</a><a class="next" href="../c/Dot%20%E5%B1%82.html"><small>下一张</small>Dot 层</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="复合函数求导时，把外层导数与内层导数相乘的规则。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>链式法则 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>微积分</span></nav><article class="card"><h1>链式法则</h1><div class="aliases">chain rule · 复合函数求导法则</div><p class="lede">复合函数求导时，把外层导数与内层导数相乘的规则。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>平方误差代价函数是「平方」套在「wx+b−y」外面的复合函数，对它求偏导必须先对外层平方求导得到 2(wx+b−y)，再乘内层对 w 或 b 的导数。链式法则正是这一步的依据。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>从代价函数推导梯度下降所需的偏导公式</li><li>理解反向传播中逐层相乘的求导过程</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>外层导数 × 内层导数，逐层向外乘</li><li>对 (wx+b−y)² 关于 w 求导得 2(wx+b−y)·x⁽ⁱ⁾</li><li>同式关于 b 求导得 2(wx+b−y)·1</li><li>平方项产生的因子 2 恰好被代价函数里的 1/2 抵消</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节只用它推导线性回归的两个偏导；不熟悉时可直接使用现成公式，不影响实现算法。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%AF%BC%E6%95%B0.html">偏导数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">平方误差代价函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>用链式法则写出 (wx+b−y)² 对 b 的导数。</summary><div class="quiz-a">2(wx+b−y)，因为内层对 b 的导数为 1。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在计算图中，链式法则把远端梯度沿路径逐段相乘，例如 ∂J/∂w = (∂J/∂c)(∂c/∂w)。反向传播的每一步本质上都是在应用链式法则。</p>
+<p>- 计算图中每条边贡献一个局部导数。</p>
+<p>- 把上游梯度与当前局部导数相乘，得到继续向下游传播的梯度。</p>
+<p>- 示例：∂J/∂w = (∂J/∂c)(∂c/∂w) = 2×(-2) = -4。</p>
+<details class="quiz"><summary>链式法则在计算图反向传播中如何体现？</summary><div class="quiz-a">沿计算路径把上游梯度和各边的局部导数逐段相乘。</div></details>
+<details class="quiz"><summary>如果一个变量通过多条路径影响代价函数，链式法则要注意什么？</summary><div class="quiz-a">要把每条路径产生的梯度贡献相加，而不是只保留一条路径。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=73" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p73 5.2 计算图（选修）</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=19" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6.html">梯度</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E7%86%B5.html">交叉熵</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86.html">自动微分</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%AE%A1%E7%AE%97%E5%9B%BE.html">计算图</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%AF%BC%E6%95%B0.html"><small>上一张</small>导数</a><a class="next" href="../c/%E8%BF%9E%E4%B9%98%E7%AC%A6%E5%8F%B7%20%E2%88%8F.html"><small>下一张</small>连乘符号 ∏</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

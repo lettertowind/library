@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每次参数更新时从全量数据或经验池中抽取的小型样本子集。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>小批量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>小批量</h1><div class="aliases">Mini-batch · mini-batch · mini-batches · 小批量样本</div><p class="lede">每次参数更新时从全量数据或经验池中抽取的小型样本子集。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>小批量用远少于总样本数的子集估计梯度，单步计算量小，适合大数据集或大经验池。它让更新更快但更嘈杂，平均仍朝最优方向前进。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练集很大时加速监督学习</li><li>强化学习从 replay buffer 采样训练 Q 网络</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>小批量大小 m&#x27; 是超参数，视频示例取 1000。</li><li>当 m&#x27;=m 时退化为批量梯度下降。</li><li>m&#x27; 过小会使梯度噪声过大，更新路径更曲折。</li><li>小批量可顺序划分，也可每次随机抽取。</li><li>在强化学习中，小批量从 replay buffer 中采样，不等于 buffer 容量。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>小批量是数据子集，不是优化算法；小批量梯度下降才是算法。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">小批量梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">批量梯度下降</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%BB%8F%E9%AA%8C%E5%9B%9E%E6%94%BE%E7%BC%93%E5%86%B2%E5%8C%BA.html">经验回放缓冲区</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>小批量大小 m&#x27; 等于训练集大小 m 时，算法退化成什么？</summary><div class="quiz-a">退化成批量梯度下降。</div></details>
+<details class="quiz"><summary>为什么小批量能加速大训练集上的优化？</summary><div class="quiz-a">每次迭代只在一个小子集上计算梯度，单步计算成本大幅降低。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=148" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p148 3.6 算法改进：小批量和软更新（可选）</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%BD%AF%E6%9B%B4%E6%96%B0.html">软更新</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%B0%8F%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E8%AF%95%E6%B3%95.html"><small>上一张</small>小学习率调试法</a><a class="next" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html"><small>下一张</small>小批量梯度下降</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

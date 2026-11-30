@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="真正异常的样本中被成功检出的比例，TP/(TP+FN)。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>召回率 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>召回率</h1><div class="aliases">Recall · 查全率 · true positive rate · TPR · 灵敏度</div><p class="lede">真正异常的样本中被成功检出的比例，TP/(TP+FN)。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>召回率回答『异常里抓到了多少』。在飞机发动机、医疗筛查等场景，漏掉一个异常代价很高，召回率是关键指标。它与精确率相互牵制，调节阈值就是在两者间移动工作点。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>衡量异常检测的漏检风险</li><li>与精确率配合决定阈值位置</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>分母是真实异常的样本数</li><li>等价于真阳性率 TPR，与真阴性率 TNR 相对</li><li>提高召回常以牺牲精确率为代价</li><li>少数类样本极少时，召回率的方差很大、不够稳定</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只看召回率可以靠『全部报警』刷到 1.0，必须结合精确率才能评价模型。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E9%98%88%E5%80%BC.html">异常检测阈值</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把阈值 ε 调大，召回率为什么上升？</summary><div class="quiz-a">更多样本被判为异常，真实异常被漏掉的概率下降，TP 增加、FN 减少。</div></details>
+<details class="quiz"><summary>为什么召回率单独使用容易被『作弊』？</summary><div class="quiz-a">把所有样本都判为异常就能让召回率达到 1，但精确率会极低。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>Recall=TP/(TP+FN)，分母是「真实正类的总数」。它回答：真正患病的人里，模型抓出了多少。补充信息：在偏斜数据上它最能暴露问题——常数预测 Y=0 的模型 recall 恰为 0，而 accuracy 却高达 99.5%。</p>
+<p>- 公式 TP/(TP+FN)，分母等于 #{Y=1}</p>
+<p>- 与 FP 无关，多误报不会直接降低 recall</p>
+<p>- recall=0 说明模型从未成功识别任何正类</p>
+<details class="quiz"><summary>为什么说 recall 能揭穿「高准确率但无用」的模型？</summary><div class="quiz-a">因为它只看真实正类被检出的比例，常数预测 Y=0 时 recall 为 0，无法被多数类掩盖。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=90" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p90 4.1 倾斜数据集的误差指标</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=116" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p116 3.4 开发与评估异常检测系统</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%B0%83%E5%92%8C%E5%B9%B3%E5%9D%87%E6%95%B0.html">调和平均数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/P-R%20%E6%9B%B2%E7%BA%BF.html">P-R 曲线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/TPFPFNTN%20%E5%9B%9B%E9%A1%B9%E8%AE%A1%E6%95%B0.html">TPFPFNTN 四项计数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E6%96%9C%E6%95%B0%E6%8D%AE%E9%9B%86.html">偏斜数据集</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%87%86%E7%A1%AE%E7%8E%87%EF%BC%88Accuracy%EF%BC%89.html">准确率（Accuracy）</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%B8%B8%E6%95%B0%E9%A2%84%E6%B5%8B%E7%AE%97%E6%B3%95.html">常数预测算法</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5.html">混淆矩阵</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E4%B8%8D%E5%B9%B3%E8%A1%A1.html">类别不平衡</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html">精确率-召回率权衡</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%98%88%E5%80%BC.html">阈值</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.html"><small>上一张</small>反向传播</a><a class="next" href="../c/%E5%8F%B6%E8%8A%82%E7%82%B9.html"><small>下一张</small>叶节点</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

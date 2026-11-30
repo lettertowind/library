@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="成本函数曲线上的低谷点，该点切线水平、导数为零且周围代价更高。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>局部最小值 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>局部最小值</h1><div class="aliases">local minimum · 局部最优 · 极小值</div><p class="lede">成本函数曲线上的低谷点，该点切线水平、导数为零且周围代价更高。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>局部最小值是梯度下降天然会停住的位置：导数为零使得更新量消失。成本函数可能有多个局部最小值，从不同初始点出发可能停在不同低谷，因此停住不等于找到全局最优。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释梯度下降为何停止迭代</li><li>理解初值选择对优化结果的影响</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>该点导数为 0，代入更新规则得 W := W，参数不再变化</li><li>成本函数可以有多个局部最小值，停在哪取决于初始点</li><li>局部最小值不一定是全局最小值</li><li>梯度下降是『走到坡底就停』，没有自动跳出低谷的机制</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>严格结论依赖 J 在该点可微且确为极小值（切线水平）；若函数非光滑或存在平台区，导数为零未必是极小值。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0%E9%A1%B9.html">导数项</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>梯度下降停在某个局部最小值，能否说明已找到全局最优？</summary><div class="quiz-a">不能。函数可能有多个局部最小值，算法只是走到所在低谷的底部，换初始点可能停到别处。</div></details>
+<details class="quiz"><summary>为什么参数停在局部最小值后不会继续漂移？</summary><div class="quiz-a">因为该点导数为零，更新量 α×0 = 0，每次迭代都把 W 更新为它自身。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>非凸函数曲面上可能有多个这样的谷底，初始点不同就可能落到不同谷底，这是梯度下降在一般情形下的隐患。但线性回归配平方误差代价函数时函数是凸的，不存在多个局部最小值。</p>
+<p>- 只在局部邻域内最优，不保证全局</p>
+<p>- 非凸曲面可能有多个局部最小值，成像公园里的多个山谷</p>
+<p>- 初始化不同可能到达不同局部最小值</p>
+<details class="quiz"><summary>什么样的代价函数会让初始化位置影响最终收敛结果？</summary><div class="quiz-a">非凸、存在多个局部最小值的代价函数，不同初始点可能滑向不同谷底。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=19" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降</a> · 2026-11-30</p>
+<p>形式化地说，若存在 (W*,B*) 的一个邻域，使邻域内任意 (W,B) 都有 J(W*,B*) ≤ J(W,B)，则它是局部最小值。它是梯度下降实际会“停在”的位置——谷底，但不一定是整个曲面最低的地方。</p>
+<p>- 定义依赖“邻域”，是纯局部性质，不比较远处。</p>
+<p>- 复杂曲面可有多个局部最小值，各自是独立谷底。</p>
+<p>- 从某个局部最小值出发不会自动走到另一个局部最小值。</p>
+<details class="quiz"><summary>站在一个局部最小值处，梯度下降还会继续走吗？为什么？</summary><div class="quiz-a">不会，因为四周没有能降低 J 的方向，更新量趋于零。</div></details>
+<details class="quiz"><summary>找到局部最小值是否等于找到了最优参数？</summary><div class="quiz-a">不一定，复杂函数可能还有更低的谷底，需靠多次随机初始化等方法辅助。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=15" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p15 4.1 梯度下降</a> · 2026-11-30</p>
+<p>在 K-means 中，某个不理想的随机初始化会让迭代停在一种明显不合理的划分上（如两个质心落在同一自然簇内），此时 J 不再下降，但存在 J 更小的划分。多次随机初始化后比较各次 J，本质是挑选其中最好的那个局部最优。</p>
+<p>- K-means 的迭代只会让 J 单调下降，因此必然停在某个局部最优</p>
+<p>- 差的初始化会导致差的局部最优，J 明显偏大</p>
+<p>- 多次随机初始化 + 取最小 J 是在多个局部最优中选最优</p>
+<details class="quiz"><summary>为什么说多次随机初始化并不能真正解决 K-means 的局部最优问题？</summary><div class="quiz-a">它只是在若干次运行产生的多个局部最优中挑出 J 最小的一个，仍无法保证覆盖或达到全局最优，只是降低了碰到很差结果的概率。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=111" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p111 2.5 初始化 K-means</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=18" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p18 4.4 学习率</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%85%A8%E5%B1%80%E6%9C%80%E5%B0%8F%E5%80%BC.html">全局最小值</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%87%B8%E5%87%BD%E6%95%B0.html">凸函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E9%9D%9E%E5%87%B8%E5%87%BD%E6%95%B0.html">非凸函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E6%AC%A1%E9%9A%8F%E6%9C%BA%E5%88%9D%E5%A7%8B%E5%8C%96.html">多次随机初始化</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0%E9%A1%B9.html">导数项</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html"><small>上一张</small>小批量梯度下降</a><a class="next" href="../c/%E5%B8%B8%E6%95%B0%E9%A2%84%E6%B5%8B%E7%AE%97%E6%B3%95.html"><small>下一张</small>常数预测算法</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="某一层所有神经元激活值按序组成的向量，作为下一层输入。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>激活向量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>激活向量</h1><div class="aliases">activation vector · A^[l] · 层输出向量</div><p class="lede">某一层所有神经元激活值按序组成的向量，作为下一层输入。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>一层中每个神经元都会产生一个激活值，把这些激活值纵向排列就得到该层的激活向量。它既是本层的输出，也是下一层的输入，因此是逐层前向计算中传递的核心数据。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>表示一层的输出</li><li>作为下一层神经元的输入</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>A^[l]=[A_1^[l],…,A_n^[l]]^T，维度等于该层神经元数。</li><li>输入层激活约定为 A^[0]=x。</li><li>隐藏层激活向量同时是下一层的输入。</li><li>输出层只有一个神经元时，激活向量可退化为标量。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>激活向量是前向计算的结果，不是可训练参数；不要与权重向量或参数向量混淆。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%80%BC.html">激活值</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82.html">神经网络层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>隐藏层有 3 个神经元，它的激活向量维度是多少？</summary><div class="quiz-a">3 维。</div></details>
+<details class="quiz"><summary>A^[0] 在课程记法中代表什么？</summary><div class="quiz-a">输入层的激活，也就是输入特征向量 x。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>a^[L] 的每个分量来自该层一个单元的计算结果，整体作为这一层的输出、下一层的输入。为了让第一层也符合统一公式，把原始特征向量 x 记作 a^[0]，它属于输入层而非任何计算出来的激活。</p>
+<p>- a^[L] 由该层各单元的标量激活值拼成</p>
+<p>- 上一层输出即下一层输入，链条因此闭合</p>
+<p>- a^[0] = x 是输入向量的别名，不是算出来的</p>
+<details class="quiz"><summary>a^[0] 和 a^[1] 在来源上有什么本质差别？</summary><div class="quiz-a">a^[0] 就是原始输入 x，由数据给出；a^[1] 是由第 1 层的参数和激活函数计算得到的。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=48" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p48 2.2 更复杂的神经网络</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=47" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p47 2.1 神经网络中的网络层</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%8A%E6%A0%87%E6%96%B9%E6%8B%AC%E5%8F%B7%E8%AE%B0%E6%B3%95.html">上标方括号记法</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html"><small>上一张</small>激活函数</a><a class="next" href="../c/%E7%86%B5.html"><small>下一张</small>熵</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

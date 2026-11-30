@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把整个训练集完整遍历一遍称为一个 epoch">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>epoch（训练轮次） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>epoch（训练轮次）</h1><div class="aliases">epoch · 训练轮次 · 轮数</div><p class="lede">把整个训练集完整遍历一遍称为一个 epoch</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>一个 epoch 表示模型把全部 m 个训练样本各看过一次，epochs=100 即重复 100 遍。它与迭代次数视角不同：epoch 按数据遍历次数计，迭代次数常按参数更新次数计，分批训练时一个 epoch 含多次更新。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>控制训练时长与计算量</li><li>与早停等策略配合判断训练是否充分</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>1 个 epoch 即遍历全部训练样本一次</li><li>分批训练时 1 个 epoch 包含多次参数更新</li><li>轮数多不保证收敛，还看学习率与数据</li><li>与迭代次数不是等价概念</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>按批训练时与迭代次数不等价，容易混淆</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BF%AD%E4%BB%A3%E6%AC%A1%E6%95%B0.html">迭代次数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>训练集有 1000 个样本、批大小为 100，跑 10 个 epoch 一共更新多少次参数？</summary><div class="quiz-a">约 100 次（每个 epoch 10 次更新 × 10 个 epoch）。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>严格定义是一个 epoch = 把 N 个训练样本全部过一遍；训练通常要跑多个 epoch，让参数在同样的数据上反复修正。吴恩达在课上把 epochs 口语化解释为「学习算法（如梯度下降）需要运行的步数或轮数」，便于初学者理解，但严格计数单位是一次完整遍历。</p>
+<p>- 1 个 epoch = 训练集全部样本各被用过一次</p>
+<p>- 参数更新次数 ≈ epochs × 每个 epoch 的批次数</p>
+<p>- 轮数太少欠拟合，太多可能过拟合，需配合验证集观察</p>
+<details class="quiz"><summary>训练集 1000 条、批大小 100、epochs=5，参数一共被更新了多少次？</summary><div class="quiz-a">约 5 × 10 = 50 次（每个 epoch 10 个批次）。</div></details>
+<details class="quiz"><summary>为什么说 epochs 和 iteration 不是一回事？</summary><div class="quiz-a">epoch 是一次完整遍历数据集，iteration 是一次参数更新；一个 epoch 通常包含多个 iteration。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=60" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p60 第二周 1.1 Tensorflow实现</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=61" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p61 1.2 模型训练细节</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/XGBoost.html"><small>上一张</small>XGBoost</a><a class="next" href="../c/log%280%29%20%E6%95%B0%E5%80%BC%E9%97%AE%E9%A2%98.html"><small>下一张</small>log(0) 数值问题</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

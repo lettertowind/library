@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型因过于简单、无法捕捉数据真实规律而产生的系统性误差。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏差（Bias） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏差（Bias）</h1><div class="aliases">Bias · bias · 偏差项</div><p class="lede">模型因过于简单、无法捕捉数据真实规律而产生的系统性误差。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>偏差衡量模型预测的平均值偏离真实目标的程度。高偏差表现为训练集上就表现很差，即欠拟合。它与方差构成一对互补的误差来源，是诊断模型问题、决定「加数据还是加复杂度」的核心框架。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>诊断模型是欠拟合还是过拟合</li><li>决定下一步该加特征、加数据还是换模型</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>高偏差 = 训练误差本身就高，典型欠拟合</li><li>低偏差高方差 = 训练误差低但验证误差高，典型过拟合</li><li>增加模型复杂度通常降偏差、升方差</li><li>与「偏置参数 b」不是一回事，后者是模型参数</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>常与线性模型中的偏置项/截距项 b 混淆：bias 在这里指误差来源，不是可学习参数。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE.html">方差</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E7%BD%AE%E5%8F%82%E6%95%B0.html">偏置参数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个模型训练误差 30%、验证误差 31%，问题更可能出在偏差还是方差？</summary><div class="quiz-a">偏差。训练集上误差就很高说明模型本身太简单、欠拟合，属于高偏差问题。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=150" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p150 3.8 课程总结和致谢</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差-方差权衡</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%9F%BA%E5%87%86%E6%80%A7%E8%83%BD%E6%B0%B4%E5%B9%B3.html">基准性能水平</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE%20J_train.html">训练误差 J_train</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%AE%97%E6%B3%95%E5%81%8F%E8%A7%81.html">算法偏见</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html"><small>上一张</small>偏差方差改进措施</a><a class="next" href="../c/%E5%81%8F%E6%96%9C%E6%95%B0%E6%8D%AE%E9%9B%86.html"><small>下一张</small>偏斜数据集</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="通过显式声明输入张量与输出张量来定义任意拓扑结构的 Keras 建模接口">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Keras 函数式 API · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习框架</span></nav><article class="card"><h1>Keras 函数式 API</h1><div class="aliases">Functional API · tf.keras.Model · Model(inputs= · outputs=)</div><p class="lede">通过显式声明输入张量与输出张量来定义任意拓扑结构的 Keras 建模接口</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>用 tf.keras.Model(inputs=[...], outputs=...) 把各层当作函数连接起来，支持多输入、多输出、分支与层共享。双塔模型正需要两个独立输入分支再在 Dot 层汇合，因此必须用它而不是顺序堆叠。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>构建双塔等多输入模型</li><li>定义分支、残差、多任务输出网络</li><li>把已有层组合成可训练模型</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>以输入张量和输出张量描述计算图，结构不受线性限制</li><li>天然支持多输入多输出与层共享</li><li>是双塔模型唯一可行的 Keras 建模方式</li><li>定义完模型后仍需 compile 与 fit</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>结构简单的单输入单输出网络用 Sequential 更省事；函数式 API 写起来更啰嗦。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Keras.html">Keras</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/Sequential%20%E6%A8%A1%E5%9E%8B.html">Sequential 模型</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%A1%94%E6%A8%A1%E5%9E%8B.html">双塔模型</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.compile.html">model.compile</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么双塔模型不能只用 Sequential 构建？</summary><div class="quiz-a">Sequential 只能把层线性堆叠成一条链，无法表达两个独立输入分支再汇合的结构。</div></details>
+<details class="quiz"><summary>在函数式 API 中，什么决定了一个模型的输入输出？</summary><div class="quiz-a">Model(inputs=..., outputs=...) 中传入的输入张量列表和输出张量。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=130" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p130 3.5 基于内容过滤的TensorFlow实现</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Sequential%20%E6%A8%A1%E5%9E%8B.html">Sequential 模型</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Keras.html"><small>上一张</small>Keras</a><a class="next" href="../c/Keras%20%E5%BB%BA%E6%A8%A1%E5%B7%A5%E4%BD%9C%E6%B5%81.html"><small>下一张</small>Keras 建模工作流</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

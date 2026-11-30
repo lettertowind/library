@@ -1,0 +1,1299 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=23\n\n# 向量化（Vectorization）-part 2：原理、执行机制与多变量线性回归更新示例\n\n## 1. 向量化的动机与严格定义\n\n**主题句：** 向量化（vectorization）是通过 NumPy 等库调用底层硬件并行能力，将原本由显式循环逐项执行的标量运算改写为数组/向量运算，从而显著降低运行时间的关键实现技术。\n\n讲师首先回顾自己初次接触向量化时的体验：同一算法在未向量化时运行较慢，而向量化版本运行显著更快；这种差异使其感到“像魔术一样”。本节的目标是解释该“魔术”背后的执行机制。\n\n- **Vectorization（向量化）定义：** 在机器学习代码中，将按索引逐个执行的循环运算改写为 NumPy 数组或向量的整体运算，使计算机能够在底层并行处理多个分量。\n- **Full loop（完整循环/非向量化实现）定义：** 使用显式循环按索引或时间步顺序执行标量计算，例如依次处理索引 \\(0,1,\\ldots\\) 对应的元素。\n- **NumPy array（NumPy 数组）定义：** NumPy 中用于存储向量或数值列表的数组对象；视频中的参数向量 \\(W\\) 与导数向量 \\(D\\) 即表示为两个 NumPy 数组。\n- **符号记法：** 视频以 \\(W\\) 表示参数向量，\\(D\\) 表示导数向量；以 \\(w_j\\) 表示第 \\(j\\) 个参数，以 \\(d_j\\) 表示第 \\(j\\) 个参数的导数项；学习率记为 \\(\\alpha\\)，示例中 \\(\\alpha=0.1\\)。\n\n## 2. 非向量化循环的执行模型\n\n**主题句：** 非向量化实现通过 full loop 按时间步或索引顺序逐个执行计算，因此各次计算不是同时完成的。\n\n视频以如下循环为例说明非向量化代码的执行方式：若 \\(J\\) 从 \\(0\\) 到 \\(15\\)，则该段代码会一项接一项地执行操作。\n\n- 第 \\(0\\) 个时间步（转录写作“time 0 to 0”）首先处理索引 \\(0\\) 对应的值。\n- 下一个时间步计算索引 \\(1\\) 对应的值。\n- 依此类推，后续时间步依次处理后续索引。\n- 转录中随后提到“直到第 \\(50\\) 步”处计算该值；该表述与前面 \\(J=0\\) 到 \\(15\\) 的示例并不完全一致，因此不宜将其理解为固定的特征数或循环上界。\n\n其核心特征是：计算按步骤顺序执行，即“one step at a time, one step after another”。\n\n## 3. 向量化执行的硬件机制\n\n**主题句：** 向量化由 NumPy 函数在计算机硬件层面实现，使计算机能够在单步中并行处理向量的多个分量。\n\n以两个向量 \\(W\\) 与 \\(X\\) 的逐对乘加为例，视频说明其底层过程如下。\n\n1. 计算机取得向量 \\(W\\) 与 \\(X\\) 的全部值。\n2. 在单个步骤中，并行地将每一对 \\(W\\) 与 \\(X\\) 的分量相乘。若记 \\(\\odot\\) 为逐元素乘法，则对 \\(i=1,\\ldots,16\\) 有  \n   \\[\n   z_i = w_i x_i,\n   \\]\n   或写成向量形式  \n   \\[\n   \\mathbf{z} = \\mathbf{w}\\odot \\mathbf{x}.\n   \\]\n3. 随后，计算机使用专用硬件将这 \\(16\\) 个数高效相加，而不是逐个执行彼此独立的加法。其求和为  \n   \\[\n   \\sum_{i=1}^{16} w_i x_i.\n   \\]\n\n上述并行乘加过程要求两个向量长度一致、对应分量可逐元素配对；视频以 \\(16\\) 维向量为例。由此，向量化代码能在远少于非向量化代码的时间内完成计算。讲师强调：当在大型数据集上运行学习算法或训练大型模型时，这种差异尤其重要；因此，采用正确的向量化实现是使学习算法高效运行、并能扩展到大规模数据集的关键步骤。\n\n## 4. 多特征线性回归参数更新的具体示例\n\n**主题句：** 视频以具有 \\(16\\) 个特征的多变量线性回归梯度下降参数更新为例，对比非向量化循环与向量化数组运算的实现差异。\n\n### 算法：多特征线性回归梯度下降参数更新（给定导数 \\(d_j\\) 后的实现）\n\n- **目标：** 对 \\(16\\) 个权重 \\(w_1,\\ldots,w_{16}\\) 执行梯度下降更新，并比较非向量化循环版与向量化数组版的计算方式。\n- **假设：**\n  - 问题具有 \\(16\\) 个特征与 \\(16\\) 个参数 \\(w_1\\) 到 \\(w_{16}\\)，另有参数 \\(b\\)。\n  - 已计算 \\(16\\) 个权重对应的导数项。\n  - 参数 \\(W\\) 与导数 \\(D\\) 分别存储在两个 NumPy 数组中。\n  - 示例中忽略参数 \\(b\\)。\n  - 示例学习率为 \\(\\alpha=0.1\\)。\n  - 数学下标为 \\(j=1,\\ldots,16\\)，但 Python 循环 `range(16)` 对应索引 \\(0,\\ldots,15\\)。\n- **步骤：**\n  - 非向量化循环版逐个更新参数：对每个 \\(j\\)，执行  \n    \\[\n    w_j \\leftarrow w_j - \\alpha d_j,\\quad j=1,\\ldots,16.\n    \\]\n    视频用学习率 \\(0.1\\) 展示为  \n    \\[\n    w_1\\leftarrow w_1-0.1d_1,\\quad\n    w_2\\leftarrow w_2-0.1d_2,\\quad \\ldots,\\quad\n    w_{16}\\leftarrow w_{16}-0.1d_{16}.\n    \\]\n    其代码形式为循环：`for J in range(16): WJ = WJ - 0.1 * DJ`。其中 `WJ`、`DJ` 是说明性写法；实际 NumPy 数组访问应使用索引，例如 `W[J] = W[J] - 0.1 * D[J]`。\n  - 向量化版一次性完成全部更新：  \n    \\[\n    \\mathbf{w}\\leftarrow \\mathbf{w}-\\alpha \\mathbf{d},\n    \\]\n    示例中为  \n    \\[\n    \\mathbf{w}\\leftarrow \\mathbf{w}-0.1\\mathbf{d}.\n    \\]\n    代码形式为 `W = W - 0.1 * D`。计算机在底层取得 NumPy 数组 \\(W\\) 与 \\(D\\)，利用并行处理硬件高效执行全部 \\(16\\) 个计算，并将 \\(16\\) 个结果同时写回 \\(W\\)。\n- **代价函数：** 视频本节未给出多特征线性回归的代价函数或梯度推导；它仅讨论在导数项已计算后的参数更新实现。因此本笔记不补充代价函数形式，以免超出转录内容。\n- **适用条件：** 向量化更新适用于参数与导数已组织为形状匹配的 NumPy 数组、且底层库与硬件支持并行数组运算的场景。若特征数为 \\(16\\)，速度差异可能不巨大；若特征数达到数千且训练集很大，向量化会显著影响运行时间。讲师给出的量级对比是：相同任务可能由一两分钟完成，与非向量化版本需要很多小时形成差异。\n\n## 5. NumPy 可选实验与学习建议\n\n**主题句：** 后续 optional lab 将介绍 NumPy 的基本用法，并通过计时实验直观展示向量化代码相对 full loop 的速度优势。\n\n- 实验介绍机器学习中最常用的 Python 库之一：NumPy。\n- 说明代码中的向量或数值列表称为 NumPy arrays。\n- 介绍使用 NumPy 函数 `dot` 计算两个向量的点积。若两个向量为 \\(\\mathbf{w}\\) 与 \\(\\mathbf{x}\\)，点积可写为  \n  \\[\n  \\mathbf{w}^\\top \\mathbf{x}=\\sum_{i=1}^{n} w_i x_i.\n  \\]\n  视频以 \\(16\\) 维向量为例，故 \\(n=16\\)。\n- 展示向量化代码（例如使用 `dot` 函数）可以比 full loop 运行得更快。\n- 学习者可以亲自计时，以观察向量化实现的速度提升。\n- 讲师提醒：optional lab 会引入较多新的 NumPy 语法，不必一开始就理解全部代码；可以保存 notebook，在以后处理 NumPy 数组数据时作为参考。\n\n## 6. 常见误解、边界情况与方法对比\n\n**主题句：** 理解向量化时需要区分数学算法与代码实现，并注意数学下标、Python 索引以及收益条件之间的差异。\n\n- **常见误解：向量化改变了算法本身。** 讲师所比较的是同一算法的不同实现。向量化不改变参数更新的数学形式，而是改变底层执行方式，使多个标量运算并行完成。\n- **常见误解：示例代码中的 `WJ` 是可直接使用的变量名。** 视频中的 `WJ = WJ - 0.1 * DJ` 是说明性伪代码；实际 Python/NumPy 实现中应使用数组索引访问对应元素。\n- **边界情况：数学下标与 Python 索引不一致。** 数学上参数为 \\(w_1,\\ldots,w_{16}\\)，而 `range(16)` 产生 \\(0,\\ldots,15\\)。因此代码中的第 \\(0\\) 个元素对应数学上的 \\(w_1\\)，第 \\(15\\) 个元素对应 \\(w_{16}\\)。\n- **边界情况：特征数较少时收益可能不显著。** 视频明确指出，若只有 \\(16\\) 个特征，速度差异可能不会巨大。\n- **边界情况：大规模问题中收益显著。** 若特征数达到数千且训练集很大，向量化可能决定代码在一两分钟内完成，还是需要很多小时。\n- **方法对比：full loop 与向量化。** full loop 按索引逐项、顺序执行；向量化利用 NumPy 与底层并行硬件一次性处理多个分量。\n- **方法对比：`dot` 与 full loop。** optional lab 将通过计时展示 `dot` 等向量化函数相对显式循环的速度优势。\n- **转录边界：** 非向量化循环部分同时出现 \\(J=0\\) 到 \\(15\\) 的示例与“第 \\(50\\) 步”的表述；二者应视为转录层面的口述差异，不宜合并为固定参数设置。\n\n## 7. 结论与下一节\n\n**主题句：** 向量化是机器学习算法高效实现与扩展到大数据集的核心技术之一。\n\n本节说明了向量化在硬件层面的并行乘加机制，并通过 \\(16\\) 个特征的多变量线性回归参数更新示例展示了从分量式更新  \n\\[\nw_j \\leftarrow w_j - \\alpha d_j\n\\]\n到向量式更新  \n\\[\n\\mathbf{w}\\leftarrow \\mathbf{w}-\\alpha\\mathbf{d}\n\\]\n的等价性与实现差异。下一视频将把多变量线性回归的数学与向量化结合，形成一个高效的多变量线性回归实现。",
+  "transcript": {
+    "language": "en",
+    "full_text": "I remember when I first learned about vectorization, I spent many hours on my computer taking an un-vectorized version of an algorithm running it, see how long I ran, and then running a vectorized version of the code and seeing how much faster that ran, and I just spent hours playing with that, and it frankly blew my mind, that the same algorithm vectorized would run so much faster, it felt almost like a magic trick to me. In this video, let's figure out how this magic trick really works. Let's take a deeper look at how a vectorized implementation may work on your computer behind the scenes. Let's look at this full loop. The full loop like this runs without vectorization, so if J ranges from 0 to say 15, this piece of code performs operations one after another. On the first time step, which I'm going to write as time 0 to 0, it first operates on the values at index 0. At the next time step, it calculates values corresponding to index 1, and so on until the 50th step, where it computes that. In other words, it calculates these computations one step at a time, one step after another. In contrast, this function in NumPy is implemented in the computer hardware with vectorization. So the computer can get all values of the vectors W and X, and in a single step, it multiplies each pair of W and X with each other all at the same time in parallel. Then after that, the computer takes these 16 numbers and uses specialized hardware to add them all together very efficiently, rather than needing to carry out distinct additions one after another to add up these 16 numbers. This means that code with vectorization can perform calculations in much less time, then code without vectorization. And this matters more when you're running learning algorithms on large data sets, or trying to train large models, which is often the case with machine learning. So that's why being with the right vectorized implementations of learning algorithms has been a key step to getting learning algorithms to run efficiently and therefore scale well to the large data sets that many mountain machine learning algorithms now have to operate on. Now let's take a look at a concrete example of how this helps with implementing multiple linear regression that is linear regression with multiple input features. So you have a problem with 16 features and 16 parameters, W1 through W16, in addition to the parameter B. You calculated 16 derivative terms for these 16 weights, and in code, maybe you stored the values of W and D in two non-pirees with D storing the values of the derivatives. For this example, I'm just going to ignore the parameter B. Now you want to compute an update for each of these 16 parameters, so WJ is updated to WJ minus the learning rate, say 0.1, times DJ, for J from 1 through 16. In code, without vectorization, you would be doing something like this. Update W1 to be W1 minus the learning rate 0.1 times D1, next update W2, similarly, and so on through W16, updated as W16 minus 0.1 times D16. In code, without vectorization, you could use a full loop like this, for J in range 016, that again goes from 0 to 15, said WJ equals WJ minus 0.1 times DJ. In contrast, with vectorization, you can imagine the computer's parallel processing hardware like this. It takes all 16 values in the vector W and subtracts in parallel 0.1 times all 16 values in the vector D and assign all 16 calculations back to W, all at the same time and all in one step. In code, you can implement this as follows. W is assigned to W minus 0.1 times D. Behind the scenes, the computer takes these numpy arrays, W and D, and uses parallel processing hardware to carry out all 16 computations efficiently. So using a vectorization fermentation, you should get a much more efficient implementation of linear regression. Maybe the speed difference won't be huge if you have 16 features, but if you have thousands of features and perhaps very large training sets, this type of vectorization fermentation will make a huge difference in the running time of your learning algorithm. It could be the difference between code finishing in one or two minutes versus taking many, many hours to do the same thing. In the optional lab that follows this video, you see an introduction to one of the most used Python libraries in machine learning, which we have already touched on in this video called Numpy. You see how the three vectors in code and these vectors or lists of numbers are called numpy arrays, and you also see how to take the dot product of two vectors using a numpy function called dot. And you also get to see how vectorized code such as using the dot function can run much faster than a full loop. In fact, you get to time to scope yourself and hopefully see it run much faster. The optional lab introduces a fair amount of new numpy syntax, so when you read through the optional lab, please don't feel like you have to understand all the code right away, but you can save this notebook and use it as a reference to look at when you're working with data stored in numpy arrays. So congrats on finishing this video on vectorization. You've learned one of the most important and useful techniques in implementing machine learning algorithms. In the next video, we'll put the math of multiple linear regression together with vectorization so that you will implement a great intercent for multiple linear regression with vectorization. Let's go on to the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.8,
+        "text": "I remember when I first learned about vectorization, I spent many hours on my computer taking"
+      },
+      {
+        "start": 7.8,
+        "end": 12.84,
+        "text": "an un-vectorized version of an algorithm running it, see how long I ran, and then running"
+      },
+      {
+        "start": 12.84,
+        "end": 17.080000000000002,
+        "text": "a vectorized version of the code and seeing how much faster that ran, and I just spent"
+      },
+      {
+        "start": 17.080000000000002,
+        "end": 22.36,
+        "text": "hours playing with that, and it frankly blew my mind, that the same algorithm vectorized"
+      },
+      {
+        "start": 22.36,
+        "end": 27.0,
+        "text": "would run so much faster, it felt almost like a magic trick to me."
+      },
+      {
+        "start": 27.0,
+        "end": 31.32,
+        "text": "In this video, let's figure out how this magic trick really works."
+      },
+      {
+        "start": 31.32,
+        "end": 36.16,
+        "text": "Let's take a deeper look at how a vectorized implementation may work on your computer behind"
+      },
+      {
+        "start": 36.16,
+        "end": 37.16,
+        "text": "the scenes."
+      },
+      {
+        "start": 37.16,
+        "end": 39.480000000000004,
+        "text": "Let's look at this full loop."
+      },
+      {
+        "start": 39.480000000000004,
+        "end": 48.2,
+        "text": "The full loop like this runs without vectorization, so if J ranges from 0 to say 15, this"
+      },
+      {
+        "start": 48.2,
+        "end": 52.6,
+        "text": "piece of code performs operations one after another."
+      },
+      {
+        "start": 52.6,
+        "end": 59.28,
+        "text": "On the first time step, which I'm going to write as time 0 to 0, it first operates on"
+      },
+      {
+        "start": 59.28,
+        "end": 62.160000000000004,
+        "text": "the values at index 0."
+      },
+      {
+        "start": 62.160000000000004,
+        "end": 68.8,
+        "text": "At the next time step, it calculates values corresponding to index 1, and so on until the"
+      },
+      {
+        "start": 68.8,
+        "end": 73.56,
+        "text": "50th step, where it computes that."
+      },
+      {
+        "start": 73.56,
+        "end": 81.04,
+        "text": "In other words, it calculates these computations one step at a time, one step after another."
+      },
+      {
+        "start": 81.04,
+        "end": 88.68,
+        "text": "In contrast, this function in NumPy is implemented in the computer hardware with vectorization."
+      },
+      {
+        "start": 88.68,
+        "end": 95.66000000000001,
+        "text": "So the computer can get all values of the vectors W and X, and in a single step, it"
+      },
+      {
+        "start": 95.66000000000001,
+        "end": 102.48,
+        "text": "multiplies each pair of W and X with each other all at the same time in parallel."
+      },
+      {
+        "start": 102.48,
+        "end": 108.24000000000001,
+        "text": "Then after that, the computer takes these 16 numbers and uses specialized hardware to add"
+      },
+      {
+        "start": 108.24000000000001,
+        "end": 114.08000000000001,
+        "text": "them all together very efficiently, rather than needing to carry out distinct additions"
+      },
+      {
+        "start": 114.08000000000001,
+        "end": 118.4,
+        "text": "one after another to add up these 16 numbers."
+      },
+      {
+        "start": 118.4,
+        "end": 123.88000000000001,
+        "text": "This means that code with vectorization can perform calculations in much less time, then"
+      },
+      {
+        "start": 123.88000000000001,
+        "end": 126.56,
+        "text": "code without vectorization."
+      },
+      {
+        "start": 126.56,
+        "end": 131.36,
+        "text": "And this matters more when you're running learning algorithms on large data sets, or trying"
+      },
+      {
+        "start": 131.36,
+        "end": 136.4,
+        "text": "to train large models, which is often the case with machine learning."
+      },
+      {
+        "start": 136.4,
+        "end": 140.92000000000002,
+        "text": "So that's why being with the right vectorized implementations of learning algorithms has been"
+      },
+      {
+        "start": 140.92000000000002,
+        "end": 146.8,
+        "text": "a key step to getting learning algorithms to run efficiently and therefore scale well to"
+      },
+      {
+        "start": 146.8,
+        "end": 152.52,
+        "text": "the large data sets that many mountain machine learning algorithms now have to operate on."
+      },
+      {
+        "start": 152.52,
+        "end": 158.56,
+        "text": "Now let's take a look at a concrete example of how this helps with implementing multiple linear"
+      },
+      {
+        "start": 158.56,
+        "end": 163.84,
+        "text": "regression that is linear regression with multiple input features."
+      },
+      {
+        "start": 163.84,
+        "end": 172.92000000000002,
+        "text": "So you have a problem with 16 features and 16 parameters, W1 through W16, in addition"
+      },
+      {
+        "start": 172.92000000000002,
+        "end": 175.48000000000002,
+        "text": "to the parameter B."
+      },
+      {
+        "start": 175.48000000000002,
+        "end": 182.2,
+        "text": "You calculated 16 derivative terms for these 16 weights, and in code, maybe you stored the"
+      },
+      {
+        "start": 182.2,
+        "end": 190.64000000000001,
+        "text": "values of W and D in two non-pirees with D storing the values of the derivatives."
+      },
+      {
+        "start": 190.64000000000001,
+        "end": 195.08,
+        "text": "For this example, I'm just going to ignore the parameter B."
+      },
+      {
+        "start": 195.08,
+        "end": 202.24,
+        "text": "Now you want to compute an update for each of these 16 parameters, so WJ is updated to"
+      },
+      {
+        "start": 202.24,
+        "end": 214.0,
+        "text": "WJ minus the learning rate, say 0.1, times DJ, for J from 1 through 16."
+      },
+      {
+        "start": 214.0,
+        "end": 220.44,
+        "text": "In code, without vectorization, you would be doing something like this."
+      },
+      {
+        "start": 220.44,
+        "end": 229.48,
+        "text": "Update W1 to be W1 minus the learning rate 0.1 times D1, next update W2, similarly, and"
+      },
+      {
+        "start": 229.48,
+        "end": 237.88,
+        "text": "so on through W16, updated as W16 minus 0.1 times D16."
+      },
+      {
+        "start": 237.88,
+        "end": 246.04,
+        "text": "In code, without vectorization, you could use a full loop like this, for J in range 016,"
+      },
+      {
+        "start": 246.04,
+        "end": 254.4,
+        "text": "that again goes from 0 to 15, said WJ equals WJ minus 0.1 times DJ."
+      },
+      {
+        "start": 254.4,
+        "end": 260.96,
+        "text": "In contrast, with vectorization, you can imagine the computer's parallel processing hardware"
+      },
+      {
+        "start": 260.96,
+        "end": 261.96,
+        "text": "like this."
+      },
+      {
+        "start": 261.96,
+        "end": 271.44,
+        "text": "It takes all 16 values in the vector W and subtracts in parallel 0.1 times all 16 values"
+      },
+      {
+        "start": 271.44,
+        "end": 279.03999999999996,
+        "text": "in the vector D and assign all 16 calculations back to W, all at the same time and all"
+      },
+      {
+        "start": 279.03999999999996,
+        "end": 280.44,
+        "text": "in one step."
+      },
+      {
+        "start": 280.44,
+        "end": 285.0,
+        "text": "In code, you can implement this as follows."
+      },
+      {
+        "start": 285.0,
+        "end": 290.32,
+        "text": "W is assigned to W minus 0.1 times D."
+      },
+      {
+        "start": 290.4,
+        "end": 296.32,
+        "text": "Behind the scenes, the computer takes these numpy arrays, W and D, and uses parallel processing"
+      },
+      {
+        "start": 296.32,
+        "end": 301.04,
+        "text": "hardware to carry out all 16 computations efficiently."
+      },
+      {
+        "start": 301.04,
+        "end": 305.52,
+        "text": "So using a vectorization fermentation, you should get a much more efficient implementation"
+      },
+      {
+        "start": 305.52,
+        "end": 307.71999999999997,
+        "text": "of linear regression."
+      },
+      {
+        "start": 307.71999999999997,
+        "end": 313.6,
+        "text": "Maybe the speed difference won't be huge if you have 16 features, but if you have thousands"
+      },
+      {
+        "start": 313.6,
+        "end": 318.2,
+        "text": "of features and perhaps very large training sets, this type of vectorization fermentation"
+      },
+      {
+        "start": 318.28,
+        "end": 321.96,
+        "text": "will make a huge difference in the running time of your learning algorithm."
+      },
+      {
+        "start": 321.96,
+        "end": 326.47999999999996,
+        "text": "It could be the difference between code finishing in one or two minutes versus taking"
+      },
+      {
+        "start": 326.47999999999996,
+        "end": 329.64,
+        "text": "many, many hours to do the same thing."
+      },
+      {
+        "start": 329.64,
+        "end": 334.76,
+        "text": "In the optional lab that follows this video, you see an introduction to one of the most"
+      },
+      {
+        "start": 334.76,
+        "end": 339.12,
+        "text": "used Python libraries in machine learning, which we have already touched on in this video"
+      },
+      {
+        "start": 339.12,
+        "end": 341.4,
+        "text": "called Numpy."
+      },
+      {
+        "start": 341.44000000000005,
+        "end": 346.6,
+        "text": "You see how the three vectors in code and these vectors or lists of numbers are called"
+      },
+      {
+        "start": 346.6,
+        "end": 353.72,
+        "text": "numpy arrays, and you also see how to take the dot product of two vectors using a numpy"
+      },
+      {
+        "start": 353.72,
+        "end": 356.8,
+        "text": "function called dot."
+      },
+      {
+        "start": 356.8,
+        "end": 362.20000000000005,
+        "text": "And you also get to see how vectorized code such as using the dot function can run much"
+      },
+      {
+        "start": 362.20000000000005,
+        "end": 364.16,
+        "text": "faster than a full loop."
+      },
+      {
+        "start": 364.16,
+        "end": 369.8,
+        "text": "In fact, you get to time to scope yourself and hopefully see it run much faster."
+      },
+      {
+        "start": 369.8,
+        "end": 376.0,
+        "text": "The optional lab introduces a fair amount of new numpy syntax, so when you read through"
+      },
+      {
+        "start": 376.0,
+        "end": 379.8,
+        "text": "the optional lab, please don't feel like you have to understand all the code right"
+      },
+      {
+        "start": 379.8,
+        "end": 384.88,
+        "text": "away, but you can save this notebook and use it as a reference to look at when you're"
+      },
+      {
+        "start": 384.88,
+        "end": 387.96000000000004,
+        "text": "working with data stored in numpy arrays."
+      },
+      {
+        "start": 387.96000000000004,
+        "end": 391.44,
+        "text": "So congrats on finishing this video on vectorization."
+      },
+      {
+        "start": 391.44,
+        "end": 395.8,
+        "text": "You've learned one of the most important and useful techniques in implementing machine learning"
+      },
+      {
+        "start": 395.8,
+        "end": 397.12,
+        "text": "algorithms."
+      },
+      {
+        "start": 397.12,
+        "end": 403.76,
+        "text": "In the next video, we'll put the math of multiple linear regression together with vectorization"
+      },
+      {
+        "start": 403.76,
+        "end": 409.76,
+        "text": "so that you will implement a great intercent for multiple linear regression with vectorization."
+      },
+      {
+        "start": 409.76,
+        "end": 411.28000000000003,
+        "text": "Let's go on to the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9891853332519531,
+      "duration": 412.31675,
+      "duration_after_vad": 412.31675,
+      "all_language_probs": [
+        [
+          "en",
+          0.9891853332519531
+        ],
+        [
+          "zh",
+          0.00238957442343235
+        ],
+        [
+          "ja",
+          0.001574080204591155
+        ],
+        [
+          "ko",
+          0.0009021097212098539
+        ],
+        [
+          "cy",
+          0.0007903235964477062
+        ],
+        [
+          "la",
+          0.0006152182468213141
+        ],
+        [
+          "th",
+          0.00045749841956421733
+        ],
+        [
+          "fr",
+          0.0004374699492473155
+        ],
+        [
+          "de",
+          0.0003570961416698992
+        ],
+        [
+          "nn",
+          0.0003395636740606278
+        ],
+        [
+          "pt",
+          0.00030437481473200023
+        ],
+        [
+          "ms",
+          0.00027225472149439156
+        ],
+        [
+          "ar",
+          0.0002585139882285148
+        ],
+        [
+          "pl",
+          0.00019076629541814327
+        ],
+        [
+          "ru",
+          0.00015336310025304556
+        ],
+        [
+          "km",
+          0.00014725328946951777
+        ],
+        [
+          "vi",
+          0.00014139982522465289
+        ],
+        [
+          "hu",
+          0.00013782324094790965
+        ],
+        [
+          "sv",
+          0.0001344987831544131
+        ],
+        [
+          "nl",
+          0.0001314709661528468
+        ],
+        [
+          "tl",
+          0.00011644651385722682
+        ],
+        [
+          "es",
+          0.00010113594180438668
+        ],
+        [
+          "haw",
+          9.605944069335237e-05
+        ],
+        [
+          "bo",
+          7.877842290326953e-05
+        ],
+        [
+          "jw",
+          5.334300294634886e-05
+        ],
+        [
+          "it",
+          5.074809814686887e-05
+        ],
+        [
+          "fi",
+          5.0544997066026554e-05
+        ],
+        [
+          "fa",
+          5.049912942922674e-05
+        ],
+        [
+          "hi",
+          4.3443968024803326e-05
+        ],
+        [
+          "tr",
+          4.308163624955341e-05
+        ],
+        [
+          "ur",
+          3.400502828299068e-05
+        ],
+        [
+          "no",
+          2.372937524341978e-05
+        ],
+        [
+          "id",
+          2.3510337996413e-05
+        ],
+        [
+          "yi",
+          2.1652089344570413e-05
+        ],
+        [
+          "sl",
+          2.0597002730937675e-05
+        ],
+        [
+          "mi",
+          2.031786243605893e-05
+        ],
+        [
+          "he",
+          1.6903206415008754e-05
+        ],
+        [
+          "my",
+          1.4458049918175675e-05
+        ],
+        [
+          "uk",
+          1.4333433682622854e-05
+        ],
+        [
+          "br",
+          1.403318856318947e-05
+        ],
+        [
+          "ml",
+          1.3459391993819736e-05
+        ],
+        [
+          "ta",
+          1.1523313332872931e-05
+        ],
+        [
+          "sw",
+          1.065618471329799e-05
+        ],
+        [
+          "sn",
+          1.0506003491173033e-05
+        ],
+        [
+          "bn",
+          1.0074275451188441e-05
+        ],
+        [
+          "sa",
+          9.66460083873244e-06
+        ],
+        [
+          "el",
+          9.34708532440709e-06
+        ],
+        [
+          "da",
+          9.038862117449753e-06
+        ],
+        [
+          "mn",
+          8.59903866512468e-06
+        ],
+        [
+          "cs",
+          8.22514539322583e-06
+        ],
+        [
+          "af",
+          7.932563676149584e-06
+        ],
+        [
+          "ro",
+          7.709761121077463e-06
+        ],
+        [
+          "si",
+          7.63047682994511e-06
+        ],
+        [
+          "fo",
+          5.8594905567588285e-06
+        ],
+        [
+          "sq",
+          5.127229542267742e-06
+        ],
+        [
+          "yo",
+          4.852414349443279e-06
+        ],
+        [
+          "mt",
+          4.648549747798825e-06
+        ],
+        [
+          "ht",
+          4.539147539617261e-06
+        ],
+        [
+          "ca",
+          3.6993249068473233e-06
+        ],
+        [
+          "bg",
+          3.655968384919106e-06
+        ],
+        [
+          "bs",
+          3.544932724253158e-06
+        ],
+        [
+          "te",
+          2.445445034027216e-06
+        ],
+        [
+          "lv",
+          2.3000141027296195e-06
+        ],
+        [
+          "hy",
+          2.1616899630316766e-06
+        ],
+        [
+          "hr",
+          2.124268576153554e-06
+        ],
+        [
+          "gl",
+          2.0489355847530533e-06
+        ],
+        [
+          "be",
+          2.017489123318228e-06
+        ],
+        [
+          "az",
+          1.989902557397727e-06
+        ],
+        [
+          "sr",
+          1.58484328949271e-06
+        ],
+        [
+          "ne",
+          1.5776381587784272e-06
+        ],
+        [
+          "is",
+          1.5732254041722626e-06
+        ],
+        [
+          "ps",
+          1.523543232906377e-06
+        ],
+        [
+          "oc",
+          1.4916989812263637e-06
+        ],
+        [
+          "eu",
+          1.4256048643801478e-06
+        ],
+        [
+          "lt",
+          1.3353076155908639e-06
+        ],
+        [
+          "et",
+          1.0091799822475878e-06
+        ],
+        [
+          "mr",
+          7.986819809957524e-07
+        ],
+        [
+          "pa",
+          7.778158419569081e-07
+        ],
+        [
+          "sk",
+          6.108116394898389e-07
+        ],
+        [
+          "mk",
+          5.639809046442679e-07
+        ],
+        [
+          "lo",
+          5.553903292820905e-07
+        ],
+        [
+          "kk",
+          4.860948479290528e-07
+        ],
+        [
+          "sd",
+          3.589793777791783e-07
+        ],
+        [
+          "am",
+          3.183021135555464e-07
+        ],
+        [
+          "as",
+          3.0301572451207903e-07
+        ],
+        [
+          "kn",
+          1.9620404145825887e-07
+        ],
+        [
+          "gu",
+          1.9339056223088846e-07
+        ],
+        [
+          "ka",
+          1.5931330210605665e-07
+        ],
+        [
+          "ln",
+          9.298459957562955e-08
+        ],
+        [
+          "so",
+          7.31274170107099e-08
+        ],
+        [
+          "tt",
+          2.2588148240743067e-08
+        ],
+        [
+          "lb",
+          1.9183406863021446e-08
+        ],
+        [
+          "tg",
+          1.899727131160489e-08
+        ],
+        [
+          "ha",
+          1.3847366808761308e-08
+        ],
+        [
+          "su",
+          4.187730162641401e-09
+        ],
+        [
+          "mg",
+          1.9943353635198946e-09
+        ],
+        [
+          "tk",
+          1.5082544102540396e-09
+        ],
+        [
+          "ba",
+          1.1335088423436446e-09
+        ],
+        [
+          "uz",
+          3.4123678882558295e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p23.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p23 1.3 向量化-part-2",
+    "duration": 412.316,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p23",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33341,
+      "tags": [
+        "AI",
+        "人工智能",
+        "PYTHON",
+        "神经网络",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p23",
+      "_old_archive_ids": [
+        "bilibili 257977789_part23"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p23 1.3 向量化-part-2",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&deadline=1796042385&nbs=1&os=zosbv&og=hw&oi=0x2408864208914feeddf9014220fb3159&platform=pc&trid=ed7f42bbde774ff1852e0f2f036ba96u&mid=0&gen=playurlv3&upsig=8f11ff3362b66d2aff53415644855602&uparams=e,uipk,deadline,nbs,os,og,oi,platform,trid,mid,gen&bvc=vod&nettype=0&bw=67221&lrs=-1&V=v3.1.3.3&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.17,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.17,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 3461908,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=bdbv&og=hw&platform=pc&trid=ed7f42bbde774ff1852e0f2f036ba96u&mid=0&gen=playurlv3&uipk=5&oi=0x2408864208914feeddf9014220fb3159&deadline=1796042385&nbs=1&upsig=6eab09d9db76114f946e643000f03e68&uparams=e,os,og,platform,trid,mid,gen,uipk,oi,deadline,nbs&bvc=vod&nettype=0&bw=118864&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 118.773,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 118.773,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6121501,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&trid=ed7f42bbde774ff1852e0f2f036ba96u&deadline=1796042385&nbs=1&os=cosbv&og=cos&uipk=5&platform=pc&mid=0&gen=playurlv3&upsig=3e904c85bbec66dcfdadfd346f1c7006&uparams=e,oi,trid,deadline,nbs,os,og,uipk,platform,mid,gen&bvc=vod&nettype=0&bw=118864&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 118.773,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 118.773,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6121501,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&deadline=1796042385&nbs=1&gen=playurlv3&os=estgcos&og=hw&uipk=5&oi=0x2408864208914feeddf9014220fb3159&platform=pc&trid=ed7f42bbde774ff1852e0f2f036ba96u&upsig=546fb1488926bceb086342ad954d2733&uparams=e,mid,deadline,nbs,gen,os,og,uipk,oi,platform,trid&bvc=vod&nettype=0&bw=55000&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 54.969,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 54.969,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 2833074,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/28/07/761200728/761200728-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&oi=0x2408864208914feeddf9014220fb3159&platform=pc&trid=ed7f42bbde774ff1852e0f2f036ba96u&deadline=1796042385&mid=0&gen=playurlv3&os=estghw&og=hw&upsig=3b0631fa2795bca8add8625ee6668893&uparams=e,nbs,uipk,oi,platform,trid,deadline,mid,gen,os,og&bvc=vod&nettype=0&bw=76489&lrs=-1&V=v3.1.3.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 74.326,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 74.326,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3830724,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/28/07/761200728/761200728-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796042385&oi=0x2408864208914feeddf9014220fb3159&os=bdbv&og=hw&mid=0&nbs=1&uipk=5&gen=playurlv3&platform=pc&trid=ed7f42bbde774ff1852e0f2f036ba96u&upsig=d5684f61701d13cedd34077b74f31ac5&uparams=e,deadline,oi,os,og,mid,nbs,uipk,gen,platform,trid&bvc=vod&nettype=0&bw=93252&lrs=-1&V=v3.1.3.3&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 93.199,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 93.199,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4803429,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=cosbv&og=cos&uipk=5&deadline=1796042385&nbs=1&gen=playurlv3&oi=0x2408864208914feeddf9014220fb3159&platform=pc&trid=ed7f42bbde774ff1852e0f2f036ba96u&mid=0&upsig=7e2464f6ef67ce1d75b88506f46373b7&uparams=e,os,og,uipk,deadline,nbs,gen,oi,platform,trid,mid&bvc=vod&nettype=0&bw=85631&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 85.583,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 85.583,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4410905,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/28/07/761200728/761200728-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=ed7f42bbde774ff1852e0f2f036ba96u&mid=0&deadline=1796042385&oi=0x2408864208914feeddf9014220fb3159&platform=pc&gen=playurlv3&og=cos&nbs=1&uipk=5&os=estgcos&upsig=b50546aa156c0501b132d77c501f3f19&uparams=e,trid,mid,deadline,oi,platform,gen,og,nbs,uipk,os&bvc=vod&nettype=0&bw=98489&lrs=-1&V=v3.1.3.3&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 96.312,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 96.312,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4963872,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/28/07/761200728/761200728-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&trid=ed7f42bbde774ff1852e0f2f036ba96u&nbs=1&os=estgoss&uipk=5&platform=pc&mid=0&deadline=1796042385&gen=playurlv3&og=ali&upsig=dec538fa4977c654187e4bfb5ea57cc1&uparams=e,oi,trid,nbs,os,uipk,platform,mid,deadline,gen,og&bvc=vod&nettype=0&bw=133389&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 133.313,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 133.313,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6870885,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          }
+        }
+      ],
+      "duration": 412.316,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=23",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=23",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p23",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p23 1.3 向量化-part-2",
+      "duration_string": "6:52",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035183,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=23"
+          },
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&trid=ed7f42bbde774ff1852e0f2f036ba96u&deadline=1796042385&nbs=1&os=cosbv&og=cos&uipk=5&platform=pc&mid=0&gen=playurlv3&upsig=3e904c85bbec66dcfdadfd346f1c7006&uparams=e,oi,trid,deadline,nbs,os,og,uipk,platform,mid,gen&bvc=vod&nettype=0&bw=118864&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 118.773,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 118.773,
+          "resolution": "audio only",
+          "filesize_approx": 6121501,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p23.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p23.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p23.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/28/07/761200728/761200728_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&trid=ed7f42bbde774ff1852e0f2f036ba96u&deadline=1796042385&nbs=1&os=cosbv&og=cos&uipk=5&platform=pc&mid=0&gen=playurlv3&upsig=3e904c85bbec66dcfdadfd346f1c7006&uparams=e,oi,trid,deadline,nbs,os,og,uipk,platform,mid,gen&bvc=vod&nettype=0&bw=118864&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=eb12a40a58a490200007cb4c6b0d5271&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 118.773,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 118.773,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 6121501,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="擅长大规模并行浮点运算的图形处理器，是深度学习的主要算力来源。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>GPU · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>硬件</span> <span class="sep">/</span> <span>处理器</span></nav><article class="card"><h1>GPU</h1><div class="aliases">graphics processing unit · 图形处理器 · 显卡</div><p class="lede">擅长大规模并行浮点运算的图形处理器，是深度学习的主要算力来源。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>GPU 最初为渲染计算机图形而设计，内部有成千上万个可并行执行简单运算的核心，恰好契合神经网络中大量的矩阵乘法与梯度计算。它把原本需要数周的模型训练压缩到几天甚至几小时，与大数据、大模型共同构成深度学习腾飞的三要素。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练与推理深度神经网络</li><li>需要大规模并行数值计算的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>最初用途是生成计算机图形，并非为 AI 设计</li><li>并行结构天然适配矩阵乘法与反向传播的批量计算</li><li>与大数据、大模型规模结合，才使深度学习性能优势兑现</li><li>CUDA 等编程生态让它成为深度学习的事实标准硬件</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>单卡显存与带宽限制可训练模型规模；小数据、小模型任务用 CPU 反而更划算。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%AE%97%E5%8A%9B.html">算力</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0.html">深度学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A7%84%E6%A8%A1%E6%95%88%E5%BA%94.html">神经网络规模效应</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>GPU 并不是为神经网络发明的，为什么反而特别适合深度学习？</summary><div class="quiz-a">因为它的核心数量多、可同时执行大量简单运算，正好匹配神经网络中占主导的并行矩阵运算。</div></details>
+<details class="quiz"><summary>只有 GPU 而没有大量数据，深度学习还能取得课程描述的性能优势吗？</summary><div class="quiz-a">不能。大网络的性能优势要在数据量充足时才显现，算力只是三个条件之一。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=44" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p44 1.2 神经元和大脑</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F.html">机器学习系统</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A7%84%E6%A8%A1%E6%95%88%E5%BA%94.html">神经网络规模效应</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B9%B6%E8%A1%8C%E7%A1%AC%E4%BB%B6.html">并行硬件</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/CPU.html">CPU</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/CPU.html"><small>上一张</small>CPU</a><a class="next" href="../c/SymPy.html"><small>下一张</small>SymPy</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

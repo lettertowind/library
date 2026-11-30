@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用偏差/方差、误差分析等手段定位模型性能问题的方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>诊断 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>诊断</h1><div class="aliases">diagnostics · diagnostic · 机器学习诊断</div><p class="lede">用偏差/方差、误差分析等手段定位模型性能问题的方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>诊断先分析模型为什么表现不好，例如是高偏差、高方差，还是某类样本错误集中，再决定加数据、改特征还是换模型。它让改进有方向，避免盲目试错。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>模型性能不理想时定位瓶颈</li><li>为迭代改进排优先级</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>常见诊断包括偏差-方差分析和误差分析。</li><li>诊断结果决定下一步优先改模型、数据还是特征。</li><li>高方差时收集更多数据可能有效，高偏差时未必。</li><li>诊断应在训练初始模型后、大规模投入前进行。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>诊断依赖验证集和错误样本分析；不能替代具体调参。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%BC%80%E5%8F%91%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%BE%AA%E7%8E%AF.html">机器学习开发的迭代循环</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD.html">偏差-方差诊断</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>诊断在机器学习开发中解决什么问题？</summary><div class="quiz-a">判断性能不佳的原因，指导下一步改进方向。</div></details>
+<details class="quiz"><summary>高偏差时大量收集数据通常是不是优先方向？</summary><div class="quiz-a">通常不是，应先解决偏差。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>吴恩达把它定义为“a test you can run to gain insight into what is or isn&#x27;t working with a learning algorithm”。它回答的不是“模型好不好”，而是“下一步该往哪个方向投时间”，例如是否值得花几个月去收集更多训练数据。诊断本身需要额外实现成本，但通常能省下数月的无效投入。</p>
+<p>- 诊断是可运行的测试，产出是改进方向而非单一分数</p>
+<p>- 核心价值是判断某个投入（如收集数据）是否值得</p>
+<p>- 实现诊断要花时间，但往往能省下数月无效工作</p>
+<details class="quiz"><summary>误差很大时，为什么不建议先花六个月收集更多数据？</summary><div class="quiz-a">更多数据未必有效，应先用诊断判断数据量是不是真正的瓶颈，再决定是否投资。</div></details>
+<details class="quiz"><summary>诊断实现要花时间，什么情况下仍值得做？</summary><div class="quiz-a">当它能帮你避免在错误方向上投入数周甚至数月时，一次诊断的成本远小于盲目试错。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=75" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p75 第三周 1.1 决定下一步做什么</a> · 2026-11-30</p>
+<p>诊断不是训练算法本身，而是解释误差差距：先测 J_train、J_cv、J_baseline，再算偏差差距和方差差距。它能帮助决定下一步该加数据、加特征还是换模型。</p>
+<p>- 先测 J_train、J_cv 与 J_baseline</p>
+<p>- 再算 J_train − J_baseline 与 J_cv − J_train</p>
+<p>- 两个差距都大 ⇒ 可能同时高偏差和高方差</p>
+<details class="quiz"><summary>诊断模型主要问题时，为什么要同时看偏差差距和方差差距？</summary><div class="quiz-a">只看训练误差或只看验证误差都可能误判；两个差距结合才能区分高偏差、高方差或二者兼有。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=80" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p80 2.3 制定一个用于性能评估的基准</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=84" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p84 3.1 机器学习开发的迭代</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html">偏差方差改进措施</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%9F%BA%E5%87%86%E6%80%A7%E8%83%BD%E6%B0%B4%E5%B9%B3.html">基准性能水平</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%BC%80%E5%8F%91%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%BE%AA%E7%8E%AF.html">机器学习开发的迭代循环</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E5%86%B3%E7%AD%96.html">机器学习项目决策</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Honeypot.html">Honeypot</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%BE%E8%AE%A1%E7%9F%A9%E9%98%B5.html"><small>上一张</small>设计矩阵</a><a class="next" href="../c/%E8%AF%8D%E8%A2%8B%E7%89%B9%E5%BE%81.html"><small>下一张</small>词袋特征</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

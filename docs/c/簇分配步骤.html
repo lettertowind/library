@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="固定簇中心，把每个样本指派给距离最近的那个簇中心的步骤。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>簇分配步骤 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>簇分配步骤</h1><div class="aliases">cluster assignment step · 分配步骤 · 样本分配</div><p class="lede">固定簇中心，把每个样本指派给距离最近的那个簇中心的步骤。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>对每个样本 x_i 计算它到全部 K 个簇中心的距离，取 argmin 得到簇索引 c_i。实现中直接用平方 L2 距离，因为使距离最小的中心也使平方距离最小，还省去开方。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>K-means 每轮迭代的第一步</li><li>把新样本归入已有簇</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>固定 μ，只更新每个样本的 c_i</li><li>c_i 表示“属于第几个簇”，不是样本坐标</li><li>用 argmin 平方 L2 距离选中心</li><li>m 个样本各比较 K 次，计算量约 O(mKn)</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若两个簇中心到某样本等距，需要确定性的打破平局规则（如取索引较小者）。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/K-means%20%E7%AE%97%E6%B3%95.html">K-means 算法</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83%E6%9B%B4%E6%96%B0%E6%AD%A5%E9%AA%A4.html">簇中心更新步骤</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/L2%20%E8%8C%83%E6%95%B0.html">L2 范数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83.html">簇中心</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>分配步骤中哪些量是固定的、哪些量被改写？</summary><div class="quiz-a">簇中心 μ 固定，样本的簇索引 c_i 被改写。</div></details>
+<details class="quiz"><summary>为什么可以不开方、直接用平方距离比较？</summary><div class="quiz-a">平方函数在非负区间单调递增，平方距离最小的中心就是距离最小的中心。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>对每个样本 x^(i)，选择使 ‖x^(i)-μ_k‖² 最小的 k 作为 c^(i)。这一步在固定 μ 的前提下最小化 distortion function。</p>
+<p>- c^(i):=argmin_k ‖x^(i)-μ_k‖²。</p>
+<p>- 固定 μ_1…μ_K，只更新 c^(1)…c^(m)。</p>
+<p>- 每个样本独立选择距离最近的质心。</p>
+<details class="quiz"><summary>分配步骤中，样本 x^(i) 应分到哪个簇？</summary><div class="quiz-a">分到使平方距离 ‖x^(i)-μ_k‖² 最小的簇。</div></details>
+<details class="quiz"><summary>分配步骤固定了什么、更新了什么？</summary><div class="quiz-a">固定质心位置，更新所有样本的簇分配 c^(i)。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=110" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p110 2.4 优化目标</a> · 2026-11-30</p>
+<p>在中心不动的前提下，每个样本的最佳选择是离自己最近的中心，形式化为 c_i = argmin_k ‖x_i − μ_k‖²。视频中这一步表现为给 30 个点逐个涂上红或蓝。由于每个样本独立决策，这一步只需一次遍历即可完成。</p>
+<p>- 固定 μ 对各样本独立取 argmin，得到唯一簇编号 c_i</p>
+<p>- 该步单独执行一定使代价函数不增（每项取到最小）</p>
+<p>- 中心移动后再次执行，部分样本的归属会改变</p>
+<details class="quiz"><summary>分配步骤之后代价函数会不会变大？为什么？</summary><div class="quiz-a">不会。每个样本都被换到了距离自己最近的中心，单项只会持平或下降。</div></details>
+<details class="quiz"><summary>如果两个中心到某样本距离完全相等，会发生什么？</summary><div class="quiz-a">出现平局，需要约定规则（如取编号较小者），此时该样本的归属在后续迭代中可能来回跳。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=108" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p108 2.2 K-means直观理解</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=109" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p109 2.3 K-means算法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E6%9B%BF%E4%BC%98%E5%8C%96.html">交替优化</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/L2%20%E8%8C%83%E6%95%B0.html">L2 范数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">K-means 代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%A1%AC%E5%88%86%E9%85%8D.html">硬分配</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83%E6%9B%B4%E6%96%B0%E6%AD%A5%E9%AA%A4.html">簇中心更新步骤</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E7%B4%A2%E5%BC%95.html">簇分配索引</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83%E6%9B%B4%E6%96%B0%E6%AD%A5%E9%AA%A4.html"><small>上一张</small>簇中心更新步骤</a><a class="next" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E7%B4%A2%E5%BC%95.html"><small>下一张</small>簇分配索引</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="不使用预训练参数，随机初始化后在目标任务数据上完整训练整个网络。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>从头训练 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>从头训练</h1><div class="aliases">training from scratch · scratch training · 随机初始化训练</div><p class="lede">不使用预训练参数，随机初始化后在目标任务数据上完整训练整个网络。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它是迁移学习的对照基线：没有外部知识可用，所有参数都要靠目标任务自己的数据学出来。数据充足时可行，数据稀缺时则容易欠拟合或过拟合。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>目标数据量充足、任务与现有预训练模型差异大时</li><li>作为评估迁移学习收益的基线</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>参数全部随机初始化，无外部先验</li><li>性能高度依赖目标数据集规模与质量</li><li>小数据下训练不稳定、泛化差，这正是迁移学习的用武之地</li><li>与冻结层、微调构成三种递进的训练策略</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>并非总是劣于迁移学习：数据充足且任务独特时，从头训练可能达到甚至超过迁移效果。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0.html">迁移学习</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0%E5%88%9D%E5%A7%8B%E5%8C%96.html">参数初始化</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%BE%AE%E8%B0%83.html">微调</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>从头训练与微调在参数初始化上的根本差别是什么？</summary><div class="quiz-a">从头训练全部随机初始化；微调的前几层用预训练参数作初值，仅输出层重新初始化。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=87" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p87 3.4 迁移学习-使用其他任务中的数据</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BA%BA%E7%B1%BB%E6%B0%B4%E5%B9%B3%E6%80%A7%E8%83%BD.html"><small>上一张</small>人类水平性能</a><a class="next" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html"><small>下一张</small>代价函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="以迭代次数为横轴、训练集代价 J 为纵轴的曲线，用来判断梯度下降是否收敛。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>学习曲线 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>学习曲线</h1><div class="aliases">learning curve · Learning curve · J-迭代曲线 · 代价-迭代曲线</div><p class="lede">以迭代次数为横轴、训练集代价 J 为纵轴的曲线，用来判断梯度下降是否收敛。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>每完成一次参数同时更新，就记录一个点 (t, J(w⁽ᵗ⁾,b⁽ᵗ⁾))，把这些点连起来就得到学习曲线。正常训练时曲线应持续下降；若曲线趋于平坦，说明已接近收敛。曲线不降反升，则提示学习率过大或代码有 bug。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断梯度下降训练是否正常、是否已经收敛</li><li>决定何时停止训练某个模型</li><li>提前发现学习率过大或代码错误等训练异常</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>横轴是迭代次数，不是参数 w 或 b；这是它与「J 对单个参数作图」的关键区别。</li><li>曲线上的一个点对应一组学到的 w,b 及其训练集代价。</li><li>收敛所需迭代次数因应用而异，可能 30 次，也可能 10 万次，无法预先设定统一值。</li><li>J 随迭代上升通常意味着 α 过大或代码存在 bug。</li><li>机器学习中还有其他类型的学习曲线，本节专指训练集代价随迭代变化的曲线。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只反映训练集代价随迭代的变化，不直接反映验证集表现；不是「代价对参数」的图形，也不是学习曲线家族中的验证曲线。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E6%94%B6%E6%95%9B%E6%B5%8B%E8%AF%95.html">自动收敛测试</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E8%BF%AD%E4%BB%A3%E6%AC%A1%E6%95%B0.html">迭代次数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>画出「J 随 w 变化」的图和本节的学习曲线，两者的横轴差异会让结论有什么不同？</summary><div class="quiz-a">前者显示代价对参数的形状（如是否为凸函数），用于理解最优解位置；后者显示训练随时间的进展，用于判断是否收敛、是否出现异常。</div></details>
+<details class="quiz"><summary>学习曲线在中间某段出现上翘，最应先检查什么？</summary><div class="quiz-a">先检查学习率 α 是否过大，其次排查代码（如更新公式、是否同步更新）是否有 bug。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>学习曲线把「训练误差 J_train」和「交叉验证误差 J_cv」同时画在横轴 m_train 上，用来看模型性能如何随数据量变化。它是诊断工具而非训练算法：通过观察两条曲线的平台高低和两者差距，判断模型主要受高偏差还是高方差支配，从而决定「收集更多数据」是否值得。</p>
+<p>- 横轴为 m_train，纵轴同时绘制 J_train 与 J_cv 两条曲线</p>
+<p>- J_cv 随训练集增大而下降；J_train 随训练集增大而上升</p>
+<p>- 参数在训练集上拟合，故通常 J_cv &gt; J_train，这是正常现象</p>
+<details class="quiz"><summary>训练样本从 3 个增加到 1000 个时，为什么 J_train 反而上升？</summary><div class="quiz-a">不是算法变差，而是在固定模型复杂度下，要完美拟合更多样本越来越难，平均训练误差自然上升。</div></details>
+<details class="quiz"><summary>学习曲线上 J_cv 与 J_train 之间差距很大，说明什么？应优先尝试哪类改进？</summary><div class="quiz-a">说明高方差（过拟合），可尝试增加训练数据、加强正则化或降低模型复杂度。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=81" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p81 2.4 学习曲线</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=27" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p27 2.3 判断梯度下降是否收敛</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0.html">多项式次数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E6%94%B6%E6%95%9B%E6%B5%8B%E8%AF%95.html">自动收敛测试</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%8E%B7%E5%8F%96%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html">获取更多训练样本</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86%E5%A4%A7%E5%B0%8F.html">训练集大小</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%AD%E4%BB%A3%E6%AC%A1%E6%95%B0.html">迭代次数</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0%E8%AE%BE%E8%AE%A1.html"><small>上一张</small>奖励函数设计</a><a class="next" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html"><small>下一张</small>学习率</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

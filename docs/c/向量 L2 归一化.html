@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把向量除以自身 L2 范数，使其长度变为 1，只保留方向信息">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>向量 L2 归一化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>向量 L2 归一化</h1><div class="aliases">L2 normalization · l2_normalize · tf.math.l2_normalize · 单位化向量</div><p class="lede">把向量除以自身 L2 范数，使其长度变为 1，只保留方向信息</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>归一化后的向量 v/‖v‖₂ 范数为 1，这样两个向量的点积只取决于夹角而不再受向量长短影响。TensorFlow 提供 tf.math.l2_normalize 直接完成该运算，双塔模型的输出向量通常都要过这一步。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>双塔模型输出向量处理</li><li>嵌入向量检索与相似度打分</li><li>把点积转化为余弦相似度</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>归一化后 ‖ṽ‖₂ = 1，方向不变、长度归一</li><li>归一化后的点积等价于余弦相似度，效果通常略好</li><li>向量为零时范数为 0，需加极小量 ε 防止除零</li><li>加不加这一步是可选设计，但去掉后打分会被向量长度干扰</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只在向量非零时定义；归一化会改变预测值的取值范围，需与评分尺度匹配。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/L2%20%E8%8C%83%E6%95%B0.html">L2 范数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E4%BD%99%E5%BC%A6%E7%9B%B8%E4%BC%BC%E5%BA%A6.html">余弦相似度</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F.html">嵌入向量</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%A1%94%E6%A8%A1%E5%9E%8B.html">双塔模型</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么实现里要在分母上加一个极小的 ε？</summary><div class="quiz-a">防止向量为零向量时范数为 0 导致除零。</div></details>
+<details class="quiz"><summary>把两个向量都做 L2 归一化后，它们的点积在几何上代表什么？</summary><div class="quiz-a">代表两向量夹角的余弦，即余弦相似度。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=130" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p130 3.5 基于内容过滤的TensorFlow实现</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BD%99%E5%BC%A6%E7%9B%B8%E4%BC%BC%E5%BA%A6.html">余弦相似度</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%90%88%E5%B9%B6%E6%BF%80%E6%B4%BB%E4%B8%8E%E6%8D%9F%E5%A4%B1%E7%9A%84%E6%8D%9F%E5%A4%B1%E8%AE%A1%E7%AE%97%EF%BC%88from_logits%EF%BC%89.html"><small>上一张</small>合并激活与损失的损失计算（from_logits）</a><a class="next" href="../c/%E5%90%91%E9%87%8F%E5%8C%96%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html"><small>下一张</small>向量化前向传播</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

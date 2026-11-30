@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每轮以等概率有放回采样得到新训练集，各自独立训练再集成的并行方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Bagging（自助聚合） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>Bagging（自助聚合）</h1><div class="aliases">Bagging · bagged decision tree · bootstrap aggregating · 装袋法 · 自助聚合</div><p class="lede">每轮以等概率有放回采样得到新训练集，各自独立训练再集成的并行方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Bagging 对大小为 M 的训练集重复 B 次有放回抽样，每次抽 M 个样本训练一棵决策树，最后把多棵树组成集成。因为各轮互不参考彼此结果，这些树可以独立并行训练。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为随机森林等并行树集成的基础</li><li>与 boosting 对照，理解采样分布是否自适应</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每轮采样概率恒为 1/M，不随上一轮模型表现变化</li><li>各棵树相互独立，可并行训练</li><li>靠多棵树的多样性与投票/平均来稳定预测</li><li>与 boosting 的核心差别只在一点：是否根据已有模型调整采样分布</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不刻意加权难样本，因此不会针对已有模型的系统性错误做纠正；需要这类纠错时应改用 boosting。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%A0%91%E9%9B%86%E6%88%90.html">树集成</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/Boosting%EF%BC%88%E6%8F%90%E5%8D%87%E6%B3%95%EF%BC%89.html">Boosting（提升法）</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>Bagging 与 boosting 在采样环节最本质的差异是什么？</summary><div class="quiz-a">bagging 每轮都是等概率 1/M 抽样、彼此独立；boosting 后续轮次会提高此前集成错误样本的采样概率。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=103" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p103 3.4 XGBoost</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Boosting%EF%BC%88%E6%8F%90%E5%8D%87%E6%B3%95%EF%BC%89.html">Boosting（提升法）</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%A2%8B%E8%A3%85%E5%86%B3%E7%AD%96%E6%A0%91.html">袋装决策树</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Adam.html"><small>上一张</small>Adam</a><a class="next" href="../c/Bellman%20%E7%9B%AE%E6%A0%87%E5%80%BC.html"><small>下一张</small>Bellman 目标值</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

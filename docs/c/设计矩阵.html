@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把 m 个样本的 n 维特征按行堆叠成的 m×n 矩阵 X。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>设计矩阵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>设计矩阵</h1><div class="aliases">Design matrix · 特征矩阵 · X · X∈R^(m×n)</div><p class="lede">把 m 个样本的 n 维特征按行堆叠成的 m×n 矩阵 X。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>训练集在公式里是 {(x^(i), y^(i))}，写成矩阵形式后所有样本的特征合成一个 m×n 的 X。有了它，全部样本的 wᵀx 可以用一次矩阵乘法算出，而不必写循环。它是把课程里的求和公式落到向量化代码的桥梁。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把训练集写成矩阵形式做批量向量化计算</li><li>为一次算出所有样本的预测值提供输入布局</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每一行是一个样本，每一列是一个特征</li><li>形状 m×n 分别对应样本数与特征维数</li><li>标签不放进 X，通常另存为 m 维向量 y</li><li>有了 X 就能用一次矩阵乘法代替逐样本循环</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只承载特征不含标签；样本数 m 与特征数 n 两个维度容易在转置时混淆。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html">训练集</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%AC%A6%E5%8F%B7%E8%AE%B0%E6%B3%95.html">机器学习符号记法</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>1000 个样本、每个 20 个特征的设计矩阵是什么形状？哪一维是样本？</summary><div class="quiz-a">1000×20，行是样本、列是特征，所以第一维对应样本数。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=35" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p35 2.2 简化逻辑回归代价函数</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%AD%E7%BB%83%EF%BC%88Training%EF%BC%89.html"><small>上一张</small>训练（Training）</a><a class="next" href="../c/%E8%AF%8A%E6%96%AD.html"><small>下一张</small>诊断</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在欠拟合与过拟合之间取舍，使总泛化误差尽量低。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏差-方差权衡 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏差-方差权衡</h1><div class="aliases">Bias-Variance Tradeoff · bias variance tradeoff · 偏差方差权衡 · 偏差与方差权衡</div><p class="lede">在欠拟合与过拟合之间取舍，使总泛化误差尽量低。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>高偏差来自模型假设不足，高方差来自对训练数据扰动过敏。调整模型复杂度或正则化强度，会让一方下降另一方上升；交叉验证用于找平衡点。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>诊断模型性能</li><li>选择 λ 或 d</li><li>解释正则化作用</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>高偏差：训练误差高，欠拟合。</li><li>高方差：训练误差低而验证误差高，过拟合。</li><li>正则化增强通常降方差、升偏差。</li><li>目标是总误差低，不是单方面越小越好。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>实际中还需看 baseline；J_cv 高不一定全是高方差。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%EF%BC%88Bias%EF%BC%89.html">偏差（Bias）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE.html">方差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">正则化参数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>λ 极大时偏差和方差各如何变化？</summary><div class="quiz-a">偏差升高、方差降低；模型近似常数，训练误差高，欠拟合。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%80%99%E9%80%89%E9%98%88%E5%80%BC.html"><small>上一张</small>候选阈值</a><a class="next" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD.html"><small>下一张</small>偏差-方差诊断</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

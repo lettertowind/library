@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把任意实数压缩到 0~1 之间的 S 形函数，用作二分类概率输出。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Sigmoid 函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>Sigmoid 函数</h1><div class="aliases">Sigmoid function · σ(z) · logistic 函数</div><p class="lede">把任意实数压缩到 0~1 之间的 S 形函数，用作二分类概率输出。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>σ(z) 单调递增、取值在 (0,1)，在逻辑回归中把线性得分 z = w·x + b 转成 P(y=1|x)。它是 Softmax 在两类情形下的对应物：两类时 Softmax 的一个输出就等于 σ(z_1 - z_2) 形式，因此可以说 Softmax 是 sigmoid 的多类推广。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>二分类输出层</li><li>神经网络隐藏层激活（历史上常用）</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输出范围 (0,1)，可解释为概率</li><li>单调递增，保序不改变得分排序</li><li>只处理单个得分，不负责多类归一化</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>多类别互斥场景下不能直接用 sigmoid 输出一组概率（和不为 1），应改用 Softmax。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html">Softmax 函数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么多分类输出层不用并列的多个 sigmoid？</summary><div class="quiz-a">多个 sigmoid 输出各自独立、相加不为 1，无法表示互斥类别的概率分布。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>它单调递增且 g(0)=0.5，正好把线性组合 z 转成可解释为概率的数值。正因为单调并且以 0.5 过中点，「f(x)≥0.5」与「z≥0」才是等价的，这是阈值判据能从概率层化简到线性层的关键。</p>
+<p>- g(z)=1/(1+e^{-z})，值域为 (0,1)，永不取到 0 或 1</p>
+<p>- 单调递增，所以保序：z 越大输出概率越大</p>
+<p>- g(0)=0.5，是阈值 0.5 恰好对应 z=0 的原因</p>
+<details class="quiz"><summary>把判据从 f(x)≥0.5 改写成 w·x+b≥0，靠的是 sigmoid 的哪两个性质？</summary><div class="quiz-a">一是单调递增（保序，可对不等式两边同时取逆），二是 g(0)=0.5（把概率阈值对到 z=0）。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=33" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p33 1.3 决策边界</a> · 2026-11-30</p>
+<p>补充视角：sigmoid 在神经网络课程中被用作默认激活，是因为网络由 logistic 回归单元串联而来，而 sigmoid 正是 logistic 回归的激活形式。它的输出可解释为概率或二值倾向，但上限 1 也构成硬约束——当某个中间量（如产品认知度）需要取远大于 1 的非负值时，sigmoid 就不合适，应换成 ReLU。</p>
+<p>- 输出范围 (0,1)，天然适合表示概率或二值倾向</p>
+<p>- 在神经网络中作为默认激活只是历史与教学路径使然，并非强制</p>
+<p>- 输出上界为 1，无法表达需要大正值的中间变量</p>
+<details class="quiz"><summary>需求预测例子里，用 sigmoid 估计 awareness 有什么结构性缺陷？</summary><div class="quiz-a">它把 awareness 限制在 0~1，而实际认知度可以是从 0 到极大值的任意非负量。</div></details>
+<details class="quiz"><summary>为什么本课程一开始全用 sigmoid，而不直接讲 ReLU？</summary><div class="quiz-a">因为教学路径是从 logistic 回归单元逐步搭建网络，sigmoid 是自然继承的结果；后续再说明它并非唯一选择。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=62" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p62 2.1 Sigmoid激活函数的替代方案</a> · 2026-11-30</p>
+<p>它按元素作用在线性组合结果上，把输出解释为概率。视频示例中 Z=[165, -531, 900] 经 sigmoid 后舍入为 [1, 0, 1]，直观展示了它的饱和特性。</p>
+<p>- σ(z) 逐元素作用，输出形状与输入一致</p>
+<p>- 饱和：|z| 很大时输出趋近 0 或 1，σ(165)≈1、σ(-531)≈0</p>
+<p>- 输出可解释为概率，阈值常取 0.5</p>
+<details class="quiz"><summary>为什么 σ(-531) 在程序里会直接打印成 0？</summary><div class="quiz-a">e⁵³¹ 极大，分母趋于无穷，输出小于浮点精度下限，数值上等于 0（饱和）。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=59" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p59 6.4 矩阵乘法代码</a> · 2026-11-30</p>
+<p>它负责把无界的线性得分翻译成概率，是逻辑回归和神经网络二分类输出的核心部件。在协同过滤里，同一函数把 w_jᵀx_i+b_j 变成用户参与的概率，从而完成从“预测分数”到“预测可能性”的转换。</p>
+<p>- 输出范围为 (0,1)，z=0 时恰好输出 0.5</p>
+<p>- 单调递增：z 越大越接近 1，越小越接近 0</p>
+<p>- 把线性得分转换为概率，常与二元交叉熵配对使用</p>
+<details class="quiz"><summary>线性得分 z=0 时 sigmoid 输出是多少，在推荐场景下意味着什么？</summary><div class="quiz-a">输出 0.5，表示模型认为该用户参与的概率与不参与相同。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=122" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p122 1.4 二进制标签</a> · 2026-11-30</p>
+<p>逻辑回归用它把线性打分 wᵀx+b 转成概率，输出可解释为 P(y=1|x;w,b)。它的导数有极简的闭式 σ′(z)=σ(z)(1−σ(z))，正是这个性质让交叉熵的梯度化简成 f−y。</p>
+<p>- 导数 σ′(z)=σ(z)(1−σ(z))，最大值仅 0.25</p>
+<p>- 与交叉熵组合后，损失对 z 的导数为 f−y，梯度不饱和</p>
+<p>- 输出范围 (0,1)，天然对应二分类概率</p>
+<details class="quiz"><summary>σ(0) 等于多少？此时导数是多少？</summary><div class="quiz-a">σ(0)=0.5，导数=0.5×0.5=0.25，正好是导数的最大值。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=36" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p36 3.1 实现梯度下降</a> · 2026-11-30</p>
+<p>分母是 1 加上 e 的 -z 次幂：z 越大 e^{-z} 越小，g(z) 越接近 1；z 越负 e^{-z} 越大，g(z) 越接近 0。由于输出天然落在 (0,1) 内，它成为把线性得分转换为概率的标准工具，也是逻辑回归名字中 “logistic” 的来源。</p>
+<p>- 定义 g(z)=1/(1+e^{-z})，e 为数学常数，约 2.718</p>
+<p>- g(0)=1/(1+1)=0.5，曲线与纵轴交于 0.5</p>
+<p>- z→+∞ 时 g(z)→1；z→-∞ 时 g(z)→0（极限逼近，取不到端点）</p>
+<details class="quiz"><summary>当 z=0 时 Sigmoid 输出是多少，为什么？</summary><div class="quiz-a">0.5。因为 e^{-0}=1，所以 g(0)=1/(1+1)=0.5。</div></details>
+<details class="quiz"><summary>如果某个样本的线性得分 z 是一个很大的负数，模型给出的正类概率大概是多少？</summary><div class="quiz-a">接近 0。z 很负时 e^{-z} 变成巨大数，分母极大，g(z)≈0。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=32" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p32 1.2 逻辑回归</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=66" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p66 3.2 Softmax</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html">二元协同过滤</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%87%AA%E7%84%B6%E5%B8%B8%E6%95%B0%20e.html">自然常数 e</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html">Softmax 函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/log%280%29%20%E6%95%B0%E5%80%BC%E9%97%AE%E9%A2%98.html">log(0) 数值问题</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E7%86%B5.html">交叉熵</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%86%E7%B1%BB%E9%98%88%E5%80%BC.html">分类阈值</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%98%88%E5%80%BC%E5%8C%96.html">阈值化</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E9%A2%84%E6%B5%8B%E6%A6%82%E7%8E%87.html">预测概率</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/ReLU%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">ReLU 激活函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%92%96%E5%95%A1%E7%83%98%E7%84%99%E6%A8%A1%E5%9E%8B.html">咖啡烘焙模型</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Practice%20labs.html"><small>上一张</small>Practice labs</a><a class="next" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html"><small>下一张</small>Softmax 函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

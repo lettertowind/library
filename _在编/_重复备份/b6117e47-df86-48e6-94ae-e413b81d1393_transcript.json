@@ -1,0 +1,896 @@
+{
+  "language": "en",
+  "full_text": "Let's see what happens when you run gradient descent for linear regression, let's go see the algorithm action. Here's a plot of the model and data on the upper left, and a control plot of the cost function on the upper right. And at the bottom is the surface plot of the same cost function. Often w and b will both be initialized to 0, but for this demonstration, let's initialize w to be equal to negative 0.1 and b to be 900. So this corresponds to f of x equals negative 0.1x plus 900. Now if we take one step using gradient descent, we end up going from this point of the cost function out here to this point just down and to the right. And notice that the straight line fit is also changed the bit. Let's take another step. The cost function has now moved to this third point, and again the function f of x has also changed the bit. As you take more of these steps, the cost is decreasing at each update. So the parameters w and b are following this trajectory. And if you look on the left, you get this corresponding straight line fit that you know fits the data better and better until we've reached the global minimum. The global minimum corresponds to this straight line fit, which is a relatively good fit to the data. I mean, isn't that cool? And so that's gradient descent, and we're going to use this to fit a model to the housing data. And you can now use this f of x model to predict the price of your client's host or anyone else's host. For instance, if your friend's host size is 1,250 square feet, you can now read off the value and predict that maybe they could get, I don't know, $250,000 for the host. To be more precise, the straight-intercent process is called batch gradient descent. The term batch gradient descent refers to the fact that on every step of gradient descent we're looking at all of the training examples instead of just the subset of the training data. So in computing gradient descent, when computing derivatives will computing the sum from i equals 1 to m, and batch gradient descent is looking at the entire batch of training examples at each update. I know that batch gradient descent may not be the most intuitive name, but this is what people in the machine learning community call it. If you've heard of the newsletter, the batch that's published by Deep Learning.ai, the newsletter of the batch was also named for this concept in machine learning. And then it turns out that there are other versions of gradient descent that do not look at the entire training set, but instead looks at small subsets of the training data at each update step, but we'll use batch gradient descent for linear regression. So that's it, the linear regression. Congratulations on getting through your first machine learning model. I hope you can celebrate, or I don't know, maybe take a nap at your hammock. In the optional lab that follows this video, you see a review of the gradient descent algorithm, as was how to implement it in code. You also see a plot that shows how the cost decreases as you continue training more iterations. And you also see a control plot, seeing how the cost gets closer to the global minimum as gradient descent finds better and better values for the parameters W and B. So remember that to do the optional lab, you just need to read and run this code, you will need to write and code yourself, and I hope you take a few moments to do that and also become familiar with the gradient descent code, because this will help you to implement this and similar algorithms in the future yourself. Thanks for sticking with me through the end of this last video for the first week, and congratulations for making it all the way here. The only way to becoming a machine learning person. In addition to the optional labs, if you haven't done so yet, I hope you also check out the practice quizzes, which are a nice way that you can double check your own understanding of the concepts. It's also totally fine if you don't get them all right the first time, and you can also take the quizzes multiple times until you get the score that you want. You now know how to implement linear regression with one variable, and that brings us to the close of this week. Next week, we'll learn to make linear regression much more powerful. Instead of one feature like size of a house, you learn how to get it to work with lots of features. You also learn how to get it to fit non-linear curves. These improvements will make the algorithm much more useful and valuable. Lastly, we'll also go over some practical tips that will really help for getting linear regression to work on practical applications. I'm really happy to have you here with me in this class, and I look forward to seeing you next week.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.4,
+      "text": "Let's see what happens when you run gradient descent for linear regression, let's"
+    },
+    {
+      "start": 6.4,
+      "end": 8.84,
+      "text": "go see the algorithm action."
+    },
+    {
+      "start": 8.84,
+      "end": 15.200000000000001,
+      "text": "Here's a plot of the model and data on the upper left, and a control plot of the"
+    },
+    {
+      "start": 15.200000000000001,
+      "end": 18.32,
+      "text": "cost function on the upper right."
+    },
+    {
+      "start": 18.32,
+      "end": 23.44,
+      "text": "And at the bottom is the surface plot of the same cost function."
+    },
+    {
+      "start": 23.44,
+      "end": 29.560000000000002,
+      "text": "Often w and b will both be initialized to 0, but for this demonstration, let's initialize"
+    },
+    {
+      "start": 29.560000000000002,
+      "end": 36.08,
+      "text": "w to be equal to negative 0.1 and b to be 900."
+    },
+    {
+      "start": 36.08,
+      "end": 44.72,
+      "text": "So this corresponds to f of x equals negative 0.1x plus 900."
+    },
+    {
+      "start": 44.72,
+      "end": 50.32,
+      "text": "Now if we take one step using gradient descent, we end up going from this point of the"
+    },
+    {
+      "start": 50.32,
+      "end": 57.72,
+      "text": "cost function out here to this point just down and to the right."
+    },
+    {
+      "start": 57.72,
+      "end": 63.2,
+      "text": "And notice that the straight line fit is also changed the bit."
+    },
+    {
+      "start": 63.2,
+      "end": 67.03999999999999,
+      "text": "Let's take another step."
+    },
+    {
+      "start": 67.03999999999999,
+      "end": 73.52,
+      "text": "The cost function has now moved to this third point, and again the function f of x has also"
+    },
+    {
+      "start": 73.52,
+      "end": 76.03999999999999,
+      "text": "changed the bit."
+    },
+    {
+      "start": 76.04,
+      "end": 81.72,
+      "text": "As you take more of these steps, the cost is decreasing at each update."
+    },
+    {
+      "start": 81.72,
+      "end": 88.52000000000001,
+      "text": "So the parameters w and b are following this trajectory."
+    },
+    {
+      "start": 88.52000000000001,
+      "end": 94.68,
+      "text": "And if you look on the left, you get this corresponding straight line fit that you know"
+    },
+    {
+      "start": 94.68,
+      "end": 100.4,
+      "text": "fits the data better and better until we've reached the global minimum."
+    },
+    {
+      "start": 100.4,
+      "end": 106.4,
+      "text": "The global minimum corresponds to this straight line fit, which is a relatively good fit"
+    },
+    {
+      "start": 106.4,
+      "end": 107.4,
+      "text": "to the data."
+    },
+    {
+      "start": 107.4,
+      "end": 110.48,
+      "text": "I mean, isn't that cool?"
+    },
+    {
+      "start": 110.48,
+      "end": 116.64000000000001,
+      "text": "And so that's gradient descent, and we're going to use this to fit a model to the"
+    },
+    {
+      "start": 116.64000000000001,
+      "end": 118.64000000000001,
+      "text": "housing data."
+    },
+    {
+      "start": 118.64000000000001,
+      "end": 125.44,
+      "text": "And you can now use this f of x model to predict the price of your client's host or anyone"
+    },
+    {
+      "start": 125.44,
+      "end": 127.04,
+      "text": "else's host."
+    },
+    {
+      "start": 127.04,
+      "end": 134.20000000000002,
+      "text": "For instance, if your friend's host size is 1,250 square feet, you can now read off the"
+    },
+    {
+      "start": 134.20000000000002,
+      "end": 141.56,
+      "text": "value and predict that maybe they could get, I don't know, $250,000 for the host."
+    },
+    {
+      "start": 141.56,
+      "end": 147.72,
+      "text": "To be more precise, the straight-intercent process is called batch gradient descent."
+    },
+    {
+      "start": 147.72,
+      "end": 153.92000000000002,
+      "text": "The term batch gradient descent refers to the fact that on every step of gradient descent"
+    },
+    {
+      "start": 153.92000000000002,
+      "end": 159.32000000000002,
+      "text": "we're looking at all of the training examples instead of just the subset of the training"
+    },
+    {
+      "start": 159.32000000000002,
+      "end": 161.32000000000002,
+      "text": "data."
+    },
+    {
+      "start": 161.32000000000002,
+      "end": 167.76000000000002,
+      "text": "So in computing gradient descent, when computing derivatives will computing the sum from"
+    },
+    {
+      "start": 167.76000000000002,
+      "end": 175.92000000000002,
+      "text": "i equals 1 to m, and batch gradient descent is looking at the entire batch of training"
+    },
+    {
+      "start": 175.92000000000002,
+      "end": 179.04000000000002,
+      "text": "examples at each update."
+    },
+    {
+      "start": 179.04,
+      "end": 183.79999999999998,
+      "text": "I know that batch gradient descent may not be the most intuitive name, but this is what"
+    },
+    {
+      "start": 183.79999999999998,
+      "end": 187.12,
+      "text": "people in the machine learning community call it."
+    },
+    {
+      "start": 187.12,
+      "end": 193.6,
+      "text": "If you've heard of the newsletter, the batch that's published by Deep Learning.ai, the newsletter"
+    },
+    {
+      "start": 193.6,
+      "end": 198.6,
+      "text": "of the batch was also named for this concept in machine learning."
+    },
+    {
+      "start": 198.6,
+      "end": 202.92,
+      "text": "And then it turns out that there are other versions of gradient descent that do not look"
+    },
+    {
+      "start": 202.92,
+      "end": 208.16,
+      "text": "at the entire training set, but instead looks at small subsets of the training data"
+    },
+    {
+      "start": 208.16,
+      "end": 214.64,
+      "text": "at each update step, but we'll use batch gradient descent for linear regression."
+    },
+    {
+      "start": 214.64,
+      "end": 217.16,
+      "text": "So that's it, the linear regression."
+    },
+    {
+      "start": 217.16,
+      "end": 220.84,
+      "text": "Congratulations on getting through your first machine learning model."
+    },
+    {
+      "start": 220.84,
+      "end": 226.16,
+      "text": "I hope you can celebrate, or I don't know, maybe take a nap at your hammock."
+    },
+    {
+      "start": 226.16,
+      "end": 230.84,
+      "text": "In the optional lab that follows this video, you see a review of the gradient descent"
+    },
+    {
+      "start": 230.84,
+      "end": 234.64,
+      "text": "algorithm, as was how to implement it in code."
+    },
+    {
+      "start": 234.64000000000001,
+      "end": 240.04000000000002,
+      "text": "You also see a plot that shows how the cost decreases as you continue training more"
+    },
+    {
+      "start": 240.04000000000002,
+      "end": 241.68,
+      "text": "iterations."
+    },
+    {
+      "start": 241.68,
+      "end": 247.24,
+      "text": "And you also see a control plot, seeing how the cost gets closer to the global minimum"
+    },
+    {
+      "start": 247.24,
+      "end": 253.56,
+      "text": "as gradient descent finds better and better values for the parameters W and B."
+    },
+    {
+      "start": 253.56,
+      "end": 259.52000000000004,
+      "text": "So remember that to do the optional lab, you just need to read and run this code, you"
+    },
+    {
+      "start": 259.52000000000004,
+      "end": 264.6,
+      "text": "will need to write and code yourself, and I hope you take a few moments to do that"
+    },
+    {
+      "start": 264.6,
+      "end": 271.6,
+      "text": "and also become familiar with the gradient descent code, because this will help you"
+    },
+    {
+      "start": 271.6,
+      "end": 276.6,
+      "text": "to implement this and similar algorithms in the future yourself."
+    },
+    {
+      "start": 276.6,
+      "end": 280.6,
+      "text": "Thanks for sticking with me through the end of this last video for the first week,"
+    },
+    {
+      "start": 280.6,
+      "end": 283.6,
+      "text": "and congratulations for making it all the way here."
+    },
+    {
+      "start": 283.6,
+      "end": 286.6,
+      "text": "The only way to becoming a machine learning person."
+    },
+    {
+      "start": 286.6,
+      "end": 292.6,
+      "text": "In addition to the optional labs, if you haven't done so yet, I hope you also check out"
+    },
+    {
+      "start": 292.6,
+      "end": 297.6,
+      "text": "the practice quizzes, which are a nice way that you can double check your own understanding"
+    },
+    {
+      "start": 297.6,
+      "end": 298.6,
+      "text": "of the concepts."
+    },
+    {
+      "start": 298.6,
+      "end": 303.20000000000005,
+      "text": "It's also totally fine if you don't get them all right the first time, and you can also"
+    },
+    {
+      "start": 303.20000000000005,
+      "end": 307.6,
+      "text": "take the quizzes multiple times until you get the score that you want."
+    },
+    {
+      "start": 307.6,
+      "end": 313.6,
+      "text": "You now know how to implement linear regression with one variable, and that brings us to"
+    },
+    {
+      "start": 313.6,
+      "end": 315.6,
+      "text": "the close of this week."
+    },
+    {
+      "start": 315.6,
+      "end": 319.6,
+      "text": "Next week, we'll learn to make linear regression much more powerful."
+    },
+    {
+      "start": 319.6,
+      "end": 325.6,
+      "text": "Instead of one feature like size of a house, you learn how to get it to work with lots of"
+    },
+    {
+      "start": 325.6,
+      "end": 326.6,
+      "text": "features."
+    },
+    {
+      "start": 326.6,
+      "end": 329.6,
+      "text": "You also learn how to get it to fit non-linear curves."
+    },
+    {
+      "start": 329.6,
+      "end": 334.6,
+      "text": "These improvements will make the algorithm much more useful and valuable."
+    },
+    {
+      "start": 334.6,
+      "end": 339.6,
+      "text": "Lastly, we'll also go over some practical tips that will really help for getting linear regression"
+    },
+    {
+      "start": 339.6,
+      "end": 342.6,
+      "text": "to work on practical applications."
+    },
+    {
+      "start": 342.6,
+      "end": 347.6,
+      "text": "I'm really happy to have you here with me in this class, and I look forward to seeing you next week."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9939364790916443,
+    "duration": 348.670875,
+    "duration_after_vad": 348.670875,
+    "all_language_probs": [
+      [
+        "en",
+        0.9939364790916443
+      ],
+      [
+        "la",
+        0.002130527514964342
+      ],
+      [
+        "cy",
+        0.0009537999867461622
+      ],
+      [
+        "zh",
+        0.000738228322006762
+      ],
+      [
+        "ja",
+        0.0002382165694143623
+      ],
+      [
+        "ms",
+        0.0001980338856810704
+      ],
+      [
+        "ar",
+        0.0001721140870358795
+      ],
+      [
+        "nn",
+        0.00014686792565044016
+      ],
+      [
+        "ko",
+        0.00011719532631104812
+      ],
+      [
+        "de",
+        0.00011005031410604715
+      ],
+      [
+        "nl",
+        9.033811511471868e-05
+      ],
+      [
+        "pl",
+        8.362108201254159e-05
+      ],
+      [
+        "fr",
+        8.196796989068389e-05
+      ],
+      [
+        "sv",
+        8.183292084140703e-05
+      ],
+      [
+        "fi",
+        8.027416333789006e-05
+      ],
+      [
+        "km",
+        6.256948108784854e-05
+      ],
+      [
+        "sl",
+        5.2872859669150785e-05
+      ],
+      [
+        "ur",
+        3.907403151970357e-05
+      ],
+      [
+        "pt",
+        3.689797085826285e-05
+      ],
+      [
+        "bo",
+        3.625863610068336e-05
+      ],
+      [
+        "es",
+        3.493249823804945e-05
+      ],
+      [
+        "hi",
+        3.426919283811003e-05
+      ],
+      [
+        "it",
+        3.3804437407525256e-05
+      ],
+      [
+        "hu",
+        3.321401891298592e-05
+      ],
+      [
+        "tl",
+        3.2930096494965255e-05
+      ],
+      [
+        "th",
+        3.163520887028426e-05
+      ],
+      [
+        "tr",
+        3.073497282457538e-05
+      ],
+      [
+        "haw",
+        3.0372204491868615e-05
+      ],
+      [
+        "af",
+        2.3465479898732156e-05
+      ],
+      [
+        "da",
+        2.0759087419719435e-05
+      ],
+      [
+        "no",
+        2.06287186301779e-05
+      ],
+      [
+        "jw",
+        1.9997472918475978e-05
+      ],
+      [
+        "bn",
+        1.661053283896763e-05
+      ],
+      [
+        "vi",
+        1.6254696674877778e-05
+      ],
+      [
+        "el",
+        1.5914116374915466e-05
+      ],
+      [
+        "fa",
+        1.495667402195977e-05
+      ],
+      [
+        "he",
+        1.4544710211339407e-05
+      ],
+      [
+        "ru",
+        1.2869749298261013e-05
+      ],
+      [
+        "id",
+        1.2105262612749357e-05
+      ],
+      [
+        "my",
+        1.180074832518585e-05
+      ],
+      [
+        "sw",
+        1.0692224350350443e-05
+      ],
+      [
+        "ml",
+        9.982904884964228e-06
+      ],
+      [
+        "mt",
+        9.485676855547354e-06
+      ],
+      [
+        "ro",
+        9.39026904234197e-06
+      ],
+      [
+        "sa",
+        9.347498235001694e-06
+      ],
+      [
+        "yo",
+        8.908359632187057e-06
+      ],
+      [
+        "cs",
+        8.864047231327277e-06
+      ],
+      [
+        "mi",
+        8.500279363943264e-06
+      ],
+      [
+        "ta",
+        8.11564223113237e-06
+      ],
+      [
+        "uk",
+        7.975248990987893e-06
+      ],
+      [
+        "sn",
+        7.508633643737994e-06
+      ],
+      [
+        "sq",
+        5.624168352369452e-06
+      ],
+      [
+        "yi",
+        4.5785254769725725e-06
+      ],
+      [
+        "lv",
+        4.470536623557564e-06
+      ],
+      [
+        "si",
+        3.548959057297907e-06
+      ],
+      [
+        "br",
+        3.526398813846754e-06
+      ],
+      [
+        "fo",
+        3.2287302929034922e-06
+      ],
+      [
+        "bg",
+        3.1414881505043013e-06
+      ],
+      [
+        "mn",
+        3.0067851639614673e-06
+      ],
+      [
+        "ht",
+        1.7666776557234698e-06
+      ],
+      [
+        "te",
+        1.7318660638920846e-06
+      ],
+      [
+        "oc",
+        1.5490510349991382e-06
+      ],
+      [
+        "is",
+        1.509788489784114e-06
+      ],
+      [
+        "hr",
+        1.483044002270617e-06
+      ],
+      [
+        "ps",
+        1.3234580364951398e-06
+      ],
+      [
+        "hy",
+        1.3225433121988317e-06
+      ],
+      [
+        "bs",
+        1.1889688948940602e-06
+      ],
+      [
+        "et",
+        1.0816665962920524e-06
+      ],
+      [
+        "gl",
+        1.0311240430382895e-06
+      ],
+      [
+        "pa",
+        8.910428732633591e-07
+      ],
+      [
+        "eu",
+        7.914162551969639e-07
+      ],
+      [
+        "az",
+        6.78268008869054e-07
+      ],
+      [
+        "ne",
+        5.257223278931633e-07
+      ],
+      [
+        "mk",
+        5.073011379863601e-07
+      ],
+      [
+        "sr",
+        4.84005056478054e-07
+      ],
+      [
+        "sk",
+        4.4946145294488815e-07
+      ],
+      [
+        "lt",
+        3.9427050069207326e-07
+      ],
+      [
+        "ca",
+        3.6997545294070733e-07
+      ],
+      [
+        "mr",
+        3.539483373060648e-07
+      ],
+      [
+        "sd",
+        3.4477614008210367e-07
+      ],
+      [
+        "as",
+        3.2522214610253286e-07
+      ],
+      [
+        "am",
+        1.7664426366081898e-07
+      ],
+      [
+        "lo",
+        1.7164516918910522e-07
+      ],
+      [
+        "gu",
+        1.3739656878897222e-07
+      ],
+      [
+        "kn",
+        8.351288016683611e-08
+      ],
+      [
+        "be",
+        8.115711125356029e-08
+      ],
+      [
+        "kk",
+        7.43574233297295e-08
+      ],
+      [
+        "ka",
+        6.968372900928443e-08
+      ],
+      [
+        "so",
+        6.770539329181702e-08
+      ],
+      [
+        "ln",
+        3.3741997640390764e-08
+      ],
+      [
+        "lb",
+        1.7877770375207547e-08
+      ],
+      [
+        "tg",
+        1.291307949458087e-08
+      ],
+      [
+        "tt",
+        1.2556098383242897e-08
+      ],
+      [
+        "ha",
+        7.472690022325423e-09
+      ],
+      [
+        "mg",
+        1.81492876283329e-09
+      ],
+      [
+        "su",
+        1.5460880353757034e-09
+      ],
+      [
+        "ba",
+        1.0501919334160448e-09
+      ],
+      [
+        "tk",
+        1.026120521885332e-09
+      ],
+      [
+        "uz",
+        2.059416803756875e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

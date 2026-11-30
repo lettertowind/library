@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在离线阶段批量算好结果并存储，在线请求时直接查表返回。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>离线预计算 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>离线预计算</h1><div class="aliases">pre-computation · precompute · 离线计算 · 预先计算</div><p class="lede">在离线阶段批量算好结果并存储，在线请求时直接查表返回。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>推荐系统里很多量（物品向量、相似物品列表）不随每次请求变化，可以在夜间用计算服务器批量跑完。线上服务只需读缓存，从而把重计算从请求路径上挪走，保证响应速度。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>为每个物品预生成相似物品列表</li><li>定时刷新物品向量与近邻索引</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>把昂贵的计算挪到低峰期，用夜间批处理完成</li><li>结果落地成表，在线只做一次键值查询</li><li>模型或特征更新后必须重算，存在结果陈旧的风险</li><li>是支撑大规模物品目录推荐的关键工程手段</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适合变化不频繁、可缓存的结果；强实时个性化（如依赖当前会话行为）无法靠预计算解决。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%9B%B8%E4%BC%BC%E7%89%A9%E5%93%81%E6%A3%80%E7%B4%A2.html">相似物品检索</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>预计算把成本挪走了，但代价是什么？</summary><div class="quiz-a">结果有滞后：模型或物品库更新后缓存会过期，需要重新批量计算，且要额外存储空间。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>大规模推荐无法在线对全目录重算，因此把物品向量、相似电影表、热门榜单等提前算好。检索阶段靠查表快速生成候选，排序阶段也可复用预计算物品向量。</p>
+<p>- 检索依赖预计算相似度表、热门榜单和物品向量。</p>
+<p>- 排序可预计算全部 v_i，在线只算一次用户向量 v_u。</p>
+<p>- 预计算把重计算移到离线，支撑两阶段低延迟。</p>
+<details class="quiz"><summary>离线预计算在两阶段框架中主要支撑哪两个环节？</summary><div class="quiz-a">检索查表生成候选，排序复用物品向量。</div></details>
+<details class="quiz"><summary>预计算表的局限是什么？</summary><div class="quiz-a">更新不及时会过时，冷启动或快速变化内容收益下降。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=128" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p128 3.3 从大型目录中推荐</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=127" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p127 3.2 基于内容过滤的深度学习方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%A4%E9%98%B6%E6%AE%B5%E6%8E%A8%E8%8D%90%E6%A1%86%E6%9E%B6.html">两阶段推荐框架</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%8E%92%E5%BA%8F%E9%98%B6%E6%AE%B5.html">排序阶段</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%A3%80%E7%B4%A2%E9%98%B6%E6%AE%B5.html">检索阶段</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%9B%B8%E4%BC%BC%E7%89%A9%E5%93%81%E6%A3%80%E7%B4%A2.html">相似物品检索</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%9B%B8%E4%BC%BC%E7%89%A9%E5%93%81%E6%A3%80%E7%B4%A2.html"><small>上一张</small>相似物品检索</a><a class="next" href="../c/%E9%9A%90%E5%BC%8F%E5%8F%8D%E9%A6%88.html"><small>下一张</small>隐式反馈</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

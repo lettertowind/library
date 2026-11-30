@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="框架自动计算函数对参数的导数，用户无需手写求导公式">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>自动微分 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>自动微分</h1><div class="aliases">automatic differentiation · autograd · 自动求导</div><p class="lede">框架自动计算函数对参数的导数，用户无需手写求导公式</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>深度学习框架记录前向计算过程形成计算图，再按链式法则从输出层向输入层逐层求偏导，这正是反向传播的工程化实现。TensorFlow 把它封装进 fit，开发者不必手算 ∂J/∂W 与 ∂J/∂B。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练时自动获得各层参数的梯度</li><li>自定义损失或层时依赖可微运算被框架记录</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>基于计算图与链式法则逐层求导</li><li>是反向传播的自动化实现形式</li><li>被封装在 fit 等高层接口中</li><li>理解它有助于排查训练异常</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只对框架记录的可微运算有效，控制流与不可微操作需特殊处理</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">反向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%93%BE%E5%BC%8F%E6%B3%95%E5%88%99.html">链式法则</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>既然框架能自动微分，为什么还要理解反向传播原理？</summary><div class="quiz-a">出现梯度消失、损失不降等异常时需要靠原理定位问题，理解底层机制才能调试。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>用户只需在前向代码中定义网络和代价函数，框架记录计算图，反向阶段自动算出输出对输入和所有参数的导数。它让研究者不必手工推导和手写反向传播公式，TensorFlow、PyTorch 都内置这一能力。</p>
+<p>- 用户只写前向，反向由框架自动完成</p>
+<p>- 依赖计算图的记录与链式法则的反向应用</p>
+<p>- 在 TensorFlow、PyTorch 中是标配功能</p>
+<details class="quiz"><summary>自动微分和数值梯度检查的本质区别是什么？</summary><div class="quiz-a">自动微分沿计算图解析地应用链式法则，数值检查用扰动近似；前者用于训练，后者只用于验证。</div></details>
+<details class="quiz"><summary>有了自动微分，研究者还需要手写反向传播公式吗？</summary><div class="quiz-a">通常不需要，只需定义前向计算，框架自动生成反向梯度。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=74" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p74 5.3 大型神经网络案例（选修）</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=61" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p61 1.2 模型训练细节</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/tf.GradientTape.html">tf.GradientTape</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BD%91%E7%BB%9C%E5%B1%82%E6%95%B0%E8%AE%A1%E6%95%B0%E7%BA%A6%E5%AE%9A.html"><small>上一张</small>网络层数计数约定</a><a class="next" href="../c/%E8%AE%A1%E7%AE%97%E5%9B%BE.html"><small>下一张</small>计算图</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

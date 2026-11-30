@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="各数倒数的算术平均再取倒数，结果被较小值主导。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>调和平均数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>统计</span></nav><article class="card"><h1>调和平均数</h1><div class="aliases">harmonic mean · harmonic average · 倒数平均</div><p class="lede">各数倒数的算术平均再取倒数，结果被较小值主导。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>公式为 n / (Σ1/xᵢ)，两个数时即 2PR/(P+R)。与算术平均不同，它不会让一个极大值掩盖另一个极小值，因此适合综合两个都希望“不太差”的比率型指标。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>合并两个比率型指标（如精确率与召回率）</li><li>评价速度等速率场景的平均</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>任意一项趋近 0，调和平均也趋近 0</li><li>结果总是不大于算术平均</li><li>适合平均“速率”“比率”而非可直接相加的量</li><li>F1 分数就是精确率与召回率的调和平均</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不适合平均可自由相加的量（如金额、人数）；此时算术平均更合理。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>P=0.02、R=0.98 时，为什么算术平均是 0.5 而 F1 只有约 0.039？</summary><div class="quiz-a">因为调和平均由倒数平均得到，极小的 P 会把结果强烈拉低，而算术平均被 0.98 拉高了。</div></details>
+<details class="quiz"><summary>调和平均和算术平均哪个总是更大？</summary><div class="quiz-a">算术平均不小于调和平均，两者仅在所有数相等时相同。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=91" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p91 4.2 精确率与召回率的权衡</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%A1%8C%E5%90%91%E9%87%8F.html"><small>上一张</small>行向量</a><a class="next" href="../c/Power%20BI.html"><small>下一张</small>Power BI</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

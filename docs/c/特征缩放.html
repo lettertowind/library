@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把量纲不同的特征变换到相近数值范围，避免大尺度特征主导。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>特征缩放 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html" title="返回数据分析"><span aria-hidden="true">↑</span>数据分析</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html">数据分析</a> <span class="sep">/</span> <span>数据处理</span></nav><article class="card"><h1>特征缩放</h1><div class="aliases">feature scaling · 尺度缩放 · 特征归一化</div><p class="lede">把量纲不同的特征变换到相近数值范围，避免大尺度特征主导。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>例如房价例子中面积以平方英尺计（数千），卧室数只是个位数，量级相差几百倍。不缩放时方差几乎全由面积贡献，PCA 的主成分会几乎指向该特征，其他特征的信息被淹没。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>特征量纲或取值范围差异明显时</li><li>PCA、梯度下降、距离类算法的预处理</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>常用做法是标准化 (x-μ)/σ</li><li>不缩放会让数值范围大的特征主导协方差矩阵和主成分</li><li>各特征量纲本来一致时可跳过</li><li>通常与零均值化合并为一步完成</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>特征天然同量纲同范围时不做也可以，但仍需零均值化；缩放参数必须只用训练数据估计。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9B%B6%E5%9D%87%E5%80%BC%E5%8C%96.html">零均值化</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90.html">主成分分析</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97.html">数据清洗</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>不做特征缩放，PCA 结果会怎样？</summary><div class="quiz-a">协方差矩阵被数值大的特征主导，主成分几乎指向该特征方向，其余特征贡献被忽略。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>当各特征取值范围差异很大时，代价函数等高线会被拉成细长椭圆，梯度下降容易在狭长方向上反复震荡。特征缩放对训练数据做统一变换，使各特征范围可比，等高线更接近圆形，优化路径更直接。</p>
+<p>- 特征范围大时模型常学到较小参数，范围小时合理参数可能较大，不能凭特征数值大小推断参数大小</p>
+<p>- 未缩放时等高线呈细长椭圆，梯度下降沿短轴方向反复反弹、收敛缓慢</p>
+<p>- 缩放后各特征范围可比，等高线更接近圆形，收敛路径更直接</p>
+<details class="quiz"><summary>为什么特征范围差异大时，即使学习率合适，梯度下降也可能收敛很慢？</summary><div class="quiz-a">因为代价函数等高线被拉成细长椭圆，参数在不同方向上的敏感度差异大，梯度下降会在陡峭方向来回震荡，只能缓慢沿长轴逼近最小值。</div></details>
+<details class="quiz"><summary>房屋面积特征（约 300–2000）对应的合理权重通常比卧室数特征（0–5）更大还是更小？为什么？</summary><div class="quiz-a">更小。面积数值大，乘以很小的权重就能显著影响预测；卧室数数值小，需要较大的权重才能产生同等影响。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=25" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p25 2.1 特征缩放-part-1</a> · 2026-11-30</p>
+<p>梯度下降在特征尺度差异大时，代价函数等高线呈狭长椭圆，参数更新来回震荡、收敛很慢。特征缩放是建模前的预处理步骤，把各特征拉到可比较的数值范围，使优化路径更直。它不改变模型形式和代价函数，只改变数值条件。</p>
+<p>- 目标区间约为 −1 到 +1，但这是宽松经验值，不是硬阈值。</p>
+<p>- −3~3、−0.3~0.3、0~3 都可接受，不必强行缩放到同一区间。</p>
+<p>- 需重点关注：量级达 ±100 或小到 ±0.001，以及中心远离 0 的特征。</p>
+<details class="quiz"><summary>某特征范围 −3 到 3，必须缩放吗？</summary><div class="quiz-a">不必。该范围已在可接受区间内，不缩放通常也能正常工作；但缩放也无害。</div></details>
+<details class="quiz"><summary>特征缩放缓解放梯度下降的根本原因是什么？</summary><div class="quiz-a">让不同方向的尺度接近，等高线从狭长椭圆变圆，梯度方向更直接指向最小值，减少震荡。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=26" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p26 2.2 特征缩放-part-2</a> · 2026-11-30</p>
+<p>梯度下降沿着各维度的梯度更新参数，若某一维取值是另一维的百万倍，学习率就无法同时适配两者。多项式回归里这种失衡被急剧放大：x∈[1,1000] 时 x² 到 10⁶、x³ 到 10⁹，因此缩放从「建议做」变成「必须做」。</p>
+<p>- 幂特征使取值按幂次爆炸：x³ 与 x 可差六个数量级</p>
+<p>- 未缩放时学习率难以统一，收敛慢甚至发散</p>
+<p>- 多项式回归中缩放是必做步骤，而非可选项</p>
+<details class="quiz"><summary>为什么多项式回归比普通线性回归更依赖特征缩放？</summary><div class="quiz-a">因为幂特征把原始取值范围按幂次放大（如 x³ 到 10⁹），各特征尺度差异远超普通线性场景，梯度下降的步长无法兼顾。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=30" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p30 2.6 多项式回归</a> · 2026-11-30</p>
+<p>当特征取值范围相差几个数量级时（如 GDP 以万亿美元计、其他特征小于 100），距离和方差都会被大量级特征支配。PCA、K-means、SVM 等依赖距离或方差的方法都要求先做缩放。</p>
+<p>- 常见做法是标准化（减均值再除标准差）</p>
+<p>- PCA 的 fit 只做中心化，不做方差缩放，量级差异大时必须手动缩放</p>
+<p>- 判断依据是各特征取值范围是否相差明显数量级</p>
+<details class="quiz"><summary>PCA 的 fit 已经减掉了均值，为什么还算不上完成了特征缩放？</summary><div class="quiz-a">缩放还要除以标准差把各特征尺度拉平，fit 并不做这一步，量级差异仍然存在。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=133" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p133 4.3 PCA代码实现（选修）</a> · 2026-11-30</p>
+<p>不同特征量纲差异大时，代价函数的等高线被拉成细长椭圆，梯度下降来回震荡、收敛慢。缩放后等高线接近圆形，沿最陡方向可更快到达最小值。这一做法对线性回归和逻辑回归同样适用。</p>
+<p>- 目标是把各特征拉到相近量级，如约 −1 到 1</p>
+<p>- 对逻辑回归的提速作用与线性回归完全相同</p>
+<p>- 不改变模型表达能力，只改变优化难度</p>
+<details class="quiz"><summary>特征缩放为什么能让梯度下降更快？</summary><div class="quiz-a">它让代价函数等高线更接近圆形，各方向曲率相近，下降路径更直，而不是沿狭长山谷反复横跳。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=36" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p36 3.1 实现梯度下降</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=132" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p132 4.2 PCA算法（选修）</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%8C%89%E6%9C%80%E5%A4%A7%E5%80%BC%E7%BC%A9%E6%94%BE.html">按最大值缩放</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%9B%B6%E5%9D%87%E5%80%BC%E5%8C%96.html">零均值化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/PCA%20%E7%B1%BB%EF%BC%88scikit-learn%EF%BC%89.html">PCA 类（scikit-learn）</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E5%9B%9E%E5%BD%92.html">多项式回归</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87%E6%89%AB%E6%8F%8F.html">学习率扫描</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%8F%98%E6%8D%A2.html">特征变换</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97.html"><small>上一张</small>数据清洗</a><a class="next" href="../c/%E9%9B%B6%E5%9D%87%E5%80%BC%E5%8C%96.html"><small>下一张</small>零均值化</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

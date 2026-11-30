@@ -1,0 +1,1124 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=35\n\n## 1. 课程主题与符号约定\n\n本节主题是：在二分类逻辑回归（logistic regression）中，将分段定义的损失函数（loss function）与代价函数（cost function）改写为一个统一的简洁表达式，从而简化实现，并为后续参数拟合与梯度下降（gradient descent）做准备。上一视频已给出逻辑回归的损失函数与代价函数；本视频的目标是给出与之完全等价、但更便于代码实现的单式写法。\n\n符号记法如下：\n- 训练样本数记为 \\(m\\)，第 \\(i\\) 个样本记为 \\((x^{(i)}, y^{(i)})\\)。\n- 预测函数记为 \\(f(x)\\)；在逻辑回归中它表示模型对 \\(y=1\\) 的预测/概率输出。\n- 单个样本的损失记为 \\(L(f(x), y)\\)。\n- 整个训练集上的代价函数记为 \\(J(w,b)\\)，其中 \\(w,b\\) 为模型参数。\n- 二分类标签满足 \\(y \\in \\{0,1\\}\\)，即 \\(y\\) 只能取 \\(0\\) 或 \\(1\\)，不能取其他值。\n\n## 2. 损失函数的分段定义与单式简化\n\n本节主题是：逻辑回归的单样本损失函数原本按 \\(y=1\\) 与 \\(y=0\\) 分两种情形定义；由于二分类中 \\(y\\) 只能取 \\(0\\) 或 \\(1\\)，可以将其写成一行等价表达式。\n\n上一视频给出的分段损失函数可写为：\n$$\nL(f(x), y) =\n\\begin{cases}\n-\\log f(x), & y=1, \\\\\n-\\log(1-f(x)), & y=0.\n\\end{cases}\n$$\n\n本视频给出的简化损失函数为：\n$$\nL(f(x), y)\n= -y\\log f(x) - (1-y)\\log(1-f(x)).\n$$\n该单式表达式与上述分段表达式完全等价，成立前提是二分类标签满足 \\(y \\in \\{0,1\\}\\)。\n\n### 2.1 当 \\(y=1\\) 时的推导\n\n- 将 \\(y=1\\) 代入简化损失：\n$$\nL(f(x), y)\n= -1 \\cdot \\log f(x) - (1-1)\\log(1-f(x)).\n$$\n- 因为 \\(1-y=1-1=0\\)，第二项变为 \\(0\\)：\n$$\nL(f(x), y)\n= -\\log f(x) - 0.\n$$\n- 因此：\n$$\nL(f(x), y) = -\\log f(x),\n$$\n这正好等于分段定义中 \\(y=1\\) 时的第一项。\n\n### 2.2 当 \\(y=0\\) 时的推导\n\n- 将 \\(y=0\\) 代入简化损失：\n$$\nL(f(x), y)\n= -0 \\cdot \\log f(x) - (1-0)\\log(1-f(x)).\n$$\n- 第一项变为 \\(0\\)，第二项为：\n$$\nL(f(x), y)\n= 0 - 1 \\cdot \\log(1-f(x)).\n$$\n- 因此：\n$$\nL(f(x), y) = -\\log(1-f(x)),\n$$\n这正好等于分段定义中 \\(y=0\\) 时的第二项。\n\n### 2.3 等价性结论\n\n- 当 \\(y=1\\) 时，简化式退化为 \\(-\\log f(x)\\)。\n- 当 \\(y=0\\) 时，简化式退化为 \\(-\\log(1-f(x))\\)。\n- 因此，只要 \\(y \\in \\{0,1\\}\\)，单式损失与分段损失完全等价。\n- 单式写法避免在实现中显式分离 \\(y=1\\) 与 \\(y=0\\) 两种情形，使代码实现更简洁。\n\n## 3. 逻辑回归的代价函数\n\n本节主题是：代价函数 \\(J(w,b)\\) 是训练集上所有样本损失的平均值；将简化损失代入后，可得到逻辑回归常用的统一代价函数表达式。\n\n代价函数定义为平均损失：\n$$\nJ(w,b)\n= \\frac{1}{m}\\sum_{i=1}^{m} L\\left(f(x^{(i)}), y^{(i)}\\right).\n$$\n\n代入简化损失函数：\n$$\nJ(w,b)\n= \\frac{1}{m}\\sum_{i=1}^{m}\n\\left[\n-y^{(i)}\\log f(x^{(i)})\n-(1-y^{(i)})\\log\\left(1-f(x^{(i)})\\right)\n\\right].\n$$\n\n将负号移到求和号外，得到逻辑回归常用的代价函数：\n$$\nJ(w,b)\n= -\\frac{1}{m}\\sum_{i=1}^{m}\n\\left[\ny^{(i)}\\log f(x^{(i)})\n+(1-y^{(i)})\\log\\left(1-f(x^{(i)})\\right)\n\\right].\n$$\n\n该代价函数是训练逻辑回归时普遍使用的形式。其目标是选择模型参数 \\(w,b\\)，使 \\(J(w,b)\\) 尽可能小，从而拟合训练数据。\n\n## 4. 代价函数的统计来源与性质\n\n本节主题是：逻辑回归选用该特定代价函数并非任意选择，而是有统计学习依据，并具有便于优化的良好性质。\n\n- 该代价函数可由统计学中的最大似然估计（maximum likelihood estimation）推导得到。\n- 最大似然估计是一种从统计角度高效寻找模型参数的原则。\n- 该代价函数具有凸性（convex）这一良好性质；转录中该处出现 “context”，结合逻辑回归代价函数的常见性质与上下文，应理解为 “convex”。本课程不要求深入掌握最大似然估计的细节与完整推导。\n- 常见误解是：既然存在大量可能的代价函数，为什么偏偏选择这一形式。视频说明：该选择有最大似然估计的统计依据，并且该代价函数具有有利于优化的凸性。\n\n## 5. 按算法规范组织：逻辑回归训练中的代价函数\n\n本节主题是：在逻辑回归训练流程中，代价函数用于衡量参数优劣，并作为后续优化算法的目标函数。\n\n- **目标**：寻找模型参数 \\(w,b\\)，使代价函数 \\(J(w,b)\\) 最小化，从而得到拟合训练数据的逻辑回归模型。\n- **假设**：任务为二分类问题，标签满足 \\(y^{(i)} \\in \\{0,1\\}\\)；模型输出为 \\(f(x^{(i)})\\)，损失函数使用上述单式交叉熵形式。该单式损失与分段损失等价的前提是标签只能取 \\(0\\) 或 \\(1\\)。\n- **步骤**：\n  - 步骤一：对每个训练样本计算预测值 \\(f(x^{(i)})\\)。\n  - 步骤二：对每个样本计算损失\n$$\nL\\left(f(x^{(i)}), y^{(i)}\\right)\n= -y^{(i)}\\log f(x^{(i)})\n-(1-y^{(i)})\\log\\left(1-f(x^{(i)})\\right).\n$$\n  - 步骤三：对所有样本损失取平均，得到\n$$\nJ(w,b)\n= \\frac{1}{m}\\sum_{i=1}^{m} L\\left(f(x^{(i)}), y^{(i)}\\right).\n$$\n  - 步骤四：使用优化算法最小化 \\(J(w,b)\\)。本视频未展开优化过程；下一视频将进入逻辑回归的梯度下降。\n- **代价函数**：\n$$\nJ(w,b)\n= -\\frac{1}{m}\\sum_{i=1}^{m}\n\\left[\ny^{(i)}\\log f(x^{(i)})\n+(1-y^{(i)})\\log\\left(1-f(x^{(i)})\\right)\n\\right].\n$$\n- **适用条件**：适用于二分类逻辑回归，且标签 \\(y \\in \\{0,1\\}\\)。若 \\(y\\) 不满足该条件，则单式损失与原始分段损失不再等价。数值实现中还需注意 \\(\\log f(x)\\) 与 \\(\\log(1-f(x))\\) 的定义域问题；若 \\(f(x)\\) 或 \\(1-f(x)\\) 为 \\(0\\)，对数项会出现无定义或无穷大情况，通常需由模型输出范围与数值实现处理。\n\n## 6. 实例、可选实验与边界情况\n\n本节主题是：视频通过代数代入示例说明单式损失与分段损失的等价性，并指出可选实验将展示代码实现及不同参数下的代价比较。\n\n- 本段转录未给出训练样本数 \\(m\\) 的具体数值，也未给出参数 \\(w,b\\) 的具体取值或完整数值演算过程。\n- 视频中给出的代数实例为两类标签代入：\n  - 当 \\(y=1\\) 时，简化损失中第一项保留为 \\(-1\\cdot\\log f(x)\\)，第二项因 \\(1-y=0\\) 消失，得到 \\(-\\log f(x)\\)。\n  - 当 \\(y=0\\) 时，简化损失中第一项因 \\(y=0\\) 消失，第二项变为 \\(-(1-0)\\log(1-f(x))=-\\log(1-f(x))\\)。\n- 可选实验（optional lab）将展示逻辑回归代价函数在代码中的实现方式。视频建议查看该实验，因为后续练习实验会要求实现该代价函数。\n- 可选实验还将展示不同参数选择如何导致不同代价计算结果：在图中，拟合更好的蓝色决策边界（blue decision boundary）相对于品红色决策边界（magenta decision boundary）具有更低的代价。\n- 边界情况与对比：\n  - 分段损失便于直接解释 \\(y=1\\) 与 \\(y=0\\) 两种情形。\n  - 单式损失便于统一实现，避免显式分支。\n  - 单式损失与分段损失等价的前提是 \\(y\\) 只能取 \\(0\\) 或 \\(1\\)。\n  - 该代价函数来源于最大似然估计，并具有凸性；这些性质是选择该形式的重要原因。",
+  "transcript": {
+    "language": "en",
+    "full_text": "In the last video, you saw the loss function and the cost function for logistic regression. In this video, you see a slightly simpler way to write out the loss and cost functions, so that the implementation can be a bit simpler when we get to create intercent for fitting the parameters of logistic regression model. Let's take a look. As a reminder, here's the loss function that we had to find in the previous video for logistic regression. Now, because we're still working on the binary classification problem, why is either 0 or 1? Because why is either 0 or 1 and cannot take on any value other than 0 or 1 will be able to come up with a simpler way to write this loss function. You can write the loss function as follows. Given the prediction f of x and the target label y, the loss equals negative y times log of f minus 1 minus y times log of 1 minus f. And it turns out this equation, which we just wrote in one line, is completely equivalent to this more complex formula up here. Let's see why this is the case. Now, remember, y can only take on the values of either 1 or 0. In the first case, let's say y equals 1. This first y over here is 1, and this 1 minus y is 1 minus 1, which is therefore equal to 0. And so the loss becomes negative 1 times log of f of x minus 0 times a bunch of stuff that becomes 0 and goes away. And so, when y is equal to 1, the loss is indeed the first term on top negative log of f of x. Let's look at the second case, when y is equal to 0. In this case, this y here is equal to 0, so this first term goes away. And the second term is 1 minus 0 times that log of f of x. So the loss becomes this negative 1 times log of 1 minus f of x. And that's just equal to this second term up here. And so, in the case of y equals 0, we also get back the original loss function as defined above. So, what you see is that whether y is 1 or 0, this single expression here is equivalent to the more complex expression up here, which is why this gives us a simpler way to write the loss with just one equation without separating out these two cases, like we did on top. Using this simplified loss function, let's go back and write out the cost function for the physical regression. So here again is the simplified loss function. And we call that the cost j is just the average loss, average across the entire training set of m examples. So, is 1 of m times the sum of the loss from i equals 1 to m. Now, if you plug in a definition for the simplified loss from above, then it looks like this, 1 over m times the sum of this term above. And if you bring the negative signs and move them outside, then you end up with this expression over here. And this is the cost function. The cost function that pretty much everyone uses to train the physical regression. Now, you might be wondering why do we choose this particular function when there could be tons of other cost functions we could have chosen. Although we won't have time to go into great detail on this in this class, I just like to mention that this particular cost function is derived from statistics using a statistical principle called maximum likelihood estimation, which is an idea from statistics on how to efficiently find parameters for different models. And this cost function has the nice property that it is context. But don't worry about learning the details of maximum likelihood, this specific deeper rationale and justification behind this particular cost function. The upcoming optional lab will show you how the logistic cost function is implemented in code. I recommend taking a look at it, because you implement this later in the practice lab at the end of the week. This upcoming optional lab also shows you how two different choices of the parameters will lead to different cost calculations. So you can see in the plot that the better fitting blue decision boundary has a lower cost relative to the magenta decision boundary. So with the simplified cost function, we're now ready to jump into a flying gradient descent to which is a regression. Let's go see that in the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.0,
+        "text": "In the last video, you saw the loss function and the cost function for logistic regression."
+      },
+      {
+        "start": 8.0,
+        "end": 14.0,
+        "text": "In this video, you see a slightly simpler way to write out the loss and cost functions,"
+      },
+      {
+        "start": 14.0,
+        "end": 18.0,
+        "text": "so that the implementation can be a bit simpler when we get to create intercent"
+      },
+      {
+        "start": 18.0,
+        "end": 23.0,
+        "text": "for fitting the parameters of logistic regression model. Let's take a look."
+      },
+      {
+        "start": 23.0,
+        "end": 29.0,
+        "text": "As a reminder, here's the loss function that we had to find in the previous video"
+      },
+      {
+        "start": 29.0,
+        "end": 35.0,
+        "text": "for logistic regression. Now, because we're still working on the binary classification problem,"
+      },
+      {
+        "start": 35.0,
+        "end": 45.0,
+        "text": "why is either 0 or 1? Because why is either 0 or 1 and cannot take on any value other than 0 or 1"
+      },
+      {
+        "start": 45.0,
+        "end": 49.0,
+        "text": "will be able to come up with a simpler way to write this loss function."
+      },
+      {
+        "start": 49.0,
+        "end": 57.0,
+        "text": "You can write the loss function as follows. Given the prediction f of x and the target label y,"
+      },
+      {
+        "start": 57.0,
+        "end": 69.0,
+        "text": "the loss equals negative y times log of f minus 1 minus y times log of 1 minus f."
+      },
+      {
+        "start": 69.0,
+        "end": 77.0,
+        "text": "And it turns out this equation, which we just wrote in one line, is completely equivalent to this"
+      },
+      {
+        "start": 77.0,
+        "end": 83.0,
+        "text": "more complex formula up here. Let's see why this is the case."
+      },
+      {
+        "start": 83.0,
+        "end": 91.0,
+        "text": "Now, remember, y can only take on the values of either 1 or 0."
+      },
+      {
+        "start": 91.0,
+        "end": 103.0,
+        "text": "In the first case, let's say y equals 1. This first y over here is 1, and this 1 minus y is 1 minus 1,"
+      },
+      {
+        "start": 104.0,
+        "end": 113.0,
+        "text": "which is therefore equal to 0. And so the loss becomes negative 1 times log of f of x minus 0 times"
+      },
+      {
+        "start": 113.0,
+        "end": 118.0,
+        "text": "a bunch of stuff that becomes 0 and goes away."
+      },
+      {
+        "start": 118.0,
+        "end": 127.0,
+        "text": "And so, when y is equal to 1, the loss is indeed the first term on top negative log of f of x."
+      },
+      {
+        "start": 128.0,
+        "end": 134.0,
+        "text": "Let's look at the second case, when y is equal to 0."
+      },
+      {
+        "start": 134.0,
+        "end": 141.0,
+        "text": "In this case, this y here is equal to 0, so this first term goes away."
+      },
+      {
+        "start": 141.0,
+        "end": 149.0,
+        "text": "And the second term is 1 minus 0 times that log of f of x."
+      },
+      {
+        "start": 150.0,
+        "end": 159.0,
+        "text": "So the loss becomes this negative 1 times log of 1 minus f of x."
+      },
+      {
+        "start": 159.0,
+        "end": 164.0,
+        "text": "And that's just equal to this second term up here."
+      },
+      {
+        "start": 164.0,
+        "end": 173.0,
+        "text": "And so, in the case of y equals 0, we also get back the original loss function as defined above."
+      },
+      {
+        "start": 173.0,
+        "end": 183.0,
+        "text": "So, what you see is that whether y is 1 or 0, this single expression here is equivalent to the more complex expression up here,"
+      },
+      {
+        "start": 183.0,
+        "end": 193.0,
+        "text": "which is why this gives us a simpler way to write the loss with just one equation without separating out these two cases, like we did on top."
+      },
+      {
+        "start": 193.0,
+        "end": 201.0,
+        "text": "Using this simplified loss function, let's go back and write out the cost function for the physical regression."
+      },
+      {
+        "start": 202.0,
+        "end": 207.0,
+        "text": "So here again is the simplified loss function."
+      },
+      {
+        "start": 207.0,
+        "end": 216.0,
+        "text": "And we call that the cost j is just the average loss, average across the entire training set of m examples."
+      },
+      {
+        "start": 216.0,
+        "end": 223.0,
+        "text": "So, is 1 of m times the sum of the loss from i equals 1 to m."
+      },
+      {
+        "start": 223.0,
+        "end": 233.0,
+        "text": "Now, if you plug in a definition for the simplified loss from above, then it looks like this, 1 over m times the sum of this term above."
+      },
+      {
+        "start": 233.0,
+        "end": 241.0,
+        "text": "And if you bring the negative signs and move them outside, then you end up with this expression over here."
+      },
+      {
+        "start": 241.0,
+        "end": 243.0,
+        "text": "And this is the cost function."
+      },
+      {
+        "start": 243.0,
+        "end": 249.0,
+        "text": "The cost function that pretty much everyone uses to train the physical regression."
+      },
+      {
+        "start": 249.0,
+        "end": 258.0,
+        "text": "Now, you might be wondering why do we choose this particular function when there could be tons of other cost functions we could have chosen."
+      },
+      {
+        "start": 258.0,
+        "end": 274.0,
+        "text": "Although we won't have time to go into great detail on this in this class, I just like to mention that this particular cost function is derived from statistics using a statistical principle called maximum likelihood estimation,"
+      },
+      {
+        "start": 274.0,
+        "end": 281.0,
+        "text": "which is an idea from statistics on how to efficiently find parameters for different models."
+      },
+      {
+        "start": 281.0,
+        "end": 287.0,
+        "text": "And this cost function has the nice property that it is context."
+      },
+      {
+        "start": 287.0,
+        "end": 298.0,
+        "text": "But don't worry about learning the details of maximum likelihood, this specific deeper rationale and justification behind this particular cost function."
+      },
+      {
+        "start": 298.0,
+        "end": 305.0,
+        "text": "The upcoming optional lab will show you how the logistic cost function is implemented in code."
+      },
+      {
+        "start": 305.0,
+        "end": 314.0,
+        "text": "I recommend taking a look at it, because you implement this later in the practice lab at the end of the week."
+      },
+      {
+        "start": 314.0,
+        "end": 322.0,
+        "text": "This upcoming optional lab also shows you how two different choices of the parameters will lead to different cost calculations."
+      },
+      {
+        "start": 322.0,
+        "end": 334.0,
+        "text": "So you can see in the plot that the better fitting blue decision boundary has a lower cost relative to the magenta decision boundary."
+      },
+      {
+        "start": 334.0,
+        "end": 344.0,
+        "text": "So with the simplified cost function, we're now ready to jump into a flying gradient descent to which is a regression. Let's go see that in the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9921913743019104,
+      "duration": 344.886,
+      "duration_after_vad": 344.886,
+      "all_language_probs": [
+        [
+          "en",
+          0.9921913743019104
+        ],
+        [
+          "zh",
+          0.0015453605446964502
+        ],
+        [
+          "la",
+          0.0007185086724348366
+        ],
+        [
+          "ja",
+          0.0006400575512088835
+        ],
+        [
+          "pt",
+          0.0005155912367627025
+        ],
+        [
+          "sv",
+          0.0005031838081777096
+        ],
+        [
+          "fr",
+          0.00042018774547614157
+        ],
+        [
+          "cy",
+          0.0003548168751876801
+        ],
+        [
+          "ko",
+          0.0003296129289083183
+        ],
+        [
+          "ms",
+          0.00029662405722774565
+        ],
+        [
+          "bo",
+          0.00023404818784911186
+        ],
+        [
+          "nn",
+          0.0001646141172386706
+        ],
+        [
+          "nl",
+          0.00015261734370142221
+        ],
+        [
+          "es",
+          0.00014265769277699292
+        ],
+        [
+          "km",
+          0.00013616439537145197
+        ],
+        [
+          "ar",
+          0.00013200577814131975
+        ],
+        [
+          "fi",
+          0.00011832378368126228
+        ],
+        [
+          "da",
+          0.00010763644240796566
+        ],
+        [
+          "vi",
+          9.398681140737608e-05
+        ],
+        [
+          "hu",
+          9.337055234936997e-05
+        ],
+        [
+          "de",
+          9.100847819354385e-05
+        ],
+        [
+          "th",
+          9.025513281812891e-05
+        ],
+        [
+          "no",
+          8.161355799529701e-05
+        ],
+        [
+          "it",
+          7.24346682545729e-05
+        ],
+        [
+          "sl",
+          6.974136340431869e-05
+        ],
+        [
+          "pl",
+          5.56254708499182e-05
+        ],
+        [
+          "id",
+          5.1283990615047514e-05
+        ],
+        [
+          "el",
+          4.463293953449465e-05
+        ],
+        [
+          "my",
+          3.9256090531125665e-05
+        ],
+        [
+          "tl",
+          3.6530102079268545e-05
+        ],
+        [
+          "ur",
+          3.469138391665183e-05
+        ],
+        [
+          "bn",
+          2.938390571216587e-05
+        ],
+        [
+          "af",
+          2.9154016374377534e-05
+        ],
+        [
+          "fa",
+          2.8452113838284276e-05
+        ],
+        [
+          "hi",
+          2.7566899007069878e-05
+        ],
+        [
+          "jw",
+          2.7373562261345796e-05
+        ],
+        [
+          "haw",
+          2.6427955162944272e-05
+        ],
+        [
+          "ml",
+          2.527409560570959e-05
+        ],
+        [
+          "sw",
+          2.4469874915666878e-05
+        ],
+        [
+          "ru",
+          2.1017020117142238e-05
+        ],
+        [
+          "tr",
+          1.6964826500043273e-05
+        ],
+        [
+          "he",
+          1.3437187590170652e-05
+        ],
+        [
+          "mt",
+          1.3288646186992992e-05
+        ],
+        [
+          "sq",
+          1.2989805327379145e-05
+        ],
+        [
+          "sn",
+          1.2007420991722029e-05
+        ],
+        [
+          "yo",
+          1.1024904779333156e-05
+        ],
+        [
+          "mi",
+          1.0397267033113167e-05
+        ],
+        [
+          "ta",
+          1.0158167242479976e-05
+        ],
+        [
+          "cs",
+          9.70493238128256e-06
+        ],
+        [
+          "mn",
+          8.851799975673202e-06
+        ],
+        [
+          "ro",
+          7.334195743169403e-06
+        ],
+        [
+          "sa",
+          6.991780992393615e-06
+        ],
+        [
+          "is",
+          6.04555816607899e-06
+        ],
+        [
+          "si",
+          5.8847840591624845e-06
+        ],
+        [
+          "uk",
+          5.277622676658211e-06
+        ],
+        [
+          "br",
+          4.8976448852045e-06
+        ],
+        [
+          "ht",
+          4.000258741143625e-06
+        ],
+        [
+          "bg",
+          3.6557792100211373e-06
+        ],
+        [
+          "lv",
+          3.5592370295489673e-06
+        ],
+        [
+          "oc",
+          3.277012865510187e-06
+        ],
+        [
+          "bs",
+          3.176641257596202e-06
+        ],
+        [
+          "fo",
+          2.924665068348986e-06
+        ],
+        [
+          "gl",
+          2.8631638997467235e-06
+        ],
+        [
+          "te",
+          2.6887523745244835e-06
+        ],
+        [
+          "yi",
+          2.540176410548156e-06
+        ],
+        [
+          "hr",
+          2.2785372948419536e-06
+        ],
+        [
+          "pa",
+          2.21361915464513e-06
+        ],
+        [
+          "ps",
+          1.6063697785284603e-06
+        ],
+        [
+          "hy",
+          1.4219872355170082e-06
+        ],
+        [
+          "sr",
+          1.3956462225905852e-06
+        ],
+        [
+          "eu",
+          1.2882971986982739e-06
+        ],
+        [
+          "as",
+          1.1517183793330332e-06
+        ],
+        [
+          "lt",
+          9.890217143038171e-07
+        ],
+        [
+          "et",
+          7.99381268734578e-07
+        ],
+        [
+          "mk",
+          7.611232604176621e-07
+        ],
+        [
+          "az",
+          7.587613026771578e-07
+        ],
+        [
+          "am",
+          6.570729169652623e-07
+        ],
+        [
+          "lo",
+          5.289577416078828e-07
+        ],
+        [
+          "ca",
+          5.265589493319567e-07
+        ],
+        [
+          "sd",
+          4.889223532700271e-07
+        ],
+        [
+          "mr",
+          4.770897703565424e-07
+        ],
+        [
+          "ne",
+          4.104131505755504e-07
+        ],
+        [
+          "sk",
+          3.4697833939389966e-07
+        ],
+        [
+          "so",
+          1.5620668136762106e-07
+        ],
+        [
+          "gu",
+          1.5606701708748005e-07
+        ],
+        [
+          "be",
+          1.4890612476392562e-07
+        ],
+        [
+          "ln",
+          1.213703200164673e-07
+        ],
+        [
+          "kn",
+          1.0924188131866686e-07
+        ],
+        [
+          "kk",
+          1.076590692150603e-07
+        ],
+        [
+          "ka",
+          6.31973477993597e-08
+        ],
+        [
+          "lb",
+          4.4151853728635615e-08
+        ],
+        [
+          "tt",
+          3.3744871785756914e-08
+        ],
+        [
+          "tg",
+          3.3045132852294046e-08
+        ],
+        [
+          "ha",
+          2.8913440530686785e-08
+        ],
+        [
+          "su",
+          9.46796863132704e-09
+        ],
+        [
+          "mg",
+          6.560259890875386e-09
+        ],
+        [
+          "ba",
+          3.5706788636957754e-09
+        ],
+        [
+          "tk",
+          2.9824580582982207e-09
+        ],
+        [
+          "uz",
+          8.442934129604396e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p35.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p35 2.2 简化逻辑回归代价函数",
+    "duration": 344.885,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p35",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33341,
+      "tags": [
+        "AI",
+        "神经网络",
+        "PYTHON",
+        "人工智能",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p35",
+      "_old_archive_ids": [
+        "bilibili 257977789_part35"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p35 2.2 简化逻辑回归代价函数",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&mid=0&uipk=5&gen=playurlv3&deadline=1796043470&trid=ae529629dcf3448d96337d2d8da21a2u&oi=0x2408864208914feeddf9014220fb3159&os=estgcos&og=hw&nbs=1&upsig=132ac709bb20bece3c95f16d24825bd5&uparams=e,platform,mid,uipk,gen,deadline,trid,oi,os,og,nbs&bvc=vod&nettype=0&bw=67360&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.187,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.187,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 2896473,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&trid=ae529629dcf3448d96337d2d8da21a2u&deadline=1796043470&gen=playurlv3&os=cosbv&og=cos&platform=pc&mid=0&uipk=5&oi=0x2408864208914feeddf9014220fb3159&upsig=f7c6a352ada2ed54477b414f21bed0cf&uparams=e,nbs,trid,deadline,gen,os,og,platform,mid,uipk,oi&bvc=vod&nettype=0&bw=117907&lrs=-1&V=v3.1.3.3&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 117.604,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 117.604,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5069981,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&mid=0&uipk=5&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgcos&deadline=1796043470&nbs=1&trid=ae529629dcf3448d96337d2d8da21a2u&og=cos&upsig=66441c53498b424861b622632d736949&uparams=e,platform,mid,uipk,oi,gen,os,deadline,nbs,trid,og&bvc=vod&nettype=0&bw=117907&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 117.604,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 117.604,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5069981,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=ae529629dcf3448d96337d2d8da21a2u&mid=0&og=hw&nbs=1&platform=pc&uipk=5&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=zosbv&deadline=1796043470&upsig=2730bfd709be9ecc8ccb2a1d83909e6e&uparams=e,trid,mid,og,nbs,platform,uipk,oi,gen,os,deadline&bvc=vod&nettype=0&bw=74911&lrs=-1&V=v3.1.3.3&build=0&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 74.737,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 74.737,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3221958,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043470&nbs=1&trid=ae529629dcf3448d96337d2d8da21a2u&gen=playurlv3&os=estgcos&mid=0&uipk=5&platform=pc&og=hw&upsig=7fcd6a5300e09f5fef70dc331b5d6403&uparams=e,oi,deadline,nbs,trid,gen,os,mid,uipk,platform,og&bvc=vod&nettype=0&bw=68443&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 66.161,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 66.161,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 2852242,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043470&platform=pc&mid=0&os=cosbv&uipk=5&nbs=1&trid=ae529629dcf3448d96337d2d8da21a2u&gen=playurlv3&og=hw&upsig=7425cd5e3297e0c224b8cbd9272aa8e6&uparams=e,oi,deadline,platform,mid,os,uipk,nbs,trid,gen,og&bvc=vod&nettype=0&bw=87363&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 87.16,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 87.16,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3757522,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=cosbv&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043470&nbs=1&uipk=5&og=cos&platform=pc&trid=ae529629dcf3448d96337d2d8da21a2u&mid=0&upsig=964516b42ae3fb6864ae1fac16cdfb48&uparams=e,gen,os,oi,deadline,nbs,uipk,og,platform,trid,mid&bvc=vod&nettype=0&bw=103184&lrs=-1&V=v3.1.3.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 102.944,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 102.944,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4437980,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&nbs=1&platform=pc&trid=ae529629dcf3448d96337d2d8da21a2u&gen=playurlv3&os=hwbv&og=hw&uipk=5&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043470&upsig=4a20a610947d4e64a3f20aafaef1a8b9&uparams=e,mid,nbs,platform,trid,gen,os,og,uipk,oi,deadline&bvc=vod&nettype=0&bw=87400&lrs=-1&V=v3.1.3.3&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 85.073,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 85.073,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 3667550,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043470&platform=pc&os=estgcos&nbs=1&gen=playurlv3&og=cos&trid=ae529629dcf3448d96337d2d8da21a2u&mid=0&upsig=88d306d48793b04c271856b1c65e1537&uparams=e,uipk,oi,deadline,platform,os,nbs,gen,og,trid,mid&bvc=vod&nettype=0&bw=124278&lrs=-1&V=v3.1.3.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 123.99,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 123.99,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5345286,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          }
+        }
+      ],
+      "duration": 344.885,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=35",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=35",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p35",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p35 2.2 简化逻辑回归代价函数",
+      "duration_string": "5:44",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796036268,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=35"
+          },
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&mid=0&uipk=5&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgcos&deadline=1796043470&nbs=1&trid=ae529629dcf3448d96337d2d8da21a2u&og=cos&upsig=66441c53498b424861b622632d736949&uparams=e,platform,mid,uipk,oi,gen,os,deadline,nbs,trid,og&bvc=vod&nettype=0&bw=117907&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 117.604,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 117.604,
+          "resolution": "audio only",
+          "filesize_approx": 5069981,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p35.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p35.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p35.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/17/761201754/761201754-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&mid=0&uipk=5&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgcos&deadline=1796043470&nbs=1&trid=ae529629dcf3448d96337d2d8da21a2u&og=cos&upsig=66441c53498b424861b622632d736949&uparams=e,platform,mid,uipk,oi,gen,os,deadline,nbs,trid,og&bvc=vod&nettype=0&bw=117907&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=878f908a7d60202b0026f5dc6b0d56ae&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 117.604,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 117.604,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 5069981,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

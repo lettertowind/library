@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="承载训练好的模型、对外通过 API 提供预测结果的服务端组件。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>推理服务器 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>工程实践</span></nav><article class="card"><h1>推理服务器</h1><div class="aliases">inference server · 推理服务 · 预测服务器</div><p class="lede">承载训练好的模型、对外通过 API 提供预测结果的服务端组件。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>应用把用户输入 X 通过 API 发送给推理服务器，服务器调用模型 f 并把预测 ŷ 返回给应用。它负责可靠性、延迟与计算成本，是模型与产品之间的桥梁。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>为移动应用或网页提供在线模型预测</li><li>集中管理模型版本与推理资源</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>对外暴露 API，对内调用模型完成推理</li><li>需保证可靠、低延迟地响应请求</li><li>大规模场景要控制单次推理的计算成本</li><li>通常记录输入 X 与预测 ŷ 日志供监控</li><li>可通过增加机器横向扩展支撑更多用户</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与训练集群区分：推理侧关注延迟与成本，训练侧关注吞吐与显存；小规模场景可退化为本地进程内调用。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%83%A8%E7%BD%B2.html">部署</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/API.html">API</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%EF%BC%88inference%EF%BC%89.html">推理（inference）</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>推理服务器在「应用—模型」链路中承担什么职责？</summary><div class="quiz-a">接收应用通过 API 传来的输入，调用训练好的模型完成预测，并把结果返回给应用，同时保证可靠性与成本可控。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=88" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p88 3.5 机器学习项目的完整周期</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%83%A8%E7%BD%B2.html">部署</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/MLOps.html"><small>上一张</small>MLOps</a><a class="next" href="../c/%E9%83%A8%E7%BD%B2.html"><small>下一张</small>部署</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

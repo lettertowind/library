@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从原始特征集合中挑出最相关的子集来训练模型，以降低复杂度、缓解过拟合。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>特征选择 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>特征选择</h1><div class="aliases">Feature selection · feature selection · 特征子集选择</div><p class="lede">从原始特征集合中挑出最相关的子集来训练模型，以降低复杂度、缓解过拟合。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当模型特征过多或多项式阶数过高时，只保留对预测真正有用的特征，相当于从输入端减少模型自由度。它的代价是直接丢弃信息：被删掉的特征可能同样对目标有贡献。自动选择最优特征子集的算法在课程 Course 2 中介绍。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>特征上百个、怀疑其中存在冗余或噪声时</li><li>高阶多项式模型过拟合，想去掉高阶项时</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>去掉特征 x_j 等价于令对应参数 w_j = 0，是「硬」的做法</li><li>与正则化相反：正则化保留全部特征，只缩小参数</li><li>可能丢弃有用信息，若约 100 个特征全部有用则不宜使用</li><li>常见误解是「特征越少越好」，讲师明确提醒需谨慎</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>特征选择改变输入维度；正则化保持维度不变、只约束参数大小，两者不要混为一谈。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>特征选择和「把某个参数设为 0」是什么关系？</summary><div class="quiz-a">等价：删掉特征 x_j 就是让它的参数 w_j 恒为 0；特征选择是直接删特征，设 0 是其数学表达。</div></details>
+<details class="quiz"><summary>为什么讲师说特征选择不一定总是好主意？</summary><div class="quiz-a">因为删掉的特征可能同样有预测价值，会永久丢失这部分信息，可能反而损害性能。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>特征选择保留原有特征的一部分，例如汽车例子只取车长、忽略车宽。PCA 不同，它构造原始特征的组合新轴，因此降维不等同于特征选择。</p>
+<p>- 输出仍是原始特征中的某几个，不产生组合特征。</p>
+<p>- 汽车长度—宽度例子中，只取 X1 可近似看作特征选择。</p>
+<p>- PCA 在两个特征都有用时构造 Z，不只是选择 X1 或 X2。</p>
+<details class="quiz"><summary>特征选择与 PCA 的核心区别是什么？</summary><div class="quiz-a">特征选择保留原始特征的子集；PCA 构造原始特征的组合新轴。</div></details>
+<details class="quiz"><summary>汽车长度—高度例子为什么不适合简单特征选择？</summary><div class="quiz-a">长度和高度都包含有用信息，只取一个会丢失信息，PCA 会用组合轴 Z 概括大小。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=131" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p131 4.1 降低特征数量（选修）</a> · 2026-11-30</p>
+<p>特征选择通过挑选特征子集降低模型复杂度，与正则化压缩参数不同。特征很多且难以判断重要性时，手工选择较困难。</p>
+<p>- 显式删除特征，模型不再使用它们</p>
+<p>- 需要领域知识或评估指标判断重要性</p>
+<p>- 特征多且重要性未知时，正则化更省事</p>
+<details class="quiz"><summary>正则化和特征选择都能简化模型，区别是什么？</summary><div class="quiz-a">特征选择显式删掉特征；正则化保留特征但压缩权重。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=39" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p39 4.3 正则化</a> · 2026-11-30</p>
+<p>当特征过多、疑似过拟合或存在噪声特征时，缩小特征集能降低方差、加快训练。它是“误差不可接受”时的候选动作之一，但方向与“增加特征/加多项式特征”相反，用错会适得其反。</p>
+<p>- 目标是去掉冗余与噪声特征，降低模型复杂度</p>
+<p>- 与增加特征、加多项式特征是相反方向，不可同时乱用</p>
+<p>- 模型欠拟合时减少特征会让效果更差</p>
+<details class="quiz"><summary>什么情况下减少特征集反而有害？</summary><div class="quiz-a">模型处于欠拟合、每个特征都携带有效信息时，减特征会进一步丢失信息、加重偏差。</div></details>
+<details class="quiz"><summary>特征选择和加多项式特征能一起做吗？</summary><div class="quiz-a">方向上相反，要先用诊断判断问题是过拟合还是欠拟合，再选一个方向调整。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=75" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p75 第三周 1.1 决定下一步做什么</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=38" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p38 4.2 解决过拟合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E5%86%B3%E7%AD%96.html">机器学习项目决策</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">数据中心异常检测</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E7%AC%A6%E5%8F%B7%E8%AE%B0%E6%B3%95.html"><small>上一张</small>特征符号记法</a><a class="next" href="../c/%E7%8A%B6%E6%80%81.html"><small>下一张</small>状态</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

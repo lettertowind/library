@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用每个特征的最大值去除该特征，把非负特征压到 0~1 附近。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>按最大值缩放 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html" title="返回数据分析"><span aria-hidden="true">↑</span>数据分析</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html">数据分析</a> <span class="sep">/</span> <span>数据处理</span></nav><article class="card"><h1>按最大值缩放</h1><div class="aliases">Max scaling · max normalization · 最大值归一化 · 除以最大值</div><p class="lede">用每个特征的最大值去除该特征，把非负特征压到 0~1 附近。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>最简单的特征缩放方式，只需在训练集上算一个统计量——最大值。适合非负、量级稳定的特征（面积、数量、计数），能把几百到几千的数值压到 1 以内，让梯度下降的等高线不那么狭长。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>非负特征快速压缩到 0~1</li><li>特征范围在 0 到数百/数千时做粗缩放</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>公式 x&#x27; = x / M，M 为该特征在训练集上的最大值，要求 M &gt; 0。</li><li>只做除法、不减均值，缩放后数据中心不变，结果仍全部非负。</li><li>示例：x1 范围 300~2000 → 除以 2000 得 0.15~1；x2 范围 0~5 → 除以 5 得 0~1。</li><li>最大值易被离群点拉高，极端值存在时其余样本会被压得过小。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>特征含负值时缩放结果仍不对称、中心也不在 0；最大值受离群点支配时效果差，应改用零均值化或标准化。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E7%BC%A9%E6%94%BE.html">特征缩放</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%9B%B6%E5%9D%87%E5%80%BC%E5%8C%96.html">零均值化</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A0%87%E5%87%86%E5%8C%96.html">标准化</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某特征范围 300~2000、均值 600，按最大值缩放后范围是多少？中心在 0 吗？</summary><div class="quiz-a">0.15~1，中心不在 0，仍在 0.575 附近。</div></details>
+<details class="quiz"><summary>为什么说按最大值缩放对离群点敏感？</summary><div class="quiz-a">整个缩放尺度由单个最大值决定，一个异常大值会把其他样本压得过于接近 0。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=26" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p26 2.2 特征缩放-part-2</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%8E%AF%E6%AF%94.html"><small>上一张</small>环比</a><a class="next" href="../c/%E6%95%B0%E6%8D%AE%E6%B8%85%E6%B4%97.html"><small>下一张</small>数据清洗</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

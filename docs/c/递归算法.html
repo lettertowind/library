@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在函数内部调用自身、把原问题化为同类更小问题来求解的算法结构。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>递归算法 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>编程</span> <span class="sep">/</span> <span>算法</span></nav><article class="card"><h1>递归算法</h1><div class="aliases">Recursive algorithm · recursive algorithm · 递归</div><p class="lede">在函数内部调用自身、把原问题化为同类更小问题来求解的算法结构。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>决策树构建就是典型递归：根节点选最优特征分裂后，左右两个数据子集各自变成一个新的、规模更小的“建树”问题，递归求解后再组合成整棵树。递归必须有终止条件，在这里对应停止准则。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>实现决策树的建树流程</li><li>处理天然具有自相似结构的问题（树、分治）</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>必须有基线情形，否则递归不终止</li><li>决策树的基线情形就是各类停止准则</li><li>左右子树相当于在各自数据子集上重训一棵小树</li><li>不深究递归也能用现成库训练决策树</li><li>要从头实现决策树，递归建树是必须写的核心步骤</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>递归与迭代实现能力等价；递归写法更贴合树结构，但深度过大有栈溢出风险，决策树中正好被最大深度限制住。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html">停止准则</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>决策树的递归性具体体现在哪一步？</summary><div class="quiz-a">每个节点按最优特征分裂后，左右两个数据子集各自重新执行“算信息增益—选特征—判断是否停止”的同一流程，生成两棵子树再拼回当前节点。</div></details>
+<details class="quiz"><summary>如果递归算法缺少终止条件，在决策树里会发生什么？</summary><div class="quiz-a">节点会不断分裂下去（直到样本无法再分），树无限生长，严重过拟合且无法正常结束。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=96" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p96 2.3 整合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html">决策树学习算法</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%B7%B1%E5%BA%A6.html">深度</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%20O%281%29.html"><small>上一张</small>时间复杂度 O(1)</a><a class="next" href="../c/%E6%84%9F%E8%A7%89%E6%9B%BF%E4%BB%A3.html"><small>下一张</small>感觉替代</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

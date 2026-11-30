@@ -1,0 +1,1289 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=17\n\n# 课程笔记：理解梯度下降（Gradient Descent）\n\n## 1. 课程定位与核心问题\n\n本节课程（吴恩达机器学习 Deeplearning.ai，p17 4.3）的主题是：在已有梯度下降更新公式的基础上，进一步建立对 **derivative term（导数项）** 与 **learning rate（学习率）** 的直观理解，解释为什么按公式更新参数能够使代价函数下降。\n\n- **Gradient descent（梯度下降）定义**：一种通过迭代更新模型参数、以最小化代价函数的优化算法。\n- **Cost function（代价函数）定义**：衡量模型预测误差、需要被最小化的函数，视频中记为 \\(J\\)。\n- **Learning rate（学习率）定义**：控制每次参数更新步长的正数，视频中记为 \\(\\alpha\\)。\n- **Derivative / partial derivative（导数/偏导数）定义**：函数在某一点处切线斜率，表示函数值对参数变化的局部敏感程度；多参数情形严格应写为偏导数。\n\n视频开头回顾的梯度下降更新形式为：\n\n\\[\nW := W - \\alpha \\frac{\\partial J(W,B)}{\\partial W}\n\\]\n\n\\[\nB := B - \\alpha \\frac{\\partial J(W,B)}{\\partial B}\n\\]\n\n其中：\n\n- \\(W\\) 与 \\(B\\) 为模型参数；\n- \\(\\alpha\\) 为 learning rate；\n- \\(\\frac{\\partial J(W,B)}{\\partial W}\\) 与 \\(\\frac{\\partial J(W,B)}{\\partial B}\\) 为代价函数对相应参数的偏导数；\n- \\(:=\\) 表示赋值或参数更新。\n\n转录中讲师将导数项写作 \\(D/DW\\) 形式。需要说明的是：严格数学上，多参数代价函数对某一个参数的导数应称为 **partial derivative（偏导数）**；但讲师明确表示，在机器学习算法实现语境中，为简化表述，可以直接称其为 derivative，不必纠结这一术语区分。\n\n## 2. 单参数简化模型与图示\n\n为了集中解释导数项的作用，视频采用一个简化模型：暂时令 \\(B=0\\)，只保留一个参数 \\(W\\)，并研究仅关于 \\(W\\) 的代价函数 \\(J(W)\\)。\n\n- **简化假设**：\\(B\\) 暂时设为 0；参数 \\(W\\) 是一个标量数值；代价函数记为 \\(J(W)\\)。\n- **图形表示**：横轴为参数 \\(W\\)，纵轴为代价函数 \\(J(W)\\)。由于只有一个参数，可以使用二维图，而不必使用三维图。\n- **单参数更新公式**：\n\n\\[\nW := W - \\alpha \\frac{dJ(W)}{dW}\n\\]\n\n其中 \\(\\frac{dJ(W)}{dW}\\) 为单变量函数 \\(J(W)\\) 对 \\(W\\) 的导数。\n\n视频用切线解释导数：\n\n- 在某一点处画一条 **tangent line（切线）**，即在该点与曲线相切、局部贴合曲线的直线；\n- 该切线的斜率就是函数 \\(J\\) 在该点的导数；\n- 斜率可通过构造一个小三角形计算：\n\n\\[\n\\text{slope}\n=\n\\frac{\\Delta J}{\\Delta W}\n=\n\\frac{\\text{height}}{\\text{width}}\n\\]\n\n成立前提是：函数 \\(J(W)\\) 在该点可微，切线存在，并且可用局部线性近似描述函数变化。\n\n## 3. 导数项如何引导参数更新\n\n本节的核心结论是：导数项的符号决定参数更新方向，学习率 \\(\\alpha\\) 决定更新步长。因为学习率始终为正数，所以参数更新方向由导数的正负决定。\n\n### 3.1 正斜率情形：导数大于零时，\\(W\\) 减小\n\n假设初始化点位于代价函数曲线上的某处，该点切线的方向为“向右上方倾斜”。\n\n- 切线向右上倾斜，说明斜率为正；\n- 因此该点处导数大于零：\n\n\\[\n\\frac{dJ(W)}{dW} > 0\n\\]\n\n- 视频给出的数值示例为：小三角形的高度为 2，宽度为 1，因此斜率为：\n\n\\[\n\\frac{2}{1}=2\n\\]\n\n即该点导数可以理解为正数 2。\n\n由于 \\(\\alpha>0\\)，更新量为：\n\n\\[\nW_{\\text{new}}\n=\nW-\\alpha \\frac{dJ(W)}{dW}\n\\]\n\n当 \\(\\frac{dJ(W)}{dW}=2>0\\) 时：\n\n\\[\nW_{\\text{new}}\n=\nW-\\alpha \\cdot 2\n<\nW\n\\]\n\n因此新的 \\(W\\) 比原来的 \\(W\\) 更小，在图上表现为向左移动。视频指出，在该曲线情形下，向左移动会使代价 \\(J\\) 降低，并更接近最小值。这说明梯度下降在正斜率点处采取了合理的更新方向。\n\n### 3.2 负斜率情形：导数小于零时，\\(W\\) 增大\n\n假设将梯度下降初始化在另一个位置，例如 \\(W\\) 的初始值位于曲线左侧。此时观察该点的切线。\n\n- 切线向右下方倾斜，说明斜率为负；\n- 因此该点处导数为负数：\n\n\\[\n\\frac{dJ(W)}{dW} < 0\n\\]\n\n- 视频给出的数值示例为：小三角形的高度为 \\(-2\\)，宽度为 1，因此斜率为：\n\n\\[\n\\frac{-2}{1}=-2\n\\]\n\n即该点导数为负数 \\(-2\\)。\n\n代入更新公式：\n\n\\[\nW_{\\text{new}}\n=\nW-\\alpha \\frac{dJ(W)}{dW}\n\\]\n\n当 \\(\\frac{dJ(W)}{dW}=-2\\) 时：\n\n\\[\nW_{\\text{new}}\n=\nW-\\alpha(-2)\n=\nW+2\\alpha\n>\nW\n\\]\n\n这里的关键推导是：\n\n\\[\nW-\\alpha \\cdot (-2)\n=\nW+2\\alpha\n\\]\n\n减去一个负数等价于加上一个正数。因此新的 \\(W\\) 比原来的 \\(W\\) 更大，在图上表现为向右移动。视频指出，在该情形下向右移动会使代价 \\(J\\) 降低，并更接近最小值。\n\n一般地，当导数小于零时：\n\n\\[\n\\frac{dJ(W)}{dW}<0\n\\quad\\Longrightarrow\\quad\nW_{\\text{new}}\n=\nW-\\alpha\\frac{dJ(W)}{dW}\n=\nW+\\alpha\\left|\\frac{dJ(W)}{dW}\\right|\n>\nW\n\\]\n\n因此负导数会使 \\(W\\) 增大。\n\n### 3.3 两个例子的共同结论\n\n- 正导数：\\(W\\) 减小，图上向左移动，代价函数下降；\n- 负导数：\\(W\\) 增大，图上向右移动，代价函数下降；\n- 学习率 \\(\\alpha\\) 是正数，因此不改变方向，只改变每一步的幅度；\n- 导数项提供了“应向哪个方向调整参数”的局部信息。\n\n## 4. 学习率 \\(\\alpha\\) 的作用与待展开问题\n\n视频指出，除了导数项之外，梯度下降中的另一个关键量是 **learning rate \\(\\alpha\\)**。\n\n- 学习率控制更新参数 \\(W\\) 与 \\(B\\) 时每一步的大小；\n- 学习率在视频中被强调为始终为正数；\n- 视频提出需要进一步考察的问题：如何选择 \\(\\alpha\\)？如果 \\(\\alpha\\) 太小会发生什么？如果 \\(\\alpha\\) 太大又会发生什么？\n- 讲师说明将在下一节视频中进一步深入讨论 \\(\\alpha\\)，以建立对学习率取值的直观理解，并讨论如何为梯度下降实现选择较好的 \\(\\alpha\\) 值。\n\n本段视频主要解释导数项和参数更新方向，尚未展开学习率过大或过小时的完整数值后果与收敛性分析。\n\n## 5. 单参数梯度下降的算法结构化总结\n\n根据本节视频中的单参数简化示例，可将该情形下的梯度下降整理如下。\n\n- **目标**：通过迭代调整参数 \\(W\\)，最小化代价函数 \\(J(W)\\)。\n- **假设**：\n  - 暂时令 \\(B=0\\)；\n  - 只有一个标量参数 \\(W\\)；\n  - 代价函数 \\(J(W)\\) 在所考察点可微；\n  - 学习率 \\(\\alpha>0\\)。\n- **步骤**：\n  - 选择 \\(W\\) 的初始值；\n  - 计算当前点处的导数 \\(\\frac{dJ(W)}{dW}\\)；\n  - 按更新公式更新参数：\n\n\\[\nW^{(t+1)}\n:=\nW^{(t)}\n-\n\\alpha\n\\left.\n\\frac{dJ(W)}{dW}\n\\right|_{W=W^{(t)}}\n\\]\n\n  - 重复计算导数与更新参数，直至满足后续课程中定义的收敛条件。\n- **代价函数**：本节仅使用符号 \\(J(W)\\) 表示单参数代价函数；视频没有给出 \\(J(W)\\) 的具体函数形式，因此笔记不额外假定其平方误差形式。\n- **适用条件**：\n  - 适用于代价函数可微、参数为标量的简化情形；\n  - 多参数情形需将普通导数替换为偏导数，并分别更新 \\(W\\) 与 \\(B\\)；\n  - 学习率需要合理选择，但本节未展开具体选取方法。\n\n## 6. 常见误解、边界情况与方法对比\n\n- **常见误解一：把偏导数称为普通导数。**  \n  严格数学上，多参数函数 \\(J(W,B)\\) 对 \\(W\\) 的导数应写为偏导数 \\(\\frac{\\partial J(W,B)}{\\partial W}\\)。讲师明确说明，在机器学习实现语境中可简称为 derivative，不纠结 partial derivative 的术语区别。\n\n- **常见误解二：正导数会使 \\(W\\) 增大。**  \n  实际更新为 \\(W-\\alpha\\frac{dJ}{dW}\\)。当导数为正、\\(\\alpha>0\\) 时，\\(W\\) 会减小；当导数为负时，减去负数等价于增加正数，\\(W\\) 才会增大。\n\n- **常见误解三：学习率的符号决定更新方向。**  \n  视频强调学习率是正数。方向由导数项的符号决定，学习率控制步长大小。\n\n- **常见误解四：转录中的 “cos function” 是代价函数。**  \n  转录中多次出现 “cos function”，结合上下文应理解为 **cost function（代价函数）** 的语音识别误写，而不是余弦函数。\n\n- **边界情况：单参数图示与多参数情形的区别。**  \n  本节通过暂时令 \\(B=0\\) 将问题简化为单参数 \\(W\\)，因此可以使用二维图；多参数情形通常需要三维图或更高维表示，并对 \\(W\\)、\\(B\\) 分别使用偏导数更新。\n\n- **与其他方法的对比：本节未展开。**  \n  视频本段主要对比的是“单参数简化模型”与“多参数梯度下降公式”的记法差异：单参数使用普通导数，多参数使用偏导数。视频未将梯度下降与解析解、其他优化算法作系统比较。\n\n## 7. 本节结论\n\n本节通过单参数简化模型说明：梯度下降中的导数项等价于当前点的切线斜率，其正负决定参数更新方向；学习率 \\(\\alpha\\) 为正数，控制每一步更新幅度。正导数使 \\(W\\) 减小并向左移动，负导数使 \\(W\\) 增大并向右移动，这两种更新在示例中均使代价函数 \\(J\\) 下降。关于学习率如何选择、过小或过大分别会产生什么影响，将在下一节继续讨论。",
+  "transcript": {
+    "language": "en",
+    "full_text": "Now, let's dive more deeply into gradient descent to gain better intuition about what is doing and why it might make sense. Here's the gradient descent algorithm that you saw in the previous video. And as a reminder, this variable, this Greek symbol alpha, is the learning rate. And the learning rate controls how big of a step you take when updating the model's parameters W and B. So this term here, this D over DW, this is the derivative term. And by convention and math, this D is written with this funny font here. And in case anyone watching this has a PhD in math or is an expert in multivariacalculus, they may be wondering, that's not the derivative, that's the partial derivative, and yes, they'd be right. But for the purposes of implementing a machine learning algorithm, I'm just going to call it derivative and don't worry about these null distinctions. So what we're going to focus on now is get more intuition about what this learning rate and what this derivative are doing and why, when multiplied together like this, it results in updates to parameters W and B that make sense. In order to do this, let's use a slightly simpler example where we work on minimizing just one parameter. So let's say that you have a cos function j of just one parameter to W, which W is a number. This means that gradient descent now looks like this. W is updated to W minus the learning rate alpha times D over DW of j of W. And you're trying to minimize the cos by adjusting the parameter to W. So this is like our previous example where we had temporarily set B equal to 0. With one parameter W instead of 2, you can look at two dimensional graphs of the cos function j instead of 3 dimensional graphs. Let's look at what gradient descent does on this function j of W. Here on the horizontal axis is parameter W and on the vertical axis is the cos j of W. Now let's initialize gradient descent with some starting value for W. Let's initialize it at this location. So imagine that you start off at this point right here on the function j, what gradient descent would do is it will update W to be W minus learning rate alpha times D over DW of j of W. Let's look at what this derivative term here means. A way to think about the derivative at this point on the line is to draw a tangent line, which is a straight line that touches this curve at that point. In math, the slope of this line is the derivative of the function j at this point. And to get the slope, you can draw a little triangle like this. And if you compute the height divided by the width of this triangle, that is the slope. So, for example, the slope might be, you know, two over one, for instance. And when the tangent line is pointing up into the right, the slope is positive, which means that this derivative is a positive number, so it's greater than zero. And so the updated W is going to be W minus the learning rate times some positive number. The learning rate is always a positive number, so if you take W minus a positive number, you end up with a new value for W that is smaller. So, on the graph, you are moving to the left, you're decreasing the value of W. And you may notice that this is the right thing to do if you go as a decrease to cost j, because when we move toward the left on this curve, the cost j decreases and it can close to the minimum for j, which is over here. So, so far, gradient descent seems to be doing the right thing. Now, let's look at another example. Let's take the same function j of W as above, and now let's say that you initialize gradient descent at a different location, say by choosing a starting value for W that's over here on the left. So, that's this point of the function j. Now, the derivative term, remember, is d over d W of j of W. And when we look at a tangent line at this point over here, the slope of this line is a derivative of j at this point, but this tangent line is sloping down into the right. And so, this line, sloping down into the right, has a negative slope. In other words, the derivative j at this point is a negative number. For instance, if you draw a triangle, then the height like this is negative 2 and the width is 1. So, the slope is negative 2 divided by 1, which is negative 2, which is a negative number. So, when you update W, you get W minus the learning rate times a negative number. And so, this means you subtract from W, a negative number. But subtracting a negative number means adding a positive number. And so, you end up increasing W. Because subtracting a negative number, this is the same as adding a positive number to W. So, this step of gradient descent causes W to increase, which means you're moving to the right of the graph, and your cos j has decreased down to here. And again, it looks like gradient descent is doing something reasonable. Let's get in U closer to the minimum. So, hopefully, these last two examples show some of the intuition behind what the derivative term is doing, and why this helps gradient descent change W to get U closer to the minimum. I hope this video gave you some sense, but why the derivative term in gradient descent makes sense. One other key quantity in the gradient descent algorithm is the learning rate alpha. How do you choose alpha? What happens if it's too small or what happens if it's too big? In the next video, let's take a deeper look at the parameter alpha to help build intuitions about what it does, as was how to make a good choice for a good value of alpha for your implementation of gradient descent.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.84,
+        "text": "Now, let's dive more deeply into gradient descent to gain better intuition about what"
+      },
+      {
+        "start": 7.84,
+        "end": 10.84,
+        "text": "is doing and why it might make sense."
+      },
+      {
+        "start": 10.84,
+        "end": 15.48,
+        "text": "Here's the gradient descent algorithm that you saw in the previous video."
+      },
+      {
+        "start": 15.48,
+        "end": 21.52,
+        "text": "And as a reminder, this variable, this Greek symbol alpha, is the learning rate."
+      },
+      {
+        "start": 21.52,
+        "end": 26.44,
+        "text": "And the learning rate controls how big of a step you take when updating the model's parameters"
+      },
+      {
+        "start": 26.44,
+        "end": 28.96,
+        "text": "W and B."
+      },
+      {
+        "start": 28.96,
+        "end": 35.24,
+        "text": "So this term here, this D over DW, this is the derivative term."
+      },
+      {
+        "start": 35.24,
+        "end": 40.84,
+        "text": "And by convention and math, this D is written with this funny font here."
+      },
+      {
+        "start": 40.84,
+        "end": 45.480000000000004,
+        "text": "And in case anyone watching this has a PhD in math or is an expert in multivariacalculus,"
+      },
+      {
+        "start": 45.480000000000004,
+        "end": 49.6,
+        "text": "they may be wondering, that's not the derivative, that's the partial derivative, and"
+      },
+      {
+        "start": 49.6,
+        "end": 51.0,
+        "text": "yes, they'd be right."
+      },
+      {
+        "start": 51.0,
+        "end": 55.0,
+        "text": "But for the purposes of implementing a machine learning algorithm, I'm just going to call"
+      },
+      {
+        "start": 55.0,
+        "end": 60.12,
+        "text": "it derivative and don't worry about these null distinctions."
+      },
+      {
+        "start": 60.12,
+        "end": 65.44,
+        "text": "So what we're going to focus on now is get more intuition about what this learning"
+      },
+      {
+        "start": 65.44,
+        "end": 72.12,
+        "text": "rate and what this derivative are doing and why, when multiplied together like this,"
+      },
+      {
+        "start": 72.12,
+        "end": 77.68,
+        "text": "it results in updates to parameters W and B that make sense."
+      },
+      {
+        "start": 77.68,
+        "end": 83.8,
+        "text": "In order to do this, let's use a slightly simpler example where we work on minimizing"
+      },
+      {
+        "start": 83.8,
+        "end": 86.48,
+        "text": "just one parameter."
+      },
+      {
+        "start": 86.48,
+        "end": 94.2,
+        "text": "So let's say that you have a cos function j of just one parameter to W, which W is a number."
+      },
+      {
+        "start": 94.2,
+        "end": 97.6,
+        "text": "This means that gradient descent now looks like this."
+      },
+      {
+        "start": 97.6,
+        "end": 107.08,
+        "text": "W is updated to W minus the learning rate alpha times D over DW of j of W."
+      },
+      {
+        "start": 107.08,
+        "end": 112.6,
+        "text": "And you're trying to minimize the cos by adjusting the parameter to W."
+      },
+      {
+        "start": 112.60000000000001,
+        "end": 119.36000000000001,
+        "text": "So this is like our previous example where we had temporarily set B equal to 0."
+      },
+      {
+        "start": 119.36000000000001,
+        "end": 124.68,
+        "text": "With one parameter W instead of 2, you can look at two dimensional graphs of the cos"
+      },
+      {
+        "start": 124.68,
+        "end": 128.28,
+        "text": "function j instead of 3 dimensional graphs."
+      },
+      {
+        "start": 128.28,
+        "end": 135.24,
+        "text": "Let's look at what gradient descent does on this function j of W."
+      },
+      {
+        "start": 135.24,
+        "end": 143.88,
+        "text": "Here on the horizontal axis is parameter W and on the vertical axis is the cos j of W."
+      },
+      {
+        "start": 143.88,
+        "end": 148.08,
+        "text": "Now let's initialize gradient descent with some starting value for W."
+      },
+      {
+        "start": 148.08,
+        "end": 151.0,
+        "text": "Let's initialize it at this location."
+      },
+      {
+        "start": 151.0,
+        "end": 157.24,
+        "text": "So imagine that you start off at this point right here on the function j, what gradient"
+      },
+      {
+        "start": 157.32000000000002,
+        "end": 168.12,
+        "text": "descent would do is it will update W to be W minus learning rate alpha times D over DW of j of W."
+      },
+      {
+        "start": 168.12,
+        "end": 172.04000000000002,
+        "text": "Let's look at what this derivative term here means."
+      },
+      {
+        "start": 172.04000000000002,
+        "end": 179.64000000000001,
+        "text": "A way to think about the derivative at this point on the line is to draw a tangent line,"
+      },
+      {
+        "start": 179.64000000000001,
+        "end": 184.04000000000002,
+        "text": "which is a straight line that touches this curve at that point."
+      },
+      {
+        "start": 184.04,
+        "end": 190.44,
+        "text": "In math, the slope of this line is the derivative of the function j at this point."
+      },
+      {
+        "start": 190.44,
+        "end": 194.92,
+        "text": "And to get the slope, you can draw a little triangle like this."
+      },
+      {
+        "start": 194.92,
+        "end": 201.32,
+        "text": "And if you compute the height divided by the width of this triangle, that is the slope."
+      },
+      {
+        "start": 201.32,
+        "end": 207.32,
+        "text": "So, for example, the slope might be, you know, two over one, for instance."
+      },
+      {
+        "start": 207.32,
+        "end": 212.6,
+        "text": "And when the tangent line is pointing up into the right, the slope is positive,"
+      },
+      {
+        "start": 212.6,
+        "end": 219.4,
+        "text": "which means that this derivative is a positive number, so it's greater than zero."
+      },
+      {
+        "start": 219.4,
+        "end": 227.32,
+        "text": "And so the updated W is going to be W minus the learning rate times some positive number."
+      },
+      {
+        "start": 227.32,
+        "end": 233.95999999999998,
+        "text": "The learning rate is always a positive number, so if you take W minus a positive number,"
+      },
+      {
+        "start": 233.95999999999998,
+        "end": 238.51999999999998,
+        "text": "you end up with a new value for W that is smaller."
+      },
+      {
+        "start": 238.52,
+        "end": 244.60000000000002,
+        "text": "So, on the graph, you are moving to the left, you're decreasing the value of W."
+      },
+      {
+        "start": 245.48000000000002,
+        "end": 250.44,
+        "text": "And you may notice that this is the right thing to do if you go as a decrease to cost j,"
+      },
+      {
+        "start": 251.0,
+        "end": 256.28000000000003,
+        "text": "because when we move toward the left on this curve, the cost j decreases and it can"
+      },
+      {
+        "start": 256.28000000000003,
+        "end": 259.32,
+        "text": "close to the minimum for j, which is over here."
+      },
+      {
+        "start": 260.76,
+        "end": 264.36,
+        "text": "So, so far, gradient descent seems to be doing the right thing."
+      },
+      {
+        "start": 264.6,
+        "end": 268.6,
+        "text": "Now, let's look at another example."
+      },
+      {
+        "start": 268.6,
+        "end": 274.44,
+        "text": "Let's take the same function j of W as above, and now let's say that you initialize gradient descent"
+      },
+      {
+        "start": 274.44,
+        "end": 281.24,
+        "text": "at a different location, say by choosing a starting value for W that's over here on the left."
+      },
+      {
+        "start": 282.2,
+        "end": 284.2,
+        "text": "So, that's this point of the function j."
+      },
+      {
+        "start": 285.15999999999997,
+        "end": 292.59999999999997,
+        "text": "Now, the derivative term, remember, is d over d W of j of W."
+      },
+      {
+        "start": 293.4,
+        "end": 299.0,
+        "text": "And when we look at a tangent line at this point over here, the slope of this line is a derivative"
+      },
+      {
+        "start": 299.0,
+        "end": 304.12,
+        "text": "of j at this point, but this tangent line is sloping down into the right."
+      },
+      {
+        "start": 304.76,
+        "end": 309.48,
+        "text": "And so, this line, sloping down into the right, has a negative slope."
+      },
+      {
+        "start": 309.48,
+        "end": 313.56,
+        "text": "In other words, the derivative j at this point is a negative number."
+      },
+      {
+        "start": 314.36,
+        "end": 321.0,
+        "text": "For instance, if you draw a triangle, then the height like this is negative 2 and the width is 1."
+      },
+      {
+        "start": 321.8,
+        "end": 328.2,
+        "text": "So, the slope is negative 2 divided by 1, which is negative 2, which is a negative number."
+      },
+      {
+        "start": 329.32,
+        "end": 335.0,
+        "text": "So, when you update W, you get W minus the learning rate times a negative number."
+      },
+      {
+        "start": 336.12,
+        "end": 340.36,
+        "text": "And so, this means you subtract from W, a negative number."
+      },
+      {
+        "start": 341.32,
+        "end": 346.36,
+        "text": "But subtracting a negative number means adding a positive number."
+      },
+      {
+        "start": 347.08000000000004,
+        "end": 349.88,
+        "text": "And so, you end up increasing W."
+      },
+      {
+        "start": 350.84000000000003,
+        "end": 356.52000000000004,
+        "text": "Because subtracting a negative number, this is the same as adding a positive number to W."
+      },
+      {
+        "start": 357.64,
+        "end": 364.36,
+        "text": "So, this step of gradient descent causes W to increase, which means you're moving to the right of the"
+      },
+      {
+        "start": 364.36,
+        "end": 368.52000000000004,
+        "text": "graph, and your cos j has decreased down to here."
+      },
+      {
+        "start": 370.12,
+        "end": 373.8,
+        "text": "And again, it looks like gradient descent is doing something reasonable."
+      },
+      {
+        "start": 373.8,
+        "end": 376.04,
+        "text": "Let's get in U closer to the minimum."
+      },
+      {
+        "start": 377.0,
+        "end": 383.0,
+        "text": "So, hopefully, these last two examples show some of the intuition behind what the"
+      },
+      {
+        "start": 383.0,
+        "end": 390.68,
+        "text": "derivative term is doing, and why this helps gradient descent change W to get U closer to the minimum."
+      },
+      {
+        "start": 391.32,
+        "end": 397.56,
+        "text": "I hope this video gave you some sense, but why the derivative term in gradient descent makes sense."
+      },
+      {
+        "start": 398.2,
+        "end": 403.24,
+        "text": "One other key quantity in the gradient descent algorithm is the learning rate alpha."
+      },
+      {
+        "start": 403.24,
+        "end": 407.56,
+        "text": "How do you choose alpha? What happens if it's too small or what happens if it's too big?"
+      },
+      {
+        "start": 407.56,
+        "end": 412.44,
+        "text": "In the next video, let's take a deeper look at the parameter alpha to help build"
+      },
+      {
+        "start": 412.44,
+        "end": 418.04,
+        "text": "intuitions about what it does, as was how to make a good choice for a good value of alpha"
+      },
+      {
+        "start": 418.04,
+        "end": 421.24,
+        "text": "for your implementation of gradient descent."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9932811260223389,
+      "duration": 421.6279375,
+      "duration_after_vad": 421.6279375,
+      "all_language_probs": [
+        [
+          "en",
+          0.9932811260223389
+        ],
+        [
+          "zh",
+          0.0011531017953529954
+        ],
+        [
+          "la",
+          0.0007093086605891585
+        ],
+        [
+          "ja",
+          0.0005964303272776306
+        ],
+        [
+          "ko",
+          0.0005209138034842908
+        ],
+        [
+          "ms",
+          0.0004273533704690635
+        ],
+        [
+          "nl",
+          0.00036938811535947025
+        ],
+        [
+          "nn",
+          0.0003427474875934422
+        ],
+        [
+          "sv",
+          0.00030668414547108114
+        ],
+        [
+          "pt",
+          0.0002660785394255072
+        ],
+        [
+          "cy",
+          0.000254700513323769
+        ],
+        [
+          "fr",
+          0.00018805278523359448
+        ],
+        [
+          "fi",
+          0.00014420569641515613
+        ],
+        [
+          "km",
+          0.00010667066089808941
+        ],
+        [
+          "th",
+          0.00010028314864030108
+        ],
+        [
+          "vi",
+          9.403424337506294e-05
+        ],
+        [
+          "id",
+          9.167617827188224e-05
+        ],
+        [
+          "ar",
+          8.068943134276196e-05
+        ],
+        [
+          "bo",
+          7.915004243841395e-05
+        ],
+        [
+          "no",
+          7.854877185309306e-05
+        ],
+        [
+          "hu",
+          7.730651122983545e-05
+        ],
+        [
+          "pl",
+          6.969249807298183e-05
+        ],
+        [
+          "tl",
+          5.6741846492514014e-05
+        ],
+        [
+          "it",
+          5.39608154213056e-05
+        ],
+        [
+          "haw",
+          5.231698014540598e-05
+        ],
+        [
+          "de",
+          4.9638743803370744e-05
+        ],
+        [
+          "sl",
+          4.542440001387149e-05
+        ],
+        [
+          "ru",
+          4.4834217987954617e-05
+        ],
+        [
+          "da",
+          4.424267535796389e-05
+        ],
+        [
+          "jw",
+          3.396975444047712e-05
+        ],
+        [
+          "es",
+          3.335891233291477e-05
+        ],
+        [
+          "af",
+          2.1778387235826813e-05
+        ],
+        [
+          "fa",
+          2.0313031200203113e-05
+        ],
+        [
+          "el",
+          1.844798134698067e-05
+        ],
+        [
+          "uk",
+          1.5016206816653721e-05
+        ],
+        [
+          "mt",
+          1.4891437785991002e-05
+        ],
+        [
+          "tr",
+          1.3857780686521437e-05
+        ],
+        [
+          "my",
+          1.0276949069520924e-05
+        ],
+        [
+          "yo",
+          1.0039496373792645e-05
+        ],
+        [
+          "lv",
+          8.490049367537722e-06
+        ],
+        [
+          "cs",
+          8.302255992020946e-06
+        ],
+        [
+          "sn",
+          7.396273758786265e-06
+        ],
+        [
+          "bg",
+          7.3902383519453e-06
+        ],
+        [
+          "hi",
+          7.360036761383526e-06
+        ],
+        [
+          "ro",
+          5.736546427215217e-06
+        ],
+        [
+          "ur",
+          5.718145075661596e-06
+        ],
+        [
+          "sq",
+          5.509332822839497e-06
+        ],
+        [
+          "yi",
+          4.912197255180217e-06
+        ],
+        [
+          "bn",
+          4.751330379804131e-06
+        ],
+        [
+          "br",
+          4.750274911202723e-06
+        ],
+        [
+          "ml",
+          4.633902335626772e-06
+        ],
+        [
+          "mi",
+          4.516537046583835e-06
+        ],
+        [
+          "he",
+          4.457035174709745e-06
+        ],
+        [
+          "is",
+          3.989526248915354e-06
+        ],
+        [
+          "sw",
+          3.7079032608744456e-06
+        ],
+        [
+          "mn",
+          3.170382569805952e-06
+        ],
+        [
+          "sa",
+          3.052339479836519e-06
+        ],
+        [
+          "si",
+          2.8235235731699504e-06
+        ],
+        [
+          "lt",
+          2.4850610316207167e-06
+        ],
+        [
+          "fo",
+          2.450056854286231e-06
+        ],
+        [
+          "ta",
+          2.0486811536102323e-06
+        ],
+        [
+          "ht",
+          1.6750534541642992e-06
+        ],
+        [
+          "oc",
+          1.551351942907786e-06
+        ],
+        [
+          "bs",
+          1.4527158782584593e-06
+        ],
+        [
+          "hr",
+          1.331058342657343e-06
+        ],
+        [
+          "te",
+          1.119243961511529e-06
+        ],
+        [
+          "ps",
+          8.83110487848171e-07
+        ],
+        [
+          "et",
+          7.432792017425527e-07
+        ],
+        [
+          "az",
+          7.226458933473623e-07
+        ],
+        [
+          "hy",
+          6.599510697924416e-07
+        ],
+        [
+          "ca",
+          6.062951456442534e-07
+        ],
+        [
+          "sr",
+          5.761979195995082e-07
+        ],
+        [
+          "gl",
+          5.472757607094536e-07
+        ],
+        [
+          "mk",
+          5.403646241575188e-07
+        ],
+        [
+          "eu",
+          4.794364372173732e-07
+        ],
+        [
+          "as",
+          3.58460653160364e-07
+        ],
+        [
+          "lo",
+          3.5835196854350215e-07
+        ],
+        [
+          "sk",
+          3.323563930734963e-07
+        ],
+        [
+          "pa",
+          3.15276366791295e-07
+        ],
+        [
+          "ne",
+          3.058302695535531e-07
+        ],
+        [
+          "am",
+          1.9868252820742782e-07
+        ],
+        [
+          "be",
+          1.4742614951046562e-07
+        ],
+        [
+          "kk",
+          1.2357801892903808e-07
+        ],
+        [
+          "mr",
+          8.391928929540882e-08
+        ],
+        [
+          "sd",
+          6.786547857018377e-08
+        ],
+        [
+          "so",
+          3.354744038119861e-08
+        ],
+        [
+          "ka",
+          3.117461133683719e-08
+        ],
+        [
+          "tt",
+          3.0749653490147466e-08
+        ],
+        [
+          "lb",
+          3.013282068309309e-08
+        ],
+        [
+          "gu",
+          2.881014182776198e-08
+        ],
+        [
+          "ln",
+          2.2935344290431203e-08
+        ],
+        [
+          "kn",
+          2.1427036145382772e-08
+        ],
+        [
+          "tg",
+          1.62168536377294e-08
+        ],
+        [
+          "ha",
+          7.60375939989899e-09
+        ],
+        [
+          "su",
+          3.1172810999180456e-09
+        ],
+        [
+          "mg",
+          1.6537133884497734e-09
+        ],
+        [
+          "ba",
+          1.3765603101845159e-09
+        ],
+        [
+          "tk",
+          1.0154146412588716e-09
+        ],
+        [
+          "uz",
+          1.730397075627721e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p17.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降",
+    "duration": 421.627,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p17",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "神经网络",
+        "人工智能",
+        "PYTHON",
+        "AI",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p17",
+      "_old_archive_ids": [
+        "bilibili 257977789_part17"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&nbs=1&uipk=5&gen=playurlv3&os=estgcos&mid=0&oi=0x2408864208914feeddf9014220fb3159&deadline=1796041945&og=cos&upsig=3f8159aae33d478f7d950d8f5363767b&uparams=e,platform,trid,nbs,uipk,gen,os,mid,oi,deadline,og&bvc=vod&nettype=0&bw=67267&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.167,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.167,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 3539927,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&nbs=1&uipk=5&os=estgcos&og=cos&deadline=1796041945&mid=0&gen=playurlv3&upsig=4a27eff79e87052d253957f64a2d5afc&uparams=e,oi,platform,trid,nbs,uipk,os,og,deadline,mid,gen&bvc=vod&nettype=0&bw=119315&lrs=-1&V=v3.1.3&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.138,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.138,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6278974,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgoss&og=ali&uipk=5&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&deadline=1796041945&nbs=1&upsig=a4e02ea9b167e287b4fdb8efa735198f&uparams=e,mid,oi,gen,os,og,uipk,platform,trid,deadline,nbs&bvc=vod&nettype=0&bw=119315&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.138,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.138,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6278974,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&deadline=1796041945&os=estgcos&og=cos&oi=0x2408864208914feeddf9014220fb3159&nbs=1&gen=playurlv3&uipk=5&mid=0&upsig=2c4705fa83210d60d2aefb4a1c3a6e4b&uparams=e,platform,trid,deadline,os,og,oi,nbs,gen,uipk,mid&bvc=vod&nettype=0&bw=64686&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 64.604,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 64.604,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3404848,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&gen=playurlv3&og=hw&platform=pc&deadline=1796041945&nbs=1&uipk=5&mid=0&os=estghw&upsig=31e1fa278395f7bc2292691963ed5c7f&uparams=e,oi,trid,gen,og,platform,deadline,nbs,uipk,mid,os&bvc=vod&nettype=0&bw=57261&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 55.07,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 55.07,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 2902374,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&nbs=1&mid=0&gen=playurlv3&oi=0x2408864208914feeddf9014220fb3159&platform=pc&deadline=1796041945&uipk=5&os=hwbv&og=hw&upsig=6c305d79aa69f5b5306cbc93440b519a&uparams=e,trid,nbs,mid,gen,oi,platform,deadline,uipk,os,og&bvc=vod&nettype=0&bw=75505&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 75.409,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 75.409,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3974308,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&gen=playurlv3&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&os=estgoss&og=ali&platform=pc&deadline=1796041945&upsig=15dd43073399cd0853063d58f07993c8&uparams=e,nbs,uipk,gen,mid,oi,trid,os,og,platform,deadline&bvc=vod&nettype=0&bw=88018&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 87.907,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 87.907,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4632995,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&uipk=5&mid=0&os=hwbv&og=hw&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&deadline=1796041945&nbs=1&gen=playurlv3&upsig=3e3231381b966c88b6b58913069c6735&uparams=e,oi,uipk,mid,os,og,platform,trid,deadline,nbs,gen&bvc=vod&nettype=0&bw=73539&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 71.327,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 71.327,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 3759173,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=estgcos&oi=0x2408864208914feeddf9014220fb3159&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&deadline=1796041945&og=cos&mid=0&nbs=1&uipk=5&upsig=122036ff7475b421ccf3629c4bc64f13&uparams=e,gen,os,oi,platform,trid,deadline,og,mid,nbs,uipk&bvc=vod&nettype=0&bw=106491&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 106.356,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 106.356,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5605320,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          }
+        }
+      ],
+      "duration": 421.627,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=17",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=17",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p17",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降",
+      "duration_string": "7:01",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796034743,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=17"
+          },
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgoss&og=ali&uipk=5&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&deadline=1796041945&nbs=1&upsig=a4e02ea9b167e287b4fdb8efa735198f&uparams=e,mid,oi,gen,os,og,uipk,platform,trid,deadline,nbs&bvc=vod&nettype=0&bw=119315&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.138,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.138,
+          "resolution": "audio only",
+          "filesize_approx": 6278974,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p17.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p17.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p17.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/72/99/761199972/761199972-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgoss&og=ali&uipk=5&platform=pc&trid=58f254ddfdf04d6bbc7cac9c2227aa1u&deadline=1796041945&nbs=1&upsig=a4e02ea9b167e287b4fdb8efa735198f&uparams=e,mid,oi,gen,os,og,uipk,platform,trid,deadline,nbs&bvc=vod&nettype=0&bw=119315&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=492c7fa53c8dd80e00bda7986b0d50b9&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.138,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.138,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 6278974,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

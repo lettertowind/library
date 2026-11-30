@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="分裂前后目标值方差的下降量，回归树用它评价分裂质量。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>方差减少量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>方差减少量</h1><div class="aliases">Variance reduction · ΔVar · delta variance · 方差下降量</div><p class="lede">分裂前后目标值方差的下降量，回归树用它评价分裂质量。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>方差减少量等于父节点方差减去分裂后的加权平均方差。减少量越大，说明分裂后子节点内部的 y 越集中，这次分裂越有价值。它是信息增益在回归树中的对应指标，二者都是「分裂前不纯度减去分裂后不纯度」。</p></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>ΔVar = Var(S) − [W_L·Var(S_L) + W_R·Var(S_R)]</li><li>最大化 ΔVar 与最小化加权平均方差完全等价</li><li>父节点方差对所有候选特征相同，实际只需比较加权方差</li><li>示例中 ear shape 的 ΔVar=8.84 最大，故被选为根节点分裂特征</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适用于数值型目标；类别目标应改用信息增益或基尼不纯度。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%8A%A0%E6%9D%83%E5%B9%B3%E5%9D%87%E6%96%B9%E5%B7%AE.html">加权平均方差</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92%E6%A0%91.html">回归树</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%88%86%E8%A3%82.html">分裂</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>父节点方差 20.51，某候选分裂的加权方差 11.67，方差减少量是多少？</summary><div class="quiz-a">20.51 − 11.67 = 8.84。</div></details>
+<details class="quiz"><summary>方差减少量和信息增益的共同结构是什么？</summary><div class="quiz-a">都是「分裂前的不纯度 − 分裂后的加权不纯度」，只是不纯度的度量从熵换成了方差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=99" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p99 2.6 回归树</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8A%A0%E6%9D%83%E5%B9%B3%E5%9D%87%E6%96%B9%E5%B7%AE.html">加权平均方差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92%E6%A0%91.html">回归树</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB.html"><small>上一张</small>文本分类</a><a class="next" href="../c/%E6%96%B9%E5%B7%AE%E5%B7%AE%E8%B7%9D.html"><small>下一张</small>方差差距</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,986 @@
+{
+  "language": "en",
+  "full_text": "Let's talk about legislative regression, which is probably the single most widely used classification algorithm in the world. This is something that I use all the time in my work. Let's continue with the example of classifying whether a tumor is malignant. Where, as before, we're going to use the label 1, or yes, the positive class to represent malignant tumors, and zero or no, a negative example is to represent the nine tumors. Here's a ground for the dataset, where the horizontal axis is the tumor size, and the vertical axis takes on only values of zero and one, because it's a classification problem. You saw in the last video that linear regression is not a good algorithm for this problem. In contrast, what logistic regression we're ended doing is fit a curve that looks like this. A sort of S shaped curve to this dataset, and so for this example, if a patient comes in with a tumor of this size, which I'm showing on the x-axis, then the algorithm will operate zero point seven, suggesting that it's closer or maybe more likely to be malignant and benign. We'll say more later what zero point seven actually means in this context, but the output label y is never zero point seven is only ever zero or one. To build up to the logistic regression algorithm, there's an important mathematical function I'd like to describe, which is called the sigma function, sometimes also referred to as the logistic function. The sigma function looks like this. Notice that the x-axis of the graphs on the left and right are different. In the graph to the left, on the x-axis is the tumor size, so it's all positive numbers. Whereas in the graph on the right, you have zero down here, and the horizontal axis takes on both negative and positive values. And if label the horizontal axis z, and I'm showing here just a range of negative three to plus three. So the sigma function occurs values between zero and one, and if I use g of z to dig down this function, then the formula of g of z is equal to 1 over 1 plus e to the negative z, where e is a mathematical constant that takes on the value of about 2.7, and so e to the negative z is that mathematical constant to the power of negative z. Notice if z were really big, say 100, e to the negative z is e to the negative 100, which is a tiny, tiny number. So this ends up being 1 over 1 plus a tiny little number, and so the denominator will be basically very, very close to 1, which is why when z is large, g of z, that is the sigma function of z, is going to be very close to 1. And conversely, you can also check for yourself, that when z is a very large negative number, then g of z becomes 1 over a giant number, which is why g of z is very close to 0. So that's why the sigma function has this shape, where it starts very close to 0, and slowly builds up from what grows to the value of 1. Also, in the sigma function, when z is equal to 0, then e to the negative z is e to the negative 0, which is equal to 1, and so g of z is equal to 1 over 1 plus 1, which is 0.5. So that's why it passes the vertical axis at 0.5. Now, let's use this to build up to the logistic regression algorithm. We're going to do this in two steps. In the first step, I hope you remember that a straight life function, like a linear regression function, can be defined as w dot product of x plus b. So let's store this value in a variable, which I'm going to call z. And this will turn out to be the same z as the one you saw on the previous slide, but we'll get to that in a minute. The next step then is to take this value of z, and pass it to the sigma function, also called the logistic function g. So now, g of z, then outputs the value, computed by this formula, 1 over 1 plus e to the negative z, that's going to be between 0 and 1. When you take these two equations and put them together, they then give you the logistic regression model f of x, which is equal to g of w x plus b, or equivalently g of z, which is equal to this formula over here. So, this is the logistic regression model, and what it does is it inputs a feature or set a feature's x, and it outputs a number of between 0 and 1. Next, let's take a look at how to interpret the output of logistic regression. We'll return to the tumor classification example. The way I encourage you to think of logistic regression's output is to think of it as outputting the probability that the class or the label y would be equal to 1 given a certain input x. So, for example, in this application where x is the tumor size and y is either 0 or 1, if you have a patient come in and she has a tumor of a certain size x, and if based on this input x, the model outputs 0.7, then what that means is that the model is predicting or the model thinks that a 70% chance that the true label y would be equal to 1 for this patient. In other words, the model is telling us that it thinks the patient has a 70% chance of the tumor turning out to be malignant. Now, let me ask you a question. See if you can get this right. We know that y has to be either 0 or 1. So, if y has a 70% chance of being 1, one is a chance that it is 0. So, y has got to be either 0 1 and thus the probability of it being 0 or 1, these two numbers have to add up to 1 or 200% chance. So, that's why if the chance of y being 1 is 0.7 or 70% chance, then the chance that it being 0 has got to be 0.3 or 30% chance. If someday you re-research papers or blog posts about legislative regression, sometimes you see this notation that f of x is equal to p of y equals 1, given the input features x and with parameters w and b. What the send I call in here is used to denote is just that w and b parameters that affect this computation of what is the probability of y being equal to 1 given the input feature x. For the purpose of this class, don't worry too much about what this vertical line and what this semicolon mean. You don't need to remember of follow any of this mathematical notation for this class, I'm mentioning this only because you may see this in other places. In the optional lab that follows this video, you also get to see how the sigma function is implemented in code. You can see a plot that uses the sigma function, so it's to do better on the classification task that you saw in the previous optional lab. Remember that the code will be provided to you, so you just have to run it. I hope you take a look and get familiar with the code. So congrats on getting here. You now know what is the logistic regression model, as well as the mathematical formula that defines logistic regression. For a long time, a lot of internet advertising was actually driven by basically a slight variation of logistic regression. This was very lucrative for some large companies, and this was basically the algorithm that decided what ad was shown to you and many others on some large websites. Now, there's even more to learn about this algorithm. In the next video, we'll take a look at the details of logistic regression. We'll look at some visualizations, and also examine something called the decision boundary. This would give you a few different ways to map the numbers that this model outputs, such as 0.3 or 0.7 or 0.65 to a prediction of whether why is actually 0 or 1. So, let's go on to the next video to learn more about logistic regression.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "Let's talk about legislative regression, which is probably the single most widely used classification"
+    },
+    {
+      "start": 6.0,
+      "end": 10.0,
+      "text": "algorithm in the world. This is something that I use all the time in my work."
+    },
+    {
+      "start": 10.0,
+      "end": 16.0,
+      "text": "Let's continue with the example of classifying whether a tumor is malignant."
+    },
+    {
+      "start": 16.0,
+      "end": 21.0,
+      "text": "Where, as before, we're going to use the label 1, or yes, the positive class to represent"
+    },
+    {
+      "start": 21.0,
+      "end": 28.0,
+      "text": "malignant tumors, and zero or no, a negative example is to represent the nine tumors."
+    },
+    {
+      "start": 28.0,
+      "end": 34.0,
+      "text": "Here's a ground for the dataset, where the horizontal axis is the tumor size, and the"
+    },
+    {
+      "start": 34.0,
+      "end": 40.0,
+      "text": "vertical axis takes on only values of zero and one, because it's a classification problem."
+    },
+    {
+      "start": 40.0,
+      "end": 46.0,
+      "text": "You saw in the last video that linear regression is not a good algorithm for this problem."
+    },
+    {
+      "start": 46.0,
+      "end": 54.0,
+      "text": "In contrast, what logistic regression we're ended doing is fit a curve that looks like this."
+    },
+    {
+      "start": 54.0,
+      "end": 62.0,
+      "text": "A sort of S shaped curve to this dataset, and so for this example, if a patient comes in"
+    },
+    {
+      "start": 62.0,
+      "end": 69.0,
+      "text": "with a tumor of this size, which I'm showing on the x-axis, then the algorithm will"
+    },
+    {
+      "start": 69.0,
+      "end": 76.0,
+      "text": "operate zero point seven, suggesting that it's closer or maybe more likely to be malignant"
+    },
+    {
+      "start": 76.0,
+      "end": 82.0,
+      "text": "and benign. We'll say more later what zero point seven actually means in this context,"
+    },
+    {
+      "start": 82.0,
+      "end": 89.0,
+      "text": "but the output label y is never zero point seven is only ever zero or one."
+    },
+    {
+      "start": 89.0,
+      "end": 94.0,
+      "text": "To build up to the logistic regression algorithm, there's an important mathematical function"
+    },
+    {
+      "start": 94.0,
+      "end": 103.0,
+      "text": "I'd like to describe, which is called the sigma function, sometimes also referred to as the logistic function."
+    },
+    {
+      "start": 103.0,
+      "end": 110.0,
+      "text": "The sigma function looks like this. Notice that the x-axis of the graphs on the left"
+    },
+    {
+      "start": 110.0,
+      "end": 116.0,
+      "text": "and right are different. In the graph to the left, on the x-axis is the tumor size,"
+    },
+    {
+      "start": 116.0,
+      "end": 122.0,
+      "text": "so it's all positive numbers. Whereas in the graph on the right, you have zero down here,"
+    },
+    {
+      "start": 122.0,
+      "end": 129.0,
+      "text": "and the horizontal axis takes on both negative and positive values."
+    },
+    {
+      "start": 129.0,
+      "end": 138.0,
+      "text": "And if label the horizontal axis z, and I'm showing here just a range of negative three to plus three."
+    },
+    {
+      "start": 138.0,
+      "end": 142.0,
+      "text": "So the sigma function occurs values between zero and one,"
+    },
+    {
+      "start": 142.0,
+      "end": 154.0,
+      "text": "and if I use g of z to dig down this function, then the formula of g of z is equal to 1 over 1 plus e to the negative z,"
+    },
+    {
+      "start": 154.0,
+      "end": 160.0,
+      "text": "where e is a mathematical constant that takes on the value of about 2.7,"
+    },
+    {
+      "start": 160.0,
+      "end": 166.0,
+      "text": "and so e to the negative z is that mathematical constant to the power of negative z."
+    },
+    {
+      "start": 166.0,
+      "end": 175.0,
+      "text": "Notice if z were really big, say 100, e to the negative z is e to the negative 100,"
+    },
+    {
+      "start": 175.0,
+      "end": 183.0,
+      "text": "which is a tiny, tiny number. So this ends up being 1 over 1 plus a tiny little number,"
+    },
+    {
+      "start": 183.0,
+      "end": 188.0,
+      "text": "and so the denominator will be basically very, very close to 1,"
+    },
+    {
+      "start": 188.0,
+      "end": 194.0,
+      "text": "which is why when z is large, g of z, that is the sigma function of z,"
+    },
+    {
+      "start": 194.0,
+      "end": 201.0,
+      "text": "is going to be very close to 1. And conversely, you can also check for yourself,"
+    },
+    {
+      "start": 201.0,
+      "end": 210.0,
+      "text": "that when z is a very large negative number, then g of z becomes 1 over a giant number,"
+    },
+    {
+      "start": 211.0,
+      "end": 215.0,
+      "text": "which is why g of z is very close to 0."
+    },
+    {
+      "start": 215.0,
+      "end": 221.0,
+      "text": "So that's why the sigma function has this shape, where it starts very close to 0,"
+    },
+    {
+      "start": 221.0,
+      "end": 226.0,
+      "text": "and slowly builds up from what grows to the value of 1."
+    },
+    {
+      "start": 226.0,
+      "end": 236.0,
+      "text": "Also, in the sigma function, when z is equal to 0, then e to the negative z is e to the negative 0,"
+    },
+    {
+      "start": 236.0,
+      "end": 246.0,
+      "text": "which is equal to 1, and so g of z is equal to 1 over 1 plus 1, which is 0.5."
+    },
+    {
+      "start": 246.0,
+      "end": 251.0,
+      "text": "So that's why it passes the vertical axis at 0.5."
+    },
+    {
+      "start": 251.0,
+      "end": 256.0,
+      "text": "Now, let's use this to build up to the logistic regression algorithm."
+    },
+    {
+      "start": 256.0,
+      "end": 259.0,
+      "text": "We're going to do this in two steps."
+    },
+    {
+      "start": 259.0,
+      "end": 263.0,
+      "text": "In the first step, I hope you remember that a straight life function,"
+    },
+    {
+      "start": 263.0,
+      "end": 271.0,
+      "text": "like a linear regression function, can be defined as w dot product of x plus b."
+    },
+    {
+      "start": 271.0,
+      "end": 278.0,
+      "text": "So let's store this value in a variable, which I'm going to call z."
+    },
+    {
+      "start": 278.0,
+      "end": 284.0,
+      "text": "And this will turn out to be the same z as the one you saw on the previous slide, but we'll get to that in a minute."
+    },
+    {
+      "start": 284.0,
+      "end": 291.0,
+      "text": "The next step then is to take this value of z, and pass it to the sigma function,"
+    },
+    {
+      "start": 291.0,
+      "end": 295.0,
+      "text": "also called the logistic function g."
+    },
+    {
+      "start": 295.0,
+      "end": 304.0,
+      "text": "So now, g of z, then outputs the value, computed by this formula, 1 over 1 plus e to the negative z,"
+    },
+    {
+      "start": 304.0,
+      "end": 308.0,
+      "text": "that's going to be between 0 and 1."
+    },
+    {
+      "start": 308.0,
+      "end": 318.0,
+      "text": "When you take these two equations and put them together, they then give you the logistic regression model f of x,"
+    },
+    {
+      "start": 318.0,
+      "end": 332.0,
+      "text": "which is equal to g of w x plus b, or equivalently g of z, which is equal to this formula over here."
+    },
+    {
+      "start": 332.0,
+      "end": 341.0,
+      "text": "So, this is the logistic regression model, and what it does is it inputs a feature or set a feature's x,"
+    },
+    {
+      "start": 341.0,
+      "end": 345.0,
+      "text": "and it outputs a number of between 0 and 1."
+    },
+    {
+      "start": 345.0,
+      "end": 351.0,
+      "text": "Next, let's take a look at how to interpret the output of logistic regression."
+    },
+    {
+      "start": 351.0,
+      "end": 355.0,
+      "text": "We'll return to the tumor classification example."
+    },
+    {
+      "start": 355.0,
+      "end": 363.0,
+      "text": "The way I encourage you to think of logistic regression's output is to think of it as outputting the probability"
+    },
+    {
+      "start": 363.0,
+      "end": 370.0,
+      "text": "that the class or the label y would be equal to 1 given a certain input x."
+    },
+    {
+      "start": 370.0,
+      "end": 378.0,
+      "text": "So, for example, in this application where x is the tumor size and y is either 0 or 1,"
+    },
+    {
+      "start": 379.0,
+      "end": 384.0,
+      "text": "if you have a patient come in and she has a tumor of a certain size x,"
+    },
+    {
+      "start": 384.0,
+      "end": 393.0,
+      "text": "and if based on this input x, the model outputs 0.7, then what that means is that the model is predicting"
+    },
+    {
+      "start": 393.0,
+      "end": 401.0,
+      "text": "or the model thinks that a 70% chance that the true label y would be equal to 1 for this patient."
+    },
+    {
+      "start": 401.0,
+      "end": 411.0,
+      "text": "In other words, the model is telling us that it thinks the patient has a 70% chance of the tumor turning out to be malignant."
+    },
+    {
+      "start": 411.0,
+      "end": 414.0,
+      "text": "Now, let me ask you a question."
+    },
+    {
+      "start": 414.0,
+      "end": 416.0,
+      "text": "See if you can get this right."
+    },
+    {
+      "start": 416.0,
+      "end": 421.0,
+      "text": "We know that y has to be either 0 or 1."
+    },
+    {
+      "start": 421.0,
+      "end": 428.0,
+      "text": "So, if y has a 70% chance of being 1, one is a chance that it is 0."
+    },
+    {
+      "start": 428.0,
+      "end": 435.0,
+      "text": "So, y has got to be either 0 1 and thus the probability of it being 0 or 1,"
+    },
+    {
+      "start": 435.0,
+      "end": 440.0,
+      "text": "these two numbers have to add up to 1 or 200% chance."
+    },
+    {
+      "start": 440.0,
+      "end": 446.0,
+      "text": "So, that's why if the chance of y being 1 is 0.7 or 70% chance,"
+    },
+    {
+      "start": 446.0,
+      "end": 452.0,
+      "text": "then the chance that it being 0 has got to be 0.3 or 30% chance."
+    },
+    {
+      "start": 452.0,
+      "end": 457.0,
+      "text": "If someday you re-research papers or blog posts about legislative regression,"
+    },
+    {
+      "start": 457.0,
+      "end": 465.0,
+      "text": "sometimes you see this notation that f of x is equal to p of y equals 1,"
+    },
+    {
+      "start": 465.0,
+      "end": 471.0,
+      "text": "given the input features x and with parameters w and b."
+    },
+    {
+      "start": 471.0,
+      "end": 480.0,
+      "text": "What the send I call in here is used to denote is just that w and b parameters that affect this computation of"
+    },
+    {
+      "start": 480.0,
+      "end": 485.0,
+      "text": "what is the probability of y being equal to 1 given the input feature x."
+    },
+    {
+      "start": 485.0,
+      "end": 491.0,
+      "text": "For the purpose of this class, don't worry too much about what this vertical line and what this semicolon"
+    },
+    {
+      "start": 491.0,
+      "end": 492.0,
+      "text": "mean."
+    },
+    {
+      "start": 492.0,
+      "end": 497.0,
+      "text": "You don't need to remember of follow any of this mathematical notation for this class,"
+    },
+    {
+      "start": 497.0,
+      "end": 501.0,
+      "text": "I'm mentioning this only because you may see this in other places."
+    },
+    {
+      "start": 501.0,
+      "end": 508.0,
+      "text": "In the optional lab that follows this video, you also get to see how the sigma function is implemented in code."
+    },
+    {
+      "start": 508.0,
+      "end": 517.0,
+      "text": "You can see a plot that uses the sigma function, so it's to do better on the classification task that you saw in the previous optional lab."
+    },
+    {
+      "start": 517.0,
+      "end": 521.0,
+      "text": "Remember that the code will be provided to you, so you just have to run it."
+    },
+    {
+      "start": 521.0,
+      "end": 525.0,
+      "text": "I hope you take a look and get familiar with the code."
+    },
+    {
+      "start": 525.0,
+      "end": 528.0,
+      "text": "So congrats on getting here."
+    },
+    {
+      "start": 528.0,
+      "end": 536.0,
+      "text": "You now know what is the logistic regression model, as well as the mathematical formula that defines logistic regression."
+    },
+    {
+      "start": 536.0,
+      "end": 544.0,
+      "text": "For a long time, a lot of internet advertising was actually driven by basically a slight variation of logistic regression."
+    },
+    {
+      "start": 544.0,
+      "end": 553.0,
+      "text": "This was very lucrative for some large companies, and this was basically the algorithm that decided what ad was shown to you and many others on some large websites."
+    },
+    {
+      "start": 553.0,
+      "end": 557.0,
+      "text": "Now, there's even more to learn about this algorithm."
+    },
+    {
+      "start": 557.0,
+      "end": 562.0,
+      "text": "In the next video, we'll take a look at the details of logistic regression."
+    },
+    {
+      "start": 562.0,
+      "end": 568.0,
+      "text": "We'll look at some visualizations, and also examine something called the decision boundary."
+    },
+    {
+      "start": 568.0,
+      "end": 582.0,
+      "text": "This would give you a few different ways to map the numbers that this model outputs, such as 0.3 or 0.7 or 0.65 to a prediction of whether why is actually 0 or 1."
+    },
+    {
+      "start": 582.0,
+      "end": 588.0,
+      "text": "So, let's go on to the next video to learn more about logistic regression."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.996653139591217,
+    "duration": 588.50975,
+    "duration_after_vad": 588.50975,
+    "all_language_probs": [
+      [
+        "en",
+        0.996653139591217
+      ],
+      [
+        "la",
+        0.0007652867934666574
+      ],
+      [
+        "ja",
+        0.0007538159261457622
+      ],
+      [
+        "ko",
+        0.0002792608574964106
+      ],
+      [
+        "cy",
+        0.00026561703998595476
+      ],
+      [
+        "zh",
+        0.00018133832782041281
+      ],
+      [
+        "nn",
+        0.00014283272321335971
+      ],
+      [
+        "km",
+        0.00010498762276256457
+      ],
+      [
+        "tl",
+        9.082430187845603e-05
+      ],
+      [
+        "ms",
+        7.3489427450113e-05
+      ],
+      [
+        "es",
+        7.015132723608986e-05
+      ],
+      [
+        "fr",
+        6.67702843202278e-05
+      ],
+      [
+        "nl",
+        4.524543692241423e-05
+      ],
+      [
+        "pt",
+        4.3956464651273564e-05
+      ],
+      [
+        "ar",
+        3.4978871553903446e-05
+      ],
+      [
+        "fi",
+        3.328219099785201e-05
+      ],
+      [
+        "th",
+        3.0221959605114534e-05
+      ],
+      [
+        "haw",
+        2.7657901227939874e-05
+      ],
+      [
+        "jw",
+        2.5144674509647302e-05
+      ],
+      [
+        "pl",
+        2.5130264475592412e-05
+      ],
+      [
+        "ru",
+        2.3834734747651964e-05
+      ],
+      [
+        "id",
+        2.2171565433382057e-05
+      ],
+      [
+        "sv",
+        1.7309637769358233e-05
+      ],
+      [
+        "hu",
+        1.5984422134351917e-05
+      ],
+      [
+        "de",
+        1.453327240596991e-05
+      ],
+      [
+        "bo",
+        1.3243843568488955e-05
+      ],
+      [
+        "it",
+        1.269427957595326e-05
+      ],
+      [
+        "sw",
+        1.1189785254828166e-05
+      ],
+      [
+        "vi",
+        1.0137909157492686e-05
+      ],
+      [
+        "mi",
+        9.652713742980268e-06
+      ],
+      [
+        "sl",
+        9.363040589960292e-06
+      ],
+      [
+        "el",
+        9.258204045181628e-06
+      ],
+      [
+        "mn",
+        8.761672688706312e-06
+      ],
+      [
+        "my",
+        7.51941979615367e-06
+      ],
+      [
+        "no",
+        6.848226803413127e-06
+      ],
+      [
+        "sn",
+        6.71630778015242e-06
+      ],
+      [
+        "uk",
+        6.0537604440469295e-06
+      ],
+      [
+        "tr",
+        5.701638656319119e-06
+      ],
+      [
+        "fa",
+        4.9376380957255606e-06
+      ],
+      [
+        "hi",
+        4.857666681346018e-06
+      ],
+      [
+        "br",
+        4.594925030687591e-06
+      ],
+      [
+        "bn",
+        4.1319926822325215e-06
+      ],
+      [
+        "yo",
+        3.912353349733166e-06
+      ],
+      [
+        "he",
+        3.7973604776198044e-06
+      ],
+      [
+        "si",
+        3.6802366594201885e-06
+      ],
+      [
+        "ur",
+        3.6182352687319508e-06
+      ],
+      [
+        "da",
+        3.5112109344481723e-06
+      ],
+      [
+        "cs",
+        3.1647205105400644e-06
+      ],
+      [
+        "af",
+        2.890158157242695e-06
+      ],
+      [
+        "ml",
+        2.780174781946698e-06
+      ],
+      [
+        "mt",
+        2.6057095965370536e-06
+      ],
+      [
+        "yi",
+        2.3912109554657945e-06
+      ],
+      [
+        "sa",
+        2.240855337731773e-06
+      ],
+      [
+        "bg",
+        2.1264747829263797e-06
+      ],
+      [
+        "ro",
+        2.126241497535375e-06
+      ],
+      [
+        "lv",
+        1.9624260403361404e-06
+      ],
+      [
+        "ta",
+        1.9393075945117744e-06
+      ],
+      [
+        "sq",
+        1.5244827409333084e-06
+      ],
+      [
+        "te",
+        1.3944471675131354e-06
+      ],
+      [
+        "hy",
+        1.2883817817055387e-06
+      ],
+      [
+        "ht",
+        1.0027470125351101e-06
+      ],
+      [
+        "is",
+        8.382995702049811e-07
+      ],
+      [
+        "fo",
+        7.767909551148477e-07
+      ],
+      [
+        "eu",
+        7.259349104060675e-07
+      ],
+      [
+        "bs",
+        6.013083293510135e-07
+      ],
+      [
+        "ps",
+        5.923670869378839e-07
+      ],
+      [
+        "et",
+        5.901842996536288e-07
+      ],
+      [
+        "gl",
+        5.731101282435702e-07
+      ],
+      [
+        "oc",
+        5.720332865166711e-07
+      ],
+      [
+        "hr",
+        5.609173285847646e-07
+      ],
+      [
+        "ca",
+        4.739329995118169e-07
+      ],
+      [
+        "lt",
+        4.227054262173624e-07
+      ],
+      [
+        "az",
+        2.68505260692109e-07
+      ],
+      [
+        "as",
+        2.6758451099340164e-07
+      ],
+      [
+        "ne",
+        2.63579977399786e-07
+      ],
+      [
+        "mk",
+        2.4697092726455594e-07
+      ],
+      [
+        "sr",
+        1.8217041031221015e-07
+      ],
+      [
+        "am",
+        1.793139716710357e-07
+      ],
+      [
+        "sk",
+        1.7681568920124846e-07
+      ],
+      [
+        "pa",
+        1.5339935544034233e-07
+      ],
+      [
+        "lo",
+        1.4688734495393874e-07
+      ],
+      [
+        "mr",
+        1.38432213248052e-07
+      ],
+      [
+        "be",
+        1.256146049399831e-07
+      ],
+      [
+        "ka",
+        9.947845569513447e-08
+      ],
+      [
+        "kk",
+        6.892682336001599e-08
+      ],
+      [
+        "sd",
+        6.292795973195098e-08
+      ],
+      [
+        "kn",
+        4.681298904074538e-08
+      ],
+      [
+        "gu",
+        4.483537807686844e-08
+      ],
+      [
+        "so",
+        4.4259135023594354e-08
+      ],
+      [
+        "ln",
+        2.3151137895638385e-08
+      ],
+      [
+        "tt",
+        6.964862020453211e-09
+      ],
+      [
+        "tg",
+        5.595633734145622e-09
+      ],
+      [
+        "lb",
+        4.165331635164193e-09
+      ],
+      [
+        "ha",
+        3.196577225139663e-09
+      ],
+      [
+        "su",
+        1.2472004540242665e-09
+      ],
+      [
+        "mg",
+        8.502848425351317e-10
+      ],
+      [
+        "ba",
+        5.923187496037485e-10
+      ],
+      [
+        "tk",
+        5.511527345625211e-10
+      ],
+      [
+        "uz",
+        9.341735718315647e-11
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

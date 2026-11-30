@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="描述环境当前情况、供智能体决策的信息，如位置和速度。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>状态 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>状态</h1><div class="aliases">state · S · 状态空间</div><p class="lede">描述环境当前情况、供智能体决策的信息，如位置和速度。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在强化学习中状态记为 S，是选择动作的依据。自主直升机通过传感器获得位置、姿态、速度等状态，并据此控制两个操纵杆。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>定义强化学习输入</li><li>构建状态到动作的映射</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>用 S 表示，是决策所需的观测信息。</li><li>直升机状态包括位置、姿态、速度。</li><li>需可观测，算法才能据此选择动作。</li><li>监督学习类比中 X 对应 S。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本课假设状态可观测；未讨论部分可观测或状态设计问题。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88.html">动作集合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%87%AA%E4%B8%BB%E7%9B%B4%E5%8D%87%E6%9C%BA.html">自主直升机</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%9C%80%E4%BC%98%E7%AD%96%E7%95%A5.html">最优策略</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>如果状态信息不可获得，本课的问题框架还直接成立吗？</summary><div class="quiz-a">不直接成立；课程假设环境状态可观测。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=134" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p134 第三周 1.1 什么是强化学习</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88.html">动作集合</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0%EF%BC%88Q%E5%87%BD%E6%95%B0%EF%BC%89.html">状态-动作价值函数（Q函数）</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB.html">状态转移</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%8E%AF%E5%A2%83%EF%BC%88Environment%EF%BC%89.html">环境（Environment）</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E9%80%89%E6%8B%A9.html"><small>上一张</small>特征选择</a><a class="next" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html"><small>下一张</small>状态-动作价值函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

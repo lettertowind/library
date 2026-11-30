@@ -1,0 +1,1169 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=41\n\n## 1. 主题与符号约定\n\n本节讨论用于逻辑回归的正则化方法（regularized logistic regression）。核心目标是：在逻辑回归使用大量特征或高次多项式特征时，通过正则化抑制过拟合（overfitting），并使梯度下降更新公式可实际实现。\n\n逻辑回归模型定义为  \n$$\nf_{w,b}(x)=g(z)=\\frac{1}{1+e^{-z}},\\qquad z=w^\\top x+b=\\sum_{j=1}^{n}w_jx_j+b,\n$$\n其中 $g(\\cdot)$ 为 sigmoid 函数，$f_{w,b}(x)$ 表示预测概率。若使用高次多项式特征，则 $z$ 可以是高次多项式，再传入 sigmoid 函数计算 $f$。\n\n主要符号记法如下：\n\n| 符号 | 含义 |\n|---|---|\n| $m$ | 训练样本数 |\n| $n$ | 特征数 |\n| $x^{(i)}$ | 第 $i$ 个训练样本的特征向量 |\n| $y^{(i)}$ | 第 $i$ 个训练样本的标签 |\n| $w_j$ | 第 $j$ 个特征对应的参数 |\n| $b$ | 偏置参数 |\n| $\\lambda$ | 正则化参数，控制正则化惩罚强度 |\n| $\\alpha$ | 梯度下降学习率 |\n\n## 2. 过拟合问题与正则化动机\n\n主题句：逻辑回归在使用高次多项式特征或大量特征时可能过拟合，正则化通过惩罚参数 $w_1,\\dots,w_n$ 降低模型复杂度。\n\n当逻辑回归使用非常高阶的多项式特征时，$z$ 为高次多项式，经过 sigmoid 函数得到 $f$。此时模型可能得到过度复杂的决策边界（decision boundary），在训练集上拟合很好，但泛化到新样本的能力较差。\n\n更一般地，当逻辑回归使用大量特征时，无论这些特征是多项式特征还是其他特征，过拟合风险都会增加。正则化的作用是惩罚参数 $w_1,w_2,\\dots,w_n$，防止它们过大。即使仍在拟合高次多项式，正则化后也可能得到更合理的决策边界，从而更好地分离正负样本，并有望泛化到训练集之外的新样本。\n\n## 3. 正则化逻辑回归的代价函数\n\n主题句：正则化逻辑回归在原始逻辑回归交叉熵代价函数上增加参数平方和惩罚项，但偏置 $b$ 不被正则化。\n\n原始逻辑回归代价函数为  \n$$\nJ(w,b)=-\\frac{1}{m}\\sum_{i=1}^{m}\\left[\ny^{(i)}\\log f_{w,b}\\left(x^{(i)}\\right)\n+\\left(1-y^{(i)}\\right)\\log\\left(1-f_{w,b}\\left(x^{(i)}\\right)\\right)\n\\right].\n$$\n\n加入正则化项后，代价函数变为  \n$$\nJ(w,b)=-\\frac{1}{m}\\sum_{i=1}^{m}\\left[\ny^{(i)}\\log f_{w,b}\\left(x^{(i)}\\right)\n+\\left(1-y^{(i)}\\right)\\log\\left(1-f_{w,b}\\left(x^{(i)}\\right)\\right)\n\\right]\n+\\frac{\\lambda}{2m}\\sum_{j=1}^{n}w_j^2.\n$$\n\n其中正则化项为  \n$$\n\\frac{\\lambda}{2m}\\sum_{j=1}^{n}w_j^2,\n$$\n它只惩罚 $w_1,\\dots,w_n$，不惩罚 $b$。最小化该代价函数关于 $w$ 和 $b$ 时，会使 $w_1,\\dots,w_n$ 受到惩罚，避免参数过大。系数中的 $2$ 便于后续求导时与平方项导数中的 $2$ 相消。\n\n## 4. 正则化逻辑回归的梯度下降\n\n主题句：正则化逻辑回归仍使用梯度下降最小化代价函数，其梯度更新形式与正则化线性回归相似，但预测函数 $f$ 的定义不同。\n\n目标是最小化包含正则化项的代价函数 $J(w,b)$。使用梯度下降时，需要同时更新所有参数 $w_j$ 与 $b$。\n\n对 $w_j$，$j=1,\\dots,n$，梯度为  \n$$\n\\frac{\\partial J}{\\partial w_j}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}\\left(x^{(i)}\\right)-y^{(i)}\\right)x_j^{(i)}\n+\\frac{\\lambda}{m}w_j.\n$$\n\n对 $b$，由于正则化项不包含 $b$，梯度为  \n$$\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}\\left(x^{(i)}\\right)-y^{(i)}\\right).\n$$\n\n因此，梯度下降的同步更新规则为  \n$$\nw_j:=w_j-\\alpha\\left[\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}\\left(x^{(i)}\\right)-y^{(i)}\\right)x_j^{(i)}\n+\\frac{\\lambda}{m}w_j\n\\right],\\qquad j=1,\\dots,n,\n$$\n$$\nb:=b-\\alpha\\left[\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}\\left(x^{(i)}\\right)-y^{(i)}\\right)\n\\right].\n$$\n\n推导要点：正则化项对 $w_j$ 的导数为  \n$$\n\\frac{\\partial}{\\partial w_j}\\left(\\frac{\\lambda}{2m}w_j^2\\right)=\\frac{\\lambda}{m}w_j,\n$$\n而对 $b$ 的导数为 $0$，因此 $b$ 的更新与未正则化逻辑回归相同。\n\n## 5. 算法组织：目标—假设—步骤—代价函数—适用条件\n\n主题句：正则化逻辑回归的训练算法可按目标、假设、步骤、代价函数和适用条件组织如下。\n\n- **目标**：在高维特征或高次多项式特征下训练逻辑回归，并通过正则化降低过拟合风险，使决策边界更合理、泛化能力更好。\n- **假设**：模型输出为 $f_{w,b}(x)=g(z)$，其中 $z=w^\\top x+b$，$g$ 为 sigmoid 函数；使用梯度下降优化；正则化参数 $\\lambda\\ge 0$ 已知或需选择。\n- **步骤一**：初始化参数 $w$ 与 $b$。\n- **步骤二**：对每个训练样本计算 $z^{(i)}=w^\\top x^{(i)}+b$，再计算 $f_{w,b}(x^{(i)})=g(z^{(i)})$。\n- **步骤三**：计算带正则化项的代价函数 $J(w,b)$。\n- **步骤四**：计算梯度：对 $w_j$ 使用含 $\\frac{\\lambda}{m}w_j$ 的梯度，对 $b$ 使用不含正则项的梯度。\n- **步骤五**：同步更新 $w_j$ 与 $b$，重复迭代直至满足收敛条件。\n- **代价函数**：\n$$\nJ(w,b)=-\\frac{1}{m}\\sum_{i=1}^{m}\\left[\ny^{(i)}\\log f_{w,b}\\left(x^{(i)}\\right)\n+\\left(1-y^{(i)}\\right)\\log\\left(1-f_{w,b}\\left(x^{(i)}\\right)\\right)\n\\right]\n+\\frac{\\lambda}{2m}\\sum_{j=1}^{n}w_j^2.\n$$\n- **适用条件**：逻辑回归使用大量特征或高次多项式特征、存在过拟合风险时适用；通过选择不同的 $\\lambda$ 控制正则化强度。$\\lambda=0$ 时退化为普通逻辑回归。\n\n## 6. 与正则化线性回归的对比及常见误解\n\n主题句：正则化逻辑回归的梯度更新与正则化线性回归在形式上高度相似，但必须注意预测函数 $f$ 的定义不同，且偏置 $b$ 不被正则化。\n\n- **与正则化线性回归的对比**：正则化逻辑回归的更新公式与正则化线性回归的更新公式形式相同，唯一关键区别是 $f$ 的定义。逻辑回归中  \n$$\nf_{w,b}(x)=g(z)=\\frac{1}{1+e^{-z}},\n$$\n而线性回归中 $f$ 是线性函数。不能因为更新公式相似而混用两种模型的输出定义。\n- **只正则化 $w_j$，不正则化 $b$**：代价函数中的正则项为 $\\frac{\\lambda}{2m}\\sum_{j=1}^{n}w_j^2$，不包含 $b$。因此 $b$ 的梯度更新中没有 $\\frac{\\lambda}{m}b$ 项。\n- **正则化的作用不是改变模型基本形式**：逻辑回归仍然使用 sigmoid 函数和参数 $w,b$；正则化是在代价函数中增加惩罚项，抑制 $w_1,\\dots,w_n$ 过大。\n- **高次多项式特征下仍需正则化**：即使使用高次多项式特征，正则化后仍可能得到更合理的决策边界；正则化的目标是改善泛化，而不是简单禁止高次特征。\n- **转录中未给出的数值实例**：视频未给出具体的 $m,n,\\lambda,\\alpha$ 数值，也未展示逐步数值演算；给出的关键参数关系是代价函数中的正则项系数为 $\\frac{\\lambda}{2m}$，梯度中的正则项为 $\\frac{\\lambda}{m}w_j$。\n\n## 7. 实践建议与课程延伸\n\n主题句：本节内容需要在代码中实现，并通过调节 $\\lambda$ 观察正则化对回归与分类模型的影响。\n\n- 在可选实验（optional lab）中，可 revisiting overfitting，通过交互式图选择 $\\lambda$ 的值，在梯度下降过程中为正则化和分类模型启用正则化。\n- 应查看正则化逻辑回归的实现代码，因为本周实践实验（practice lab）要求自行实现该算法。\n- 讲师强调：理解并应用 linear regression 与 logistic regression 已足以构建有价值的应用；知道如何减少 overfitting 是实际工作中的重要技能。\n- 后续课程将进入神经网络（neural networks）与深度学习（deep learning）。神经网络会复用本节涉及的代价函数、梯度下降和 sigmoid 函数等概念。",
+  "transcript": {
+    "language": "en",
+    "full_text": "In this video, you see how to implement regularized logistic regression. Just as a gradient update for logistic regression has seemed surprisingly similar to the gradient update for linear regression, you find that the gradient is an update for regularized logistic regression will also look similar to the update for regularized linear regression. Let's take a look. Yes, the idea. We saw earlier that logistic regression can be prone to overfitting if you fit it with very high order polynomial features like this. Here Z is a high order polynomial that gets passed into the sigma function like so to compute f. And in particular, you can enter with a decision boundary that is overly complex and overfist as training set. More generally, when you train logistic regression with a lot of features, whether polynomial features or some other features, there can be a higher risk of overfitting. This was the cost function for logistic regression. If you want to modify it to use regularization, all you need to do is add to it the following term. Let's add lambda de regularization parameter over 2m times the sum from j equals 1 through n where n is the number of features as usual of wj squared. So when you minimize this cost function as a function of w and b, it has the effects of penalizing parameters w1, w2, through wn, and preventing them from being too large. And if you do this, then even though you're fitting a high order polynomial with a lot of frances, you still get a decision boundary that looks like this. Some people look more reasonable for separating positive and negative examples while also generalizing hopefully to new examples, not in the training set. So when using regularization, even when you have a lot of features, how can you actually implement this? How can you actually minimize this cost function j of wp that includes the regularization term? Well, let's use gradient descent as before. So here's the cost function that you want to minimize and implement gradient descent as before would carry out the following simultaneous updates over wj and b. These are the usual update rules for gradient descent and just like regularized linear regression when you compute what are these derivative terms? The only thing that changes now is that the derivative respect to wj gets this additional term, lambda over m times wj added here at the end. And again, it looks a lot like the update for regularized linear regression. In fact, it's the exact same equation except for the fact that the definition of f is now no longer the linear function is the logistic function applied to z. And similar to linear regression, we were regularized only the parameters wj but not the parameter b, which is why there's no change the update you would make for b. In the final optional lab of this week, you revisit overfitting. And in the interactive plot, in the optional lab, you can now choose to regularize your models both regression and classification by enabling regularization during gradient descent by selecting a value for lambda. Please take a look at the code for implementing regularized logistic regression in particular because you implement this in a practice lab yourself at the end of this week. So now you know how to implement regularized logistic regression. When I walk around silicon value, there are many engineers using machine learning to create a ton of value, sometimes making a lot of money for the companies. And I know you've only been studying this stuff for a few weeks, but if you understand and can apply linear regression and the just regression, that's actually all you need to create some very valuable applications. While the specific learning arms you use are important, knowing things like wind and how to reduce overfitting, turns out to be one of the very valuable skills in the real world as well. So I want to say congratulations on how far you've come. And I want to say great job for getting through all the way to the end of this video. I hope you also work through the practice labs and quizzes. Having said that, there's so many more exciting things to learn. In the second course of this specialization, you learn about neural networks, also called deep learning algorithms. Neon networks are responsible for many of the latest breakthroughs in the I today, from practical speech recognition to computers accurately recognizing objects and images to self-driving calls. The way a neural network gets built actually uses a lot of what you've already learned, like costumes, and gradient descent, and sigma functions. So again, congratulations on reaching the end of this third and final week of course one. I hope you have fun with the labs, and I will see you in next week's material on neural networks.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 6.08,
+        "text": "In this video, you see how to implement regularized logistic regression."
+      },
+      {
+        "start": 6.08,
+        "end": 11.36,
+        "text": "Just as a gradient update for logistic regression has seemed surprisingly similar to the"
+      },
+      {
+        "start": 11.36,
+        "end": 16.32,
+        "text": "gradient update for linear regression, you find that the gradient is an update for regularized"
+      },
+      {
+        "start": 16.32,
+        "end": 21.04,
+        "text": "logistic regression will also look similar to the update for regularized linear regression."
+      },
+      {
+        "start": 21.6,
+        "end": 27.92,
+        "text": "Let's take a look. Yes, the idea. We saw earlier that logistic regression can be prone to overfitting"
+      },
+      {
+        "start": 27.92,
+        "end": 35.36,
+        "text": "if you fit it with very high order polynomial features like this. Here Z is a high order"
+      },
+      {
+        "start": 35.36,
+        "end": 42.96,
+        "text": "polynomial that gets passed into the sigma function like so to compute f. And in particular,"
+      },
+      {
+        "start": 42.96,
+        "end": 48.400000000000006,
+        "text": "you can enter with a decision boundary that is overly complex and overfist as training set."
+      },
+      {
+        "start": 50.160000000000004,
+        "end": 54.8,
+        "text": "More generally, when you train logistic regression with a lot of features,"
+      },
+      {
+        "start": 54.800000000000004,
+        "end": 60.88,
+        "text": "whether polynomial features or some other features, there can be a higher risk of overfitting."
+      },
+      {
+        "start": 62.00000000000001,
+        "end": 68.72,
+        "text": "This was the cost function for logistic regression. If you want to modify it to use regularization,"
+      },
+      {
+        "start": 69.28,
+        "end": 76.64,
+        "text": "all you need to do is add to it the following term. Let's add lambda de regularization parameter over"
+      },
+      {
+        "start": 76.64,
+        "end": 84.24,
+        "text": "2m times the sum from j equals 1 through n where n is the number of features as usual of"
+      },
+      {
+        "start": 84.24,
+        "end": 91.12,
+        "text": "wj squared. So when you minimize this cost function as a function of w and b,"
+      },
+      {
+        "start": 91.12,
+        "end": 98.56,
+        "text": "it has the effects of penalizing parameters w1, w2, through wn, and preventing them from being too large."
+      },
+      {
+        "start": 99.44,
+        "end": 104.64,
+        "text": "And if you do this, then even though you're fitting a high order polynomial with a lot of"
+      },
+      {
+        "start": 104.64,
+        "end": 111.44,
+        "text": "frances, you still get a decision boundary that looks like this. Some people look more reasonable"
+      },
+      {
+        "start": 111.44,
+        "end": 118.0,
+        "text": "for separating positive and negative examples while also generalizing hopefully to new examples,"
+      },
+      {
+        "start": 118.0,
+        "end": 123.84,
+        "text": "not in the training set. So when using regularization, even when you have a lot of features,"
+      },
+      {
+        "start": 124.56,
+        "end": 130.48,
+        "text": "how can you actually implement this? How can you actually minimize this cost function j of wp"
+      },
+      {
+        "start": 131.04,
+        "end": 136.56,
+        "text": "that includes the regularization term? Well, let's use gradient descent as before."
+      },
+      {
+        "start": 137.51999999999998,
+        "end": 144.16,
+        "text": "So here's the cost function that you want to minimize and implement gradient descent as before"
+      },
+      {
+        "start": 144.16,
+        "end": 152.39999999999998,
+        "text": "would carry out the following simultaneous updates over wj and b. These are the usual"
+      },
+      {
+        "start": 152.39999999999998,
+        "end": 159.28,
+        "text": "update rules for gradient descent and just like regularized linear regression when you compute"
+      },
+      {
+        "start": 159.28,
+        "end": 164.72,
+        "text": "what are these derivative terms? The only thing that changes now is that the derivative"
+      },
+      {
+        "start": 164.72,
+        "end": 173.84,
+        "text": "respect to wj gets this additional term, lambda over m times wj added here at the end."
+      },
+      {
+        "start": 174.72,
+        "end": 180.16,
+        "text": "And again, it looks a lot like the update for regularized linear regression. In fact,"
+      },
+      {
+        "start": 180.16,
+        "end": 186.4,
+        "text": "it's the exact same equation except for the fact that the definition of f is now no longer the"
+      },
+      {
+        "start": 186.4,
+        "end": 193.76000000000002,
+        "text": "linear function is the logistic function applied to z. And similar to linear regression,"
+      },
+      {
+        "start": 193.76000000000002,
+        "end": 200.32,
+        "text": "we were regularized only the parameters wj but not the parameter b, which is why there's no"
+      },
+      {
+        "start": 200.32,
+        "end": 207.20000000000002,
+        "text": "change the update you would make for b. In the final optional lab of this week,"
+      },
+      {
+        "start": 207.76,
+        "end": 214.96,
+        "text": "you revisit overfitting. And in the interactive plot, in the optional lab, you can now choose to"
+      },
+      {
+        "start": 214.96,
+        "end": 222.32000000000002,
+        "text": "regularize your models both regression and classification by enabling regularization during gradient descent"
+      },
+      {
+        "start": 222.32000000000002,
+        "end": 228.24,
+        "text": "by selecting a value for lambda. Please take a look at the code for implementing regularized"
+      },
+      {
+        "start": 228.24,
+        "end": 233.60000000000002,
+        "text": "logistic regression in particular because you implement this in a practice lab yourself at the end of"
+      },
+      {
+        "start": 233.60000000000002,
+        "end": 242.08,
+        "text": "this week. So now you know how to implement regularized logistic regression. When I walk around"
+      },
+      {
+        "start": 242.08,
+        "end": 246.8,
+        "text": "silicon value, there are many engineers using machine learning to create a ton of value,"
+      },
+      {
+        "start": 246.8,
+        "end": 252.24,
+        "text": "sometimes making a lot of money for the companies. And I know you've only been studying this stuff"
+      },
+      {
+        "start": 252.24,
+        "end": 258.8,
+        "text": "for a few weeks, but if you understand and can apply linear regression and the just regression,"
+      },
+      {
+        "start": 258.8,
+        "end": 264.64,
+        "text": "that's actually all you need to create some very valuable applications. While the specific"
+      },
+      {
+        "start": 264.64,
+        "end": 270.8,
+        "text": "learning arms you use are important, knowing things like wind and how to reduce overfitting,"
+      },
+      {
+        "start": 270.8,
+        "end": 276.24,
+        "text": "turns out to be one of the very valuable skills in the real world as well. So I want to say"
+      },
+      {
+        "start": 276.24,
+        "end": 281.6,
+        "text": "congratulations on how far you've come. And I want to say great job for getting through all the"
+      },
+      {
+        "start": 281.6,
+        "end": 287.84000000000003,
+        "text": "way to the end of this video. I hope you also work through the practice labs and quizzes."
+      },
+      {
+        "start": 288.88,
+        "end": 294.88,
+        "text": "Having said that, there's so many more exciting things to learn. In the second course of this"
+      },
+      {
+        "start": 294.88,
+        "end": 300.56,
+        "text": "specialization, you learn about neural networks, also called deep learning algorithms."
+      },
+      {
+        "start": 300.56,
+        "end": 304.88,
+        "text": "Neon networks are responsible for many of the latest breakthroughs in the I today,"
+      },
+      {
+        "start": 304.88,
+        "end": 310.15999999999997,
+        "text": "from practical speech recognition to computers accurately recognizing objects and images"
+      },
+      {
+        "start": 310.15999999999997,
+        "end": 315.92,
+        "text": "to self-driving calls. The way a neural network gets built actually uses a lot of what you've"
+      },
+      {
+        "start": 315.92,
+        "end": 322.56,
+        "text": "already learned, like costumes, and gradient descent, and sigma functions. So again, congratulations"
+      },
+      {
+        "start": 322.72,
+        "end": 328.24,
+        "text": "on reaching the end of this third and final week of course one. I hope you have fun with the labs,"
+      },
+      {
+        "start": 328.24,
+        "end": 333.92,
+        "text": "and I will see you in next week's material on neural networks."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.994669497013092,
+      "duration": 332.788375,
+      "duration_after_vad": 332.788375,
+      "all_language_probs": [
+        [
+          "en",
+          0.994669497013092
+        ],
+        [
+          "zh",
+          0.0012246462283656001
+        ],
+        [
+          "la",
+          0.0003801549319177866
+        ],
+        [
+          "ja",
+          0.0003381219576112926
+        ],
+        [
+          "ar",
+          0.0002919667458627373
+        ],
+        [
+          "cy",
+          0.0002739736228249967
+        ],
+        [
+          "ko",
+          0.0002567218034528196
+        ],
+        [
+          "ms",
+          0.00023493726621381938
+        ],
+        [
+          "sv",
+          0.00022146047558635473
+        ],
+        [
+          "nn",
+          0.000219845212996006
+        ],
+        [
+          "fr",
+          0.00021756262867711484
+        ],
+        [
+          "th",
+          0.00015433474618475884
+        ],
+        [
+          "km",
+          0.00013089878484606743
+        ],
+        [
+          "bo",
+          0.00011867973807966337
+        ],
+        [
+          "nl",
+          0.0001169905299320817
+        ],
+        [
+          "de",
+          0.00011145527969347313
+        ],
+        [
+          "da",
+          7.616603397764266e-05
+        ],
+        [
+          "pt",
+          7.012088462943211e-05
+        ],
+        [
+          "es",
+          6.328964082058519e-05
+        ],
+        [
+          "vi",
+          6.123312778072432e-05
+        ],
+        [
+          "tl",
+          6.0449652664829046e-05
+        ],
+        [
+          "ml",
+          5.888328087166883e-05
+        ],
+        [
+          "fi",
+          5.4934054787736386e-05
+        ],
+        [
+          "my",
+          5.010142922401428e-05
+        ],
+        [
+          "el",
+          4.6413646487053484e-05
+        ],
+        [
+          "ru",
+          3.455697878962383e-05
+        ],
+        [
+          "jw",
+          3.317751907161437e-05
+        ],
+        [
+          "id",
+          3.0808132578385994e-05
+        ],
+        [
+          "no",
+          2.6059095034725033e-05
+        ],
+        [
+          "it",
+          2.582283559604548e-05
+        ],
+        [
+          "tr",
+          2.5377774363732897e-05
+        ],
+        [
+          "hu",
+          2.4023596779443324e-05
+        ],
+        [
+          "ur",
+          2.3752296328893863e-05
+        ],
+        [
+          "pl",
+          2.148175371985417e-05
+        ],
+        [
+          "af",
+          2.141960612789262e-05
+        ],
+        [
+          "mn",
+          1.9822879039566033e-05
+        ],
+        [
+          "hi",
+          1.9043036445509642e-05
+        ],
+        [
+          "he",
+          1.63004151545465e-05
+        ],
+        [
+          "haw",
+          1.5505180272157304e-05
+        ],
+        [
+          "bn",
+          1.248770331585547e-05
+        ],
+        [
+          "sl",
+          1.1970121704507619e-05
+        ],
+        [
+          "mi",
+          1.0737419870565645e-05
+        ],
+        [
+          "si",
+          1.0690582712413743e-05
+        ],
+        [
+          "ta",
+          1.0675239536794834e-05
+        ],
+        [
+          "fa",
+          1.052217157848645e-05
+        ],
+        [
+          "sw",
+          9.36562992137624e-06
+        ],
+        [
+          "mt",
+          9.178038453683257e-06
+        ],
+        [
+          "sn",
+          7.782862667227164e-06
+        ],
+        [
+          "uk",
+          6.725082130287774e-06
+        ],
+        [
+          "fo",
+          5.559752935369033e-06
+        ],
+        [
+          "sa",
+          5.513914402399678e-06
+        ],
+        [
+          "sq",
+          5.349980710889213e-06
+        ],
+        [
+          "cs",
+          4.652747520594858e-06
+        ],
+        [
+          "yi",
+          4.329803687141975e-06
+        ],
+        [
+          "yo",
+          4.280817393009784e-06
+        ],
+        [
+          "ro",
+          4.039270606881473e-06
+        ],
+        [
+          "br",
+          3.0426663215621375e-06
+        ],
+        [
+          "ht",
+          2.5731817459018202e-06
+        ],
+        [
+          "te",
+          2.4814535208861344e-06
+        ],
+        [
+          "is",
+          1.982347384910099e-06
+        ],
+        [
+          "bg",
+          1.918989482874167e-06
+        ],
+        [
+          "oc",
+          1.6554605508645182e-06
+        ],
+        [
+          "az",
+          1.0562472425590386e-06
+        ],
+        [
+          "lv",
+          9.991081242333166e-07
+        ],
+        [
+          "bs",
+          9.832563137024408e-07
+        ],
+        [
+          "pa",
+          8.924239409680013e-07
+        ],
+        [
+          "hy",
+          7.980982559274707e-07
+        ],
+        [
+          "eu",
+          7.002385018495261e-07
+        ],
+        [
+          "ps",
+          6.962763450246712e-07
+        ],
+        [
+          "hr",
+          6.742758387190406e-07
+        ],
+        [
+          "gl",
+          6.218731982698955e-07
+        ],
+        [
+          "am",
+          5.775025897492014e-07
+        ],
+        [
+          "ne",
+          5.191789114178391e-07
+        ],
+        [
+          "et",
+          5.046179012424545e-07
+        ],
+        [
+          "as",
+          4.5263902848091675e-07
+        ],
+        [
+          "sd",
+          4.4235525820113253e-07
+        ],
+        [
+          "mr",
+          4.351637983290857e-07
+        ],
+        [
+          "lt",
+          4.260410548795335e-07
+        ],
+        [
+          "lo",
+          3.832130346381746e-07
+        ],
+        [
+          "sr",
+          3.17527565130149e-07
+        ],
+        [
+          "mk",
+          2.1464960298089863e-07
+        ],
+        [
+          "be",
+          1.4956731320125982e-07
+        ],
+        [
+          "ca",
+          1.2489071821164544e-07
+        ],
+        [
+          "kk",
+          1.1495392726601494e-07
+        ],
+        [
+          "kn",
+          1.0606456868345049e-07
+        ],
+        [
+          "so",
+          1.0346401069227795e-07
+        ],
+        [
+          "sk",
+          9.31155241801207e-08
+        ],
+        [
+          "ln",
+          7.079223252048905e-08
+        ],
+        [
+          "gu",
+          5.737677000183794e-08
+        ],
+        [
+          "ka",
+          5.448053741474723e-08
+        ],
+        [
+          "lb",
+          1.6724909457366266e-08
+        ],
+        [
+          "tg",
+          1.2146934125212283e-08
+        ],
+        [
+          "tt",
+          1.1099151819848885e-08
+        ],
+        [
+          "ha",
+          9.038550352613584e-09
+        ],
+        [
+          "su",
+          2.9839990478564005e-09
+        ],
+        [
+          "mg",
+          2.373096608110359e-09
+        ],
+        [
+          "ba",
+          1.4028896933027113e-09
+        ],
+        [
+          "tk",
+          1.3318417479979416e-09
+        ],
+        [
+          "uz",
+          4.2028491797907463e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p41.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p41 4.5 用于逻辑回归的正则方法",
+    "duration": 332.787,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p41",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "神经网络",
+        "PYTHON",
+        "AI",
+        "人工智能",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p41",
+      "_old_archive_ids": [
+        "bilibili 257977789_part41"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p41 4.5 用于逻辑回归的正则方法",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=0x2408864208914feeddf9014220fb3159&os=estghw&deadline=1796043748&nbs=1&uipk=5&mid=0&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&og=hw&upsig=2226ce57cb370e58efe89b16b88bf13e&uparams=e,platform,oi,os,deadline,nbs,uipk,mid,trid,gen,og&bvc=vod&nettype=0&bw=67342&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.182,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.182,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 2794662,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=d19fed8eae924b34af5f27b3f274d40u&uipk=5&mid=0&os=estgcos&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043748&nbs=1&platform=pc&gen=playurlv3&og=cos&upsig=5282110c6a288187f3646d9350e9ace8&uparams=e,trid,uipk,mid,os,oi,deadline,nbs,platform,gen,og&bvc=vod&nettype=0&bw=120193&lrs=-1&V=v3.1.3&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.908,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.908,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 4987977,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043748&os=bdbv&nbs=1&platform=pc&mid=0&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&og=hw&uipk=5&oi=0x2408864208914feeddf9014220fb3159&upsig=b186d2c9c031eb7cf0ce0b596318c6ea&uparams=e,deadline,os,nbs,platform,mid,trid,gen,og,uipk,oi&bvc=vod&nettype=0&bw=120193&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.908,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.908,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 4987977,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=estghw&og=hw&oi=0x2408864208914feeddf9014220fb3159&uipk=5&platform=pc&mid=0&trid=d19fed8eae924b34af5f27b3f274d40u&deadline=1796043748&nbs=1&gen=playurlv3&upsig=aeb4d20f6d69de26a677fd5d3c8d184b&uparams=e,os,og,oi,uipk,platform,mid,trid,deadline,nbs,gen&bvc=vod&nettype=0&bw=82848&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 82.674,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 82.674,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3439104,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/24/761202454/761202454-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&platform=pc&oi=0x2408864208914feeddf9014220fb3159&os=estgcos&deadline=1796043748&mid=0&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&og=hw&upsig=24805ba47bfa0781715f80d5a7959692&uparams=e,nbs,uipk,platform,oi,os,deadline,mid,trid,gen,og&bvc=vod&nettype=0&bw=98576&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 96.242,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 96.242,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4003510,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/54/24/761202454/761202454-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043748&platform=pc&gen=playurlv3&os=hwbv&nbs=1&uipk=5&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=d19fed8eae924b34af5f27b3f274d40u&og=hw&upsig=d2d11949105f01c5e4a9d70041b83fd6&uparams=e,deadline,platform,gen,os,nbs,uipk,mid,oi,trid,og&bvc=vod&nettype=0&bw=116740&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 116.495,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 116.495,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4846002,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=estgcos&og=hw&deadline=1796043748&uipk=5&platform=pc&nbs=1&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&upsig=78dacdbd4630524903aa2948674b57f8&uparams=e,os,og,deadline,uipk,platform,nbs,mid,oi,trid,gen&bvc=vod&nettype=0&bw=132521&lrs=-1&V=v3.1.3&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 132.242,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 132.242,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5501052,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/54/24/761202454/761202454-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043748&nbs=1&platform=pc&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&os=bdbv&og=hw&uipk=5&mid=0&oi=0x2408864208914feeddf9014220fb3159&upsig=2c5bcfdeb65e3ac30b95a19f0bf3a99a&uparams=e,deadline,nbs,platform,trid,gen,os,og,uipk,mid,oi&bvc=vod&nettype=0&bw=124258&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 121.868,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 121.868,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5069510,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/54/24/761202454/761202454-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043748&uipk=5&platform=pc&os=cosbv&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=d19fed8eae924b34af5f27b3f274d40u&nbs=1&gen=playurlv3&og=cos&upsig=e4fae8e242f38f6493408c9dfdffc41d&uparams=e,deadline,uipk,platform,os,mid,oi,trid,nbs,gen,og&bvc=vod&nettype=0&bw=166837&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 166.486,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 166.486,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6925547,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          }
+        }
+      ],
+      "duration": 332.787,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=41",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=41",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p41",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p41 4.5 用于逻辑回归的正则方法",
+      "duration_string": "5:32",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796036546,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=41"
+          },
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043748&os=bdbv&nbs=1&platform=pc&mid=0&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&og=hw&uipk=5&oi=0x2408864208914feeddf9014220fb3159&upsig=b186d2c9c031eb7cf0ce0b596318c6ea&uparams=e,deadline,os,nbs,platform,mid,trid,gen,og,uipk,oi&bvc=vod&nettype=0&bw=120193&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.908,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.908,
+          "resolution": "audio only",
+          "filesize_approx": 4987977,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p41.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p41.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p41.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/54/24/761202454/761202454_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043748&os=bdbv&nbs=1&platform=pc&mid=0&trid=d19fed8eae924b34af5f27b3f274d40u&gen=playurlv3&og=hw&uipk=5&oi=0x2408864208914feeddf9014220fb3159&upsig=b186d2c9c031eb7cf0ce0b596318c6ea&uparams=e,deadline,os,nbs,platform,mid,trid,gen,og,uipk,oi&bvc=vod&nettype=0&bw=120193&lrs=-1&V=v3.1.3&agrr=0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=69cb22c034985ec400b9195d6b0d57c4&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.908,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.908,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 4987977,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

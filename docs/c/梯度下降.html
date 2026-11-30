@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="沿代价函数负梯度方向反复更新参数、直至收敛的优化算法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>梯度下降 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>梯度下降</h1><div class="aliases">Gradient Descent · GD · 梯度下降法</div><p class="lede">沿代价函数负梯度方向反复更新参数、直至收敛的优化算法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>从一组初始参数出发，重复计算代价函数对每个参数的偏导数，按学习率缩放后同时更新参数，使代价逐步下降并逼近最小值。它把“靠看图手动试 w、b”变成可写成代码的自动优化过程，是训练线性回归乃至最复杂 AI 模型的核心方法。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>在给定训练集上自动寻找使 J(w,b) 最小的参数</li><li>训练线性回归、逻辑回归、神经网络等可微代价模型的通用手段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>更新式：w := w − α·∂J/∂w，b := b − α·∂J/∂b，两参数需同时更新</li><li>对平方误差代价：∂J/∂w = (1/m)Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)x⁽ⁱ⁾，∂J/∂b = (1/m)Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)</li><li>前提：J 对参数可微，并已给定初始参数与学习率 α</li><li>停止条件为达到收敛判据或迭代次数上限</li><li>相比手动调参，可扩展到大模型与高维参数空间</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>对非凸代价函数只能保证收敛到局部极小或鞍点附近；学习率不当会导致发散或收敛过慢。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">线性回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0%E9%80%89%E6%8B%A9.html">参数选择</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么梯度下降要求对 w 和 b 的更新必须“同时”进行？</summary><div class="quiz-a">因为两处偏导数都基于更新前的同一组参数计算；先用新 w 算 ∂J/∂b 会偏离真正的梯度方向。</div></details>
+<details class="quiz"><summary>线性回归用平方误差代价时，训练一定不会卡在局部极小吗？为什么？</summary><div class="quiz-a">不会，因为该 J(w,b) 是凸函数，只有全局最小值，学习率合适时梯度下降可收敛到它。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>梯度下降是通用优化方法：由学习率 α 控制步长，每轮按偏导方向修正参数。多元线性回归中，把单特征的更新规则按下标 j 推广即可——w 变 w_j、x^(i) 变 x_j^(i)，对 j=1…n 各更新一次，再更新 b。</p>
+<p>- 多元更新：w_j := w_j − α·(1/m)Σ(f(x^(i))−y^(i))·x_j^(i)</p>
+<p>- 截距更新：b := b − α·(1/m)Σ(f(x^(i))−y^(i))，不乘 x 项</p>
+<p>- 从单特征推广只做两件事：w→w_j、x^(i)→x_j^(i)，对 j=1…n 循环</p>
+<details class="quiz"><summary>多元情形下 w_3 的更新式与单特征 w 的更新式差在哪里？</summary><div class="quiz-a">把 w 换成 w_3、把 x^(i) 换成第 3 个特征 x_3^(i)，其余（误差项、1/m、α）完全一致。</div></details>
+<details class="quiz"><summary>b 的更新式为什么没有乘 x 项？</summary><div class="quiz-a">b 是常数项，其对代价的偏导是 (1/m)Σ(f−y)，不含任何特征。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=24" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p24 1.4 用于多元线性回归的梯度下降法</a> · 2026-11-30</p>
+<p>梯度下降从某个初始参数点出发，计算当前位置的导数（斜率），沿下坡方向迈一步，再重复。它只要求成本函数可微，不依赖具体的函数形式，因此可用于任意成本函数 J，而不限于线性回归的均方误差。</p>
+<p>- 更新规则：W := W - α·dJ(W)/dW，重复直到接近局部最小值</p>
+<p>- 只要求 J 在该点可微，不局限于均方误差代价函数</p>
+<p>- 已位于局部最小值时导数为 0，更新后参数不变，解自然停住</p>
+<details class="quiz"><summary>参数已经位于局部最小值，再执行一次梯度下降会怎样？</summary><div class="quiz-a">该点切线水平、导数为 0，更新量为 0，参数保持不变，解就停在这里。</div></details>
+<details class="quiz"><summary>梯度下降只能用于线性回归的均方误差代价函数吗？</summary><div class="quiz-a">不是，它只要求成本函数可微，可用于任意成本函数 J；换成本函数只需换导数项。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=18" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p18 4.4 学习率</a> · 2026-11-30</p>
+<p>核心是 w := w − α·∂J/∂w 这条更新式，梯度指出上升最快的方向，取负号即下坡。对线性回归的平方误差代价函数，代入具体偏导即可直接实现训练。</p>
+<p>- 更新式：参数 − 学习率 × 该参数的偏导</p>
+<p>- 梯度决定方向，学习率决定步长</p>
+<p>- 线性回归情形下代价函数为凸，学习率适当即收敛到全局最小</p>
+<details class="quiz"><summary>梯度下降究竟靠什么信息决定往哪个方向走？</summary><div class="quiz-a">靠代价函数对每个参数的偏导（梯度）的符号与大小，沿其反方向更新可让代价下降最快。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=19" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降</a> · 2026-11-30</p>
+<p>梯度下降利用代价函数对参数的偏导数，沿负梯度方向更新参数，使代价函数逐步下降。它是线性回归、逻辑回归和早期神经网络实现的基础优化算法，但固定单一学习率会带来收敛慢或震荡的问题。</p>
+<p>- 更新式：θ := θ - α∇J(θ)，沿负梯度下降。</p>
+<p>- 固定单一全局学习率，对 α 取值敏感。</p>
+<p>- α 太小迭代慢，α 太大来回震荡。</p>
+<details class="quiz"><summary>固定学习率的梯度下降两个典型失败模式是什么？</summary><div class="quiz-a">学习率太小导致迭代慢；学习率太大导致参数来回震荡。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=70" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p70 4.1 高级优化方法</a> · 2026-11-30</p>
+<p>它从初始参数出发，每次用学习率乘以导数项决定步长和方向，逐步逼近代价函数最小值。单参数时可用切线斜率判断参数应左移还是右移。</p>
+<p>- 更新公式为 W := W − α·dJ(W)/dW，多参数时对每个参数求偏导</p>
+<p>- 导数项决定移动方向，学习率 α 缩放每次更新的步长</p>
+<p>- 正导数使 W 减小，负导数使 W 增大，两种情形都使代价下降</p>
+<details class="quiz"><summary>若当前点切线斜率为负，按梯度下降 W 会增大还是减小？为什么？</summary><div class="quiz-a">增大；因为 W−α·负数 = W+正数。</div></details>
+<details class="quiz"><summary>梯度下降中导数项和学习率各起什么作用？</summary><div class="quiz-a">导数项给方向，学习率缩放步长。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=17" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降</a> · 2026-11-30</p>
+<p>它先计算当前参数处的梯度，再按学习率乘梯度反向更新。假设 J 可微且偏导数可算；学习率适当、实现正确时，J 应随迭代下降并收敛。</p>
+<p>- 标准更新：w:=w-α∂J/∂w，b 同理</p>
+<p>- 必须用负号，沿局部下降方向走</p>
+<p>- α 过小收敛慢，过大震荡或不收敛</p>
+<details class="quiz"><summary>梯度下降更新为什么必须用负号？</summary><div class="quiz-a">梯度指向 J 增加最快方向，负梯度才使 J 局部下降。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=28" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率</a> · 2026-11-30</p>
+<p>每轮用 w := w − α∂J/∂w、b := b − α∂J/∂b 对参数做同时更新，使训练集代价 J(w,b) 不断下降。实际使用时要额外解决两个问题：训练是否在正常进行（J 是否每轮下降），以及何时停止（是否已收敛）。</p>
+<p>- 更新规则中的 α 是学习率，控制每步步长；α 过大常导致 J 不降反升。</p>
+<p>- w 与 b 必须在同一次迭代中同时更新，否则不是标准梯度下降。</p>
+<p>- 判断是否收敛的两个手段：观察学习曲线、自动收敛测试。</p>
+<details class="quiz"><summary>为什么「梯度下降跑完了设定的迭代次数」不能等同「模型已收敛」？</summary><div class="quiz-a">迭代次数只是一个预设的停止条件，模型可能早已收敛（迭代次数过剩），也可能远未收敛（迭代次数不足），必须用学习曲线或收敛测试检验。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=27" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p27 2.3 判断梯度下降是否收敛</a> · 2026-11-30</p>
+<p>对每一层 l 的每个单元 j，更新为 W^[l]_j := W^[l]_j - α·∂J/∂W^[l]_j，偏置同理。它需要反向传播提供梯度，反复迭代使代价函数下降。TensorFlow 的 fit 中可能改用比标准梯度下降更快的优化算法。</p>
+<p>- 更新公式：参数减去学习率乘偏导</p>
+<p>- 对网络所有层所有单元的参数同时更新</p>
+<p>- 需要梯度，通常由反向传播提供</p>
+<details class="quiz"><summary>梯度下降与反向传播在一次训练迭代中各自负责什么？</summary><div class="quiz-a">反向传播算出各层偏导，梯度下降用这些偏导按学习率更新参数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=61" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p61 1.2 模型训练细节</a> · 2026-11-30</p>
+<p>梯度下降通过反复调整参数，使代价函数逐步下降。每一步用当前参数的偏导数指示下坡方向，再乘学习率决定步长。标准实现要求所有参数同步更新，重复直到收敛。</p>
+<p>- 更新规则：w := w - α∂J/∂w，b := b - α∂J/∂b</p>
+<p>- 每步用旧参数计算两个更新量，再同步赋给 w 与 b</p>
+<p>- 重复更新直到参数不再显著变化，即收敛</p>
+<details class="quiz"><summary>标准梯度下降更新 b 时，J(w,b) 中的 w 应使用更新前还是更新后的值？</summary><div class="quiz-a">更新前的旧 w</div></details>
+<details class="quiz"><summary>梯度下降每一步靠哪两部分共同决定参数移动？</summary><div class="quiz-a">导数项指示方向，学习率控制步长</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=16" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p16 4.2 梯度下降的实现</a> · 2026-11-30</p>
+<p>从某个初始参数出发，每一步按 w := w − α·∂J/∂w、b := b − α·∂J/∂b 同时更新，重复迭代直到代价降到很小或收敛。它不保证一步到位，而是靠多次小步逼近最优解。</p>
+<p>- 更新公式：参数 := 参数 − 学习率 × 该参数的偏导数</p>
+<p>- 所有参数必须同步更新，不能先更新 w 再用新 w 算 b</p>
+<p>- 运行时可三联图观察：左上是拟合直线，右上是等高线，底部是曲面</p>
+<details class="quiz"><summary>梯度下降运行时，等高线图上的点为什么会沿一条曲线移动？</summary><div class="quiz-a">每一步参数被更新一次，对应代价曲面上的一个新位置，多次迭代连起来就是下降轨迹。</div></details>
+<details class="quiz"><summary>如果先更新 w、再用更新后的 w 去算 b 的梯度，会有什么问题？</summary><div class="quiz-a">违反同步更新，b 用的不是同一点的梯度，下降轨迹与理论保证都会失真。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=20" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p20 4.6 运行梯度下降</a> · 2026-11-30</p>
+<p>梯度下降优化的是代价函数 J(w,b)，但 J 由网络各层的激活函数复合而成，因此激活函数的形状会间接影响 J 的梯度大小。激活函数平坦区域多，会让 J 中更多位置梯度小，学习变慢。</p>
+<p>- 迭代更新参数以最小化代价函数 J(w,b)</p>
+<p>- 激活函数平坦区域多 → 传到 J 的梯度小 → 学习变慢</p>
+<p>- ReLU 单侧平坦，因此常比 sigmoid 训练更快</p>
+<details class="quiz"><summary>激活函数不是梯度下降直接优化的对象，为什么它的平坦区域仍会影响训练速度？</summary><div class="quiz-a">因为 J(w,b) 由网络复合计算，激活函数平坦会使 J 在更多位置梯度小，参数更新变慢。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=63" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p63 2.2 如何选择激活函数</a> · 2026-11-30</p>
+<p>梯度下降解决的问题是：给定成本函数 J(W,B)，如何系统地找到使 J 最小的参数，而不是手工试参数。它不看全局，只在当前点判断最陡下降方向、迈一小步、再重复。它是线性回归、神经网络乃至深度学习的通用训练引擎。</p>
+<p>- 五步循环：初始化 → 环顾四周 → 选最陡下降方向 → 小步更新 → 重复。</p>
+<p>- 线性回归常用初始值 W=0、B=0，此处初始值影响不大。</p>
+<p>- 不限于平方误差成本函数，可用于任意函数与 n 个参数的情形。</p>
+<details class="quiz"><summary>为什么说梯度下降比“手工试不同的 W 和 B”更系统？</summary><div class="quiz-a">它按固定规则在每步选取使 J 下降最快的方向和步长，可自动迭代，不依赖人工试错。</div></details>
+<details class="quiz"><summary>同一个成本函数上跑两次梯度下降，结果一定相同吗？</summary><div class="quiz-a">不一定，起点不同可能收敛到不同局部最小值。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=15" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p15 4.1 梯度下降</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=14" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p14 3.6 可视化举例</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">协同过滤代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E6%9B%BF%E4%BC%98%E5%8C%96.html">交替优化</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%85%A8%E5%B1%80%E6%9C%80%E5%B0%8F%E5%80%BC.html">全局最小值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%87%B8%E5%87%BD%E6%95%B0.html">凸函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%AF%E5%BE%AE%E6%80%A7.html">可微性</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%80%E9%99%A1%E4%B8%8B%E9%99%8D%E6%96%B9%E5%90%91.html">最陡下降方向</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6.html">梯度</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%9D%9E%E5%87%B8%E5%87%BD%E6%95%B0.html">非凸函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%AF%BC%E6%95%B0.html">偏导数</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%88%87%E7%BA%BF.html">切线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0.html">导数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%AD%89%E9%AB%98%E7%BA%BF%E5%9B%BE.html">等高线图</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Adam.html">Adam</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E8%BF%AD%E4%BB%A3%E6%9B%B2%E7%BA%BF.html">代价函数迭代曲线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BC%98%E5%8C%96%E5%99%A8.html">优化器</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E5%86%BB%E7%BB%93%E5%B1%82.html">冻结层</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0%E5%88%9D%E5%A7%8B%E5%8C%96.html">参数初始化</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0%E6%9B%B4%E6%96%B0%E7%AC%A6%E5%8F%B7%E9%94%99%E8%AF%AF.html">参数更新符号错误</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0.html">同步更新</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%85%83%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">多元线性回归</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF.html">学习曲线</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0%E9%A1%B9.html">导数项</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%B0%8F%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E8%AF%95%E6%B3%95.html">小学习率调试法</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">小批量梯度下降</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%B1%80%E9%83%A8%E6%9C%80%E5%B0%8F%E5%80%BC.html">局部最小值</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%80%BB%E4%BD%93%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">总体代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">批量梯度下降</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">正则化线性回归的梯度下降</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">正则化逻辑回归</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E8%A7%84%E6%96%B9%E7%A8%8B.html">正规方程</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%94%A8%E4%BA%8E%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">用于线性回归的梯度下降</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E6%94%B6%E6%95%9B%E6%B5%8B%E8%AF%95.html">自动收敛测试</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%87%AA%E9%80%82%E5%BA%94%E5%AD%A6%E4%B9%A0%E7%8E%87.html">自适应学习率</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%EF%BC%88Training%EF%BC%89.html">训练（Training）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E5%86%B2.html">过冲</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%AD%E4%BB%A3%E6%AC%A1%E6%95%B0.html">迭代次数</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">逻辑回归代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">逻辑回归的梯度下降</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%9D%9E%E5%90%8C%E6%97%B6%E6%9B%B4%E6%96%B0.html">非同时更新</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E9%A5%B1%E5%92%8C%EF%BC%88%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%EF%BC%89.html">饱和（激活函数）</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%B5%8B%E5%80%BC%E4%B8%8E%E7%9B%B8%E7%AD%89%E5%88%A4%E6%96%AD.html">赋值与相等判断</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%A0%B9%E8%8A%82%E7%82%B9.html"><small>上一张</small>根节点</a><a class="next" href="../c/%E6%A6%82%E7%8E%87%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1.html"><small>下一张</small>概率密度估计</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

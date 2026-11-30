@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="g(z)=z 的恒等映射激活函数，节点输出直接等于线性组合 wᵀx+b。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>线性激活函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>线性激活函数</h1><div class="aliases">Linear activation function · identity activation · g(z)=z · 无激活函数</div><p class="lede">g(z)=z 的恒等映射激活函数，节点输出直接等于线性组合 wᵀx+b。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>使用线性激活时 a=g(z)=z=wᵀx+b，节点不做任何压缩或截断。因为形式上看不到 g 的作用，日常口语常称这种节点「没有使用激活函数」，但严谨说法仍是使用了线性激活函数。它适用于希望该节点保持线性变换、或需要输出任意实数（含负值）的场合。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>输出层需要预测任意实数（如回归任务的价格）</li><li>希望节点保持线性变换、不引入非线性</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>g(z)=z，输出范围 (-∞,∞)，可正可负</li><li>口语「no activation function」通常就是指它</li><li>把多层网络全部用线性激活，整体仍等价于一层线性模型</li><li>它本身不规定代价函数，代价函数由任务决定</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若网络中所有层都用线性激活，深度就失去意义；只适合个别需要线性输出的节点/输出层。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">激活函数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/ReLU%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">ReLU 激活函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92.html">回归</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>有人说「这个节点没有激活函数」，更准确的说法是什么？</summary><div class="quiz-a">该节点使用了线性激活函数 g(z)=z，只是恒等映射看起来像没有做变换。</div></details>
+<details class="quiz"><summary>为什么会说「全线性网络等于没加深层」？</summary><div class="quiz-a">线性函数的复合仍是线性函数，多层叠加等价于一次线性变换，深度无法带来新的表达能力。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>线性激活不做任何范围压缩或非线性变换，因此输出可以取任意实数。它适合输出层预测可正可负的连续目标，例如股票价格相对今天的变化。</p>
+<p>- g(z)=z，输出范围与 z 相同，可正可负</p>
+<p>- 输出层用于 y 可正可负的回归，如预测股价变化</p>
+<p>- 与 sigmoid/ReLU 不同，不做任何范围压缩</p>
+<details class="quiz"><summary>预测「明天股价相对今天的变化」时，输出层为什么用 linear 而不是 ReLU？</summary><div class="quiz-a">股价变化可正可负，linear 输出范围不受限制；ReLU 只能输出非负值，会丢掉下跌情形。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=63" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p63 2.2 如何选择激活函数</a> · 2026-11-30</p>
+<p>它等价于不使用激活函数。适用于回归任务的输出层，但若用在隐藏层，会让所有层复合为线性函数。此时无论多少层，网络都退化为线性回归（输出层线性）或逻辑回归（输出层 logistic）。</p>
+<p>- 隐藏层使用它会使全部层复合后退化为单一线性模型</p>
+<p>- 隐藏层线性 + 输出层 logistic 仍是逻辑回归</p>
+<p>- 回归任务输出层用它并不算错，允许输出负值</p>
+<details class="quiz"><summary>如果在 5 层网络的每个隐藏层都用 g(z)=z，网络实际是什么模型？</summary><div class="quiz-a">取决于输出层：线性输出等价线性回归，logistic 输出等价逻辑回归，本质仍是线性模型。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=64" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p64 2.3 为什么模型需要激活函数</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=62" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p62 2.1 Sigmoid激活函数的替代方案</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%87%BD%E6%95%B0%E5%A4%8D%E5%90%88.html">线性函数复合</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/ReLU%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">ReLU 激活函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E9%9A%90%E8%97%8F%E5%B1%82%E9%80%80%E5%8C%96.html">线性隐藏层退化</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E9%9D%9E%E7%BA%BF%E6%80%A7%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">非线性激活函数</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A1%A8%E8%BE%BE%E8%83%BD%E5%8A%9B.html"><small>上一张</small>神经网络表达能力</a><a class="next" href="../c/%E7%BA%BF%E6%80%A7%E9%9A%90%E8%97%8F%E5%B1%82%E9%80%80%E5%8C%96.html"><small>下一张</small>线性隐藏层退化</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -4,6 +4,8 @@ aliases: [代码单元格, 代码块 cell]
 kind: concept
 domain: 计算机/工具/开发环境
 tags: [概念/concept, 领域/计算机]
+stage: "P8 · 2.6 Jupyter notebooks"
+order: 8
 created: 2026-11-30
 updated: 2026-11-30
 ---

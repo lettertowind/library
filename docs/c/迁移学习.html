@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="目标应用数据极少时，借助相关任务的数据或已训练模型提升目标任务性能。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>迁移学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>迁移学习</h1><div class="aliases">Transfer learning · transfer learning</div><p class="lede">目标应用数据极少时，借助相关任务的数据或已训练模型提升目标任务性能。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当目标任务的训练数据稀缺且难以扩充时，先在与任务相关（甚至不完全相同）的大规模数据上训练，再把学到的知识迁移到目标任务上。它是数据扩展手段受限时的主要替代方案，本课程下一节展开。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>目标任务样本量极少、采集成本高</li><li>已有相关任务的大规模数据或预训练模型可复用</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>解决的是“数据根本不够、也造不出来”的困境</li><li>知识来源可以是相关任务的数据，也可以是已训练好的网络参数</li><li>与数据增强、数据合成互为补充而非替代</li><li>本节仅作预告，细节在下一节展开</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若目标任务的输入形式与源任务差异过大，迁移收益会下降。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%AE%9A%E5%90%91%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86.html">定向数据收集</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90.html">数据合成</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>什么情况下应优先考虑迁移学习而不是继续造数据？</summary><div class="quiz-a">当目标应用数据极少、且短时间内无法通过采集、增强或合成有效扩充时。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>当目标任务标注数据不足时，先用大规模源数据训练网络，再把前若干层参数搬到目标任务网络上作为初值，只重建并训练输出层。它的价值在于让目标任务从一个好的参数起点出发，而不是随机初始化。</p>
+<p>- 标准流程：监督预训练 → 复制前几层参数 → 替换输出层 → 在目标任务上微调</p>
+<p>- 源任务类别数与目标任务不同（如 1000 类→10 类）时，输出层维度不匹配，必须重建、不能复制</p>
+<p>- 目标数据极少：冻结前几层、只训练输出层；数据稍多：用预训练参数初始化后微调全部层</p>
+<details class="quiz"><summary>源任务输出 1000 类、目标任务 10 类，为什么输出层参数不能直接复制？</summary><div class="quiz-a">输出层维度由类别数决定，1000×n 与 10×n 不匹配，只能重建输出层并重新初始化训练。</div></details>
+<details class="quiz"><summary>目标训练集只有几十张图时，为什么倾向冻结前几层而不是微调全部参数？</summary><div class="quiz-a">可训练参数少，且保留了预训练的通用低层特征，不容易在极小数据上过拟合。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=87" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p87 3.4 迁移学习-使用其他任务中的数据</a> · 2026-11-30</p>
+<p>先在更大的数据集上预训练，再在小数据集任务上微调，是小数据应用取得有竞争力性能的关键手段，主要依托神经网络实现。</p>
+<p>- 许多真实应用只有很小的数据集</p>
+<p>- 先大规模预训练、再迁移到目标任务</p>
+<p>- 是神经网络相对树模型的重要优势</p>
+<details class="quiz"><summary>在选型时，「是否支持迁移学习」为什么会影响最终决定？</summary><div class="quiz-a">当任务数据量很小时，能迁移预训练模型的方案往往才能达到可用性能，而树模型没有这条路径。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=104" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p104 3.5 何时使用决策树</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=86" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p86 3.3 添加更多数据</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BB%8E%E5%A4%B4%E8%AE%AD%E7%BB%83.html">从头训练</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%86%BB%E7%BB%93%E5%B1%82.html">冻结层</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%BA%90%E4%BB%BB%E5%8A%A1.html">源任务</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%9B%91%E7%9D%A3%E9%A2%84%E8%AE%AD%E7%BB%83.html">监督预训练</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%9B%AE%E6%A0%87%E4%BB%BB%E5%8A%A1.html">目标任务</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BE%93%E5%87%BA%E5%8F%98%E9%87%8F.html"><small>上一张</small>输出变量</a><a class="next" href="../c/%E8%BF%87%E5%86%B2.html"><small>下一张</small>过冲</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="判断一封邮件是否为垃圾邮件的二分类任务。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>垃圾邮件分类 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>垃圾邮件分类</h1><div class="aliases">spam classification · spam classifier · 垃圾邮件分类器</div><p class="lede">判断一封邮件是否为垃圾邮件的二分类任务。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>垃圾邮件分类是吴恩达课程中讲解误差分析的经典案例：在 500 个交叉验证样本中 100 个误分类，通过人工归纳出药品垃圾邮件、钓鱼邮件等错误类型并计数。它也是人类较容易判断错误原因的任务，因此适合做误差分析。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为二分类与误差分析的入门案例</li><li>指导垃圾邮件过滤器的特征设计与数据收集</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>典型二分类任务：spam / not spam</li><li>案例中误分类率 20%，主要错误为药品垃圾邮件 21% 与钓鱼邮件 18%</li><li>故意拼写错误只占 3%，优先级应降低</li><li>可针对药品名、可疑 URL 等设计专门特征</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>误差分析在垃圾邮件分类上容易，因为人类能判断邮件为何像垃圾邮件；换成广告点击预测等任务会更难。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%9C%A8%E7%BA%BF%E5%B9%BF%E5%91%8A%E7%82%B9%E5%87%BB%E9%A2%84%E6%B5%8B.html">在线广告点击预测</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>垃圾邮件分类案例中，为什么故意拼写错误不应优先处理？</summary><div class="quiz-a">它只占 100 个误分类样本中的 3 个（3%），即使完全修复，对整体误分类的净影响也有限。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>输入是邮件文本，输出 y=1 表示 spam、y=0 表示 not spam。它是文本分类的典型例子，可用词袋特征把邮件转成特征向量，再训练逻辑回归或神经网络。</p>
+<p>- 属于二分类文本分类任务。</p>
+<p>- 常用词袋特征：选 10000 词表，每维表示词是否出现或出现次数。</p>
+<p>- 可用二元特征或计数特征构造特征向量。</p>
+<details class="quiz"><summary>垃圾邮件分类中 y=1 和 y=0 分别代表什么？</summary><div class="quiz-a">1 表示 spam，0 表示 not spam。</div></details>
+<details class="quiz"><summary>垃圾邮件分类中为什么 honeypot 不一定优先？</summary><div class="quiz-a">若模型高偏差，收集更多数据可能不是最有效方向。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=84" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p84 3.1 机器学习开发的迭代</a> · 2026-11-30</p>
+<p>垃圾邮件类型虽多，但多年以来它们反复推销类似产品、引导用户访问类似网站，因此未来几天收到的邮件很可能与已见过的垃圾邮件相似。这恰好满足监督学习的假设：从已有正例中学到的模式能代表未来正例。</p>
+<p>- 属监督学习：正例充足、模式年复一年重复</p>
+<p>- 对比安全场景：黑客手法翻新 → 异常检测</p>
+<p>- 分类器只需识别与已见垃圾邮件相似的类型</p>
+<details class="quiz"><summary>垃圾邮件分类为什么用监督学习就够了？</summary><div class="quiz-a">因为垃圾邮件的推销模式多年高度重复，未来正例与训练集正例相似，正是监督学习的适用前提。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=117" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p117 3.5 异常检测与监督学习对比</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=85" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p85 3.2 误差分析</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%AE%9A%E5%90%91%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86.html">定向数据收集</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB.html">文本分类</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E7%B1%BB%E4%B8%8E%E8%B4%9F%E7%B1%BB.html">正类与负类</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Honeypot.html">Honeypot</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%9B%9E%E6%8A%A5%EF%BC%88return%EF%BC%89.html"><small>上一张</small>回报（Return）</a><a class="next" href="../c/%E5%9F%BA%E5%87%86%E6%80%A7%E8%83%BD%E6%B0%B4%E5%B9%B3.html"><small>下一张</small>基准性能水平</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

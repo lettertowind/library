@@ -1,6 +1,6 @@
 ---
 term: get_dummies
-aliases: [str.get_dummies, 哑变量编码, one-hot 编码]
+aliases: [str.get_dummies, 哑变量编码, one-hot 编码, get_dummies（Pandas）]
 kind: method
 domain: Pandas
 tags: [概念/method, 领域/Pandas]

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="按一个特征把节点样本一次性分成三个及以上分支的拆分方式。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>多路拆分 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>多路拆分</h1><div class="aliases">Multi-way split · multiway split · 多分支拆分</div><p class="lede">按一个特征把节点样本一次性分成三个及以上分支的拆分方式。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>二路拆分只产生左右两支，多路拆分则按特征的取值个数产生 k 个分支。信息增益公式相应从「左右加权」推广为对所有分支求和，便于处理取值多于两个的类别特征。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>处理多取值离散特征的节点拆分</li><li>推广信息增益公式到 k 个分支</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>IG = H(p₁_root) − Σ_k W_k·H(p₁^k)，W_k = N_k / N_root，p₁^k = N_{1,k} / N_k</li><li>分支越多，熵越容易被降下去，信息增益会系统性偏高</li><li>对多取值特征可改用增益率做规范化</li><li>课程示例全部采用二路拆分形式</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>分支数很多时信息增益不可直接与二路拆分比较；连续特征一般需先离散化或用二分切分点。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个特征有 10 个取值，做多路拆分后每个分支都只有一个样本，信息增益会是多少？这说明什么问题？</summary><div class="quiz-a">每个分支熵为 0，加权平均熵为 0，信息增益等于父节点熵，达到最大。说明信息增益会偏爱取值多的特征，容易过拟合。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>课程示例是二路拆分（如耳朵形状分成两类），但类别特征往往有多个取值，此时一个节点会分出多个分支。信息增益公式形式上不变，只是求和项从两项扩展到 k 项，权重仍按各分支样本占比计算。它让决策树能天然处理多类别特征，而不必先做独热编码。</p>
+<p>- IG = H(p1_root) − Σ_k W_k·H(p1_k)，k 为分支数</p>
+<p>- W_k = N_k / N_root，p1_k = N_1k / N_k，逐分支计算类别比例</p>
+<p>- 分支越多，每个分支样本越少，熵估计越不可靠，增益易被高估</p>
+<details class="quiz"><summary>一个特征有 A/B/C 三种取值，样本数分别为 5、3、2，父节点共 10 个样本，三个分支权重各是多少？</summary><div class="quiz-a">0.5、0.3、0.2，权重之和为 1。</div></details>
+<details class="quiz"><summary>分支数变多时，信息增益为什么容易偏向该特征？</summary><div class="quiz-a">分支多导致每支样本少、熵偏低，加权后整体子节点熵变小，增益被系统性高估。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=95" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p95 2.2 选择拆分信息增益</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=95" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p95 2.2 选择拆分信息增益</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%A4%9A%E6%AC%A1%E9%9A%8F%E6%9C%BA%E5%88%9D%E5%A7%8B%E5%8C%96.html"><small>上一张</small>多次随机初始化</a><a class="next" href="../c/%E5%A4%9A%E8%BE%93%E5%87%BA%20Q%20%E7%BD%91%E7%BB%9C.html"><small>下一张</small>多输出 Q 网络</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

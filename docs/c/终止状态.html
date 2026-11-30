@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="回合结束的状态，进入后不再有后续动作和奖励，其回报即该状态的终止奖励。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>终止状态 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>终止状态</h1><div class="aliases">terminal state · 终止态 · 终态</div><p class="lede">回合结束的状态，进入后不再有后续动作和奖励，其回报即该状态的终止奖励。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>终止状态把一次交互切成有限长度的回合，使回报的求和有明确上限 T，避免无穷累加。示例地图中 state1（奖励 100）与 state6（奖励 40）就是两个终止状态。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>界定回合边界，确定回报求和的项数</li><li>判定任务成功/失败并给出终局奖励</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>终止状态不再有后续奖励，因此它的回报就等于终止奖励本身</li><li>为回报公式 Σ_{k=0}^{T-1} 提供上限 T</li><li>示例中地图两端各有一个终止状态，奖励分别为 100 和 40</li><li>没有终止状态的持续型任务需要靠 γ&lt;1 保证回报有限</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与「回合中途某个普通状态」混淆：普通状态仍有后续奖励，只是当前奖励可能为 0。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%9B%9E%E6%8A%A5%EF%BC%88return%EF%BC%89.html">回报（Return）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%EF%BC%88state%EF%BC%89.html">状态（state）</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>站在终止状态上计算回报，公式里还要加上后续那些 γ^k 项吗？</summary><div class="quiz-a">不用。终止状态之后没有奖励，回报直接等于它的终止奖励。</div></details>
+<details class="quiz"><summary>如果一个任务永远不结束，回报的求和会不会发散？怎么处理？</summary><div class="quiz-a">若所有奖励为正可能发散，需令 γ&lt;1 使 γ^k 快速衰减，从而保证回报有界。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>终止状态标志一次任务尝试的结束。火星车示例中 s1 和 s6 是终止状态，到达后探测器获得该状态对应奖励，当天任务结束，不再移动。</p>
+<p>- 本例终止状态集合 S_T={s1,s6}。</p>
+<p>- 到达终止状态后获得该状态奖励并结束回合。</p>
+<p>- 视频用燃料耗尽或当天时间用完解释终止。</p>
+<details class="quiz"><summary>到达 s6 后还能继续向左走吗？</summary><div class="quiz-a">不能，s6 是终止状态，回合立即结束。</div></details>
+<details class="quiz"><summary>终止状态与普通状态的关键区别是什么？</summary><div class="quiz-a">到达终止状态后不再继续行动，回合结束。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=135" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p135 1.2 示例：火星探测器</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=136" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p136 1.3 强化学习的回报</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%9B%9E%E5%90%88.html">回合</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%9B%9E%E6%8A%A5%EF%BC%88return%EF%BC%89.html">回报（Return）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%9D%E5%A7%8B%E7%8A%B6%E6%80%81.html">初始状态</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%81%AB%E6%98%9F%E8%BD%A6%E7%A4%BA%E4%BE%8B.html">火星车示例</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BB%84%E5%90%88%E7%89%B9%E5%BE%81.html"><small>上一张</small>组合特征</a><a class="next" href="../c/%E7%BB%88%E7%AB%AF%E7%8A%B6%E6%80%81.html"><small>下一张</small>终端状态</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

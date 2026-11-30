@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用 (S, A, P, R, γ) 五元组形式化序贯决策问题的标准框架。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>马尔可夫决策过程（MDP） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>马尔可夫决策过程（MDP）</h1><div class="aliases">Markov Decision Process · MDP · 马尔科夫决策过程 · 马尔可夫决策过程</div><p class="lede">用 (S, A, P, R, γ) 五元组形式化序贯决策问题的标准框架。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>MDP 听起来唬人，其实就是把状态、动作、奖励、折扣因子、回报、策略这套东西打包成一个正式框架。它额外用状态转移概率 P(s&#x27;|s,a) 描述环境动态。火星车、自主直升机、国际象棋都能套进同一形式化，只是各元素的形态不同。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把现实控制/博弈问题写成可求解的数学形式</li><li>选择算法与表示方式的前提</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>M = (S, A, P, R, γ)</li><li>P(s&#x27;|s,a) 完整描述环境的随机动态</li><li>奖励可写 R(s,a) 或 R(s,a,s&#x27;)</li><li>火星车（离散）、直升机（连续）、国际象棋（博弈）共用此框架</li><li>课程聚焦 S/A/R/γ/return/policy，P 隐含在环境里</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>真实问题若状态信息不完整（部分可观测），严格来说不满足 MDP，需要用 POMDP 或状态历史来补足。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%80%A7%E8%B4%A8.html">马尔可夫性质</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html">状态转移概率</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>MDP 五元组里哪个元素刻画「环境怎么变」？</summary><div class="quiz-a">状态转移概率 P(s&#x27;|s,a)，它决定执行动作后落到哪个下一状态。</div></details>
+<details class="quiz"><summary>为什么说火星车和国际象棋能共用一套形式化？</summary><div class="quiz-a">两者都能指定状态集合、动作集合、奖励、折扣因子，只是状态与动作的具体内容不同，抽象结构一致。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>MDP 把强化学习问题形式化为「在状态 s 下选动作 a，得到奖励并进入新状态」的循环。状态集合 S 的形态决定了问题的难度：离散小集合可以查表，连续高维向量必须函数近似。连续状态 MDP 只是把 S 换成 ℝⁿ 的子集，框架本身不变。</p>
+<p>- 核心要素：状态集合 S、动作集合 A、奖励、状态转移</p>
+<p>- 离散 MDP：S = {s₁,…,s_K}；连续 MDP：S ⊆ ℝⁿ</p>
+<p>- 状态表示变化会直接影响可用的求解方法</p>
+<details class="quiz"><summary>把同一辆车的状态从「六个编号」改成「六维实数向量」，MDP 的哪些部分变了、哪些没变？</summary><div class="quiz-a">只有状态集合的表示变了（有限集合→ℝⁿ 子集），动作、奖励、转移这些框架要素不变。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=143" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p143 3.1 示例：连续状态空间应用</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=138" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p138 1.5 审查关键概念</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%80%A7%E8%B4%A8.html">马尔可夫性质</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88%EF%BC%88action%20set%EF%BC%89.html">动作集合（action set）</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html">状态转移概率</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%EF%BC%88state%EF%BC%89.html">状态（state）</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%A1%AE%E5%AE%9A%E6%80%A7%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html">确定性马尔可夫决策过程</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html">离散状态空间</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html">连续状态马尔可夫决策过程</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E7%8E%AF%E5%A2%83%EF%BC%88Stochastic%20Environment%EF%BC%89.html">随机环境（Stochastic Environment）</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%81%AB%E6%98%9F%E8%BD%A6%E7%A4%BA%E4%BE%8B%EF%BC%88Mars%20rover%EF%BC%89.html">火星车示例（Mars rover）</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%A2%86%E5%9F%9F%E7%9F%A5%E8%AF%86.html"><small>上一张</small>领域知识</a><a class="next" href="../c/%E9%AA%8C%E8%AF%81%E9%9B%86.html"><small>下一张</small>验证集</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

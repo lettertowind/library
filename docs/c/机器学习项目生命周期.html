@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从范围界定、数据收集、训练、部署到监控维护的闭环流程。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>机器学习项目生命周期 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>机器学习项目生命周期</h1><div class="aliases">ML project lifecycle · machine learning project lifecycle · 完整周期 · 项目全周期</div><p class="lede">从范围界定、数据收集、训练、部署到监控维护的闭环流程。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它强调训练模型只是项目的一部分。完整周期包含范围界定、数据收集、模型训练与误差分析、部署、监控与维护更新，各阶段之间反复迭代而非单向流水线。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>规划机器学习项目、判断当前处于哪个阶段</li><li>向团队或管理者解释工作量分布与关键卡点</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>训练模型只是整个项目的一个环节，不是全部</li><li>阶段之间反复迭代：误差分析常把人送回数据收集</li><li>模型效果足够好才进入部署，不是训练完就上线</li><li>部署后仍需监控、维护与重新训练，形成闭环</li><li>不同阶段工作量差异大，数据与工程常占大头</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>研究型或竞赛型项目可以弱化部署与监控环节；商业产品项目则该周期基本都要走完。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%A1%B9%E7%9B%AE%E8%8C%83%E5%9B%B4%E7%95%8C%E5%AE%9A.html">项目范围界定</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86.html">数据收集</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E9%83%A8%E7%BD%B2.html">部署</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/MLOps.html">MLOps</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F.html">机器学习系统</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么说「训出一个高准确率模型」不等于完成了一个机器学习项目？</summary><div class="quiz-a">还需范围界定、数据收集、部署、监控与维护，且线上数据分布会变化导致已训练模型失效。</div></details>
+<details class="quiz"><summary>误差分析在这个周期里起什么作用？</summary><div class="quiz-a">它判断模型在哪些场景表现差，从而决定下一步是补充某类数据、改进模型还是继续训练。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=88" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p88 3.5 机器学习项目的完整周期</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86.html">数据收集</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%A1%B9%E7%9B%AE%E8%8C%83%E5%9B%B4%E7%95%8C%E5%AE%9A.html">项目范围界定</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/MLOps.html">MLOps</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%83%A8%E7%BD%B2.html">部署</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E5%86%B3%E7%AD%96.html"><small>上一张</small>机器学习项目决策</a><a class="next" href="../c/%E6%9D%83%E9%87%8D%E7%9F%A9%E9%98%B5.html"><small>下一张</small>权重矩阵</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

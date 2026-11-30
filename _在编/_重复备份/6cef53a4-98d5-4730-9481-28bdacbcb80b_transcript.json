@@ -1,0 +1,681 @@
+{
+  "language": "en",
+  "full_text": "The choice of features can have a huge impact on your learning algorithms performance, in fact, for many practical applications, choosing or entering the right features is a critical step to making the algorithm work well. In this video, let's take a look at how you can choose or engineer the most appropriate features for your learning algorithm. Let's take a look at feature engineering by revisiting the example of predicting the price of a house. Say you have two features for each house. X1 is the width of the lot size of the plot of land that the house is built on. This in real estate is also called the frontage of the lot. And the second feature, X2 is the depth of the lot size of less assume the rectangular plot of land that a house was built on. Given these two features, X1 and X2, you might want to build a model like this, where F of X is W1 X1 plus W2 X2 plus B, where X1 is the frontage or width, and X2 is the depth. And this model might work okay, but here's another option for how you might choose a different way to use these features in the model that could be even more effective. You might notice that the area of the land can be calculated as the frontage width times the depth. And you may have an intuition that the area of the land is more predictive of the price than the frontage and depth as separate features. So you might define a new feature X3 as X1 times X2. So this new feature X3 is equal to the area of the plot of the land. With this feature, you can then have a model FWP of X, equals W1 X1 plus W2 X2 plus W3 X3 plus B, so that the model can now choose parameters W1, W2 and W3 depending on whether the data shows the differentage or the depth or the area X3 of the lot turns out to the most important thing for predicting the price of the house. What we just did, creating a new feature, is an example of what's called feature engineering, in which you might use your knowledge or intuition about the problem to design new features, usually by transforming or combining the original features of the problem in order to make it easier for the learning algorithm to make accurate predictions. So depending on what insights you may have into the application, rather than just taking the features that you happen to have started off with, sometimes by defining new features, you might be able to get a much better model. So that's feature engineering. And it turns out that there's one flavor of feature engineering that allow you to fit not just tray lines, but curves, non-linear functions to your data. Let's take a look in the next video at how you can do that.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "The choice of features can have a huge impact on your learning algorithms performance,"
+    },
+    {
+      "start": 6.0,
+      "end": 12.0,
+      "text": "in fact, for many practical applications, choosing or entering the right features is a critical step"
+    },
+    {
+      "start": 12.0,
+      "end": 17.0,
+      "text": "to making the algorithm work well. In this video, let's take a look at how you can choose"
+    },
+    {
+      "start": 17.0,
+      "end": 22.0,
+      "text": "or engineer the most appropriate features for your learning algorithm. Let's take a look at"
+    },
+    {
+      "start": 22.0,
+      "end": 28.0,
+      "text": "feature engineering by revisiting the example of predicting the price of a house."
+    },
+    {
+      "start": 28.0,
+      "end": 35.0,
+      "text": "Say you have two features for each house. X1 is the width of the lot size of the plot"
+    },
+    {
+      "start": 35.0,
+      "end": 41.4,
+      "text": "of land that the house is built on. This in real estate is also called the frontage of the"
+    },
+    {
+      "start": 41.4,
+      "end": 49.0,
+      "text": "lot. And the second feature, X2 is the depth of the lot size of less assume the rectangular"
+    },
+    {
+      "start": 49.0,
+      "end": 55.0,
+      "text": "plot of land that a house was built on. Given these two features, X1 and X2, you might"
+    },
+    {
+      "start": 55.0,
+      "end": 64.0,
+      "text": "want to build a model like this, where F of X is W1 X1 plus W2 X2 plus B, where X1 is the frontage"
+    },
+    {
+      "start": 64.0,
+      "end": 71.0,
+      "text": "or width, and X2 is the depth. And this model might work okay, but here's another option"
+    },
+    {
+      "start": 71.0,
+      "end": 76.0,
+      "text": "for how you might choose a different way to use these features in the model that could be"
+    },
+    {
+      "start": 76.0,
+      "end": 82.0,
+      "text": "even more effective. You might notice that the area of the land can be calculated as the frontage"
+    },
+    {
+      "start": 82.0,
+      "end": 89.0,
+      "text": "width times the depth. And you may have an intuition that the area of the land is more"
+    },
+    {
+      "start": 89.0,
+      "end": 95.0,
+      "text": "predictive of the price than the frontage and depth as separate features. So you might"
+    },
+    {
+      "start": 95.0,
+      "end": 104.0,
+      "text": "define a new feature X3 as X1 times X2. So this new feature X3 is equal to the area of the plot"
+    },
+    {
+      "start": 104.0,
+      "end": 113.0,
+      "text": "of the land. With this feature, you can then have a model FWP of X, equals W1 X1 plus W2 X2"
+    },
+    {
+      "start": 113.0,
+      "end": 122.0,
+      "text": "plus W3 X3 plus B, so that the model can now choose parameters W1, W2 and W3 depending"
+    },
+    {
+      "start": 122.0,
+      "end": 128.0,
+      "text": "on whether the data shows the differentage or the depth or the area X3 of the lot turns"
+    },
+    {
+      "start": 128.0,
+      "end": 134.0,
+      "text": "out to the most important thing for predicting the price of the house. What we just did,"
+    },
+    {
+      "start": 134.0,
+      "end": 140.0,
+      "text": "creating a new feature, is an example of what's called feature engineering, in which you might"
+    },
+    {
+      "start": 140.0,
+      "end": 146.0,
+      "text": "use your knowledge or intuition about the problem to design new features, usually by transforming"
+    },
+    {
+      "start": 146.0,
+      "end": 151.0,
+      "text": "or combining the original features of the problem in order to make it easier for the learning"
+    },
+    {
+      "start": 151.0,
+      "end": 157.0,
+      "text": "algorithm to make accurate predictions. So depending on what insights you may have into the application,"
+    },
+    {
+      "start": 157.0,
+      "end": 162.0,
+      "text": "rather than just taking the features that you happen to have started off with, sometimes"
+    },
+    {
+      "start": 162.0,
+      "end": 169.0,
+      "text": "by defining new features, you might be able to get a much better model. So that's feature"
+    },
+    {
+      "start": 169.0,
+      "end": 175.0,
+      "text": "engineering. And it turns out that there's one flavor of feature engineering that allow you to"
+    },
+    {
+      "start": 175.0,
+      "end": 181.0,
+      "text": "fit not just tray lines, but curves, non-linear functions to your data. Let's take a look"
+    },
+    {
+      "start": 181.0,
+      "end": 183.0,
+      "text": "in the next video at how you can do that."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9932299852371216,
+    "duration": 184.2968125,
+    "duration_after_vad": 184.2968125,
+    "all_language_probs": [
+      [
+        "en",
+        0.9932299852371216
+      ],
+      [
+        "cy",
+        0.0017192540690302849
+      ],
+      [
+        "la",
+        0.0012772780610248446
+      ],
+      [
+        "ja",
+        0.0005441487883217633
+      ],
+      [
+        "ms",
+        0.0004953198949806392
+      ],
+      [
+        "nl",
+        0.00030655317823402584
+      ],
+      [
+        "zh",
+        0.0002750153071247041
+      ],
+      [
+        "fr",
+        0.00020350542035885155
+      ],
+      [
+        "ko",
+        0.0001830295950639993
+      ],
+      [
+        "nn",
+        0.00018020161951426417
+      ],
+      [
+        "pt",
+        0.00011203430767636746
+      ],
+      [
+        "es",
+        0.00010303282761014998
+      ],
+      [
+        "km",
+        9.882844460662454e-05
+      ],
+      [
+        "sv",
+        9.711992606753483e-05
+      ],
+      [
+        "pl",
+        9.305134153692052e-05
+      ],
+      [
+        "tl",
+        9.146502270596102e-05
+      ],
+      [
+        "ar",
+        8.518635149812326e-05
+      ],
+      [
+        "el",
+        7.776035636197776e-05
+      ],
+      [
+        "th",
+        6.531576218549162e-05
+      ],
+      [
+        "fi",
+        6.460456643253565e-05
+      ],
+      [
+        "vi",
+        4.964347317581996e-05
+      ],
+      [
+        "mi",
+        4.9055284762289375e-05
+      ],
+      [
+        "hu",
+        4.175745925749652e-05
+      ],
+      [
+        "sl",
+        4.164594429312274e-05
+      ],
+      [
+        "it",
+        4.1235089156543836e-05
+      ],
+      [
+        "id",
+        3.824621671810746e-05
+      ],
+      [
+        "bo",
+        3.7625341064995155e-05
+      ],
+      [
+        "af",
+        3.422240479267202e-05
+      ],
+      [
+        "de",
+        2.5287163225584663e-05
+      ],
+      [
+        "he",
+        2.497340210538823e-05
+      ],
+      [
+        "jw",
+        2.4553937691962346e-05
+      ],
+      [
+        "ru",
+        2.2485077352030203e-05
+      ],
+      [
+        "uk",
+        2.2483276552520692e-05
+      ],
+      [
+        "da",
+        2.2351285224431194e-05
+      ],
+      [
+        "haw",
+        2.081617094518151e-05
+      ],
+      [
+        "tr",
+        1.8990574972121976e-05
+      ],
+      [
+        "no",
+        1.7690226741251536e-05
+      ],
+      [
+        "sw",
+        1.4704674867971335e-05
+      ],
+      [
+        "my",
+        1.2700932529696729e-05
+      ],
+      [
+        "fa",
+        1.2162768143753055e-05
+      ],
+      [
+        "ur",
+        1.0263226613460574e-05
+      ],
+      [
+        "hi",
+        7.708193152211607e-06
+      ],
+      [
+        "sq",
+        7.378041573247174e-06
+      ],
+      [
+        "sn",
+        7.373821517830947e-06
+      ],
+      [
+        "bn",
+        7.160515451687388e-06
+      ],
+      [
+        "bg",
+        6.754348760296125e-06
+      ],
+      [
+        "cs",
+        6.381723324011546e-06
+      ],
+      [
+        "yo",
+        6.2224926296039484e-06
+      ],
+      [
+        "mn",
+        5.686707027052762e-06
+      ],
+      [
+        "ro",
+        5.5123337006079964e-06
+      ],
+      [
+        "br",
+        5.339594281394966e-06
+      ],
+      [
+        "lv",
+        4.737386007036548e-06
+      ],
+      [
+        "ml",
+        4.692121819971362e-06
+      ],
+      [
+        "mt",
+        3.748256403923733e-06
+      ],
+      [
+        "yi",
+        3.0831288313493133e-06
+      ],
+      [
+        "ta",
+        3.052703732464579e-06
+      ],
+      [
+        "si",
+        3.001755203513312e-06
+      ],
+      [
+        "is",
+        2.842237790900981e-06
+      ],
+      [
+        "fo",
+        2.196874675064464e-06
+      ],
+      [
+        "gl",
+        2.092298018396832e-06
+      ],
+      [
+        "sa",
+        1.9576561953726923e-06
+      ],
+      [
+        "eu",
+        1.95686493498215e-06
+      ],
+      [
+        "bs",
+        1.5790450333952322e-06
+      ],
+      [
+        "oc",
+        1.5697240769441123e-06
+      ],
+      [
+        "lt",
+        1.554416030558059e-06
+      ],
+      [
+        "hr",
+        1.40765394007758e-06
+      ],
+      [
+        "ca",
+        1.3284750366437947e-06
+      ],
+      [
+        "ht",
+        9.59745307227422e-07
+      ],
+      [
+        "mk",
+        9.376728939969325e-07
+      ],
+      [
+        "ps",
+        9.038588473231357e-07
+      ],
+      [
+        "et",
+        8.218105449486757e-07
+      ],
+      [
+        "hy",
+        8.071921797636605e-07
+      ],
+      [
+        "sr",
+        6.407149726328498e-07
+      ],
+      [
+        "az",
+        6.338243565551238e-07
+      ],
+      [
+        "ne",
+        3.1570360192745284e-07
+      ],
+      [
+        "sk",
+        3.0101216452749213e-07
+      ],
+      [
+        "pa",
+        2.9845296012354083e-07
+      ],
+      [
+        "lo",
+        1.920166141644586e-07
+      ],
+      [
+        "te",
+        1.8350070263295493e-07
+      ],
+      [
+        "am",
+        1.5757422033857438e-07
+      ],
+      [
+        "as",
+        1.3668331177996151e-07
+      ],
+      [
+        "mr",
+        1.229499417831903e-07
+      ],
+      [
+        "sd",
+        1.1244291897583025e-07
+      ],
+      [
+        "be",
+        9.924690402840497e-08
+      ],
+      [
+        "so",
+        8.162862030758333e-08
+      ],
+      [
+        "kk",
+        8.132837336916054e-08
+      ],
+      [
+        "ln",
+        5.8988312900964956e-08
+      ],
+      [
+        "ka",
+        5.354285192993302e-08
+      ],
+      [
+        "gu",
+        4.69869050334637e-08
+      ],
+      [
+        "kn",
+        3.307127371954266e-08
+      ],
+      [
+        "tt",
+        2.68644040346544e-08
+      ],
+      [
+        "lb",
+        2.1807140981877637e-08
+      ],
+      [
+        "tg",
+        1.884355071979371e-08
+      ],
+      [
+        "ha",
+        1.4472233189621875e-08
+      ],
+      [
+        "su",
+        4.090818350732661e-09
+      ],
+      [
+        "mg",
+        2.983929103805849e-09
+      ],
+      [
+        "ba",
+        1.6351923148860692e-09
+      ],
+      [
+        "tk",
+        1.3278307342545759e-09
+      ],
+      [
+        "uz",
+        2.296627055198286e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

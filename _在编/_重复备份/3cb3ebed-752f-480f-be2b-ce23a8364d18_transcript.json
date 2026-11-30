@@ -1,0 +1,956 @@
+{
+  "language": "en",
+  "full_text": "Let's take a look at how you can actually implement the gradient descent algorithm. Let me write down the gradient descent algorithm. Here this, on each step, W, the parameter is updated to the old value of W, minus alpha times this term, d over d w of the cos function j of wb. So, what this expression is saying is, update your parameter W by taking the current value of W and adjusting it a small amount, which is this expression on the right, minus alpha times this term over here. So, if you feel like there's a lot going on in this equation, it's okay, don't worry about it, we'll unpack it together. First, this equal notation here. Notice I said we're assigning W of value using this equal sign. So, in this context, this equal sign is the assignment operator. Specifically, in this context, if you write code that says A equals C, it means take the value of C and store it in your computer in the variable A. Or, if you write A equals A plus 1, it means set the value of A to be equal to A plus 1, or increment the value of A by 1. So, the assignment operator in coding is different than truth assertions in mathematics, where if I write A equals C, I'm asserting that is I am claiming that the values of A and C are equal to each other. And hopefully, I will never write a truth assertion A equals A plus 1, because, you know, that just can't possibly be true. So, in Python and in other programming languages, truth assertions are sometimes written as equals equals. So, you may see code. This says A equals equals C, if you're testing whether A is equal to C, but in math notation, as we conventionally use it, like in these videos, the equals sign can be used for either assignments or for truth assertion. And so, I'll try to make sure it's clear, when I write an equal sign, whether we're assigning a value to a variable, or whether we're asserting the truth of the equality of two values. Now, let's dive more deeply into what the symbols in this equation means. The symbol here is the Greek alphabet alpha, and in this equation, alpha is also called the learning rate. The learning rate is usually a small positive number between 0 and 1, and it might be say 0.01. What alpha does is, it basically controls how big of a step you take downhill. So, if alpha is very large, then that corresponds to a very aggressive gradient descent procedure, where you're trying to take huge steps downhill. And if alpha is very small, then you'll be taking small baby steps downhill. We'll come back later to tell more deeply into how to choose a good learning rate alpha. And finally, this term here, that's the derivative term of the cons function j. Let's not worry about the details of this derivative right now, but later on, you get to see more about the derivative term. But for now, you can think of this derivative term that I drew a magenta box around as telling you in which direction you want to take your baby step, and in combination with the learning rate alpha, it also determines the size of the steps you want to take downhill. Now, I do want to mention that derivatives come from calculus, and even if you unfamiliar with calculus, don't worry about it. Even without knowing any calculus, you'll be able to figure out all you need to know about this derivative term in this video and the next. One more thing, remember your model has two parameters, not just W, but also B. So, you also have an assignment operation to update the parameter B that looks very similar. B is assigned the old value of B minus the learning rate alpha times this slightly different derivative term D over dB of j of WB. So, remember in the graph of the surface plot, where you're taking baby steps until you get to the bottom of the value. Well, for the gradient descent algorithm, you're going to repeat these two update steps until the algorithm converges, and by converges, I mean that you reach the point at a local minimum where the parameters W and B no longer change much with each additional step that you take. Now, there's one more subtle detail about how to correctly implement gradient descent. You're going to update two parameters W and B, right? So, this update takes place for both parameters W and B. One important detail is that, for gradient descent, you want to simultaneously update W and B, meaning you want to update both parameters at the same time. What I mean by that is that in this expression, you're going to update W from the old W to a new W. And you're also updating B from its old value to a new value of B. And the way to implement this is to compute the right side, computing this thing for W and B, and simultaneously at the same time, update W and B to the new values. So, let's take a look at what this means. Here's the correct way to implement gradient descent, which does a simultaneous update. This sets a variable temp W equal to that expression, which is W minus that term here. This also set another variable temp B to that, which is B minus that term. So, you compute both right hand size, both updates, and slow them into variables temp W and temp B. Then, you copy the value of temp W into W, and you also copy the value of temp B into B. Now, one thing you may notice is that this value of W is from before W gets updated. Here, notice that the pre update W is what goes into the derivative term over here, okay? In contrast, here's an incorrect implementation of gradient descent that does not do a simultaneous update. In this incorrect implementation, we compute temp W, same as before, so far that's okay. And now, here's what things start to differ. We then update W with the value in temp W, before calculating the new value for the other parameter B. Next, we calculate temp B as B minus that term here, and finally, we update B with the value in temp B. The difference between the right hand side and left hand side limitations is that if you look over here, this W has already been updated to this new value, and it's this updated W that actually goes into the construction J of WB, it means that this term here on the right is not the same as this term over here that you see on the left. And that also means this temp B term on the right is not quite the same as the temp B term on the left, and thus this updated value for B on the right is not the same as this updated value for variable B on the left. The way the gradient descent is implemented in code, it actually turns out to be more natural to implement it the correct way with simultaneous updates. When you hear someone talk about gradient descent, they always mean the gradient descent where you perform a simultaneous update of the parameters. If, however, you were to implement non simultaneous update, it turns out it will probably work more or less anyway, but doing a this way isn't really the correct way to implement it is actually some other algorithm with different properties. So I would advise you to just stick to the correct simultaneous update and not use this incorrect version on the right. So that's gradient descent. In the next video, we're going to details of the derivative term which you saw in this video, but that we didn't really talk about in detail. The derivatives are part of calculus, and again, if you're not familiar with calculus, don't worry about it. You all need to know calculus at all in order to complete this course or this specialization, and you have all the information you need in order to implement gradient descent. Coming up in the next video, we'll go over derivatives together, and you come away with the intuition and knowledge you need to be able to implement and apply gradient descent yourself. I think that'll be an exciting thing where you didn't know how to implement. So let's go on to the next video to see how to do that.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 10.0,
+      "text": "Let's take a look at how you can actually implement the gradient descent algorithm."
+    },
+    {
+      "start": 10.0,
+      "end": 14.0,
+      "text": "Let me write down the gradient descent algorithm."
+    },
+    {
+      "start": 14.0,
+      "end": 25.04,
+      "text": "Here this, on each step, W, the parameter is updated to the old value of W, minus alpha times"
+    },
+    {
+      "start": 25.04,
+      "end": 33.120000000000005,
+      "text": "this term, d over d w of the cos function j of wb. So, what this expression is saying is,"
+    },
+    {
+      "start": 33.120000000000005,
+      "end": 41.44,
+      "text": "update your parameter W by taking the current value of W and adjusting it a small amount, which is"
+    },
+    {
+      "start": 41.44,
+      "end": 47.44,
+      "text": "this expression on the right, minus alpha times this term over here."
+    },
+    {
+      "start": 49.12,
+      "end": 55.44,
+      "text": "So, if you feel like there's a lot going on in this equation, it's okay, don't worry about it,"
+    },
+    {
+      "start": 55.44,
+      "end": 63.92,
+      "text": "we'll unpack it together. First, this equal notation here. Notice I said we're assigning W"
+    },
+    {
+      "start": 63.92,
+      "end": 71.2,
+      "text": "of value using this equal sign. So, in this context, this equal sign is the assignment operator."
+    },
+    {
+      "start": 72.24000000000001,
+      "end": 79.76,
+      "text": "Specifically, in this context, if you write code that says A equals C, it means take the value of C"
+    },
+    {
+      "start": 79.76,
+      "end": 86.8,
+      "text": "and store it in your computer in the variable A. Or, if you write A equals A plus 1, it means"
+    },
+    {
+      "start": 86.8,
+      "end": 94.8,
+      "text": "set the value of A to be equal to A plus 1, or increment the value of A by 1. So, the assignment"
+    },
+    {
+      "start": 94.8,
+      "end": 103.6,
+      "text": "operator in coding is different than truth assertions in mathematics, where if I write A equals C,"
+    },
+    {
+      "start": 103.6,
+      "end": 109.6,
+      "text": "I'm asserting that is I am claiming that the values of A and C are equal to each other."
+    },
+    {
+      "start": 110.16,
+      "end": 115.03999999999999,
+      "text": "And hopefully, I will never write a truth assertion A equals A plus 1, because, you know,"
+    },
+    {
+      "start": 115.04,
+      "end": 121.28,
+      "text": "that just can't possibly be true. So, in Python and in other programming languages,"
+    },
+    {
+      "start": 121.28,
+      "end": 128.56,
+      "text": "truth assertions are sometimes written as equals equals. So, you may see code. This says A equals"
+    },
+    {
+      "start": 128.56,
+      "end": 136.0,
+      "text": "equals C, if you're testing whether A is equal to C, but in math notation, as we conventionally use it,"
+    },
+    {
+      "start": 136.0,
+      "end": 142.56,
+      "text": "like in these videos, the equals sign can be used for either assignments or for truth assertion."
+    },
+    {
+      "start": 143.2,
+      "end": 148.0,
+      "text": "And so, I'll try to make sure it's clear, when I write an equal sign, whether we're assigning"
+    },
+    {
+      "start": 148.0,
+      "end": 153.92000000000002,
+      "text": "a value to a variable, or whether we're asserting the truth of the equality of two values."
+    },
+    {
+      "start": 155.36,
+      "end": 159.36,
+      "text": "Now, let's dive more deeply into what the symbols in this equation means."
+    },
+    {
+      "start": 160.32,
+      "end": 170.24,
+      "text": "The symbol here is the Greek alphabet alpha, and in this equation, alpha is also called the learning rate."
+    },
+    {
+      "start": 171.04000000000002,
+      "end": 178.24,
+      "text": "The learning rate is usually a small positive number between 0 and 1, and it might be say 0.01."
+    },
+    {
+      "start": 179.60000000000002,
+      "end": 184.72,
+      "text": "What alpha does is, it basically controls how big of a step you take downhill."
+    },
+    {
+      "start": 185.84,
+      "end": 192.72,
+      "text": "So, if alpha is very large, then that corresponds to a very aggressive gradient descent procedure,"
+    },
+    {
+      "start": 192.72,
+      "end": 197.68,
+      "text": "where you're trying to take huge steps downhill. And if alpha is very small,"
+    },
+    {
+      "start": 197.68,
+      "end": 203.20000000000002,
+      "text": "then you'll be taking small baby steps downhill. We'll come back later to tell more deeply"
+    },
+    {
+      "start": 203.20000000000002,
+      "end": 210.88,
+      "text": "into how to choose a good learning rate alpha. And finally, this term here, that's the derivative"
+    },
+    {
+      "start": 210.88,
+      "end": 216.88,
+      "text": "term of the cons function j. Let's not worry about the details of this derivative right now,"
+    },
+    {
+      "start": 216.88,
+      "end": 222.64000000000001,
+      "text": "but later on, you get to see more about the derivative term. But for now, you can think of this"
+    },
+    {
+      "start": 222.72000000000003,
+      "end": 228.48000000000002,
+      "text": "derivative term that I drew a magenta box around as telling you in which direction you want to take"
+    },
+    {
+      "start": 228.48000000000002,
+      "end": 235.20000000000002,
+      "text": "your baby step, and in combination with the learning rate alpha, it also determines the size of"
+    },
+    {
+      "start": 235.20000000000002,
+      "end": 242.8,
+      "text": "the steps you want to take downhill. Now, I do want to mention that derivatives come from calculus,"
+    },
+    {
+      "start": 242.8,
+      "end": 249.20000000000002,
+      "text": "and even if you unfamiliar with calculus, don't worry about it. Even without knowing any calculus,"
+    },
+    {
+      "start": 249.20000000000002,
+      "end": 253.52,
+      "text": "you'll be able to figure out all you need to know about this derivative term in this video"
+    },
+    {
+      "start": 253.52,
+      "end": 261.28000000000003,
+      "text": "and the next. One more thing, remember your model has two parameters, not just W, but also B."
+    },
+    {
+      "start": 262.08000000000004,
+      "end": 268.24,
+      "text": "So, you also have an assignment operation to update the parameter B that looks very similar."
+    },
+    {
+      "start": 268.96000000000004,
+      "end": 278.08000000000004,
+      "text": "B is assigned the old value of B minus the learning rate alpha times this slightly different"
+    },
+    {
+      "start": 278.15999999999997,
+      "end": 286.56,
+      "text": "derivative term D over dB of j of WB. So, remember in the graph of the surface plot,"
+    },
+    {
+      "start": 286.56,
+      "end": 291.44,
+      "text": "where you're taking baby steps until you get to the bottom of the value. Well, for the"
+    },
+    {
+      "start": 291.44,
+      "end": 296.88,
+      "text": "gradient descent algorithm, you're going to repeat these two update steps until the algorithm"
+    },
+    {
+      "start": 296.88,
+      "end": 304.15999999999997,
+      "text": "converges, and by converges, I mean that you reach the point at a local minimum where the parameters"
+    },
+    {
+      "start": 304.24,
+      "end": 311.92,
+      "text": "W and B no longer change much with each additional step that you take. Now, there's one more"
+    },
+    {
+      "start": 311.92,
+      "end": 318.08000000000004,
+      "text": "subtle detail about how to correctly implement gradient descent. You're going to update two"
+    },
+    {
+      "start": 318.08000000000004,
+      "end": 327.76000000000005,
+      "text": "parameters W and B, right? So, this update takes place for both parameters W and B. One important"
+    },
+    {
+      "start": 327.76,
+      "end": 336.64,
+      "text": "detail is that, for gradient descent, you want to simultaneously update W and B, meaning you want to"
+    },
+    {
+      "start": 336.64,
+      "end": 343.44,
+      "text": "update both parameters at the same time. What I mean by that is that in this expression,"
+    },
+    {
+      "start": 343.44,
+      "end": 351.44,
+      "text": "you're going to update W from the old W to a new W. And you're also updating B from its old"
+    },
+    {
+      "start": 351.44,
+      "end": 358.24,
+      "text": "value to a new value of B. And the way to implement this is to compute the right side,"
+    },
+    {
+      "start": 359.28,
+      "end": 369.04,
+      "text": "computing this thing for W and B, and simultaneously at the same time, update W and B to the new"
+    },
+    {
+      "start": 369.04,
+      "end": 377.28,
+      "text": "values. So, let's take a look at what this means. Here's the correct way to implement gradient descent,"
+    },
+    {
+      "start": 377.36,
+      "end": 385.12,
+      "text": "which does a simultaneous update. This sets a variable temp W equal to that expression, which is"
+    },
+    {
+      "start": 385.12,
+      "end": 393.20000000000005,
+      "text": "W minus that term here. This also set another variable temp B to that, which is B minus that term."
+    },
+    {
+      "start": 393.92,
+      "end": 400.40000000000003,
+      "text": "So, you compute both right hand size, both updates, and slow them into variables temp W and temp B."
+    },
+    {
+      "start": 400.40000000000003,
+      "end": 410.40000000000003,
+      "text": "Then, you copy the value of temp W into W, and you also copy the value of temp B into B."
+    },
+    {
+      "start": 411.92,
+      "end": 419.28000000000003,
+      "text": "Now, one thing you may notice is that this value of W is from before W gets updated."
+    },
+    {
+      "start": 420.64000000000004,
+      "end": 427.20000000000005,
+      "text": "Here, notice that the pre update W is what goes into the derivative term over here, okay?"
+    },
+    {
+      "start": 427.2,
+      "end": 435.12,
+      "text": "In contrast, here's an incorrect implementation of gradient descent that does not do a simultaneous update."
+    },
+    {
+      "start": 436.15999999999997,
+      "end": 442.8,
+      "text": "In this incorrect implementation, we compute temp W, same as before, so far that's okay."
+    },
+    {
+      "start": 443.76,
+      "end": 451.03999999999996,
+      "text": "And now, here's what things start to differ. We then update W with the value in temp W,"
+    },
+    {
+      "start": 451.04,
+      "end": 460.48,
+      "text": "before calculating the new value for the other parameter B. Next, we calculate temp B as B minus that term here,"
+    },
+    {
+      "start": 460.48,
+      "end": 468.16,
+      "text": "and finally, we update B with the value in temp B. The difference between the right hand side and left hand side"
+    },
+    {
+      "start": 468.16,
+      "end": 475.84000000000003,
+      "text": "limitations is that if you look over here, this W has already been updated to this new value,"
+    },
+    {
+      "start": 476.08000000000004,
+      "end": 482.40000000000003,
+      "text": "and it's this updated W that actually goes into the construction J of WB,"
+    },
+    {
+      "start": 483.28000000000003,
+      "end": 489.84000000000003,
+      "text": "it means that this term here on the right is not the same as this term over here that you see on the left."
+    },
+    {
+      "start": 490.96000000000004,
+      "end": 500.08000000000004,
+      "text": "And that also means this temp B term on the right is not quite the same as the temp B term on the left,"
+    },
+    {
+      "start": 500.15999999999997,
+      "end": 506.4,
+      "text": "and thus this updated value for B on the right is not the same as this updated value for"
+    },
+    {
+      "start": 506.4,
+      "end": 513.36,
+      "text": "variable B on the left. The way the gradient descent is implemented in code, it actually turns out"
+    },
+    {
+      "start": 513.36,
+      "end": 519.04,
+      "text": "to be more natural to implement it the correct way with simultaneous updates."
+    },
+    {
+      "start": 520.16,
+      "end": 524.72,
+      "text": "When you hear someone talk about gradient descent, they always mean the gradient descent"
+    },
+    {
+      "start": 524.72,
+      "end": 531.6,
+      "text": "where you perform a simultaneous update of the parameters. If, however, you were to implement"
+    },
+    {
+      "start": 531.6,
+      "end": 538.1600000000001,
+      "text": "non simultaneous update, it turns out it will probably work more or less anyway, but doing a"
+    },
+    {
+      "start": 538.1600000000001,
+      "end": 542.88,
+      "text": "this way isn't really the correct way to implement it is actually some other algorithm with"
+    },
+    {
+      "start": 542.88,
+      "end": 548.72,
+      "text": "different properties. So I would advise you to just stick to the correct simultaneous update"
+    },
+    {
+      "start": 548.72,
+      "end": 554.48,
+      "text": "and not use this incorrect version on the right. So that's gradient descent."
+    },
+    {
+      "start": 555.0400000000001,
+      "end": 560.24,
+      "text": "In the next video, we're going to details of the derivative term which you saw in this video,"
+    },
+    {
+      "start": 560.24,
+      "end": 565.52,
+      "text": "but that we didn't really talk about in detail. The derivatives are part of calculus,"
+    },
+    {
+      "start": 565.52,
+      "end": 570.1600000000001,
+      "text": "and again, if you're not familiar with calculus, don't worry about it. You all need to know"
+    },
+    {
+      "start": 570.1600000000001,
+      "end": 575.84,
+      "text": "calculus at all in order to complete this course or this specialization, and you have all the"
+    },
+    {
+      "start": 575.84,
+      "end": 581.44,
+      "text": "information you need in order to implement gradient descent. Coming up in the next video,"
+    },
+    {
+      "start": 581.5200000000001,
+      "end": 587.5200000000001,
+      "text": "we'll go over derivatives together, and you come away with the intuition and knowledge you need"
+    },
+    {
+      "start": 587.5200000000001,
+      "end": 593.9200000000001,
+      "text": "to be able to implement and apply gradient descent yourself. I think that'll be an exciting thing"
+    },
+    {
+      "start": 593.9200000000001,
+      "end": 598.6400000000001,
+      "text": "where you didn't know how to implement. So let's go on to the next video to see how to do that."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9945281147956848,
+    "duration": 599.817875,
+    "duration_after_vad": 599.817875,
+    "all_language_probs": [
+      [
+        "en",
+        0.9945281147956848
+      ],
+      [
+        "la",
+        0.0015496620908379555
+      ],
+      [
+        "cy",
+        0.0007024675142019987
+      ],
+      [
+        "nn",
+        0.0005469581228680909
+      ],
+      [
+        "nl",
+        0.0004127333522774279
+      ],
+      [
+        "zh",
+        0.0002724360965657979
+      ],
+      [
+        "km",
+        0.00020083771960344166
+      ],
+      [
+        "ja",
+        0.00019630436145234853
+      ],
+      [
+        "ko",
+        0.00012499088188633323
+      ],
+      [
+        "haw",
+        0.00011787649418693036
+      ],
+      [
+        "fr",
+        0.00011213986726943403
+      ],
+      [
+        "th",
+        0.00010934519377769902
+      ],
+      [
+        "fi",
+        0.00010801801545312628
+      ],
+      [
+        "pt",
+        9.395908273290843e-05
+      ],
+      [
+        "ms",
+        9.285052510676906e-05
+      ],
+      [
+        "jw",
+        7.566640852019191e-05
+      ],
+      [
+        "sv",
+        6.875839608255774e-05
+      ],
+      [
+        "es",
+        6.147190288174897e-05
+      ],
+      [
+        "it",
+        4.563522816170007e-05
+      ],
+      [
+        "tl",
+        4.4028412958141416e-05
+      ],
+      [
+        "ar",
+        4.0599421481601894e-05
+      ],
+      [
+        "el",
+        3.932513573090546e-05
+      ],
+      [
+        "id",
+        3.615556488512084e-05
+      ],
+      [
+        "pl",
+        3.115990330115892e-05
+      ],
+      [
+        "da",
+        2.991219298564829e-05
+      ],
+      [
+        "bo",
+        2.85100941255223e-05
+      ],
+      [
+        "sl",
+        2.8014734198222868e-05
+      ],
+      [
+        "af",
+        1.9912005882360972e-05
+      ],
+      [
+        "vi",
+        1.8891669242293574e-05
+      ],
+      [
+        "hi",
+        1.8470911527401768e-05
+      ],
+      [
+        "de",
+        1.7364678569720127e-05
+      ],
+      [
+        "br",
+        1.5543671906925738e-05
+      ],
+      [
+        "sn",
+        1.5381288903881796e-05
+      ],
+      [
+        "ru",
+        1.5074124348757323e-05
+      ],
+      [
+        "si",
+        1.4710180948895868e-05
+      ],
+      [
+        "he",
+        1.0666161870176438e-05
+      ],
+      [
+        "no",
+        1.0182722689933144e-05
+      ],
+      [
+        "sw",
+        9.774220416147728e-06
+      ],
+      [
+        "hu",
+        9.251680239685811e-06
+      ],
+      [
+        "mi",
+        8.808647180558182e-06
+      ],
+      [
+        "fa",
+        8.33438116387697e-06
+      ],
+      [
+        "my",
+        8.290147889056243e-06
+      ],
+      [
+        "bn",
+        7.847494998713955e-06
+      ],
+      [
+        "ur",
+        7.060337793518556e-06
+      ],
+      [
+        "uk",
+        6.5332333178957924e-06
+      ],
+      [
+        "sa",
+        6.414003564714221e-06
+      ],
+      [
+        "ml",
+        5.993522336211754e-06
+      ],
+      [
+        "yo",
+        5.538347068068106e-06
+      ],
+      [
+        "tr",
+        4.932596766593633e-06
+      ],
+      [
+        "mn",
+        4.9094928726844955e-06
+      ],
+      [
+        "cs",
+        4.683884981204756e-06
+      ],
+      [
+        "lv",
+        4.451251697901171e-06
+      ],
+      [
+        "bg",
+        3.493484427963267e-06
+      ],
+      [
+        "sq",
+        3.4178017358499346e-06
+      ],
+      [
+        "is",
+        3.1442455110664014e-06
+      ],
+      [
+        "ro",
+        2.8192093850520905e-06
+      ],
+      [
+        "fo",
+        2.781797775242012e-06
+      ],
+      [
+        "mt",
+        2.6176021492574364e-06
+      ],
+      [
+        "yi",
+        2.561163228165242e-06
+      ],
+      [
+        "ta",
+        2.5092340365517884e-06
+      ],
+      [
+        "oc",
+        2.324808747289353e-06
+      ],
+      [
+        "te",
+        1.6934035329541075e-06
+      ],
+      [
+        "bs",
+        1.5577097656205297e-06
+      ],
+      [
+        "gl",
+        1.5125669960980304e-06
+      ],
+      [
+        "hr",
+        1.2341232604740071e-06
+      ],
+      [
+        "ht",
+        1.1740081617972464e-06
+      ],
+      [
+        "hy",
+        1.1169809113198426e-06
+      ],
+      [
+        "ne",
+        1.0012275879489607e-06
+      ],
+      [
+        "pa",
+        9.109084544434154e-07
+      ],
+      [
+        "et",
+        8.580057624385518e-07
+      ],
+      [
+        "ps",
+        8.167495479938225e-07
+      ],
+      [
+        "eu",
+        7.859759421080525e-07
+      ],
+      [
+        "as",
+        6.335080229291634e-07
+      ],
+      [
+        "sr",
+        5.73051011087955e-07
+      ],
+      [
+        "ca",
+        5.039055963607098e-07
+      ],
+      [
+        "lt",
+        4.812016527466767e-07
+      ],
+      [
+        "mk",
+        4.642705278001813e-07
+      ],
+      [
+        "az",
+        3.888700064180739e-07
+      ],
+      [
+        "lo",
+        3.351179032051732e-07
+      ],
+      [
+        "mr",
+        3.1083948215382406e-07
+      ],
+      [
+        "sk",
+        2.5621585564294946e-07
+      ],
+      [
+        "sd",
+        2.1461355004248617e-07
+      ],
+      [
+        "ka",
+        1.141099446044791e-07
+      ],
+      [
+        "be",
+        1.1163115942736113e-07
+      ],
+      [
+        "am",
+        1.0757764812296955e-07
+      ],
+      [
+        "so",
+        8.765305636870835e-08
+      ],
+      [
+        "kn",
+        6.585629108712965e-08
+      ],
+      [
+        "kk",
+        6.216362180566648e-08
+      ],
+      [
+        "gu",
+        6.095545757034415e-08
+      ],
+      [
+        "ln",
+        4.8578186806480517e-08
+      ],
+      [
+        "lb",
+        9.300320513716542e-09
+      ],
+      [
+        "tt",
+        9.083943375287618e-09
+      ],
+      [
+        "tg",
+        8.646328986117169e-09
+      ],
+      [
+        "ha",
+        3.7853786771790965e-09
+      ],
+      [
+        "su",
+        2.112066965764825e-09
+      ],
+      [
+        "mg",
+        1.596681897808594e-09
+      ],
+      [
+        "ba",
+        1.0200089661793754e-09
+      ],
+      [
+        "tk",
+        9.158311331525226e-10
+      ],
+      [
+        "uz",
+        1.1749051731513305e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

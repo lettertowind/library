@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用不同的随机初始质心多次运行 K-means，取失真代价最小的一次结果。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>多次随机初始化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>多次随机初始化</h1><div class="aliases">Multiple random initializations · repeated initialization · 重复随机初始化 · 多次运行 K-means</div><p class="lede">用不同的随机初始质心多次运行 K-means，取失真代价最小的一次结果。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>K-means 的结果依赖初始质心，单次运行可能收敛到较差的局部最优。多次随机初始化就是对同一数据重复跑 T 次 K-means，每次换一组随机初始质心，各自跑到收敛后计算失真代价 J，最后返回 J 最小的那组簇分配与质心。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>K-means 聚类对初始化敏感、结果不稳定时</li><li>希望降低陷入较差局部最优、提升聚类质量时</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每次运行先随机选 K 个训练样本，把质心放在这些样本位置上，再迭代到收敛</li><li>每轮记录失真代价 J_t，用 argmin 选最小的那次结果返回</li><li>实际常用重复次数 T 为 50 到 1000，示例取 100</li><li>至少跑 50~100 次通常就明显优于只跑一次；超过约 1000 次成本高且收益递减</li><li>它只能降低陷入差局部最优的风险，不能保证找到全局最优</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>需要预先给定 K 且 K&lt;M；计算成本随 T 线性增长，T 过大时性价比下降。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/K-means%20%E7%AE%97%E6%B3%95.html">K-means 算法</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/K-means%20%E5%88%9D%E5%A7%8B%E5%8C%96.html">K-means 初始化</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">K-means 代价函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%B1%80%E9%83%A8%E6%9C%80%E5%B0%8F%E5%80%BC.html">局部最小值</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么单次运行 K-means 得到的结果可能不如多次运行后取最小 J 的结果？</summary><div class="quiz-a">单次运行的初始质心可能很糟，例如两个质心落在同一自然簇里，算法会收敛到较差的局部最优，J 较大；多次运行中只要有一次初始化较好，就能选出 J 更小的划分。</div></details>
+<details class="quiz"><summary>把重复次数从 100 提到 10000，聚类质量会成比例提升吗？</summary><div class="quiz-a">不会。收益递减，超过约 1000 次后计算成本显著增加而质量提升很小，通常 50~100 次已足够。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=111" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p111 2.5 初始化 K-means</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%A4%9A%E6%A0%87%E7%AD%BE%E5%88%86%E7%B1%BB.html"><small>上一张</small>多标签分类</a><a class="next" href="../c/%E5%A4%9A%E8%B7%AF%E6%8B%86%E5%88%86.html"><small>下一张</small>多路拆分</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

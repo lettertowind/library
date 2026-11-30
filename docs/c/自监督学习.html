@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从数据本身构造监督信号、不依赖人工标签的学习方式。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>自监督学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>自监督学习</h1><div class="aliases">self-supervised learning · 自监督</div><p class="lede">从数据本身构造监督信号、不依赖人工标签的学习方式。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>例如遮住一个词让模型根据上下文预测，或用前文预测下一个词；标签来自文本自身，因此可以把海量无标注语料变成训练数据。它是词向量与 BERT/GPT 等大模型共同的训练范式。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>无标注语料充足而标注昂贵的场景</li><li>为大模型提供通用语言知识</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>常见任务：掩码词预测、下一词预测</li><li>监督信号来自数据自身，不需要人工标注</li><li>词向量是自监督在 NLP 的早期成功案例</li><li>2018 年后大规模自监督预训练成为 NLP 主线</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与监督学习相对：无需标签，但要人为设计预训练任务；学到的是通用表示，适配具体任务仍需微调或提示</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">监督学习</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E9%A2%84%E8%AE%AD%E7%BB%83.html">预训练</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%8D%E5%90%91%E9%87%8F.html">词向量</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E5%BE%AE%E8%B0%83.html">微调</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>自监督学习和无监督学习的核心区别在哪？</summary><div class="quiz-a">自监督仍然在做“预测”任务，只是目标由数据自身构造（如被遮住的词），因此有明确的监督信号但无需人工标注。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=105" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p105 （选修）Andrew Ng 和 Chris Manning 谈自然语言处理</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/GloVe.html">GloVe</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%8D%E5%90%91%E9%87%8F.html">词向量</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/BERT.html">BERT</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/GPT.html">GPT</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html">语言模型</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%B8%8B%E4%B8%80%E8%AF%8D%E9%A2%84%E6%B5%8B.html">下一词预测</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%8E%A9%E7%A0%81%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html">掩码语言模型</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%87%AA%E5%8A%A8%E6%94%B6%E6%95%9B%E6%B5%8B%E8%AF%95.html"><small>上一张</small>自动收敛测试</a><a class="next" href="../c/%E8%87%AA%E9%80%82%E5%BA%94%E5%AD%A6%E4%B9%A0%E7%8E%87.html"><small>下一张</small>自适应学习率</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

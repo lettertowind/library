@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="外层优化目标依赖内层优化结果的两层嵌套优化方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>双层优化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>优化</span></nav><article class="card"><h1>双层优化</h1><div class="aliases">Bilevel optimization · bi-level optimization</div><p class="lede">外层优化目标依赖内层优化结果的两层嵌套优化方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>元学习常用双层优化：内层在单个任务上适应，外层根据适应后的表现优化元参数。这样学到的初始化或学习规则能快速适应新任务。它比普通单层训练更复杂，计算成本更高。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>元学习</li><li>超参数优化</li><li>策略学习</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>内层解决任务级适应问题。</li><li>外层优化跨任务的元目标。</li><li>元学习用它学习初始化或学习规则。</li><li>计算开销高于普通训练。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>内层最优解难求时常用近似；大规模任务上成本高。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%85%83%E5%AD%A6%E4%B9%A0.html">元学习</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>元学习中的双层优化，内层和外层分别做什么？</summary><div class="quiz-a">内层在单个任务上适应，外层优化跨任务的元参数。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=151" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p151 （选修）Andrew Ng 和 Chelsea Finn 谈人工智能和机器人技术</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%87%B8%E5%87%BD%E6%95%B0.html"><small>上一张</small>凸函数</a><a class="next" href="../c/%E5%8F%AF%E5%BE%AE%E6%80%A7.html"><small>下一张</small>可微性</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

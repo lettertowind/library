@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用 A^[l]、W^[l] 等上标方括号表示第 l 层量的符号约定。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>上标方括号记法 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>上标方括号记法</h1><div class="aliases">square bracket superscript notation · [l] 记法 · 层上标记法 · A^[l] 记法</div><p class="lede">用 A^[l]、W^[l] 等上标方括号表示第 l 层量的符号约定。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它把层编号写进上标方括号中，用来统一表示某一层的激活、权重和偏置。该记法能避免把层编号误认为幂或数组索引，并让单层公式自然推广到任意深度网络。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>读写多层神经网络公式</li><li>区分层编号、神经元下标和样本编号</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>[l] 表示与第 l 层相关的量，不是幂也不是数组索引。</li><li>A^[l] 是第 l 层激活向量，W^[l]、b^[l] 是该层参数。</li><li>下标 j 表示同层第 j 个神经元，如 A_j^[l]。</li><li>输入层可记为 layer 0，隐藏层从 layer 1 开始。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与样本上标 (i) 不同：(i) 常指第 i 个训练样本，[l] 指第 l 层。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82.html">神经网络层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%90%91%E9%87%8F.html">激活向量</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9D%83%E9%87%8D%E7%9F%A9%E9%98%B5.html">权重矩阵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%80%BC.html">激活值</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>A^[2] 中的 [2] 表示平方吗？</summary><div class="quiz-a">不是，表示与第 2 层相关的量；上标圆括号 (i) 才常表示样本编号。</div></details>
+<details class="quiz"><summary>W_j^[l] 与 W^[l] 有什么区别？</summary><div class="quiz-a">前者是第 l 层第 j 个神经元的权重向量，后者是该层所有权重组成的矩阵。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>a^[3]、W^[3]、b^[3] 中的 [3] 指的是第 3 层，不是三次方。在此基础上再加下标 j，就能精确定位到层内的第 j 个神经元，例如 a_2^[3] 是第 3 层第 2 个单元的激活值。这套记法把「层」和「层内单元」两个维度分开，避免多层网络公式产生歧义。</p>
+<p>- [L] 表示第 L 层，不是乘方或指数</p>
+<p>- 下标 j 表示层内第 j 个神经元，与层上标配合使用</p>
+<p>- W_j^[L] 是第 L 层第 j 单元的权重，与 a^[L-1] 做点积</p>
+<details class="quiz"><summary>a_2^[3] 中的 [3] 和 2 分别是什么意思？</summary><div class="quiz-a">[3] 表示第 3 层，2 表示该层中的第 2 个神经元。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=48" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p48 2.2 更复杂的神经网络</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=47" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p47 2.1 神经网络中的网络层</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%CE%B5-%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html"><small>上一张</small>ε-贪婪策略</a><a class="next" href="../c/%E4%B8%8B%E6%B8%B8%E4%BB%BB%E5%8A%A1.html"><small>下一张</small>下游任务</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

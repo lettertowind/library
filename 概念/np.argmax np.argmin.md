@@ -5,9 +5,9 @@ kind: method
 domain: Numpy
 tags: [概念/method, 领域/Numpy]
 created: 2026-11-17
-updated: 2026-11-17
-order: 13
-stage: "S01E12 · 数学和统计方法"
+updated: 2026-11-30
+order: 137
+stage: "P137 · 1.4 决策：强化学习中的策略"
 ---
 
 # np.argmax np.argmin
@@ -76,6 +76,18 @@ max()/min() 给你的是最值本身，argmax()/argmin() 给你的是最值的�
 - 二维不带 axis：返回展平后的下标，不是 (行, 列)
 二维数组 argmax 返回 3，说明最大值在哪？::在展平后第 4 个元素，即第 2 行第 1 列，而不是行 3 列 0。
 - 出处：[孙兴华中文讲Python数据分析三部曲入门篇 Numpy教程 Pandas教程 Matplotlib教程 p13 S01E12.数学和统计方法](https://www.bilibili.com/video/BV1ji4y157uB?p=13) · 2026-11-17
+
+
+### 补充 · 2026-11-30
+
+argmax_x f(x) 回答的是“x 取什么值时 f 最大”。机器学习里大量目标都写成 argmax 形式，比如最优策略 argmax_π Return(π)、最大似然估计 argmax_θ L(θ)，因为我们要的是最优的那个“东西”，不是那个分数。
+
+- 与 max 的区别：max 返回值，argmax 返回取得该值的自变量
+- 常见写法 argmax_θ L(θ)，下标是待优化变量
+- 最大点可能不止一个，此时 argmax 结果是一个集合
+argmax_x (1 − (x − 3)²) 等于多少？::3。函数在 x=3 时取最大值 1，argmax 返回的是 3 而不是 1。
+argmax 和 max 的核心区别是什么？::max 给出最大值（函数值），argmax 给出取到最大值的自变量（最优点）。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p137 1.4 决策：强化学习中的策略](https://www.bilibili.com/video/BV1Pa411X76s?p=137) · 2026-11-30
 
 ## 出处
 

@@ -1,0 +1,951 @@
+{
+  "language": "en",
+  "full_text": "Remember that the cost function gives you a way to measure how well a specific set of parameters fits the training data and thereby gives you a way to try to choose better parameters. In this video, we'll look at how the squared error cost function is not an ideal cost function for the reduced regression and we'll take a look at a different cost function that can help us choose better parameters for the particular regression. Here's what the training set for a logistic regression model might look like, where here each row might correspond to a patient that was paying a visit to the doctor and wound up with some sort of diagnosis. As before, we'll use M to denote the number of training examples. Each training example has one or more features such as the tumor size, the patient's age and so on for a total of N features. And so, let's call the features X1 through XN. And since this is a binary classification task, the target label Y takes on only two values, either 0 or 1, and finally, the logistic regression model is defined by this equation. Okay, so the question you want to answer is, given this training set, how can you choose parameters W and B? Recall for linear regression, this is the squared error cost function. The only thing I've changed is that I put the one half inside the summation instead of outside the summation. And you might remember that in the case of linear regression, where F of X is the linear function W dot X plus B, the cost function looks like this is a convex function, or a bow shape or a hammock shape. And so, gradient descent will look like this, where you take one step, one step, one step, and so on to converge at the global minimum. Now, you could try to use the same cost function for logistic regression, but it turns out that if I were to write F of X, equals 1 over 1 plus e to the negative W X plus B, and plot the cost function using this value of F of X, then the cost will look like this. This becomes what's called a non-convex cost function is not convex, and what this means is that if you were to try to use gradient descent, there are lots of local minima that you can get stuck in. So it turns out that for logistic regression, this squared error cost function is not a good choice. Instead, there will be a different cost function that can make the cost function convex again, so the gradient descent can be guaranteed to converge to the global minimum. The only thing I've changed is that I put the one half inside the summation, instead of outside the summation, this will make the math you see later on the slide a little bit simpler. In order to build a new cost function, one that will use for logistic regression, I'm going to change a little bit the definition of the cost function J of W and B. In particular, if you look inside this summation, let's call this term inside the loss on a single training example. And I'm going to denote the loss via this capital L and is a function of the prediction of the learning algorithm F of X as well as of the true label Y. And so the loss given the predicted F of X and the true label Y is equal in this case to one half of the squared difference. We'll see shortly that by choosing a different form for this loss function, we'll be able to keep the overall cost function, which is one over M times some of these loss functions to be a convex function. Now, the loss function inputs F of X and the true label Y, and tells us how well we're doing on that example. I'm going to just write down here a definition of the loss function we're used for the just regression. If the label Y is equal to one, then the loss is negative log of F of X and if the label Y is equal to zero, then the loss is negative log of one minus F of X. Let's take a look at why this loss function hopefully makes sense. Let's first consider the case of Y equals one and plot what this function looks like to gain some intuition about what this loss function is doing. And remember, the loss function measures how well you're doing on one training example and is by summing up the losses on all of the training examples that you didn't get the cost function, which measures how well you're doing on the entire training set. So if you plot log of F, it looks like this curve here where F here is on the horizontal axis. And so, a plot of negative of the log of F looks like this where we just flip the curve along the horizontal axis. Notice that it intersects the horizontal axis at F equals one and continues down with from there. Now, F is the output of the just a regression. Thus, F is always between zero and one because the output of the just regression is always between zero and one. The only part of the function that relevance is therefore this part over here, first wanting to F between zero and one. So, let's zoom in and take a close look at this part of the graph. If the algorithm predicts a probability close to one and the true label is one, then the loss is very small is pretty much zero because you're very close to the right answer. Now, continue with the example of the true label Y being one, so say it really is a middle-income and tumor. If the algorithm predicts zero point five, then the loss is at this point here, which is a bit higher, but not that high. Whereas in contrast, if the algorithm were to have outputs zero point one, if it thinks that those only a 10% chance of the tumor being middle-income. But, why really is one, it really is malignant, then the loss is this much higher value over here. So, when Y is equal to one, the loss function incentivizes or it nudges or it helps push the algorithm to make more accurate predictions because the loss is low as when it predicts values close to one. Now, on this slide, we've been looking at what the loss is when Y is equal to one. On this slide, let's look at the second part of the loss function corresponding to when Y is equal to zero. In this case, the loss is negative log of one minus f of x. When this function is plotted, it actually looks like this. The range of f is limited to zero to one because legislative version only outputs values between zero and one. And if we zoom in, this is what it looks like. So, in this plot, corresponding to Y equals zero, the vertical axis shows the value of the loss for different values of f of x. So, when f is zero on very close to zero, the loss is also going to be very small, which means that if the true label is zero and the model's prediction is very close to zero, well you nearly got it right. So, the loss is appropriately very close to zero. And the larger the value of f of x gets, the bigger the loss, because the prediction is further from the true label zero. And in fact, as that prediction approaches one, the loss actually approaches infinity. Going back to the tumor prediction example, this is that if a model predicts that the patient's tumor is almost certain to be malignant, say 99.9% chance of malignacy, the turns out to actually not be malignant, so Y equals zero, then we penalize the model with a very high loss. So, in this case of Y equals zero, so in the case of Y equals one on a previous slide, the further the prediction f of x is away from the true value of Y, the higher the loss. And in fact, if f of x approaches zero, the loss here actually goes really, really large, and in fact approaches infinity. So, when the true label is one, the algorithm is strongly incentivized, not to predict something too close to zero. So, in this video, you saw why the squared error cost function doesn't work well for the logistic regression. We also defined the loss for a single training example, and came up with a new definition for the loss function for logistic regression. It turns out that with this choice of loss function, the overall cost function will be convex, and thus you can reliably use gradient descent to take you to the global minimum. Proving that this function is convex, this beyond the scope of this course. You may remember that the cost function is a function of the entire training set, and is therefore the average, or one of RIM times the sum of the loss function on the individual training examples. So, the cost on a certain set of parameters W and B is equal to one over RIM times the sum over all the training examples of the loss on the training examples. And if you can find the value of the parameters W and B that minimizes this, then you'd have a pretty good set of values for the parameters W and B for logistic regression. In the upcoming optional lab, you get to take a look at how the squared error cost function doesn't work very well for classification. Because you see that the surface plot results in a very wiggly cost surface with many local minima, then you take a look at the new logistic loss function. And as you can see here, this produces a nice and smooth convex surface plot that does not have all those local minima. So, please take a look at the code and the plots of this video. Alright, so we'll see the lot in this video. In the next video, let's go back and take the loss function for a single training example, and use that to define the overall cost function for the entire training set. And we'll also figure out a simpler way to write out the cost function, which will then later allow us to run great intercent to find good parameters for logistic regression. Let's go on to the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "Remember that the cost function gives you a way to measure how well a specific set of"
+    },
+    {
+      "start": 7.0,
+      "end": 13.0,
+      "text": "parameters fits the training data and thereby gives you a way to try to choose better"
+    },
+    {
+      "start": 13.0,
+      "end": 19.0,
+      "text": "parameters. In this video, we'll look at how the squared error cost function is not an"
+    },
+    {
+      "start": 19.0,
+      "end": 24.0,
+      "text": "ideal cost function for the reduced regression and we'll take a look at a different cost"
+    },
+    {
+      "start": 25.0,
+      "end": 29.0,
+      "text": "function that can help us choose better parameters for the particular regression."
+    },
+    {
+      "start": 29.0,
+      "end": 34.0,
+      "text": "Here's what the training set for a logistic regression model might look like, where"
+    },
+    {
+      "start": 34.0,
+      "end": 40.0,
+      "text": "here each row might correspond to a patient that was paying a visit to the doctor"
+    },
+    {
+      "start": 40.0,
+      "end": 44.0,
+      "text": "and wound up with some sort of diagnosis."
+    },
+    {
+      "start": 44.0,
+      "end": 50.0,
+      "text": "As before, we'll use M to denote the number of training examples."
+    },
+    {
+      "start": 51.0,
+      "end": 57.0,
+      "text": "Each training example has one or more features such as the tumor size, the patient's"
+    },
+    {
+      "start": 57.0,
+      "end": 62.0,
+      "text": "age and so on for a total of N features."
+    },
+    {
+      "start": 62.0,
+      "end": 66.0,
+      "text": "And so, let's call the features X1 through XN."
+    },
+    {
+      "start": 66.0,
+      "end": 73.0,
+      "text": "And since this is a binary classification task, the target label Y takes on only two values,"
+    },
+    {
+      "start": 73.0,
+      "end": 81.0,
+      "text": "either 0 or 1, and finally, the logistic regression model is defined by this equation."
+    },
+    {
+      "start": 81.0,
+      "end": 87.0,
+      "text": "Okay, so the question you want to answer is, given this training set, how can you choose"
+    },
+    {
+      "start": 87.0,
+      "end": 95.0,
+      "text": "parameters W and B? Recall for linear regression, this is the squared error cost function."
+    },
+    {
+      "start": 95.0,
+      "end": 101.0,
+      "text": "The only thing I've changed is that I put the one half inside the summation instead of outside"
+    },
+    {
+      "start": 101.0,
+      "end": 108.0,
+      "text": "the summation. And you might remember that in the case of linear regression, where F of X is the linear function"
+    },
+    {
+      "start": 108.0,
+      "end": 116.0,
+      "text": "W dot X plus B, the cost function looks like this is a convex function, or a bow shape or a hammock shape."
+    },
+    {
+      "start": 116.0,
+      "end": 125.0,
+      "text": "And so, gradient descent will look like this, where you take one step, one step, one step, and so on to converge at the global minimum."
+    },
+    {
+      "start": 126.0,
+      "end": 133.0,
+      "text": "Now, you could try to use the same cost function for logistic regression, but it turns out that if I were to write F of X,"
+    },
+    {
+      "start": 133.0,
+      "end": 146.0,
+      "text": "equals 1 over 1 plus e to the negative W X plus B, and plot the cost function using this value of F of X, then the cost will look like this."
+    },
+    {
+      "start": 146.0,
+      "end": 157.0,
+      "text": "This becomes what's called a non-convex cost function is not convex, and what this means is that if you were to try to use gradient descent,"
+    },
+    {
+      "start": 157.0,
+      "end": 161.0,
+      "text": "there are lots of local minima that you can get stuck in."
+    },
+    {
+      "start": 161.0,
+      "end": 169.0,
+      "text": "So it turns out that for logistic regression, this squared error cost function is not a good choice."
+    },
+    {
+      "start": 169.0,
+      "end": 180.0,
+      "text": "Instead, there will be a different cost function that can make the cost function convex again, so the gradient descent can be guaranteed to converge to the global minimum."
+    },
+    {
+      "start": 180.0,
+      "end": 191.0,
+      "text": "The only thing I've changed is that I put the one half inside the summation, instead of outside the summation, this will make the math you see later on the slide a little bit simpler."
+    },
+    {
+      "start": 191.0,
+      "end": 202.0,
+      "text": "In order to build a new cost function, one that will use for logistic regression, I'm going to change a little bit the definition of the cost function J of W and B."
+    },
+    {
+      "start": 202.0,
+      "end": 212.0,
+      "text": "In particular, if you look inside this summation, let's call this term inside the loss on a single training example."
+    },
+    {
+      "start": 212.0,
+      "end": 227.0,
+      "text": "And I'm going to denote the loss via this capital L and is a function of the prediction of the learning algorithm F of X as well as of the true label Y."
+    },
+    {
+      "start": 227.0,
+      "end": 239.0,
+      "text": "And so the loss given the predicted F of X and the true label Y is equal in this case to one half of the squared difference."
+    },
+    {
+      "start": 239.0,
+      "end": 253.0,
+      "text": "We'll see shortly that by choosing a different form for this loss function, we'll be able to keep the overall cost function, which is one over M times some of these loss functions to be a convex function."
+    },
+    {
+      "start": 253.0,
+      "end": 264.0,
+      "text": "Now, the loss function inputs F of X and the true label Y, and tells us how well we're doing on that example."
+    },
+    {
+      "start": 264.0,
+      "end": 271.0,
+      "text": "I'm going to just write down here a definition of the loss function we're used for the just regression."
+    },
+    {
+      "start": 271.0,
+      "end": 289.0,
+      "text": "If the label Y is equal to one, then the loss is negative log of F of X and if the label Y is equal to zero, then the loss is negative log of one minus F of X."
+    },
+    {
+      "start": 289.0,
+      "end": 295.0,
+      "text": "Let's take a look at why this loss function hopefully makes sense."
+    },
+    {
+      "start": 295.0,
+      "end": 306.0,
+      "text": "Let's first consider the case of Y equals one and plot what this function looks like to gain some intuition about what this loss function is doing."
+    },
+    {
+      "start": 306.0,
+      "end": 322.0,
+      "text": "And remember, the loss function measures how well you're doing on one training example and is by summing up the losses on all of the training examples that you didn't get the cost function, which measures how well you're doing on the entire training set."
+    },
+    {
+      "start": 322.0,
+      "end": 332.0,
+      "text": "So if you plot log of F, it looks like this curve here where F here is on the horizontal axis."
+    },
+    {
+      "start": 332.0,
+      "end": 341.0,
+      "text": "And so, a plot of negative of the log of F looks like this where we just flip the curve along the horizontal axis."
+    },
+    {
+      "start": 341.0,
+      "end": 350.0,
+      "text": "Notice that it intersects the horizontal axis at F equals one and continues down with from there."
+    },
+    {
+      "start": 351.0,
+      "end": 363.0,
+      "text": "Now, F is the output of the just a regression. Thus, F is always between zero and one because the output of the just regression is always between zero and one."
+    },
+    {
+      "start": 363.0,
+      "end": 369.0,
+      "text": "The only part of the function that relevance is therefore this part over here,"
+    },
+    {
+      "start": 370.0,
+      "end": 373.0,
+      "text": "first wanting to F between zero and one."
+    },
+    {
+      "start": 373.0,
+      "end": 378.0,
+      "text": "So, let's zoom in and take a close look at this part of the graph."
+    },
+    {
+      "start": 378.0,
+      "end": 394.0,
+      "text": "If the algorithm predicts a probability close to one and the true label is one, then the loss is very small is pretty much zero because you're very close to the right answer."
+    },
+    {
+      "start": 394.0,
+      "end": 401.0,
+      "text": "Now, continue with the example of the true label Y being one, so say it really is a middle-income and tumor."
+    },
+    {
+      "start": 401.0,
+      "end": 412.0,
+      "text": "If the algorithm predicts zero point five, then the loss is at this point here, which is a bit higher, but not that high."
+    },
+    {
+      "start": 412.0,
+      "end": 422.0,
+      "text": "Whereas in contrast, if the algorithm were to have outputs zero point one, if it thinks that those only a 10% chance of the tumor being middle-income."
+    },
+    {
+      "start": 422.0,
+      "end": 430.0,
+      "text": "But, why really is one, it really is malignant, then the loss is this much higher value over here."
+    },
+    {
+      "start": 430.0,
+      "end": 445.0,
+      "text": "So, when Y is equal to one, the loss function incentivizes or it nudges or it helps push the algorithm to make more accurate predictions because the loss is low as when it predicts values close to one."
+    },
+    {
+      "start": 445.0,
+      "end": 450.0,
+      "text": "Now, on this slide, we've been looking at what the loss is when Y is equal to one."
+    },
+    {
+      "start": 450.0,
+      "end": 457.0,
+      "text": "On this slide, let's look at the second part of the loss function corresponding to when Y is equal to zero."
+    },
+    {
+      "start": 457.0,
+      "end": 463.0,
+      "text": "In this case, the loss is negative log of one minus f of x."
+    },
+    {
+      "start": 463.0,
+      "end": 468.0,
+      "text": "When this function is plotted, it actually looks like this."
+    },
+    {
+      "start": 468.0,
+      "end": 476.0,
+      "text": "The range of f is limited to zero to one because legislative version only outputs values between zero and one."
+    },
+    {
+      "start": 476.0,
+      "end": 480.0,
+      "text": "And if we zoom in, this is what it looks like."
+    },
+    {
+      "start": 480.0,
+      "end": 493.0,
+      "text": "So, in this plot, corresponding to Y equals zero, the vertical axis shows the value of the loss for different values of f of x."
+    },
+    {
+      "start": 493.0,
+      "end": 507.0,
+      "text": "So, when f is zero on very close to zero, the loss is also going to be very small, which means that if the true label is zero and the model's prediction is very close to zero, well you nearly got it right."
+    },
+    {
+      "start": 507.0,
+      "end": 511.0,
+      "text": "So, the loss is appropriately very close to zero."
+    },
+    {
+      "start": 511.0,
+      "end": 520.0,
+      "text": "And the larger the value of f of x gets, the bigger the loss, because the prediction is further from the true label zero."
+    },
+    {
+      "start": 520.0,
+      "end": 527.0,
+      "text": "And in fact, as that prediction approaches one, the loss actually approaches infinity."
+    },
+    {
+      "start": 527.0,
+      "end": 530.0,
+      "text": "Going back to the tumor prediction example,"
+    },
+    {
+      "start": 530.0,
+      "end": 538.0,
+      "text": "this is that if a model predicts that the patient's tumor is almost certain to be malignant, say 99.9% chance of malignacy,"
+    },
+    {
+      "start": 538.0,
+      "end": 547.0,
+      "text": "the turns out to actually not be malignant, so Y equals zero, then we penalize the model with a very high loss."
+    },
+    {
+      "start": 547.0,
+      "end": 559.0,
+      "text": "So, in this case of Y equals zero, so in the case of Y equals one on a previous slide, the further the prediction f of x is away from the true value of Y, the higher the loss."
+    },
+    {
+      "start": 559.0,
+      "end": 570.0,
+      "text": "And in fact, if f of x approaches zero, the loss here actually goes really, really large, and in fact approaches infinity."
+    },
+    {
+      "start": 570.0,
+      "end": 578.0,
+      "text": "So, when the true label is one, the algorithm is strongly incentivized, not to predict something too close to zero."
+    },
+    {
+      "start": 578.0,
+      "end": 585.0,
+      "text": "So, in this video, you saw why the squared error cost function doesn't work well for the logistic regression."
+    },
+    {
+      "start": 585.0,
+      "end": 597.0,
+      "text": "We also defined the loss for a single training example, and came up with a new definition for the loss function for logistic regression."
+    },
+    {
+      "start": 598.0,
+      "end": 610.0,
+      "text": "It turns out that with this choice of loss function, the overall cost function will be convex, and thus you can reliably use gradient descent to take you to the global minimum."
+    },
+    {
+      "start": 610.0,
+      "end": 615.0,
+      "text": "Proving that this function is convex, this beyond the scope of this course."
+    },
+    {
+      "start": 615.0,
+      "end": 630.0,
+      "text": "You may remember that the cost function is a function of the entire training set, and is therefore the average, or one of RIM times the sum of the loss function on the individual training examples."
+    },
+    {
+      "start": 630.0,
+      "end": 644.0,
+      "text": "So, the cost on a certain set of parameters W and B is equal to one over RIM times the sum over all the training examples of the loss on the training examples."
+    },
+    {
+      "start": 644.0,
+      "end": 657.0,
+      "text": "And if you can find the value of the parameters W and B that minimizes this, then you'd have a pretty good set of values for the parameters W and B for logistic regression."
+    },
+    {
+      "start": 657.0,
+      "end": 665.0,
+      "text": "In the upcoming optional lab, you get to take a look at how the squared error cost function doesn't work very well for classification."
+    },
+    {
+      "start": 665.0,
+      "end": 678.0,
+      "text": "Because you see that the surface plot results in a very wiggly cost surface with many local minima, then you take a look at the new logistic loss function."
+    },
+    {
+      "start": 678.0,
+      "end": 687.0,
+      "text": "And as you can see here, this produces a nice and smooth convex surface plot that does not have all those local minima."
+    },
+    {
+      "start": 687.0,
+      "end": 692.0,
+      "text": "So, please take a look at the code and the plots of this video."
+    },
+    {
+      "start": 692.0,
+      "end": 695.0,
+      "text": "Alright, so we'll see the lot in this video."
+    },
+    {
+      "start": 695.0,
+      "end": 705.0,
+      "text": "In the next video, let's go back and take the loss function for a single training example, and use that to define the overall cost function for the entire training set."
+    },
+    {
+      "start": 705.0,
+      "end": 716.0,
+      "text": "And we'll also figure out a simpler way to write out the cost function, which will then later allow us to run great intercent to find good parameters for logistic regression."
+    },
+    {
+      "start": 716.0,
+      "end": 719.0,
+      "text": "Let's go on to the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9905845522880554,
+    "duration": 719.4703125,
+    "duration_after_vad": 719.4703125,
+    "all_language_probs": [
+      [
+        "en",
+        0.9905845522880554
+      ],
+      [
+        "zh",
+        0.0037841845769435167
+      ],
+      [
+        "ko",
+        0.0012021337170153856
+      ],
+      [
+        "fr",
+        0.0006048294599168003
+      ],
+      [
+        "cy",
+        0.000586167152505368
+      ],
+      [
+        "la",
+        0.0005666143842972815
+      ],
+      [
+        "ja",
+        0.0005410148878581822
+      ],
+      [
+        "ms",
+        0.0002569057105574757
+      ],
+      [
+        "nl",
+        0.00022142053057905287
+      ],
+      [
+        "pt",
+        0.00019764596072491258
+      ],
+      [
+        "es",
+        0.00019621485262177885
+      ],
+      [
+        "nn",
+        0.00017117461538873613
+      ],
+      [
+        "de",
+        8.522791176801547e-05
+      ],
+      [
+        "ar",
+        7.922310032881796e-05
+      ],
+      [
+        "km",
+        7.84183430369012e-05
+      ],
+      [
+        "th",
+        7.491956057492644e-05
+      ],
+      [
+        "da",
+        7.075121538946405e-05
+      ],
+      [
+        "haw",
+        6.617570033995435e-05
+      ],
+      [
+        "vi",
+        6.495481648016721e-05
+      ],
+      [
+        "bo",
+        5.5326050642179325e-05
+      ],
+      [
+        "pl",
+        5.150879951543175e-05
+      ],
+      [
+        "ru",
+        3.8986032450338826e-05
+      ],
+      [
+        "sv",
+        2.8839502192568034e-05
+      ],
+      [
+        "it",
+        2.7085357942269184e-05
+      ],
+      [
+        "my",
+        2.7042848159908317e-05
+      ],
+      [
+        "jw",
+        2.604028304631356e-05
+      ],
+      [
+        "sl",
+        2.397632852080278e-05
+      ],
+      [
+        "mi",
+        2.2674714273307472e-05
+      ],
+      [
+        "he",
+        2.2455857106251642e-05
+      ],
+      [
+        "fi",
+        1.983940637728665e-05
+      ],
+      [
+        "yo",
+        1.6463733118143864e-05
+      ],
+      [
+        "el",
+        1.5851814168854617e-05
+      ],
+      [
+        "id",
+        1.3802930880046915e-05
+      ],
+      [
+        "tl",
+        1.3236907761893235e-05
+      ],
+      [
+        "sn",
+        1.2818142749893013e-05
+      ],
+      [
+        "fa",
+        1.1423579962865915e-05
+      ],
+      [
+        "no",
+        1.1322936188662425e-05
+      ],
+      [
+        "sw",
+        1.0057199688162655e-05
+      ],
+      [
+        "af",
+        9.848201443674043e-06
+      ],
+      [
+        "br",
+        9.812230018724222e-06
+      ],
+      [
+        "tr",
+        8.59079409565311e-06
+      ],
+      [
+        "hu",
+        8.119355697999708e-06
+      ],
+      [
+        "mn",
+        7.632894266862422e-06
+      ],
+      [
+        "uk",
+        5.462480203277664e-06
+      ],
+      [
+        "ur",
+        5.223118023423012e-06
+      ],
+      [
+        "bn",
+        4.922089374304051e-06
+      ],
+      [
+        "cs",
+        4.6273862608359195e-06
+      ],
+      [
+        "hi",
+        4.343637101555942e-06
+      ],
+      [
+        "si",
+        4.241018359607551e-06
+      ],
+      [
+        "bg",
+        4.122238806303358e-06
+      ],
+      [
+        "ht",
+        3.864014615828637e-06
+      ],
+      [
+        "ro",
+        3.7954407616780372e-06
+      ],
+      [
+        "sq",
+        3.27185875903524e-06
+      ],
+      [
+        "oc",
+        3.0547989808837883e-06
+      ],
+      [
+        "ml",
+        2.825221827151836e-06
+      ],
+      [
+        "yi",
+        2.7816220153908944e-06
+      ],
+      [
+        "gl",
+        2.496713705113507e-06
+      ],
+      [
+        "is",
+        2.114401695507695e-06
+      ],
+      [
+        "sa",
+        2.015066911553731e-06
+      ],
+      [
+        "eu",
+        1.473746806368581e-06
+      ],
+      [
+        "lv",
+        1.3679623407369945e-06
+      ],
+      [
+        "fo",
+        1.3628721262648469e-06
+      ],
+      [
+        "bs",
+        1.178229808829201e-06
+      ],
+      [
+        "mt",
+        1.1407200872781686e-06
+      ],
+      [
+        "ta",
+        1.0787953215185553e-06
+      ],
+      [
+        "hr",
+        8.038308010327455e-07
+      ],
+      [
+        "ca",
+        7.162290103224223e-07
+      ],
+      [
+        "sk",
+        5.624663117487216e-07
+      ],
+      [
+        "as",
+        5.590165415014781e-07
+      ],
+      [
+        "pa",
+        5.303935495248879e-07
+      ],
+      [
+        "ps",
+        5.264693072604132e-07
+      ],
+      [
+        "hy",
+        5.000098894925031e-07
+      ],
+      [
+        "te",
+        4.54289192930446e-07
+      ],
+      [
+        "sr",
+        4.086351736987126e-07
+      ],
+      [
+        "az",
+        3.446906191584276e-07
+      ],
+      [
+        "mk",
+        3.4105647728210897e-07
+      ],
+      [
+        "ne",
+        2.7404865932112443e-07
+      ],
+      [
+        "lt",
+        2.406470684945816e-07
+      ],
+      [
+        "lo",
+        2.387280915172596e-07
+      ],
+      [
+        "sd",
+        2.1630171431752387e-07
+      ],
+      [
+        "et",
+        2.0377476062094502e-07
+      ],
+      [
+        "be",
+        1.5882561399394035e-07
+      ],
+      [
+        "mr",
+        1.0805122485635366e-07
+      ],
+      [
+        "am",
+        1.0402805372677904e-07
+      ],
+      [
+        "ln",
+        8.15075296145551e-08
+      ],
+      [
+        "so",
+        7.589139983110726e-08
+      ],
+      [
+        "gu",
+        7.299713900010829e-08
+      ],
+      [
+        "ka",
+        5.799140367912514e-08
+      ],
+      [
+        "kk",
+        5.029431449088406e-08
+      ],
+      [
+        "kn",
+        2.5668819958468703e-08
+      ],
+      [
+        "lb",
+        2.094236783989345e-08
+      ],
+      [
+        "tt",
+        1.1350262063558603e-08
+      ],
+      [
+        "ha",
+        1.0452382959158513e-08
+      ],
+      [
+        "tg",
+        9.399777844976143e-09
+      ],
+      [
+        "su",
+        2.098782703185975e-09
+      ],
+      [
+        "mg",
+        1.9475203671959207e-09
+      ],
+      [
+        "ba",
+        1.123502402222698e-09
+      ],
+      [
+        "tk",
+        7.944593871656025e-10
+      ],
+      [
+        "uz",
+        1.44543627067506e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

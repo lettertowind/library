@@ -1,0 +1,796 @@
+{
+  "language": "en",
+  "full_text": "In this video, you see how to implement regularized logistic regression. Just as a gradient update for logistic regression has seemed surprisingly similar to the gradient update for linear regression, you find that the gradient is an update for regularized logistic regression will also look similar to the update for regularized linear regression. Let's take a look. Yes, the idea. We saw earlier that logistic regression can be prone to overfitting if you fit it with very high order polynomial features like this. Here Z is a high order polynomial that gets passed into the sigma function like so to compute f. And in particular, you can enter with a decision boundary that is overly complex and overfist as training set. More generally, when you train logistic regression with a lot of features, whether polynomial features or some other features, there can be a higher risk of overfitting. This was the cost function for logistic regression. If you want to modify it to use regularization, all you need to do is add to it the following term. Let's add lambda de regularization parameter over 2m times the sum from j equals 1 through n where n is the number of features as usual of wj squared. So when you minimize this cost function as a function of w and b, it has the effects of penalizing parameters w1, w2, through wn, and preventing them from being too large. And if you do this, then even though you're fitting a high order polynomial with a lot of frances, you still get a decision boundary that looks like this. Some people look more reasonable for separating positive and negative examples while also generalizing hopefully to new examples, not in the training set. So when using regularization, even when you have a lot of features, how can you actually implement this? How can you actually minimize this cost function j of wp that includes the regularization term? Well, let's use gradient descent as before. So here's the cost function that you want to minimize and implement gradient descent as before would carry out the following simultaneous updates over wj and b. These are the usual update rules for gradient descent and just like regularized linear regression when you compute what are these derivative terms? The only thing that changes now is that the derivative respect to wj gets this additional term, lambda over m times wj added here at the end. And again, it looks a lot like the update for regularized linear regression. In fact, it's the exact same equation except for the fact that the definition of f is now no longer the linear function is the logistic function applied to z. And similar to linear regression, we were regularized only the parameters wj but not the parameter b, which is why there's no change the update you would make for b. In the final optional lab of this week, you revisit overfitting. And in the interactive plot, in the optional lab, you can now choose to regularize your models both regression and classification by enabling regularization during gradient descent by selecting a value for lambda. Please take a look at the code for implementing regularized logistic regression in particular because you implement this in a practice lab yourself at the end of this week. So now you know how to implement regularized logistic regression. When I walk around silicon value, there are many engineers using machine learning to create a ton of value, sometimes making a lot of money for the companies. And I know you've only been studying this stuff for a few weeks, but if you understand and can apply linear regression and the just regression, that's actually all you need to create some very valuable applications. While the specific learning arms you use are important, knowing things like wind and how to reduce overfitting, turns out to be one of the very valuable skills in the real world as well. So I want to say congratulations on how far you've come. And I want to say great job for getting through all the way to the end of this video. I hope you also work through the practice labs and quizzes. Having said that, there's so many more exciting things to learn. In the second course of this specialization, you learn about neural networks, also called deep learning algorithms. Neon networks are responsible for many of the latest breakthroughs in the I today, from practical speech recognition to computers accurately recognizing objects and images to self-driving calls. The way a neural network gets built actually uses a lot of what you've already learned, like costumes, and gradient descent, and sigma functions. So again, congratulations on reaching the end of this third and final week of course one. I hope you have fun with the labs, and I will see you in next week's material on neural networks.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.08,
+      "text": "In this video, you see how to implement regularized logistic regression."
+    },
+    {
+      "start": 6.08,
+      "end": 11.36,
+      "text": "Just as a gradient update for logistic regression has seemed surprisingly similar to the"
+    },
+    {
+      "start": 11.36,
+      "end": 16.32,
+      "text": "gradient update for linear regression, you find that the gradient is an update for regularized"
+    },
+    {
+      "start": 16.32,
+      "end": 21.04,
+      "text": "logistic regression will also look similar to the update for regularized linear regression."
+    },
+    {
+      "start": 21.6,
+      "end": 27.92,
+      "text": "Let's take a look. Yes, the idea. We saw earlier that logistic regression can be prone to overfitting"
+    },
+    {
+      "start": 27.92,
+      "end": 35.36,
+      "text": "if you fit it with very high order polynomial features like this. Here Z is a high order"
+    },
+    {
+      "start": 35.36,
+      "end": 42.96,
+      "text": "polynomial that gets passed into the sigma function like so to compute f. And in particular,"
+    },
+    {
+      "start": 42.96,
+      "end": 48.400000000000006,
+      "text": "you can enter with a decision boundary that is overly complex and overfist as training set."
+    },
+    {
+      "start": 50.160000000000004,
+      "end": 54.8,
+      "text": "More generally, when you train logistic regression with a lot of features,"
+    },
+    {
+      "start": 54.800000000000004,
+      "end": 60.88,
+      "text": "whether polynomial features or some other features, there can be a higher risk of overfitting."
+    },
+    {
+      "start": 62.00000000000001,
+      "end": 68.72,
+      "text": "This was the cost function for logistic regression. If you want to modify it to use regularization,"
+    },
+    {
+      "start": 69.28,
+      "end": 76.64,
+      "text": "all you need to do is add to it the following term. Let's add lambda de regularization parameter over"
+    },
+    {
+      "start": 76.64,
+      "end": 84.24,
+      "text": "2m times the sum from j equals 1 through n where n is the number of features as usual of"
+    },
+    {
+      "start": 84.24,
+      "end": 91.12,
+      "text": "wj squared. So when you minimize this cost function as a function of w and b,"
+    },
+    {
+      "start": 91.12,
+      "end": 98.56,
+      "text": "it has the effects of penalizing parameters w1, w2, through wn, and preventing them from being too large."
+    },
+    {
+      "start": 99.44,
+      "end": 104.64,
+      "text": "And if you do this, then even though you're fitting a high order polynomial with a lot of"
+    },
+    {
+      "start": 104.64,
+      "end": 111.44,
+      "text": "frances, you still get a decision boundary that looks like this. Some people look more reasonable"
+    },
+    {
+      "start": 111.44,
+      "end": 118.0,
+      "text": "for separating positive and negative examples while also generalizing hopefully to new examples,"
+    },
+    {
+      "start": 118.0,
+      "end": 123.84,
+      "text": "not in the training set. So when using regularization, even when you have a lot of features,"
+    },
+    {
+      "start": 124.56,
+      "end": 130.48,
+      "text": "how can you actually implement this? How can you actually minimize this cost function j of wp"
+    },
+    {
+      "start": 131.04,
+      "end": 136.56,
+      "text": "that includes the regularization term? Well, let's use gradient descent as before."
+    },
+    {
+      "start": 137.51999999999998,
+      "end": 144.16,
+      "text": "So here's the cost function that you want to minimize and implement gradient descent as before"
+    },
+    {
+      "start": 144.16,
+      "end": 152.39999999999998,
+      "text": "would carry out the following simultaneous updates over wj and b. These are the usual"
+    },
+    {
+      "start": 152.39999999999998,
+      "end": 159.28,
+      "text": "update rules for gradient descent and just like regularized linear regression when you compute"
+    },
+    {
+      "start": 159.28,
+      "end": 164.72,
+      "text": "what are these derivative terms? The only thing that changes now is that the derivative"
+    },
+    {
+      "start": 164.72,
+      "end": 173.84,
+      "text": "respect to wj gets this additional term, lambda over m times wj added here at the end."
+    },
+    {
+      "start": 174.72,
+      "end": 180.16,
+      "text": "And again, it looks a lot like the update for regularized linear regression. In fact,"
+    },
+    {
+      "start": 180.16,
+      "end": 186.4,
+      "text": "it's the exact same equation except for the fact that the definition of f is now no longer the"
+    },
+    {
+      "start": 186.4,
+      "end": 193.76000000000002,
+      "text": "linear function is the logistic function applied to z. And similar to linear regression,"
+    },
+    {
+      "start": 193.76000000000002,
+      "end": 200.32,
+      "text": "we were regularized only the parameters wj but not the parameter b, which is why there's no"
+    },
+    {
+      "start": 200.32,
+      "end": 207.20000000000002,
+      "text": "change the update you would make for b. In the final optional lab of this week,"
+    },
+    {
+      "start": 207.76,
+      "end": 214.96,
+      "text": "you revisit overfitting. And in the interactive plot, in the optional lab, you can now choose to"
+    },
+    {
+      "start": 214.96,
+      "end": 222.32000000000002,
+      "text": "regularize your models both regression and classification by enabling regularization during gradient descent"
+    },
+    {
+      "start": 222.32000000000002,
+      "end": 228.24,
+      "text": "by selecting a value for lambda. Please take a look at the code for implementing regularized"
+    },
+    {
+      "start": 228.24,
+      "end": 233.60000000000002,
+      "text": "logistic regression in particular because you implement this in a practice lab yourself at the end of"
+    },
+    {
+      "start": 233.60000000000002,
+      "end": 242.08,
+      "text": "this week. So now you know how to implement regularized logistic regression. When I walk around"
+    },
+    {
+      "start": 242.08,
+      "end": 246.8,
+      "text": "silicon value, there are many engineers using machine learning to create a ton of value,"
+    },
+    {
+      "start": 246.8,
+      "end": 252.24,
+      "text": "sometimes making a lot of money for the companies. And I know you've only been studying this stuff"
+    },
+    {
+      "start": 252.24,
+      "end": 258.8,
+      "text": "for a few weeks, but if you understand and can apply linear regression and the just regression,"
+    },
+    {
+      "start": 258.8,
+      "end": 264.64,
+      "text": "that's actually all you need to create some very valuable applications. While the specific"
+    },
+    {
+      "start": 264.64,
+      "end": 270.8,
+      "text": "learning arms you use are important, knowing things like wind and how to reduce overfitting,"
+    },
+    {
+      "start": 270.8,
+      "end": 276.24,
+      "text": "turns out to be one of the very valuable skills in the real world as well. So I want to say"
+    },
+    {
+      "start": 276.24,
+      "end": 281.6,
+      "text": "congratulations on how far you've come. And I want to say great job for getting through all the"
+    },
+    {
+      "start": 281.6,
+      "end": 287.84000000000003,
+      "text": "way to the end of this video. I hope you also work through the practice labs and quizzes."
+    },
+    {
+      "start": 288.88,
+      "end": 294.88,
+      "text": "Having said that, there's so many more exciting things to learn. In the second course of this"
+    },
+    {
+      "start": 294.88,
+      "end": 300.56,
+      "text": "specialization, you learn about neural networks, also called deep learning algorithms."
+    },
+    {
+      "start": 300.56,
+      "end": 304.88,
+      "text": "Neon networks are responsible for many of the latest breakthroughs in the I today,"
+    },
+    {
+      "start": 304.88,
+      "end": 310.15999999999997,
+      "text": "from practical speech recognition to computers accurately recognizing objects and images"
+    },
+    {
+      "start": 310.15999999999997,
+      "end": 315.92,
+      "text": "to self-driving calls. The way a neural network gets built actually uses a lot of what you've"
+    },
+    {
+      "start": 315.92,
+      "end": 322.56,
+      "text": "already learned, like costumes, and gradient descent, and sigma functions. So again, congratulations"
+    },
+    {
+      "start": 322.72,
+      "end": 328.24,
+      "text": "on reaching the end of this third and final week of course one. I hope you have fun with the labs,"
+    },
+    {
+      "start": 328.24,
+      "end": 333.92,
+      "text": "and I will see you in next week's material on neural networks."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.994669497013092,
+    "duration": 332.788375,
+    "duration_after_vad": 332.788375,
+    "all_language_probs": [
+      [
+        "en",
+        0.994669497013092
+      ],
+      [
+        "zh",
+        0.0012246462283656001
+      ],
+      [
+        "la",
+        0.0003801549319177866
+      ],
+      [
+        "ja",
+        0.0003381219576112926
+      ],
+      [
+        "ar",
+        0.0002919667458627373
+      ],
+      [
+        "cy",
+        0.0002739736228249967
+      ],
+      [
+        "ko",
+        0.0002567218034528196
+      ],
+      [
+        "ms",
+        0.00023493726621381938
+      ],
+      [
+        "sv",
+        0.00022146047558635473
+      ],
+      [
+        "nn",
+        0.000219845212996006
+      ],
+      [
+        "fr",
+        0.00021756262867711484
+      ],
+      [
+        "th",
+        0.00015433474618475884
+      ],
+      [
+        "km",
+        0.00013089878484606743
+      ],
+      [
+        "bo",
+        0.00011867973807966337
+      ],
+      [
+        "nl",
+        0.0001169905299320817
+      ],
+      [
+        "de",
+        0.00011145527969347313
+      ],
+      [
+        "da",
+        7.616603397764266e-05
+      ],
+      [
+        "pt",
+        7.012088462943211e-05
+      ],
+      [
+        "es",
+        6.328964082058519e-05
+      ],
+      [
+        "vi",
+        6.123312778072432e-05
+      ],
+      [
+        "tl",
+        6.0449652664829046e-05
+      ],
+      [
+        "ml",
+        5.888328087166883e-05
+      ],
+      [
+        "fi",
+        5.4934054787736386e-05
+      ],
+      [
+        "my",
+        5.010142922401428e-05
+      ],
+      [
+        "el",
+        4.6413646487053484e-05
+      ],
+      [
+        "ru",
+        3.455697878962383e-05
+      ],
+      [
+        "jw",
+        3.317751907161437e-05
+      ],
+      [
+        "id",
+        3.0808132578385994e-05
+      ],
+      [
+        "no",
+        2.6059095034725033e-05
+      ],
+      [
+        "it",
+        2.582283559604548e-05
+      ],
+      [
+        "tr",
+        2.5377774363732897e-05
+      ],
+      [
+        "hu",
+        2.4023596779443324e-05
+      ],
+      [
+        "ur",
+        2.3752296328893863e-05
+      ],
+      [
+        "pl",
+        2.148175371985417e-05
+      ],
+      [
+        "af",
+        2.141960612789262e-05
+      ],
+      [
+        "mn",
+        1.9822879039566033e-05
+      ],
+      [
+        "hi",
+        1.9043036445509642e-05
+      ],
+      [
+        "he",
+        1.63004151545465e-05
+      ],
+      [
+        "haw",
+        1.5505180272157304e-05
+      ],
+      [
+        "bn",
+        1.248770331585547e-05
+      ],
+      [
+        "sl",
+        1.1970121704507619e-05
+      ],
+      [
+        "mi",
+        1.0737419870565645e-05
+      ],
+      [
+        "si",
+        1.0690582712413743e-05
+      ],
+      [
+        "ta",
+        1.0675239536794834e-05
+      ],
+      [
+        "fa",
+        1.052217157848645e-05
+      ],
+      [
+        "sw",
+        9.36562992137624e-06
+      ],
+      [
+        "mt",
+        9.178038453683257e-06
+      ],
+      [
+        "sn",
+        7.782862667227164e-06
+      ],
+      [
+        "uk",
+        6.725082130287774e-06
+      ],
+      [
+        "fo",
+        5.559752935369033e-06
+      ],
+      [
+        "sa",
+        5.513914402399678e-06
+      ],
+      [
+        "sq",
+        5.349980710889213e-06
+      ],
+      [
+        "cs",
+        4.652747520594858e-06
+      ],
+      [
+        "yi",
+        4.329803687141975e-06
+      ],
+      [
+        "yo",
+        4.280817393009784e-06
+      ],
+      [
+        "ro",
+        4.039270606881473e-06
+      ],
+      [
+        "br",
+        3.0426663215621375e-06
+      ],
+      [
+        "ht",
+        2.5731817459018202e-06
+      ],
+      [
+        "te",
+        2.4814535208861344e-06
+      ],
+      [
+        "is",
+        1.982347384910099e-06
+      ],
+      [
+        "bg",
+        1.918989482874167e-06
+      ],
+      [
+        "oc",
+        1.6554605508645182e-06
+      ],
+      [
+        "az",
+        1.0562472425590386e-06
+      ],
+      [
+        "lv",
+        9.991081242333166e-07
+      ],
+      [
+        "bs",
+        9.832563137024408e-07
+      ],
+      [
+        "pa",
+        8.924239409680013e-07
+      ],
+      [
+        "hy",
+        7.980982559274707e-07
+      ],
+      [
+        "eu",
+        7.002385018495261e-07
+      ],
+      [
+        "ps",
+        6.962763450246712e-07
+      ],
+      [
+        "hr",
+        6.742758387190406e-07
+      ],
+      [
+        "gl",
+        6.218731982698955e-07
+      ],
+      [
+        "am",
+        5.775025897492014e-07
+      ],
+      [
+        "ne",
+        5.191789114178391e-07
+      ],
+      [
+        "et",
+        5.046179012424545e-07
+      ],
+      [
+        "as",
+        4.5263902848091675e-07
+      ],
+      [
+        "sd",
+        4.4235525820113253e-07
+      ],
+      [
+        "mr",
+        4.351637983290857e-07
+      ],
+      [
+        "lt",
+        4.260410548795335e-07
+      ],
+      [
+        "lo",
+        3.832130346381746e-07
+      ],
+      [
+        "sr",
+        3.17527565130149e-07
+      ],
+      [
+        "mk",
+        2.1464960298089863e-07
+      ],
+      [
+        "be",
+        1.4956731320125982e-07
+      ],
+      [
+        "ca",
+        1.2489071821164544e-07
+      ],
+      [
+        "kk",
+        1.1495392726601494e-07
+      ],
+      [
+        "kn",
+        1.0606456868345049e-07
+      ],
+      [
+        "so",
+        1.0346401069227795e-07
+      ],
+      [
+        "sk",
+        9.31155241801207e-08
+      ],
+      [
+        "ln",
+        7.079223252048905e-08
+      ],
+      [
+        "gu",
+        5.737677000183794e-08
+      ],
+      [
+        "ka",
+        5.448053741474723e-08
+      ],
+      [
+        "lb",
+        1.6724909457366266e-08
+      ],
+      [
+        "tg",
+        1.2146934125212283e-08
+      ],
+      [
+        "tt",
+        1.1099151819848885e-08
+      ],
+      [
+        "ha",
+        9.038550352613584e-09
+      ],
+      [
+        "su",
+        2.9839990478564005e-09
+      ],
+      [
+        "mg",
+        2.373096608110359e-09
+      ],
+      [
+        "ba",
+        1.4028896933027113e-09
+      ],
+      [
+        "tk",
+        1.3318417479979416e-09
+      ],
+      [
+        "uz",
+        4.2028491797907463e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

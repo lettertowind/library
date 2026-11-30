@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="取值可以是任意实数的数值特征，如体重、价格、温度">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>连续特征 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>连续特征</h1><div class="aliases">Continuous feature · continuous value feature · 连续数值特征</div><p class="lede">取值可以是任意实数的数值特征，如体重、价格、温度</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>连续特征本身就能以数值形式输入模型，但它的问题不是「转成数值」而是「尺度与分布」。它不能像类别特征那样枚举所有取值，因此独热编码无从下手——候选值有无限多个。课程把它留到后续视频单独处理。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断某列该做编码还是该做缩放、分箱等数值处理</li><li>特征工程前的类型甄别</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>取值无限不可枚举，无法用独热编码展开</li><li>通常需要标准化、归一化或分箱等方法</li><li>与类别特征的关键区别是取值是否有有限候选集</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若把连续值强行分箱再独热，会损失精度并引入分箱边界的人为选择。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E7%89%B9%E5%BE%81.html">类别特征</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%8B%AC%E7%83%AD%E7%BC%96%E7%A0%81.html">独热编码</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么不能对「体重」做独热编码？</summary><div class="quiz-a">它的取值有无限多个，会生成无限多列，且每列几乎只有一个样本为 1。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>本节把 weight 加入猫狗分类数据集，说明连续特征不是「不能用于决策树」，而是要多一层阈值搜索：按 x_j≤t 与 x_j&gt;t 把节点样本切成左右两组，再递归建树。体重这类特征有用但通常不完美，猫狗分布存在重叠区间。</p>
+<p>- 不能像类别那样直接分支，须选阈值 t 做二分</p>
+<p>- 每个节点都对它重新搜索最佳阈值，不是全树共享</p>
+<p>- 与离散特征放在一起，用信息增益统一比较优劣</p>
+<details class="quiz"><summary>决策树遇到连续特征时，相比离散特征多做了什么工作？</summary><div class="quiz-a">多做一步阈值搜索：排序样本、生成候选阈值、逐个算信息增益后择优。</div></details>
+<details class="quiz"><summary>为什么「体重」不是完美的分裂特征？</summary><div class="quiz-a">猫和狗的体重大范围重叠，任何单阈值切分都会留下混有正负类的子节点。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=98" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p98 2.5 连续有价值的功能</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=97" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p97 2.4 独热编码One-hot</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%8C%E5%80%BC%E7%89%B9%E5%BE%81.html">二值特征</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%98%88%E5%80%BC.html">候选阈值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8B%AC%E7%83%AD%E7%BC%96%E7%A0%81.html">独热编码</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%A6%BB%E6%95%A3%E7%89%B9%E5%BE%81.html">离散特征</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E7%89%B9%E5%BE%81.html">类别特征</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88%E5%AE%9E%E9%AA%8C.html"><small>上一张</small>过拟合实验</a><a class="next" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html"><small>下一张</small>连续状态空间</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

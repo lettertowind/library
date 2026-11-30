@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用 B 次有放回采样各训一棵决策树，再投票汇总的集成方法">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>袋装决策树 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>袋装决策树</h1><div class="aliases">Bagged decision tree · bagged decision tree · 装袋决策树</div><p class="lede">用 B 次有放回采样各训一棵决策树，再投票汇总的集成方法</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>袋装决策树把训练集放进「虚拟袋」反复有放回抽样，每次抽 m 次得到与原始集同样大小的新训练集，用它训一棵决策树，共训 B 棵。预测时让所有树投票。它是随机森林的直接基础；随机森林在此基础上再加节点级特征随机化。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>降低单棵决策树对训练数据扰动的敏感性</li><li>作为随机森林的对照与前置形态</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每次采样仍抽 m 个样本，新训练集大小不变，允许样本重复</li><li>各树看到相似但不同的数据，因此树结构互不相同</li><li>分类预测用多数投票，可写成指示函数求和后取 argmax</li><li>只改变数据不改变特征选择空间，树间相关性仍偏高</li><li>即使采样，各树在根节点附近仍可能选到相同的分裂特征</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只靠重采样无法保证树足够多样，这是随机森林必须引入特征随机化的原因。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Bagging%EF%BC%88%E8%87%AA%E5%8A%A9%E8%81%9A%E5%90%88%EF%BC%89.html">Bagging（自助聚合）</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">随机森林</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%A4%9A%E6%95%B0%E6%8A%95%E7%A5%A8.html">多数投票</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>袋装决策树为什么不保证各棵树在根节点选择不同特征？</summary><div class="quiz-a">因为每棵树仍要从全部 n 个特征里挑信息增益最高的那个，若某个特征整体很强，各棵树都会选中它。</div></details>
+<details class="quiz"><summary>第 b 个新训练集的大小是多少？</summary><div class="quiz-a">仍为 m，与原始训练集相同，只是其中部分样本重复出现、部分样本缺席。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=102" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p102 3.3 随机森林</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">随机森林</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%8E%B7%E5%8F%96%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html"><small>上一张</small>获取更多训练样本</a><a class="next" href="../c/%E8%A7%A3%E9%87%8A%E6%96%B9%E5%B7%AE%E6%AF%94%E4%BE%8B.html"><small>下一张</small>解释方差比例</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

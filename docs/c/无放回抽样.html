@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每次抽取后不放回总体、下次从剩余样本中抽取的抽样方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>无放回抽样 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>无放回抽样</h1><div class="aliases">sampling without replacement · 不放回抽样</div><p class="lede">每次抽取后不放回总体、下次从剩余样本中抽取的抽样方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>从 N 个样本中无放回抽取 N 个，结果只是原始样本的一个排列，不会产生重复，也不会遗漏原始样本。与有放回抽样形成对比，常用于需要无重复划分的训练集/验证集/测试集划分。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练集与验证集的互斥划分</li><li>需要每个样本最多出现一次的抽样场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>抽后不放回，总体每次减少一个样本</li><li>抽 N 次得到原样本的一个排列，无重复、无遗漏</li><li>不适用于需要构造重复/遗漏随机训练集的场景</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>当抽取数量小于 N 时仍可能遗漏样本，但不会出现重复。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>无放回地从 4 个 token 中抽 4 次，结果有什么特点？</summary><div class="quiz-a">得到原 4 个 token 的一个排列，每个恰好出现一次，不会重复或遗漏。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=101" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p101 3.2 有放回抽样</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%96%B9%E5%B7%AE%E5%B7%AE%E8%B7%9D.html"><small>上一张</small>方差差距</a><a class="next" href="../c/%E6%97%A0%E6%A0%87%E7%AD%BE%E6%A0%B7%E6%9C%AC.html"><small>下一张</small>无标签样本</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

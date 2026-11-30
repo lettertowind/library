@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把数据分成多折轮流做验证，用验证表现比较超参数取值泛化能力的方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>交叉验证 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>交叉验证</h1><div class="aliases">Cross validation · cross validation · cross validation set</div><p class="lede">把数据分成多折轮流做验证，用验证表现比较超参数取值泛化能力的方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在决策树中，可以尝试多个 maximum depth 取值，看哪个在交叉验证集上表现最好，再据此定参数。它衡量的是没参与训练的样本上的表现，因此能反映过拟合程度。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>选择最大深度等超参数</li><li>估计模型在未见数据上的表现</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>按验证集表现而非训练集表现选参数</li><li>常用作最大深度、增益阈值等超参数的选择依据</li><li>实践中开源库的默认参数往往已相当可靠</li><li>折数越多评估越稳但计算开销越大</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>数据量极小时单折划分波动大，交叉验证结果不稳定；它只用于选参数与评估，不参与最终的树结构拟合。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6.html">最大深度</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>用交叉验证选最大深度时，比较的到底是什么？</summary><div class="quiz-a">比较不同深度取值在未参与训练的验证折上的表现（如准确率），取平均表现最好的深度，而不是训练集上的信息增益或训练误差。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>交叉验证通过在不参与训练的数据上评估模型，帮助选择模型和调参。本讲中误差分析直接在交叉验证集上检查误分类样本，用 M_cv 表示其样本数。</p>
+<p>- 误差分析通常针对交叉验证集上的误分类样本</p>
+<p>- M_cv 表示交叉验证集样本数，N_err 表示其中误分类数</p>
+<p>- 交叉验证集不参与训练，能更真实反映泛化错误</p>
+<details class="quiz"><summary>为什么误差分析通常看交叉验证集而不是训练集？</summary><div class="quiz-a">训练集错误可能因过拟合而偏低，交叉验证集不参与训练，更能反映模型在未见过数据上的真实错误模式。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=85" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p85 3.2 误差分析</a> · 2026-11-30</p>
+<p>在训练集上拟合模型，在交叉验证集上比较不同参数与特征的组合，避免用训练误差做决策。异常检测中它承当调 ε、增删特征的角色，最终结论再由独立测试集确认。</p>
+<p>- 异常检测的交叉验证集是大量正常样本 + 少量已知异常</p>
+<p>- 在其上同时观察检出数量与误报数量来选 ε</p>
+<p>- 只有交叉验证集而无测试集时，性能估计会偏乐观</p>
+<details class="quiz"><summary>交叉验证集和测试集的分工差别是什么？</summary><div class="quiz-a">交叉验证集参与决策（调参、选特征），测试集只用于最终一次无偏评估。</div></details>
+<details class="quiz"><summary>数据极少时只用交叉验证集会带来什么风险？</summary><div class="quiz-a">参数与特征会过拟合到交叉验证集，未来真实数据上的表现可能低于预期。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=116" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p116 3.4 开发与评估异常检测系统</a> · 2026-11-30</p>
+<p>把数据分为训练集、验证集、测试集；在训练集拟合不同超参数模型，在验证集算 J_cv。选 J_cv 最低的超参数，测试集只最终报告。</p>
+<p>- 训练集拟合，验证集选参。</p>
+<p>- 候选 λ 逐个训练并算 J_cv。</p>
+<p>- 选 J_cv 最小者，不选 J_train 最小者。</p>
+<details class="quiz"><summary>交叉验证中测试集能参与 λ 选择吗？</summary><div class="quiz-a">不能；测试集只用于最终泛化误差报告，调参用验证集。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=96" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p96 2.3 整合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE.html">交叉验证误差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE%20J_cv.html">交叉验证误差 J_cv</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E9%80%89%E6%8B%A9%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">交叉验证选择正则化参数</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差-方差权衡</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8D%95%E4%B8%80%E5%AE%9E%E6%95%B0%E8%AF%84%E4%BC%B0.html">单一实数评估</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0%20d.html">多项式次数 d</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E4%B8%8E%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0%E7%9A%84%E9%80%89%E6%8B%A9.html">异常检测与监督学习的选择</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E9%98%88%E5%80%BC.html">异常检测阈值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6.html">最大深度</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.html">模型评估</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">正则化参数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83-%E6%B5%8B%E8%AF%95%E9%9B%86%E5%88%92%E5%88%86.html">训练-测试集划分</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%A3%9E%E6%9C%BA%E5%8F%91%E5%8A%A8%E6%9C%BA%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">飞机发动机异常检测</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BA%A4%E5%8F%89%E7%86%B5.html"><small>上一张</small>交叉熵</a><a class="next" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE.html"><small>下一张</small>交叉验证误差</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

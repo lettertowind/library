@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把输入向量先做线性变换、再逐元素激活，从而得到输出向量的一组神经元。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>神经网络层 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>神经网络层</h1><div class="aliases">layer · 层 · 第 l 层 · Layer</div><p class="lede">把输入向量先做线性变换、再逐元素激活，从而得到输出向量的一组神经元。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>一层内含若干个神经元，每个神经元对上一层输出向量做一次 w·x+b 再套激活函数，所有神经元的输出拼成该层输出向量。层与层首尾相接，就构成了多层神经网络。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>描述网络的组成单元</li><li>把前向传播拆成逐层的重复计算</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>用上标 [l] 标记层号，第 l 层输出记作 a^[l]</li><li>本层神经元个数决定本层输出向量的长度</li><li>整层计算可写成 z^[l]=W^[l]a^[l-1]+b^[l]，a^[l]=g(z^[l])</li><li>第 l 层输出就是第 l+1 层的输入</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与「深度」区分：深度指层数，层指单个计算单元；也与代码里的模块/类不是同一概念。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9D%83%E9%87%8D%E7%9F%A9%E9%98%B5.html">权重矩阵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%80%BC.html">激活值</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个层有 3 个神经元、上一层输出是 2 维向量，这层的权重矩阵该是什么形状？</summary><div class="quiz-a">3×2：每行对应一个神经元的 2 个权重，共 3 行。</div></details>
+<details class="quiz"><summary>为什么说同一层内所有神经元的计算是「同一种操作的重复」？</summary><div class="quiz-a">每个神经元都只是自己的 w_i、b_i 做一次点积加偏置再激活，区别仅在参数取值不同，因此可以合并成一次矩阵乘法。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>每一层接收一个输入向量，层内每个神经元分别计算线性组合并应用激活函数，所有神经元的激活值组成该层输出向量。把多个层逐层连接，就能从简单单元构造出更深的网络。</p>
+<p>- 层由多个神经元并列组成，不是单个神经元。</p>
+<p>- 每层把输入向量变换为新的激活向量。</p>
+<p>- 层编号：输入层 layer 0，第一个隐藏层 layer 1，输出层 layer 2。</p>
+<details class="quiz"><summary>为什么说层是神经网络的基本构建块？</summary><div class="quiz-a">因为一层可完成一组神经元的并行计算，多层连接就能构造完整网络。</div></details>
+<details class="quiz"><summary>课程示例中输出层是 layer 几？</summary><div class="quiz-a">layer 2。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=47" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p47 2.1 神经网络中的网络层</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=53" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p53 4.1 单个网络层上的前向传播</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%8A%E6%A0%87%E6%96%B9%E6%8B%AC%E5%8F%B7%E8%AE%B0%E6%B3%95.html">上标方括号记法</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%90%91%E9%87%8F.html">激活向量</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%98%BE%E5%BC%8F%E9%80%90%E5%B1%82%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">显式逐层前向传播</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BD%91%E7%BB%9C%E5%B1%82%E6%95%B0%E8%AE%A1%E6%95%B0%E7%BA%A6%E5%AE%9A.html">网络层数计数约定</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%80%90%E7%A5%9E%E7%BB%8F%E5%85%83%E7%A1%AC%E7%BC%96%E7%A0%81%E5%AE%9E%E7%8E%B0.html">逐神经元硬编码实现</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E5%AD%A6%E4%B9%A0.html"><small>上一张</small>特征学习</a><a class="next" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E6%9E%B6%E6%9E%84.html"><small>下一张</small>神经网络架构</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,1011 @@
+{
+  "language": "en",
+  "full_text": "Welcome back. In this week we'll learn to make linear regression much faster and much more powerful and by the end of this week you'll be 2,000th of the way to finishing this first course. Let's start by looking at the version of the linear regression that we look at not just one feature but a lot of different features. Let's take a look. In the original version of the linear regression you had a single feature x, the size of the hulls and you're able to predict y the price of the hulls. So the model was fwb of x equals wx plus b. But now what if you did not only have the size of the hulls as a feature with which to try to predict the price? But if you also knew the number of bedrooms the number of floors and age of the home in years it seems like this would give you a lot more information with which to predict the price. To introduce a little bit of new notation we're going to use the variables x sub-trib 1, x sub-trib 2, x sub-trib 3 and x sub-trib 4 to denote the four features. And for simplicity let's introduce a little bit more notation. We'll write x sub-trib j or sometimes I'll just say for short x sub-j to represent the list of features so here j will go from 1 to 4 because we have four features. I'm going to use lowercase n to denote the total number of features so in this example n is equal to 4. As before we'll use x sub-trib 2i to denote the i-f training example. So here x sub-trib i is actually going to be a list of four numbers or sometimes we'll call this a vector that includes all the features of the i-f training example. So as a concrete example x sub-trib in parentheses 2 will be a vector of the features for the second training example. So it will equal to this 14632 and 40. And technically I'm writing these numbers in a row so sometimes this is called a row vector rather than a column vector but if you don't know what the difference is, don't worry about it. It's not that important for this purpose. And to refer to a specific feature in the i-f training example I will write x sub-trib i sub-trib j. So for example x sub-trib 2 sub-trib 3 will be the value of the third feature that is the number of floors in the second training example and so that's going to be equal to 2. Sometimes in order to emphasize that this x 2 is not a number but it's actually a list of numbers that is a vector would draw an arrow on top of that just to visually show that is a vector and over here as well but you don't have to draw this arrow in your notation. You can think of the arrow as an optional signifier that sometimes you just to emphasize that this is a vector and not a number. Now that we have multiple features let's take a look at what a model would look like. Previously this is how we defined the model where x was a single feature so a single number but now with multiple features we're going to define it differently. Instead the model will be fwb of x equals w1x1 plus w2x2 plus w3xb plus w4x4 plus b2 concretely for housing price prediction one possible model may be that we estimate to price of the house as 0.1 times x1 decides the house plus 4 times x2 the number of bedrooms plus 10 times x3 the number of floors minus 2 times x4 the age of the house in years plus a b. Let's think a bit about how you might interpret these parameters. If the model is trying to predict the price of the house in thousands of dollars you can think of this b equals a t as saying that the base price of a house starts off that maybe $80,000 assuming it has no size, no bedrooms, no floor and no age and you can think of this 0.1 as saying that maybe for every additional square foot the price will increase by $0.1,000 or by $100 because we're saying that for each square foot the price increases by 0.1 you know times $1,000 which is $100 and maybe for each additional bathroom the price increases by $4,000 and for each additional floor the price may increase by $10,000 and for each additional year of the houses age the price may decrease by $2,000 because the parameters negative 2 and in general if you have n features then the model will look like this. Here again is the definition of the model with n features. What we're going to do next is introduce a little bit of notation to rewrite this expression in a simpler but equivalent way. Let's define w as a list of numbers that list the parameters w1 w2 w3 all the way through wn. In mathematics this is called a vector and sometimes to designate that this is a vector which just means a list of numbers. I'm going to draw a little arrow on top. You don't always have to draw this arrow and you can do so or not in your own notation so you can think of this little arrow as just an optional signifier to remind us that this is a vector. If you take a linear algebra class before you might recognize that this is a row vector as opposed to a column vector but if you don't know what those terms means you don't need to worry about it. Next, same as before B is a single number and not a vector and so this vector w together with this number B are the parameters of the model. Let me also write x as a list or a vector again a row vector that lists all of the features x1, x2, x3, up through xn. This is again a vector so I'm going to add a little arrow up on top to signify. So in the notation up on top we can also add little arrows here and here to signify that that w and that x are actually these lists of numbers that they're actually these vectors. So with this notation the model can now be rewritten more succinctly as f of x equals the vector w dot and this dot refers to a dot product from linear algebra of x the vector plus the number B. So what is this dot product thing? Well the dot products of two vectors of two lists of numbers w and x. This computed by taking the corresponding pairs of numbers w1 and x1 multiplying that w2 x2 multiplying that w3 x3 multiplying that all the way up to w and xn multiplying that and then summing up all of these products. Writing that out this means that the dot products is equal to w1 x1 plus w2 x2 plus w3 plus all the way up to wn xn and then finally we add back in the B on top and you notice that this gives us exactly the same expression as we had on top. So the dot product notation that's you write the model in a more compact form with fewer characters. The name for this type of linear regression model with multiple input features is multiple linear regression. This is in contrast to univere regression which had just one feature and by the way you might think this algorithm is called multivere regression but that term actually refers to something else that we won't be using here. So I'm going to refer to this model as multiple linear regression and so that's it for linear regression with multiple features which is also called multiple linear regression. In order to implement this there's a really neat trick called vectorization which will make it much simpler to implement this and many other learning algorithms. Let's go on to the next video to take a look at what is vectorization.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.7600000000000002,
+      "text": "Welcome back."
+    },
+    {
+      "start": 3.7600000000000002,
+      "end": 8.56,
+      "text": "In this week we'll learn to make linear regression much faster and much more powerful"
+    },
+    {
+      "start": 8.56,
+      "end": 14.0,
+      "text": "and by the end of this week you'll be 2,000th of the way to finishing this first course."
+    },
+    {
+      "start": 14.0,
+      "end": 18.48,
+      "text": "Let's start by looking at the version of the linear regression that we look at not just"
+    },
+    {
+      "start": 18.48,
+      "end": 21.48,
+      "text": "one feature but a lot of different features."
+    },
+    {
+      "start": 21.48,
+      "end": 23.32,
+      "text": "Let's take a look."
+    },
+    {
+      "start": 23.32,
+      "end": 30.560000000000002,
+      "text": "In the original version of the linear regression you had a single feature x, the size of"
+    },
+    {
+      "start": 30.560000000000002,
+      "end": 36.2,
+      "text": "the hulls and you're able to predict y the price of the hulls."
+    },
+    {
+      "start": 36.2,
+      "end": 44.0,
+      "text": "So the model was fwb of x equals wx plus b."
+    },
+    {
+      "start": 44.0,
+      "end": 48.04,
+      "text": "But now what if you did not only have the size of the hulls as a feature with which"
+    },
+    {
+      "start": 48.04,
+      "end": 50.28,
+      "text": "to try to predict the price?"
+    },
+    {
+      "start": 50.28,
+      "end": 56.04,
+      "text": "But if you also knew the number of bedrooms the number of floors and age of the home in"
+    },
+    {
+      "start": 56.04,
+      "end": 62.44,
+      "text": "years it seems like this would give you a lot more information with which to predict the price."
+    },
+    {
+      "start": 62.44,
+      "end": 68.03999999999999,
+      "text": "To introduce a little bit of new notation we're going to use the variables x sub-trib 1,"
+    },
+    {
+      "start": 68.03999999999999,
+      "end": 74.68,
+      "text": "x sub-trib 2, x sub-trib 3 and x sub-trib 4 to denote the four features."
+    },
+    {
+      "start": 74.68,
+      "end": 78.68,
+      "text": "And for simplicity let's introduce a little bit more notation."
+    },
+    {
+      "start": 78.68,
+      "end": 85.48,
+      "text": "We'll write x sub-trib j or sometimes I'll just say for short x sub-j to represent the"
+    },
+    {
+      "start": 85.48,
+      "end": 91.92000000000002,
+      "text": "list of features so here j will go from 1 to 4 because we have four features."
+    },
+    {
+      "start": 91.92000000000002,
+      "end": 98.88000000000001,
+      "text": "I'm going to use lowercase n to denote the total number of features so in this example n"
+    },
+    {
+      "start": 98.88000000000001,
+      "end": 100.80000000000001,
+      "text": "is equal to 4."
+    },
+    {
+      "start": 100.8,
+      "end": 108.47999999999999,
+      "text": "As before we'll use x sub-trib 2i to denote the i-f training example."
+    },
+    {
+      "start": 108.47999999999999,
+      "end": 116.92,
+      "text": "So here x sub-trib i is actually going to be a list of four numbers or sometimes we'll"
+    },
+    {
+      "start": 116.92,
+      "end": 124.8,
+      "text": "call this a vector that includes all the features of the i-f training example."
+    },
+    {
+      "start": 124.8,
+      "end": 132.64,
+      "text": "So as a concrete example x sub-trib in parentheses 2 will be a vector of the features"
+    },
+    {
+      "start": 132.64,
+      "end": 135.32,
+      "text": "for the second training example."
+    },
+    {
+      "start": 135.32,
+      "end": 140.84,
+      "text": "So it will equal to this 14632 and 40."
+    },
+    {
+      "start": 140.84,
+      "end": 146.51999999999998,
+      "text": "And technically I'm writing these numbers in a row so sometimes this is called a row vector"
+    },
+    {
+      "start": 146.51999999999998,
+      "end": 150.8,
+      "text": "rather than a column vector but if you don't know what the difference is, don't worry about"
+    },
+    {
+      "start": 150.8,
+      "end": 151.8,
+      "text": "it."
+    },
+    {
+      "start": 151.8,
+      "end": 155.04000000000002,
+      "text": "It's not that important for this purpose."
+    },
+    {
+      "start": 155.04000000000002,
+      "end": 162.84,
+      "text": "And to refer to a specific feature in the i-f training example I will write x sub-trib"
+    },
+    {
+      "start": 162.84,
+      "end": 166.20000000000002,
+      "text": "i sub-trib j."
+    },
+    {
+      "start": 166.20000000000002,
+      "end": 174.0,
+      "text": "So for example x sub-trib 2 sub-trib 3 will be the value of the third feature that is the"
+    },
+    {
+      "start": 174.0,
+      "end": 181.48000000000002,
+      "text": "number of floors in the second training example and so that's going to be equal to 2."
+    },
+    {
+      "start": 181.48,
+      "end": 187.16,
+      "text": "Sometimes in order to emphasize that this x 2 is not a number but it's actually a list"
+    },
+    {
+      "start": 187.16,
+      "end": 194.51999999999998,
+      "text": "of numbers that is a vector would draw an arrow on top of that just to visually show that"
+    },
+    {
+      "start": 194.51999999999998,
+      "end": 202.72,
+      "text": "is a vector and over here as well but you don't have to draw this arrow in your notation."
+    },
+    {
+      "start": 202.72,
+      "end": 208.32,
+      "text": "You can think of the arrow as an optional signifier that sometimes you just to emphasize"
+    },
+    {
+      "start": 208.32,
+      "end": 211.32,
+      "text": "that this is a vector and not a number."
+    },
+    {
+      "start": 211.32,
+      "end": 216.84,
+      "text": "Now that we have multiple features let's take a look at what a model would look like."
+    },
+    {
+      "start": 216.84,
+      "end": 222.16,
+      "text": "Previously this is how we defined the model where x was a single feature so a single"
+    },
+    {
+      "start": 222.16,
+      "end": 228.51999999999998,
+      "text": "number but now with multiple features we're going to define it differently."
+    },
+    {
+      "start": 228.51999999999998,
+      "end": 241.28,
+      "text": "Instead the model will be fwb of x equals w1x1 plus w2x2 plus w3xb plus w4x4 plus b2"
+    },
+    {
+      "start": 241.32,
+      "end": 250.08,
+      "text": "concretely for housing price prediction one possible model may be that we estimate to"
+    },
+    {
+      "start": 250.08,
+      "end": 258.8,
+      "text": "price of the house as 0.1 times x1 decides the house plus 4 times x2 the number of"
+    },
+    {
+      "start": 258.8,
+      "end": 265.08,
+      "text": "bedrooms plus 10 times x3 the number of floors minus 2 times x4 the age of the"
+    },
+    {
+      "start": 265.12,
+      "end": 270.47999999999996,
+      "text": "house in years plus a b. Let's think a bit about how you might interpret these"
+    },
+    {
+      "start": 270.47999999999996,
+      "end": 275.32,
+      "text": "parameters. If the model is trying to predict the price of the house in thousands"
+    },
+    {
+      "start": 275.32,
+      "end": 282.47999999999996,
+      "text": "of dollars you can think of this b equals a t as saying that the base price of a"
+    },
+    {
+      "start": 282.47999999999996,
+      "end": 287.76,
+      "text": "house starts off that maybe $80,000 assuming it has no size, no bedrooms, no"
+    },
+    {
+      "start": 287.76,
+      "end": 294.28,
+      "text": "floor and no age and you can think of this 0.1 as saying that maybe for every"
+    },
+    {
+      "start": 294.28000000000003,
+      "end": 302.76000000000005,
+      "text": "additional square foot the price will increase by $0.1,000 or by $100 because we're"
+    },
+    {
+      "start": 302.76000000000005,
+      "end": 309.56000000000006,
+      "text": "saying that for each square foot the price increases by 0.1 you know times $1,000"
+    },
+    {
+      "start": 309.56000000000006,
+      "end": 317.6,
+      "text": "which is $100 and maybe for each additional bathroom the price increases by $4,000"
+    },
+    {
+      "start": 317.6,
+      "end": 323.56000000000006,
+      "text": "and for each additional floor the price may increase by $10,000 and for each"
+    },
+    {
+      "start": 323.56,
+      "end": 329.36,
+      "text": "additional year of the houses age the price may decrease by $2,000 because the"
+    },
+    {
+      "start": 329.36,
+      "end": 337.36,
+      "text": "parameters negative 2 and in general if you have n features then the model will look"
+    },
+    {
+      "start": 337.36,
+      "end": 345.76,
+      "text": "like this. Here again is the definition of the model with n features. What we're"
+    },
+    {
+      "start": 345.76,
+      "end": 350.16,
+      "text": "going to do next is introduce a little bit of notation to rewrite this expression in"
+    },
+    {
+      "start": 350.16,
+      "end": 356.64000000000004,
+      "text": "a simpler but equivalent way. Let's define w as a list of numbers that list the"
+    },
+    {
+      "start": 356.64000000000004,
+      "end": 363.96000000000004,
+      "text": "parameters w1 w2 w3 all the way through wn. In mathematics this is called"
+    },
+    {
+      "start": 363.96000000000004,
+      "end": 368.96000000000004,
+      "text": "a vector and sometimes to designate that this is a vector which just means a"
+    },
+    {
+      "start": 368.96000000000004,
+      "end": 374.88,
+      "text": "list of numbers. I'm going to draw a little arrow on top. You don't always have to"
+    },
+    {
+      "start": 374.88,
+      "end": 380.48,
+      "text": "draw this arrow and you can do so or not in your own notation so you can think of"
+    },
+    {
+      "start": 380.48,
+      "end": 385.52,
+      "text": "this little arrow as just an optional signifier to remind us that this is a"
+    },
+    {
+      "start": 385.52,
+      "end": 391.04,
+      "text": "vector. If you take a linear algebra class before you might recognize that this is"
+    },
+    {
+      "start": 391.04,
+      "end": 395.76,
+      "text": "a row vector as opposed to a column vector but if you don't know what those"
+    },
+    {
+      "start": 395.76,
+      "end": 401.2,
+      "text": "terms means you don't need to worry about it. Next, same as before B is a single"
+    },
+    {
+      "start": 401.2,
+      "end": 409.0,
+      "text": "number and not a vector and so this vector w together with this number B are the"
+    },
+    {
+      "start": 409.0,
+      "end": 418.32,
+      "text": "parameters of the model. Let me also write x as a list or a vector again a row"
+    },
+    {
+      "start": 418.32,
+      "end": 426.91999999999996,
+      "text": "vector that lists all of the features x1, x2, x3, up through xn. This is again a"
+    },
+    {
+      "start": 426.92,
+      "end": 435.16,
+      "text": "vector so I'm going to add a little arrow up on top to signify. So in the"
+    },
+    {
+      "start": 435.16,
+      "end": 442.40000000000003,
+      "text": "notation up on top we can also add little arrows here and here to signify that"
+    },
+    {
+      "start": 442.40000000000003,
+      "end": 448.12,
+      "text": "that w and that x are actually these lists of numbers that they're actually these"
+    },
+    {
+      "start": 448.12,
+      "end": 455.72,
+      "text": "vectors. So with this notation the model can now be rewritten more succinctly as"
+    },
+    {
+      "start": 455.72,
+      "end": 465.36,
+      "text": "f of x equals the vector w dot and this dot refers to a dot product from linear"
+    },
+    {
+      "start": 465.36,
+      "end": 473.88000000000005,
+      "text": "algebra of x the vector plus the number B. So what is this dot product thing? Well"
+    },
+    {
+      "start": 473.88000000000005,
+      "end": 480.08000000000004,
+      "text": "the dot products of two vectors of two lists of numbers w and x. This"
+    },
+    {
+      "start": 480.08,
+      "end": 488.08,
+      "text": "computed by taking the corresponding pairs of numbers w1 and x1 multiplying"
+    },
+    {
+      "start": 488.08,
+      "end": 498.24,
+      "text": "that w2 x2 multiplying that w3 x3 multiplying that all the way up to w and xn"
+    },
+    {
+      "start": 498.24,
+      "end": 505.0,
+      "text": "multiplying that and then summing up all of these products. Writing that out"
+    },
+    {
+      "start": 505.0,
+      "end": 517.52,
+      "text": "this means that the dot products is equal to w1 x1 plus w2 x2 plus w3 plus all the"
+    },
+    {
+      "start": 517.52,
+      "end": 528.4,
+      "text": "way up to wn xn and then finally we add back in the B on top and you notice"
+    },
+    {
+      "start": 528.4,
+      "end": 534.6,
+      "text": "that this gives us exactly the same expression as we had on top. So the"
+    },
+    {
+      "start": 534.6,
+      "end": 539.9200000000001,
+      "text": "dot product notation that's you write the model in a more compact form with fewer"
+    },
+    {
+      "start": 539.9200000000001,
+      "end": 545.0,
+      "text": "characters. The name for this type of linear regression model with multiple"
+    },
+    {
+      "start": 545.0,
+      "end": 551.0,
+      "text": "input features is multiple linear regression. This is in contrast to univere regression"
+    },
+    {
+      "start": 551.0,
+      "end": 556.6800000000001,
+      "text": "which had just one feature and by the way you might think this algorithm is called"
+    },
+    {
+      "start": 556.6800000000001,
+      "end": 561.6800000000001,
+      "text": "multivere regression but that term actually refers to something else that we"
+    },
+    {
+      "start": 561.6800000000001,
+      "end": 566.6,
+      "text": "won't be using here. So I'm going to refer to this model as multiple linear"
+    },
+    {
+      "start": 566.6,
+      "end": 572.2,
+      "text": "regression and so that's it for linear regression with multiple features which is"
+    },
+    {
+      "start": 572.2,
+      "end": 577.2800000000001,
+      "text": "also called multiple linear regression. In order to implement this there's a really"
+    },
+    {
+      "start": 577.2800000000001,
+      "end": 582.32,
+      "text": "neat trick called vectorization which will make it much simpler to implement this"
+    },
+    {
+      "start": 582.32,
+      "end": 587.48,
+      "text": "and many other learning algorithms. Let's go on to the next video to take a look"
+    },
+    {
+      "start": 587.48,
+      "end": 591.6,
+      "text": "at what is vectorization."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9930078983306885,
+    "duration": 591.1800625,
+    "duration_after_vad": 591.1800625,
+    "all_language_probs": [
+      [
+        "en",
+        0.9930078983306885
+      ],
+      [
+        "ms",
+        0.0015443478478118777
+      ],
+      [
+        "zh",
+        0.001108442316763103
+      ],
+      [
+        "cy",
+        0.0005726836971007288
+      ],
+      [
+        "la",
+        0.0004173930792603642
+      ],
+      [
+        "ja",
+        0.00039368870784528553
+      ],
+      [
+        "ko",
+        0.00034585417597554624
+      ],
+      [
+        "nn",
+        0.0003068343794438988
+      ],
+      [
+        "fr",
+        0.00021714906324632466
+      ],
+      [
+        "ar",
+        0.00021466218458954245
+      ],
+      [
+        "km",
+        0.000185731056262739
+      ],
+      [
+        "th",
+        0.00018332440231461078
+      ],
+      [
+        "tl",
+        0.00014614696556236595
+      ],
+      [
+        "pt",
+        0.0001334031403530389
+      ],
+      [
+        "bo",
+        0.00011245268251514062
+      ],
+      [
+        "sv",
+        9.788337774807587e-05
+      ],
+      [
+        "vi",
+        9.22854378586635e-05
+      ],
+      [
+        "hu",
+        7.755457772873342e-05
+      ],
+      [
+        "id",
+        6.793925422243774e-05
+      ],
+      [
+        "haw",
+        6.180779018905014e-05
+      ],
+      [
+        "jw",
+        5.520709601114504e-05
+      ],
+      [
+        "nl",
+        5.0698192353593186e-05
+      ],
+      [
+        "fi",
+        4.319564686738886e-05
+      ],
+      [
+        "es",
+        3.8753427361370996e-05
+      ],
+      [
+        "no",
+        3.700153320096433e-05
+      ],
+      [
+        "de",
+        3.653956446214579e-05
+      ],
+      [
+        "fa",
+        3.257973730796948e-05
+      ],
+      [
+        "sl",
+        2.9878434361307882e-05
+      ],
+      [
+        "my",
+        2.8923925128765404e-05
+      ],
+      [
+        "bn",
+        2.219413363491185e-05
+      ],
+      [
+        "pl",
+        2.2030912077752873e-05
+      ],
+      [
+        "ur",
+        2.1594496502075344e-05
+      ],
+      [
+        "yo",
+        2.0787079847650602e-05
+      ],
+      [
+        "da",
+        2.063320243905764e-05
+      ],
+      [
+        "mi",
+        1.991460521821864e-05
+      ],
+      [
+        "hi",
+        1.863716715888586e-05
+      ],
+      [
+        "ru",
+        1.6816111383377574e-05
+      ],
+      [
+        "tr",
+        1.3945234968559816e-05
+      ],
+      [
+        "he",
+        1.3875759577786084e-05
+      ],
+      [
+        "it",
+        1.3118577044224367e-05
+      ],
+      [
+        "ml",
+        1.2129784408898558e-05
+      ],
+      [
+        "mn",
+        1.1587707376747858e-05
+      ],
+      [
+        "af",
+        1.1287714187346864e-05
+      ],
+      [
+        "mt",
+        1.016742862702813e-05
+      ],
+      [
+        "fo",
+        9.133331332122907e-06
+      ],
+      [
+        "uk",
+        8.909863026929088e-06
+      ],
+      [
+        "el",
+        8.608181815361604e-06
+      ],
+      [
+        "br",
+        8.482857992930803e-06
+      ],
+      [
+        "sw",
+        7.613744855916593e-06
+      ],
+      [
+        "yi",
+        7.611327418999281e-06
+      ],
+      [
+        "sn",
+        7.504653240175685e-06
+      ],
+      [
+        "si",
+        5.536054231924936e-06
+      ],
+      [
+        "ro",
+        5.519085789273959e-06
+      ],
+      [
+        "sa",
+        5.340854841051623e-06
+      ],
+      [
+        "sq",
+        4.97674318467034e-06
+      ],
+      [
+        "is",
+        3.1874249089014484e-06
+      ],
+      [
+        "ta",
+        3.145853042951785e-06
+      ],
+      [
+        "ht",
+        3.0301073365990305e-06
+      ],
+      [
+        "cs",
+        2.313341383342049e-06
+      ],
+      [
+        "bg",
+        2.2360816274158424e-06
+      ],
+      [
+        "ps",
+        1.5148348211369012e-06
+      ],
+      [
+        "bs",
+        1.459482064092299e-06
+      ],
+      [
+        "az",
+        1.1943340041398187e-06
+      ],
+      [
+        "hy",
+        1.1314847370158532e-06
+      ],
+      [
+        "oc",
+        1.0999499409081182e-06
+      ],
+      [
+        "hr",
+        8.983687962427211e-07
+      ],
+      [
+        "lv",
+        8.965287179307779e-07
+      ],
+      [
+        "gl",
+        8.850028621054662e-07
+      ],
+      [
+        "ne",
+        8.673665092828742e-07
+      ],
+      [
+        "te",
+        8.617795970167208e-07
+      ],
+      [
+        "lo",
+        7.230646588141099e-07
+      ],
+      [
+        "mk",
+        7.194836939561355e-07
+      ],
+      [
+        "eu",
+        6.517846031783847e-07
+      ],
+      [
+        "as",
+        6.386508744071762e-07
+      ],
+      [
+        "pa",
+        5.87499926041346e-07
+      ],
+      [
+        "lt",
+        4.4040461943950504e-07
+      ],
+      [
+        "et",
+        4.1278582330050995e-07
+      ],
+      [
+        "sr",
+        3.915698982837057e-07
+      ],
+      [
+        "ca",
+        3.162612642881868e-07
+      ],
+      [
+        "mr",
+        3.130504353521246e-07
+      ],
+      [
+        "am",
+        3.0057256594773207e-07
+      ],
+      [
+        "gu",
+        2.625135664402478e-07
+      ],
+      [
+        "sd",
+        2.583667537692236e-07
+      ],
+      [
+        "be",
+        2.5525881142129947e-07
+      ],
+      [
+        "kk",
+        2.2919842024293757e-07
+      ],
+      [
+        "sk",
+        2.1226580315669707e-07
+      ],
+      [
+        "ln",
+        9.425438207699699e-08
+      ],
+      [
+        "so",
+        7.041884941827448e-08
+      ],
+      [
+        "ka",
+        4.8881744874051947e-08
+      ],
+      [
+        "kn",
+        4.3732729437806483e-08
+      ],
+      [
+        "tt",
+        2.6070710035241973e-08
+      ],
+      [
+        "ha",
+        2.4248855368114164e-08
+      ],
+      [
+        "lb",
+        2.3577644725492064e-08
+      ],
+      [
+        "tg",
+        2.0936900213541776e-08
+      ],
+      [
+        "su",
+        4.7489066012929015e-09
+      ],
+      [
+        "mg",
+        2.697682743857399e-09
+      ],
+      [
+        "ba",
+        1.729608678502359e-09
+      ],
+      [
+        "tk",
+        1.5615403414770412e-09
+      ],
+      [
+        "uz",
+        3.9631989356969655e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

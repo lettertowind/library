@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="为每个神经元单独写一行 z、a 计算代码，而不是用矩阵一次算完整层。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>逐神经元硬编码实现 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>逐神经元硬编码实现</h1><div class="aliases">hard coding · 逐神经元展开 · 手写每个神经元的 z 和 a</div><p class="lede">为每个神经元单独写一行 z、a 计算代码，而不是用矩阵一次算完整层。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它把一层内的计算拆到单个神经元粒度，让人看清每个神经元都是同一套「点积加偏置再激活」的重复。代价是代码量随神经元数量线性增长，无法扩展到真实网络。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>教学演示单层前向传播的内部计算</li><li>对照理解后续向量化实现的等价性</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每个神经元固定两步：z=w·x+b，a=g(z)</li><li>命名规则为 W1_1、b1_1、z1_1、a1_1，下划线代表下标</li><li>第一层各神经元算完后要拼成数组 a^[1] 作为下一层输入</li><li>只适合极少量神经元，实际网络必须用矩阵运算替代</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>切勿用于真实模型：既冗长又慢，且神经元数一变就要改代码；它的价值在于读懂框架内部在做什么。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E5%8C%96%E8%AE%A1%E7%AE%97.html">向量化计算</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82.html">神经网络层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E7%BD%AE.html">偏置</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把咖啡烘焙模型第一层从 3 个神经元扩到 100 个，这种写法会遇到什么麻烦？</summary><div class="quiz-a">要手写 100 组 z、a 代码，重复度极高且易错；改用权重矩阵一次矩阵乘法即可完成整层。</div></details>
+<details class="quiz"><summary>逐神经元写法与矩阵写法在数值结果上是什么关系？</summary><div class="quiz-a">完全等价，矩阵写法只是把各神经元的点积并行组织成一次矩阵乘法，结果逐元素相同。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=53" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p53 4.1 单个网络层上的前向传播</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E9%80%89%E6%8B%A9.html"><small>上一张</small>输出层激活函数选择</a><a class="next" href="../c/%E9%9A%90%E8%97%8F%E5%8D%95%E5%85%83.html"><small>下一张</small>隐藏单元</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

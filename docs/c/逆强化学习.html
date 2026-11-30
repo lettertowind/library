@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从专家示教轨迹反推其奖励函数，使专家行为在该奖励下近似最优。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>逆强化学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>逆强化学习</h1><div class="aliases">Inverse Reinforcement Learning · IRL · 逆向强化学习</div><p class="lede">从专家示教轨迹反推其奖励函数，使专家行为在该奖励下近似最优。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当「任务成功」难以写成代码里的奖励时，先让专家演示，再从演示中推断专家到底在优化什么，得到参数化奖励函数后再用强化学习优化策略。它把「定义奖励」这个难题转成「获取示教」这个相对容易的问题。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>奖励难以手工定义但人类示教易得的任务</li><li>机器人操作技能学习</li><li>驾驶、游戏等有专家数据的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输入是专家轨迹 τ_E，输出是参数化奖励 r_ψ</li><li>假设专家行为近似最优且环境动态可获得</li><li>存在奖励不可唯一识别问题：多种奖励可解释同一行为</li><li>得到奖励后仍需用 RL 优化策略，并检查是否复现示教</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>示教质量差或专家本身非最优时失效；计算与数据成本高。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0.html">奖励函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%BD%A8%E8%BF%B9.html">轨迹</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么在机器人任务中逆强化学习常优于手工设计奖励？</summary><div class="quiz-a">因为「拧上瓶盖」这类任务的成功标准难以写成稠密奖励，而人类示教容易获得，可以从示教中反推出奖励。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=151" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p151 （选修）Andrew Ng 和 Chelsea Finn 谈人工智能和机器人技术</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BF%AD%E4%BB%A3%E6%AC%A1%E6%95%B0.html"><small>上一张</small>迭代次数</a><a class="next" href="../c/%E9%80%89%E6%8B%A9%E8%81%9A%E7%B1%BB%E6%95%B0%E9%87%8F.html"><small>下一张</small>选择聚类数量</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

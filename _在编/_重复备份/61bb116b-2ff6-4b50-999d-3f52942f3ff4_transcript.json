@@ -1,0 +1,826 @@
+{
+  "language": "en",
+  "full_text": "To fit the parameters of logistic regression model, we're going to try to find the values of the parameters W and B that minimize the cost-function J of W and B, and we're getting applied gradient descent to do this, let's take a look at how. In this video, we'll focus on how to find a good choice of the parameters W and B. After you've done so, if you give the model a new input X, save a new patient at the hospital with a certain tumor size and age that needs the diagnosis, the model can then make a prediction, or it can try to estimate the probability that the label Y is 1. The other one you can use to minimize the cost-function is gradient descent. Here again is the cost-function, and so if you want to minimize the cost J as a function of W and B, well, here's the usual gradient descent algorithm, where you repeatedly update each parameter as the O value minus alpha, the linearite, times this derivative term. Let's take a look at the derivative of J, respect to WJ, this term up on top here, where as usual, J goes from 1 through n, where n is the number of features. If someone were to apply the rules of calculus, you can show that the derivative respect to WJ of the cost-function capital J is equal to this expression over here. It's 1 over n times the sum from 1 through m of this error term that is f minus the label Y times XJ. Here at this Xij is the J feature of training example i. Now let's also look at the derivative of J, where respect to the parameter B. It turns out to be this expression over here, and it's quite similar to the expression above, except that it is not multiplied by this X super-strip i subscript J at the end. So just as a reminder, similar to what you saw for linear regression, the way to carry out these updates is to use simultaneous updates, meaning that you at first compute the right hand side for all of these updates, and then simultaneous the overright all the values on the left at the same time. So let me take these derivative expressions here and plug them into these terms here. This gives you gradient descent for logistic regression. Now one funny thing you might be wondering is, oh, let's weird, these two equations look exactly like the algorithm we had come up with previously for linear regression. So you might be wondering, is linear regression actually secretly the same as logistic regression? Well, even though these equations look the same, the reason that this is not linear regression is because the definition for the function F of X has changed. In linear regression, F of X is this is W X plus B, but in logistic regression, F of X is defined to be the sigma function applied to W X plus B. So although the algorithm written looked the same for both linear regression and logistic regression, actually they're two very different algorithms, because the definition for F of X is not the same. When we talked about a gradient descent for linear regression previously, you saw how you can monitor a gradient descent to make draw a convergence. You can just apply the same method for the logistic regression to make sure it also converges. Our written out these updates, as if you're updating the parameters WJ1 parameter at the time, similar to the discussion on vectorized implementations of linear regression, you can also use vectorization to make gradient descent run faster for logistic regression. I won't dive into the details of the vectorized implementation in this video, but you can also learn more about it and see the code in the optional labs. So now, you know, how to implement gradient descent for logistic regression. You might also remember feature scaling when we were using linear regression, where you saw how feature scaling that is scaling all the features to take on similar ranges of values, say between negative one and plus one, how they can help gradient descent to converge faster. Feature scaling applied the same way to scale the different features to take on similar ranges of values can also speed up gradient descent for logistic regression. In the upcoming optional lab, you also see how the gradient for logistic regression can be calculated in code. This would be useful to look at because you also implement this in a practice lab at the end of this week. After you run gradient descent in this lab, there'll be a nice set of animated plots that show gradient descent in action. You see the sigma function, the contour plot of the cos, the 3D surface plot of the cos, and the learning curve all evolve as gradient descent runs. There will be another optional lab off the net, which is short and sweet, but also very useful, because I'll show you how to use the popular cycle learning library to train the logistic regression model for classification. Many machine learning practitioners in many companies today use cycle learning regularly as part of the job, and so I hope you check out the cycle learning function as well and take a look at how that is used. So that's it! You now know how to implement logistic regression. This is a very powerful, very wide-the-use learning algorithm, and you now know how to get it to work yourself. Congratulations!",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.24,
+      "text": "To fit the parameters of logistic regression model, we're going to try to find the values"
+    },
+    {
+      "start": 7.24,
+      "end": 13.68,
+      "text": "of the parameters W and B that minimize the cost-function J of W and B, and we're getting"
+    },
+    {
+      "start": 13.68,
+      "end": 18.68,
+      "text": "applied gradient descent to do this, let's take a look at how."
+    },
+    {
+      "start": 18.68,
+      "end": 24.92,
+      "text": "In this video, we'll focus on how to find a good choice of the parameters W and B."
+    },
+    {
+      "start": 24.92,
+      "end": 31.160000000000004,
+      "text": "After you've done so, if you give the model a new input X, save a new patient at"
+    },
+    {
+      "start": 31.160000000000004,
+      "end": 37.56,
+      "text": "the hospital with a certain tumor size and age that needs the diagnosis, the model can then"
+    },
+    {
+      "start": 37.56,
+      "end": 46.24,
+      "text": "make a prediction, or it can try to estimate the probability that the label Y is 1."
+    },
+    {
+      "start": 46.24,
+      "end": 51.480000000000004,
+      "text": "The other one you can use to minimize the cost-function is gradient descent."
+    },
+    {
+      "start": 51.480000000000004,
+      "end": 58.28,
+      "text": "Here again is the cost-function, and so if you want to minimize the cost J as a function"
+    },
+    {
+      "start": 58.28,
+      "end": 65.68,
+      "text": "of W and B, well, here's the usual gradient descent algorithm, where you repeatedly update"
+    },
+    {
+      "start": 65.68,
+      "end": 74.12,
+      "text": "each parameter as the O value minus alpha, the linearite, times this derivative term."
+    },
+    {
+      "start": 75.08,
+      "end": 82.44,
+      "text": "Let's take a look at the derivative of J, respect to WJ, this term up on top here,"
+    },
+    {
+      "start": 82.44,
+      "end": 88.76,
+      "text": "where as usual, J goes from 1 through n, where n is the number of features."
+    },
+    {
+      "start": 88.76,
+      "end": 94.52000000000001,
+      "text": "If someone were to apply the rules of calculus, you can show that the derivative respect"
+    },
+    {
+      "start": 94.52000000000001,
+      "end": 101.32000000000001,
+      "text": "to WJ of the cost-function capital J is equal to this expression over here."
+    },
+    {
+      "start": 101.32000000000001,
+      "end": 113.48,
+      "text": "It's 1 over n times the sum from 1 through m of this error term that is f minus the label Y times"
+    },
+    {
+      "start": 114.68,
+      "end": 121.80000000000001,
+      "text": "XJ. Here at this Xij is the J feature of training example i."
+    },
+    {
+      "start": 123.32000000000001,
+      "end": 128.12,
+      "text": "Now let's also look at the derivative of J, where respect to the parameter B."
+    },
+    {
+      "start": 128.92000000000002,
+      "end": 135.16,
+      "text": "It turns out to be this expression over here, and it's quite similar to the expression above,"
+    },
+    {
+      "start": 135.16,
+      "end": 141.32,
+      "text": "except that it is not multiplied by this X super-strip i subscript J at the end."
+    },
+    {
+      "start": 142.20000000000002,
+      "end": 146.52,
+      "text": "So just as a reminder, similar to what you saw for linear regression,"
+    },
+    {
+      "start": 146.52,
+      "end": 152.6,
+      "text": "the way to carry out these updates is to use simultaneous updates, meaning that you at first compute"
+    },
+    {
+      "start": 152.68,
+      "end": 158.51999999999998,
+      "text": "the right hand side for all of these updates, and then simultaneous the overright"
+    },
+    {
+      "start": 158.51999999999998,
+      "end": 165.4,
+      "text": "all the values on the left at the same time. So let me take these derivative expressions"
+    },
+    {
+      "start": 166.12,
+      "end": 174.12,
+      "text": "here and plug them into these terms here. This gives you gradient descent for"
+    },
+    {
+      "start": 174.12,
+      "end": 181.56,
+      "text": "logistic regression. Now one funny thing you might be wondering is, oh, let's weird,"
+    },
+    {
+      "start": 182.20000000000002,
+      "end": 187.24,
+      "text": "these two equations look exactly like the algorithm we had come up with previously for linear"
+    },
+    {
+      "start": 187.24,
+      "end": 193.24,
+      "text": "regression. So you might be wondering, is linear regression actually secretly the same as logistic"
+    },
+    {
+      "start": 193.24,
+      "end": 200.84,
+      "text": "regression? Well, even though these equations look the same, the reason that this is not linear"
+    },
+    {
+      "start": 200.84,
+      "end": 207.8,
+      "text": "regression is because the definition for the function F of X has changed. In linear regression,"
+    },
+    {
+      "start": 208.36,
+      "end": 215.4,
+      "text": "F of X is this is W X plus B, but in logistic regression, F of X is defined to be the"
+    },
+    {
+      "start": 215.4,
+      "end": 224.2,
+      "text": "sigma function applied to W X plus B. So although the algorithm written looked the same for both"
+    },
+    {
+      "start": 224.2,
+      "end": 229.08,
+      "text": "linear regression and logistic regression, actually they're two very different algorithms,"
+    },
+    {
+      "start": 229.08,
+      "end": 235.4,
+      "text": "because the definition for F of X is not the same. When we talked about a gradient descent"
+    },
+    {
+      "start": 235.4,
+      "end": 241.32000000000002,
+      "text": "for linear regression previously, you saw how you can monitor a gradient descent to make"
+    },
+    {
+      "start": 241.32000000000002,
+      "end": 247.24,
+      "text": "draw a convergence. You can just apply the same method for the logistic regression to make"
+    },
+    {
+      "start": 247.32000000000002,
+      "end": 254.44,
+      "text": "sure it also converges. Our written out these updates, as if you're updating the parameters"
+    },
+    {
+      "start": 255.08,
+      "end": 265.64,
+      "text": "WJ1 parameter at the time, similar to the discussion on vectorized implementations of linear"
+    },
+    {
+      "start": 265.64,
+      "end": 272.92,
+      "text": "regression, you can also use vectorization to make gradient descent run faster for logistic regression."
+    },
+    {
+      "start": 273.56,
+      "end": 278.04,
+      "text": "I won't dive into the details of the vectorized implementation in this video,"
+    },
+    {
+      "start": 278.04,
+      "end": 284.2,
+      "text": "but you can also learn more about it and see the code in the optional labs. So now, you know,"
+    },
+    {
+      "start": 284.2,
+      "end": 291.72,
+      "text": "how to implement gradient descent for logistic regression. You might also remember feature scaling"
+    },
+    {
+      "start": 291.72,
+      "end": 297.96000000000004,
+      "text": "when we were using linear regression, where you saw how feature scaling that is scaling all the features"
+    },
+    {
+      "start": 297.96,
+      "end": 303.4,
+      "text": "to take on similar ranges of values, say between negative one and plus one, how they can help"
+    },
+    {
+      "start": 303.4,
+      "end": 309.64,
+      "text": "gradient descent to converge faster. Feature scaling applied the same way to scale the different"
+    },
+    {
+      "start": 309.64,
+      "end": 315.24,
+      "text": "features to take on similar ranges of values can also speed up gradient descent for logistic regression."
+    },
+    {
+      "start": 316.44,
+      "end": 324.76,
+      "text": "In the upcoming optional lab, you also see how the gradient for logistic regression can be calculated"
+    },
+    {
+      "start": 324.76,
+      "end": 330.59999999999997,
+      "text": "in code. This would be useful to look at because you also implement this in a practice lab"
+    },
+    {
+      "start": 330.59999999999997,
+      "end": 336.76,
+      "text": "at the end of this week. After you run gradient descent in this lab, there'll be a nice set of"
+    },
+    {
+      "start": 336.76,
+      "end": 342.76,
+      "text": "animated plots that show gradient descent in action. You see the sigma function, the contour"
+    },
+    {
+      "start": 342.76,
+      "end": 349.0,
+      "text": "plot of the cos, the 3D surface plot of the cos, and the learning curve all evolve as gradient"
+    },
+    {
+      "start": 349.0,
+      "end": 354.44,
+      "text": "descent runs. There will be another optional lab off the net, which is short and sweet,"
+    },
+    {
+      "start": 354.44,
+      "end": 360.6,
+      "text": "but also very useful, because I'll show you how to use the popular cycle learning library"
+    },
+    {
+      "start": 360.6,
+      "end": 367.24,
+      "text": "to train the logistic regression model for classification. Many machine learning practitioners"
+    },
+    {
+      "start": 367.24,
+      "end": 372.76,
+      "text": "in many companies today use cycle learning regularly as part of the job, and so I hope you check"
+    },
+    {
+      "start": 372.76,
+      "end": 376.84,
+      "text": "out the cycle learning function as well and take a look at how that is used."
+    },
+    {
+      "start": 377.8,
+      "end": 383.8,
+      "text": "So that's it! You now know how to implement logistic regression. This is a very powerful,"
+    },
+    {
+      "start": 383.8,
+      "end": 389.88000000000005,
+      "text": "very wide-the-use learning algorithm, and you now know how to get it to work yourself. Congratulations!"
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9923592209815979,
+    "duration": 391.233,
+    "duration_after_vad": 391.233,
+    "all_language_probs": [
+      [
+        "en",
+        0.9923592209815979
+      ],
+      [
+        "zh",
+        0.0021542003378272057
+      ],
+      [
+        "la",
+        0.001230924273841083
+      ],
+      [
+        "cy",
+        0.0005979111883789301
+      ],
+      [
+        "nn",
+        0.0003820920828729868
+      ],
+      [
+        "ms",
+        0.0003328956081531942
+      ],
+      [
+        "fr",
+        0.00029871377046220005
+      ],
+      [
+        "ja",
+        0.0002907385351136327
+      ],
+      [
+        "nl",
+        0.00019417074508965015
+      ],
+      [
+        "th",
+        0.00018131942488253117
+      ],
+      [
+        "pt",
+        0.00017916392243932933
+      ],
+      [
+        "sv",
+        0.00016978663916233927
+      ],
+      [
+        "km",
+        0.00016101896471809596
+      ],
+      [
+        "vi",
+        0.000158411348820664
+      ],
+      [
+        "ko",
+        0.0001385437062708661
+      ],
+      [
+        "ar",
+        0.00013011314149480313
+      ],
+      [
+        "tl",
+        9.765790309756994e-05
+      ],
+      [
+        "es",
+        8.714839350432158e-05
+      ],
+      [
+        "haw",
+        7.955516775837168e-05
+      ],
+      [
+        "de",
+        7.26355065125972e-05
+      ],
+      [
+        "da",
+        6.012467929394916e-05
+      ],
+      [
+        "fi",
+        5.834323383169249e-05
+      ],
+      [
+        "jw",
+        5.377035267883912e-05
+      ],
+      [
+        "pl",
+        3.8837402826175094e-05
+      ],
+      [
+        "id",
+        3.799777550739236e-05
+      ],
+      [
+        "af",
+        3.5491564631229267e-05
+      ],
+      [
+        "no",
+        2.6934692868962884e-05
+      ],
+      [
+        "sl",
+        2.686017433006782e-05
+      ],
+      [
+        "it",
+        2.6277075448888354e-05
+      ],
+      [
+        "bo",
+        2.600340303615667e-05
+      ],
+      [
+        "ru",
+        2.5603920221328735e-05
+      ],
+      [
+        "my",
+        2.0822611986659467e-05
+      ],
+      [
+        "mi",
+        2.012576806009747e-05
+      ],
+      [
+        "hu",
+        1.7213560568052344e-05
+      ],
+      [
+        "ur",
+        1.5955249182297848e-05
+      ],
+      [
+        "el",
+        1.568715197208803e-05
+      ],
+      [
+        "br",
+        1.562493525852915e-05
+      ],
+      [
+        "hi",
+        1.4443828149524052e-05
+      ],
+      [
+        "fa",
+        1.3255893463792745e-05
+      ],
+      [
+        "sn",
+        1.2698476894001942e-05
+      ],
+      [
+        "tr",
+        1.1528898539836518e-05
+      ],
+      [
+        "sw",
+        9.429644705960527e-06
+      ],
+      [
+        "yo",
+        9.225449502991978e-06
+      ],
+      [
+        "sq",
+        8.032617188291624e-06
+      ],
+      [
+        "he",
+        7.073100732668536e-06
+      ],
+      [
+        "ml",
+        6.9406019065354485e-06
+      ],
+      [
+        "sa",
+        6.588969881704543e-06
+      ],
+      [
+        "si",
+        6.35824608252733e-06
+      ],
+      [
+        "bn",
+        6.220435807335889e-06
+      ],
+      [
+        "yi",
+        5.936832167208195e-06
+      ],
+      [
+        "uk",
+        5.132718797540292e-06
+      ],
+      [
+        "mt",
+        5.045520538260462e-06
+      ],
+      [
+        "ta",
+        4.9138384383695666e-06
+      ],
+      [
+        "lv",
+        4.590836397255771e-06
+      ],
+      [
+        "cs",
+        4.579013420880074e-06
+      ],
+      [
+        "ro",
+        4.539766450761817e-06
+      ],
+      [
+        "bg",
+        4.278448614059016e-06
+      ],
+      [
+        "fo",
+        4.205073310004082e-06
+      ],
+      [
+        "mn",
+        4.1457906263531186e-06
+      ],
+      [
+        "oc",
+        2.804398491207394e-06
+      ],
+      [
+        "is",
+        2.6788609375216765e-06
+      ],
+      [
+        "gl",
+        1.973739244931494e-06
+      ],
+      [
+        "ht",
+        1.8352990309722372e-06
+      ],
+      [
+        "te",
+        1.6315332231897628e-06
+      ],
+      [
+        "bs",
+        1.2761867083099787e-06
+      ],
+      [
+        "hr",
+        1.1414674645493506e-06
+      ],
+      [
+        "ps",
+        1.0578628462099005e-06
+      ],
+      [
+        "eu",
+        9.882517133519286e-07
+      ],
+      [
+        "ca",
+        7.139273634493293e-07
+      ],
+      [
+        "hy",
+        6.596719117624161e-07
+      ],
+      [
+        "et",
+        5.564825187320821e-07
+      ],
+      [
+        "pa",
+        5.238279072727892e-07
+      ],
+      [
+        "lt",
+        5.158754561307433e-07
+      ],
+      [
+        "sr",
+        4.922757170788827e-07
+      ],
+      [
+        "lo",
+        4.756425937557651e-07
+      ],
+      [
+        "mk",
+        4.6743403459004185e-07
+      ],
+      [
+        "as",
+        4.3141088212905743e-07
+      ],
+      [
+        "sk",
+        3.9248575944839104e-07
+      ],
+      [
+        "az",
+        3.61056947895122e-07
+      ],
+      [
+        "ne",
+        3.5938941778113076e-07
+      ],
+      [
+        "sd",
+        2.7673456770571647e-07
+      ],
+      [
+        "mr",
+        1.9684240726292046e-07
+      ],
+      [
+        "am",
+        1.7525401574403077e-07
+      ],
+      [
+        "be",
+        1.282019468362705e-07
+      ],
+      [
+        "kk",
+        8.937085027582725e-08
+      ],
+      [
+        "gu",
+        8.345195112724468e-08
+      ],
+      [
+        "so",
+        7.181806438438798e-08
+      ],
+      [
+        "ln",
+        4.905194828097592e-08
+      ],
+      [
+        "kn",
+        4.89327156572017e-08
+      ],
+      [
+        "ka",
+        4.583058199614243e-08
+      ],
+      [
+        "lb",
+        1.0157545027311699e-08
+      ],
+      [
+        "tt",
+        9.209594864501014e-09
+      ],
+      [
+        "tg",
+        8.874840418116037e-09
+      ],
+      [
+        "ha",
+        6.52399467782061e-09
+      ],
+      [
+        "su",
+        1.7369458094051993e-09
+      ],
+      [
+        "mg",
+        1.2762080281447652e-09
+      ],
+      [
+        "ba",
+        7.878927510418521e-10
+      ],
+      [
+        "tk",
+        6.873853153344101e-10
+      ],
+      [
+        "uz",
+        1.049239028994009e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

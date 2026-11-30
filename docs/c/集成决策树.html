@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把多棵决策树或回归树的预测聚合起来的模型，通常比单棵树更准更稳。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>集成决策树 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>集成决策树</h1><div class="aliases">Ensemble of decision trees · ensemble of trees · 树集成</div><p class="lede">把多棵决策树或回归树的预测聚合起来的模型，通常比单棵树更准更稳。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>单棵决策树对训练数据敏感、方差大，换个样本集结构就可能大变。训练多棵树并聚合它们的预测（分类投票、回归取平均），能显著降低方差、提升泛化能力。随机森林、梯度提升树都是这一思路的具体实现。</p></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>基本做法：训练多棵树，分类投票、回归取平均</li><li>主要收益是降低单棵树的高方差、提升泛化</li><li>随机森林、GBDT、XGBoost 都属于树集成</li><li>代价是可解释性下降、计算与调参成本上升</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本讲仅一句带过，具体机制（bagging、boosting）在后续课程展开；聚合不能弥补单棵树严重欠拟合的问题。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92%E6%A0%91.html">回归树</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么多棵树组合通常比单棵树效果好？</summary><div class="quiz-a">单棵树方差大、对训练样本敏感；聚合多棵树能相互抵消各自的误差波动，降低方差、提升泛化。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=99" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p99 2.6 回归树</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92%E6%A0%91.html">回归树</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html"><small>上一张</small>隐藏层</a><a class="next" href="../c/%E9%9D%9E%E5%90%8C%E6%97%B6%E6%9B%B4%E6%96%B0.html"><small>下一张</small>非同时更新</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

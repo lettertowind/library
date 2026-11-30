@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把可取 K 个值的类别特征展开成 K 个 0/1 二元特征的特征变换方法">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>独热编码 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>独热编码</h1><div class="aliases">One-hot encoding · one-hot · 独热码 · 一位有效编码</div><p class="lede">把可取 K 个值的类别特征展开成 K 个 0/1 二元特征的特征变换方法</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>类别特征本身无法直接输入模型，若简单编号成 1、2、3，会凭空造出大小和等距关系。独热编码为每个候选值单独建一个二元特征，样本属于哪个类别，就只在那一位上取 1。这样既保留了类别信息，又不引入虚假顺序，且编码后每个特征都只取 0/1，可直接复用二值特征的处理流程。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把多取值类别特征（K&gt;2）喂给决策树、神经网络、线性回归、逻辑回归</li><li>需要避免类别编号引入虚假大小关系时</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>K 个候选值生成 K 个二元特征，一个类别都不丢</li><li>每个样本的编码向量恰好一位为 1，各分量之和为 1</li><li>变换是确定性的，没有待学习参数，也没有代价函数</li><li>编码后特征退化为 0/1，标准决策树流程可直接套用</li><li>连续数值特征不适用，取值无限无法枚举成列</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与「给类别编号 1/2/3」不同：编号会引入虚假的大小与等距关系。有序类别（小/中/大）做独热会丢掉顺序信息，是否值得需看任务。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E7%89%B9%E5%BE%81.html">类别特征</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E7%89%B9%E5%BE%81.html">二元特征</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91%E5%AD%A6%E4%B9%A0%E7%AE%97%E6%B3%95.html">决策树学习算法</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%89%B9%E5%BE%81.html">连续特征</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/get_dummies.html">get_dummies</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>ear shape 有 pointy/floppy/oval 三个取值，face shape 与 whiskers 各是二值特征。全部编码后共几个特征？</summary><div class="quiz-a">3 + 1 + 1 = 5 个。</div></details>
+<details class="quiz"><summary>为什么不直接把 pointy/floppy/oval 写成 1/2/3？</summary><div class="quiz-a">模型会误认为 oval 比 pointy「更大」、floppy 恰好在中间且间距相等，这是数据里并不存在的关系。</div></details>
+<details class="quiz"><summary>独热编码后，原本针对二值特征设计的决策树学习算法要改动吗？</summary><div class="quiz-a">不用改。每个新特征只取 0/1，等于回到了原来的二值特征设定。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=97" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p97 2.4 独热编码One-hot</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%94%A8%E6%88%B7%E7%89%B9%E5%BE%81.html">用户特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8C%87%E7%A4%BA%E5%87%BD%E6%95%B0.html">指示函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%95%B4%E6%95%B0%E7%B1%BB%E5%88%AB%E6%A0%87%E7%AD%BE.html">整数类别标签</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E7%89%B9%E5%BE%81.html">类别特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%89%B9%E5%BE%81.html">连续特征</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%8A%B6%E6%80%81%EF%BC%88state%EF%BC%89.html"><small>上一张</small>状态（state）</a><a class="next" href="../c/%E7%8E%AF%E5%A2%83%EF%BC%88Environment%EF%BC%89.html"><small>下一张</small>环境（Environment）</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

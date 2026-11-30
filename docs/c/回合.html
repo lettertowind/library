@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从初始状态到终止状态的一次完整交互序列。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>回合 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>回合</h1><div class="aliases">Episode · episode · 回合制 · episode 结束</div><p class="lede">从初始状态到终止状态的一次完整交互序列。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>回合把连续交互切成有开始和结束的片段。火星车示例中，探测器从 s4 出发，到达 s1 或 s6 后当天任务结束，这一整段就是一个回合。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>组织回合制强化学习任务</li><li>让智能体在多次完整尝试中学习</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>本例初始状态为 s4，终止状态为 s1 或 s6。</li><li>到达终止状态后获得一次奖励并结束回合。</li><li>回合结束后不再继续行动或获得额外奖励。</li><li>回合制设定便于重复采样和评估行为。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>持续任务可能没有终止状态，不适用这种固定回合设定；本视频未讨论。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%BB%88%E6%AD%A2%E7%8A%B6%E6%80%81.html">终止状态</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E8%BD%A8%E8%BF%B9.html">轨迹</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%88%9D%E5%A7%8B%E7%8A%B6%E6%80%81.html">初始状态</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>火星车示例中一个回合何时结束？</summary><div class="quiz-a">到达 s1 或 s6 时结束。</div></details>
+<details class="quiz"><summary>回合结束后还能继续获得奖励吗？</summary><div class="quiz-a">不能，回合已结束，不再继续行动。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=135" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p135 1.2 示例：火星探测器</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%BD%A2%E5%BC%8F%E5%8C%96.html">强化学习形式化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BD%A8%E8%BF%B9.html">轨迹</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%9D%E5%A7%8B%E7%8A%B6%E6%80%81.html">初始状态</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0.html"><small>上一张</small>同步更新</a><a class="next" href="../c/%E5%9B%9E%E5%BD%92.html"><small>下一张</small>回归</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

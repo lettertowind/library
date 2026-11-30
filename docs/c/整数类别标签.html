@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把 K 个互斥类别写成 0..K-1 的整数索引，而非 one-hot 向量。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>整数类别标签 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>整数类别标签</h1><div class="aliases">label encoding · class index · 类别索引标签</div><p class="lede">把 K 个互斥类别写成 0..K-1 的整数索引，而非 one-hot 向量。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>同一条标签有两种等价表示：K 维 one-hot 向量，或一个整数索引。整数形式更省内存、无需物化 K 维数组，模型内部按索引取出对应概率即可算损失。选哪种表示决定了要配哪种损失函数，这是实践中很容易出错的一环。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>大规模多类别分类中节省标签存储与传输</li><li>决定 compile 时用 sparse 还是普通交叉熵</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>与 one-hot 信息等价，可互相转换（argmax / one-hot 编码）</li><li>整数标签配 sparse categorical cross entropy，one-hot 配 categorical cross entropy</li><li>整数只是编号，不代表类别之间存在大小或顺序关系</li><li>隐含类别互斥、每样本一个标签的假设</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不适用于多标签并存或多类别同现的任务；如果误把它当有序数值特征输入回归类模型，会引入虚假的大小关系。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%A8%80%E7%96%8F%E7%B1%BB%E5%88%AB%E4%BA%A4%E5%8F%89%E7%86%B5.html">稀疏类别交叉熵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8B%AC%E7%83%AD%E7%BC%96%E7%A0%81.html">独热编码</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A0%87%E7%AD%BE.html">标签</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>同一份数据，标签用整数还是 one-hot，会影响到代码里的哪一处？</summary><div class="quiz-a">影响到损失函数的选择：整数用 sparse categorical cross entropy，one-hot 用 categorical cross entropy，二者不能混搭。</div></details>
+<details class="quiz"><summary>把类别编码成 0、1、2 后直接当数值特征做线性回归，问题在哪？</summary><div class="quiz-a">会人为引入类别的顺序和间距，模型会以为类别 2 是类别 1 的两倍。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=60" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p60 第二周 1.1 Tensorflow实现</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%95%B0%E6%8D%AE%E6%BC%82%E7%A7%BB.html"><small>上一张</small>数据漂移</a><a class="next" href="../c/%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB.html"><small>下一张</small>文本分类</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

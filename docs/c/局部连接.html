@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每个神经元只与输入的一个局部区域相连的连接方式。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>局部连接 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>局部连接</h1><div class="aliases">Local connectivity · local connection · 局部窗口连接</div><p class="lede">每个神经元只与输入的一个局部区域相连的连接方式。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>局部连接让每个 unit 只查看输入或前一层 activation 的一个有限窗口，而不是全部输入。它使网络能利用图像像素或时间序列相邻点之间的局部相关性，并减少参数量与计算量。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>设计卷积层</li><li>处理具有局部结构的数据</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>每个 unit 的输入索引集合 W_j 是前一层索引的局部子集</li><li>窗口可滑动并重叠，覆盖整个输入</li><li>若 W_j 等于全部索引则退化为全连接</li><li>是卷积层区别于 dense 层的核心结构</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>局部连接假设输入具有局部相关性；对无局部结构的数据未必适用。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8D%B7%E7%A7%AF%E5%B1%82.html">卷积层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Dense%20%E5%B1%82.html">Dense 层</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>局部连接与全连接在输入索引集合上的区别是什么？</summary><div class="quiz-a">局部连接中每个 unit 的输入索引集合只是前一层索引的局部子集；全连接则使用全部索引。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=71" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p71 4.2 其他的网络层类型</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8D%B7%E7%A7%AF%E5%B1%82.html">卷积层</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html"><small>上一张</small>多层感知机</a><a class="next" href="../c/%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F.html"><small>下一张</small>嵌入向量</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

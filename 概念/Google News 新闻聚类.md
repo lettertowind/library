@@ -4,6 +4,8 @@ aliases: [Google News, 谷歌新闻聚类, 新闻自动分组]
 kind: product
 domain: 计算机/AI/应用
 tags: [概念/product, 领域/计算机]
+stage: "P6 · 2.4 无监督学习-part-1"
+order: 6
 created: 2026-11-30
 updated: 2026-11-30
 ---

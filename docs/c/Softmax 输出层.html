@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="单元数等于类别数、对整层 logits 整体做 Softmax 以输出类别概率的神经网络最后一层。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Softmax 输出层 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>Softmax 输出层</h1><div class="aliases">Softmax output layer · softmax 层 · Softmax 输出单元</div><p class="lede">单元数等于类别数、对整层 logits 整体做 Softmax 以输出类别概率的神经网络最后一层。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把 Softmax 回归直接放进神经网络的输出层，就得到能处理互斥多类别分类的网络。隐藏层照常计算，输出层先算出与类别数相同的 logits 向量，再整体归一化成一组概率。这样网络就从二分类扩展到 k 类分类，且输出可直接解释为各类别概率估计。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>设计多类别分类网络的输出层</li><li>把二分类神经网络扩展为 10 类、100 类等</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输出单元数必须与类别数一致，10 类就用 10 个单元</li><li>先算整个 logits 向量 Z，再对整向量做 Softmax，不能逐元素算</li><li>每个输出 A_i 都是全部 Z_j 的函数，与 ReLU/sigmoid 逐元素性质不同</li><li>输出非负且总和为 1，可解读为 P(Y=i|X)</li><li>损失函数随之换成 sparse categorical cross entropy</li><li>教学示意代码可运行，但官方推荐写法在后续实现中给出</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适用于互斥单标签分类；若一个样本可同时属于多个类别（多标签），应改用在每个输出上独立使用 sigmoid 而非 Softmax。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html">Softmax 函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82.html">输出层</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%88%86%E7%B1%BB%E9%97%AE%E9%A2%98.html">多分类问题</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%BE%97%E5%88%86.html">线性得分</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%A8%80%E7%96%8F%E7%B1%BB%E5%88%AB%E4%BA%A4%E5%8F%89%E7%86%B5.html">稀疏类别交叉熵</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么 10 类分类的输出层不能像 ReLU 那样对每个 Z_i 独立激活？</summary><div class="quiz-a">Softmax 的分母包含所有 Z_j，任一 A_i 都依赖整个向量；逐元素计算会破坏归一化，输出之和不再为 1。</div></details>
+<details class="quiz"><summary>一个样本同时可能带『猫』和『狗』两个标签，还能用 Softmax 输出层吗？</summary><div class="quiz-a">不能。Softmax 强制各类概率和为 1、互相竞争；多标签应给每个类别配一个 sigmoid 输出。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=67" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p67 3.3 神经网络的Softmax输出</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%A8%80%E7%96%8F%E7%B1%BB%E5%88%AB%E4%BA%A4%E5%8F%89%E7%86%B5.html">稀疏类别交叉熵</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/ReLU%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html"><small>上一张</small>ReLU 激活函数</a><a class="next" href="../c/Yann%20LeCun.html"><small>下一张</small>Yann LeCun</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

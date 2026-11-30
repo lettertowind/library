@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="能采集距离而非仅颜色信息的相机，可在不获取人脸身份信息下感知环境">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>深度相机 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>计算机视觉</span></nav><article class="card"><h1>深度相机</h1><div class="aliases">depth camera · non-RGB camera · 非 RGB 相机 · 深度摄像头</div><p class="lede">能采集距离而非仅颜色信息的相机，可在不获取人脸身份信息下感知环境</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>深度相机记录场景中每个点的距离，用几何结构而非外观纹理来理解环境与人的动作。Fei-Fei Li 把它列为民用 ambient intelligence 的第一代技术路线：感知足够，但不必采集可识别身份的人脸图像。它体现了「用更少的数据完成同样的任务」这一隐私设计思路。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>室内人体动作与行为感知</li><li>隐私敏感的智能家居、养老看护场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>用深度信息替代 RGB 外观，天然规避人脸身份采集</li><li>感知能力受限：颜色、纹理、精细识别能力弱于 RGB</li><li>属于隐私保护工具箱中的「数据源头减量」策略</li><li>Fei-Fei Li 视其为 ambient intelligence 的早期路线</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>深度图仍可能泄露体型、步态等生物特征，不能默认完全匿名。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89.html">计算机视觉</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.html">端侧推理</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么用深度相机代替 RGB 相机做环境感知？</summary><div class="quiz-a">深度信息足以支持环境与行为理解，同时不直接采集人脸等身份信息。</div></details>
+<details class="quiz"><summary>深度相机的隐私优势有什么局限？</summary><div class="quiz-a">深度数据仍可能暴露体型、步态等特征，属于减少而非消除身份信息。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=42" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p42 （选修）Andrew Ng对话Feifei Li-以人为本的人工智能研究</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%84%9F%E5%8F%97%E9%87%8E.html"><small>上一张</small>感受野</a><a class="next" href="../c/DATEDIF.html"><small>下一张</small>DATEDIF</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

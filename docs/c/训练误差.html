@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型在训练集上的平均损失，衡量它对已见样本的拟合程度。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>训练误差 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>训练误差</h1><div class="aliases">J_train · training error · 训练集误差</div><p class="lede">模型在训练集上的平均损失，衡量它对已见样本的拟合程度。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>回归中取平均平方误差 1/(2m_train)·Σ(f(x)-y)²，分类中取平均逻辑损失或误分类率。它只说明模型把训练数据拟合得多好，本身不能说明泛化能力。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>与测试误差对比诊断过拟合</li><li>判断模型是否欠拟合</li><li>检查训练是否收敛</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>分母是 m_train，回归系数取 1/(2m_train)</li><li>不含正则化项，与训练时最小化的 J(w,b) 不同</li><li>J_train 极低甚至接近 0，常是过拟合信号</li><li>与 J_test 的差距越小，泛化通常越好</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与训练代价函数 J(w,b) 混淆：后者含 λ 正则项，是优化目标；J_train 是评估指标，不含正则项。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%B5%8B%E8%AF%95%E8%AF%AF%E5%B7%AE.html">测试误差</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>训练误差接近 0 能否说明模型很好？</summary><div class="quiz-a">不能。它只说明模型记住了训练样本，若测试误差同时很高，说明泛化差、已过拟合。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>公式为对训练集逐样本损失取平均。它只反映“见过”的数据，不能单独说明泛化好坏。诊断中 J_train 高指向高偏差，低则需再看 J_cv。</p>
+<p>- J_train 高是高偏差/欠拟合的强指标</p>
+<p>- J_train 低不代表模型好，可能过拟合</p>
+<p>- J_train 与 J_cv 接近且都高 → 高偏差</p>
+<details class="quiz"><summary>J_train 很低能否说明模型泛化好？</summary><div class="quiz-a">不能；可能高方差过拟合，需看 J_cv。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=78" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p78 2.1 通过偏差与方法进行诊断</a> · 2026-11-30</p>
+<p>训练误差是模型在「见过的数据」上的表现，因为参数正是最小化它得到的，所以它天然偏低。单独看训练误差没有诊断价值，必须与交叉验证误差和基准水平对照：过高提示高偏差，异常低提示高方差。</p>
+<p>- 定义为训练集上损失的平均值，随 m_train 增大而上升</p>
+<p>- m_train 很小时可接近 0，这是自由度足够而非泛化好</p>
+<p>- 过拟合时 J_train 可能为 0 甚至低于人类水平，不代表优于人类</p>
+<details class="quiz"><summary>J_train 低到几乎为 0，是否能说明模型已经很好？</summary><div class="quiz-a">不能。若 J_cv 远高于它，说明是过拟合，模型只是记住了训练集。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=81" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p81 2.4 学习曲线</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=76" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p76 1.2 模型评估</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE.html">交叉验证误差</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E4%BA%BA%E7%B1%BB%E6%B0%B4%E5%B9%B3%E6%80%A7%E8%83%BD.html">人类水平性能</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD%E9%85%8D%E6%96%B9.html">偏差-方差诊断配方</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E5%B7%AE%E8%B7%9D.html">偏差差距</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE%E5%B7%AE%E8%B7%9D.html">方差差距</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%B5%8B%E8%AF%95%E8%AF%AF%E5%B7%AE.html">测试误差</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86%E5%A4%A7%E5%B0%8F.html">训练集大小</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html"><small>上一张</small>训练样本</a><a class="next" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE%20J_train.html"><small>下一张</small>训练误差 J_train</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=34\n\n# 逻辑回归中的代价函数（Logistic Regression Cost Function）\n\n## 0. 符号与术语约定\n\n本节先给出后续使用的符号与术语，以保证公式和论证一致。  \n- **训练集**：由 \\(m\\) 个训练样本组成，记为 \\(\\{(x^{(i)}, y^{(i)})\\}_{i=1}^{m}\\)。  \n- **样本特征**：第 \\(i\\) 个样本的输入为 \\(x^{(i)}\\in\\mathbb{R}^{n}\\)，共有 \\(n\\) 个特征，例如肿瘤大小、患者年龄等。  \n- **标签**：二分类任务中 \\(y^{(i)}\\in\\{0,1\\}\\)。  \n- **参数**：logistic regression 的模型参数为向量 \\(w\\) 与标量 \\(b\\)。  \n- **logistic regression 模型**：输出一个介于 \\(0\\) 与 \\(1\\) 之间的概率估计，定义为  \n\\[\nz=w\\cdot x+b,\\qquad\nf_{w,b}(x)=\\frac{1}{1+e^{-z}}=\\frac{1}{1+e^{-(w\\cdot x+b)}}.\n\\]\n- **代价函数（cost function）**：记为 \\(J(w,b)\\)，用于衡量一组参数 \\(w,b\\) 在整个训练集上的拟合好坏。  \n- **损失函数（loss function）**：记为 \\(L(f_{w,b}(x),y)\\)，用于衡量模型在单个训练样本上的误差。  \n- **凸函数（convex function）**：其几何形状类似弓形或吊床形；在凸代价函数上，标准梯度下降可可靠收敛到全局最小值。  \n- **梯度下降（gradient descent）**：通过迭代更新参数以最小化代价函数的优化方法。  \n- **局部最小值（local minimum）** 与 **全局最小值（global minimum）**：前者是局部范围内的最小值，后者是整个参数空间中的最小值。\n\n## 1. 训练集与逻辑回归模型设定\n\n本节的主题是：logistic regression 的代价函数必须建立在二分类训练集和概率输出模型的设定之上。  \n训练集每一行可对应一次患者就诊及其诊断结果。每个训练样本有一个或多个特征，例如肿瘤大小、患者年龄等，总特征数记为 \\(n\\)，特征记为 \\(x_1,\\dots,x_n\\)。由于是二分类任务，目标标签 \\(y\\) 只取两个值：\\(0\\) 或 \\(1\\)。  \nlogistic regression 模型定义为\n\\[\nf_{w,b}(x)=\\frac{1}{1+e^{-(w\\cdot x+b)}}.\n\\]\n因此模型输出 \\(f_{w,b}(x)\\) 可理解为预测概率，且其取值范围为 \\(0\\) 到 \\(1\\) 之间。代价函数的目标是：给定训练集，选择参数 \\(w\\) 与 \\(b\\)，使得模型拟合训练数据的程度尽可能好。\n\n## 2. 代价函数的作用与线性回归平方误差回顾\n\n本节的主题是：代价函数提供一种度量参数拟合训练集好坏的方式，并据此选择更好的参数。  \n对于线性回归，模型为\n\\[\nf_{w,b}(x)=w\\cdot x+b,\n\\]\n其常用平方误差代价函数可写为\n\\[\nJ(w,b)=\\frac{1}{m}\\sum_{i=1}^{m}\\frac{1}{2}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2.\n\\]\n视频特别说明：可以把 \\(\\frac{1}{2}\\) 放在求和号内部而不是外部；这与放在外部等价，并且会使后续数学表达式稍微简洁。  \n在线性回归中，当 \\(f(x)=w\\cdot x+b\\) 时，该平方误差代价函数是凸函数，形状类似弓形或吊床形。因此梯度下降表现为一步一步下降并收敛到全局最小值。\n\n## 3. 为什么平方误差不适合逻辑回归\n\n本节的主题是：若把平方误差直接用于 logistic regression，整体代价函数会变成非凸函数，从而不适合作为逻辑回归的代价函数。  \n若仍采用平方误差，但把线性模型替换为 logistic regression 模型\n\\[\nf_{w,b}(x)=\\frac{1}{1+e^{-(w\\cdot x+b)}},\n\\]\n则代价函数可写成\n\\[\nJ_{\\text{sq-log}}(w,b)\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\frac{1}{2}\n\\left(\n\\frac{1}{1+e^{-(w\\cdot x^{(i)}+b)}}-y^{(i)}\n\\right)^2.\n\\]\n视频指出，若绘制该代价函数，会得到非凸（non-convex）形状。非凸意味着代价函数中存在许多局部最小值，梯度下降可能陷入局部最小值而无法到达全局最小值。  \n因此，对于 logistic regression，平方误差代价函数不是一个好的选择。需要设计一种新的损失函数，使得整体代价函数重新成为凸函数，从而保证梯度下降能够可靠收敛到全局最小值。\n\n## 4. 单样本损失函数与整体代价函数\n\n本节的主题是：logistic regression 的新代价函数由“单个训练样本上的损失函数”求和平均得到。  \n视频将整体代价函数 \\(J(w,b)\\) 求和号内部的项称为单个训练样本上的损失（loss on a single training example），并用大写 \\(L\\) 表示：\n\\[\nL\\bigl(f_{w,b}(x),y\\bigr).\n\\]\n该损失函数输入模型的预测值 \\(f_{w,b}(x)\\) 与真实标签 \\(y\\)，输出一个标量，表示模型在该样本上的误差大小。  \n对于 logistic regression，视频采用如下分段损失函数：\n\\[\nL\\bigl(f_{w,b}(x),y\\bigr)=\n\\begin{cases}\n-\\log\\bigl(f_{w,b}(x)\\bigr), & y=1,\\\\[4pt]\n-\\log\\bigl(1-f_{w,b}(x)\\bigr), & y=0.\n\\end{cases}\n\\]\n其等价紧凑写法为\n\\[\nL(f,y)=-\\left[y\\log f+(1-y)\\log(1-f)\\right],\n\\]\n其中 \\(f=f_{w,b}(x)\\)，且 \\(y\\in\\{0,1\\}\\)、\\(0<f<1\\)。  \n整体代价函数是 \\(m\\) 个训练样本损失的平均值：\n\\[\nJ(w,b)=\\frac{1}{m}\\sum_{i=1}^{m}L\\bigl(f_{w,b}(x^{(i)}),y^{(i)}\\bigr).\n\\]\n因此，若能找到使 \\(J(w,b)\\) 最小的 \\(w,b\\)，就得到一组较好的 logistic regression 参数。  \n这里必须区分：**损失函数 \\(L\\)** 衡量单个训练样本上的误差；**代价函数 \\(J\\)** 衡量整个训练集上的平均误差。\n\n## 5. 当真实标签 \\(y=1\\) 时的损失函数分析\n\n本节的主题是：当 \\(y=1\\) 时，损失函数 \\(L=-\\log(f_{w,b}(x))\\) 会强有力地推动模型预测接近 \\(1\\)。  \n令 \\(a=f_{w,b}(x)\\)。当 \\(y=1\\) 时，\n\\[\nL=-\\log(a).\n\\]\n由于 logistic regression 的输出 \\(a\\) 始终在 \\(0\\) 到 \\(1\\) 之间，因此只需考察 \\(a\\in(0,1)\\) 上的曲线。  \n关键推导与方向判断为\n\\[\n\\frac{\\partial}{\\partial a}\\left[-\\log a\\right]=-\\frac{1}{a}<0,\n\\]\n因此在 \\(y=1\\) 时，随着预测值 \\(a\\) 增大，损失减小；预测越接近 \\(1\\)，损失越接近 \\(0\\)。  \n边界极限为\n\\[\n\\lim_{a\\to 1^-}-\\log(a)=0,\\qquad\n\\lim_{a\\to 0^+}-\\log(a)=+\\infty.\n\\]\n视频给出的具体例子与数值情形如下：  \n- 若真实标签 \\(y=1\\)，模型预测概率接近 \\(1\\)，则损失非常小，几乎为 \\(0\\)，因为预测非常接近正确答案。  \n- 若真实标签 \\(y=1\\)，模型预测 \\(f_{w,b}(x)=0.5\\)，则损失位于曲线中间位置，比接近 \\(1\\) 时更高，但还不是特别高。  \n- 若真实标签 \\(y=1\\)，模型只给出 \\(f_{w,b}(x)=0.1\\)，即认为只有 \\(10\\%\\) 的概率为正类，则损失显著更高。  \n- 若真实标签 \\(y=1\\) 而模型预测 \\(f_{w,b}(x)\\to 0\\)，则损失趋于无穷大。  \n因此，当 \\(y=1\\) 时，该损失函数会激励或推动算法做出更准确的预测，使输出尽量接近 \\(1\\)。\n\n## 6. 当真实标签 \\(y=0\\) 时的损失函数分析\n\n本节的主题是：当 \\(y=0\\) 时，损失函数 \\(L=-\\log(1-f_{w,b}(x))\\) 会强有力地惩罚模型将正类概率预测得过高。  \n令 \\(a=f_{w,b}(x)\\)。当 \\(y=0\\) 时，\n\\[\nL=-\\log(1-a).\n\\]\n由于 \\(0<a<1\\)，该函数在 \\(a\\to 0\\) 时接近 \\(0\\)，在 \\(a\\to 1\\) 时趋于无穷大。  \n关键推导与方向判断为\n\\[\n\\frac{\\partial}{\\partial a}\\left[-\\log(1-a)\\right]=\\frac{1}{1-a}>0,\n\\]\n因此在 \\(y=0\\) 时，随着预测值 \\(a\\) 增大，损失增大；预测越接近 \\(0\\)，损失越小。  \n边界极限为\n\\[\n\\lim_{a\\to 0^+}-\\log(1-a)=0,\\qquad\n\\lim_{a\\to 1^-}-\\log(1-a)=+\\infty.\n\\]\n视频给出的具体例子与数值情形如下：  \n- 若真实标签 \\(y=0\\)，模型预测 \\(f_{w,b}(x)=0\\) 或非常接近 \\(0\\)，则损失非常小，因为模型几乎预测正确。  \n- 若真实标签 \\(y=0\\)，模型预测的 \\(f_{w,b}(x)\\) 越大，则损失越大，因为预测离真实标签 \\(0\\) 越远。  \n- 若真实标签 \\(y=0\\)，模型预测 \\(f_{w,b}(x)\\) 接近 \\(1\\)，则损失趋于无穷大。  \n- 在肿瘤预测例子中，若模型预测患者肿瘤几乎肯定是恶性，例如给出 \\(99.9\\%\\) 的恶性概率，即 \\(f_{w,b}(x)\\approx 0.999\\)，但真实情况不是恶性，即 \\(y=0\\)，则模型会受到非常高的损失惩罚。  \n因此，当 \\(y=0\\) 时，预测越远离真实值 \\(0\\)，损失越高；尤其当预测接近 \\(1\\) 时，损失趋于无穷大。  \n类似地，当真实标签 \\(y=1\\) 时，若预测接近 \\(0\\)，损失也趋于无穷大。因此该损失函数会强烈抑制“把概率预测到错误极端”的行为。\n\n## 7. 整体代价函数、凸性与梯度下降\n\n本节的主题是：采用负对数损失后，logistic regression 的整体代价函数具有凸性，因而可以可靠使用梯度下降。  \n整体代价函数定义为\n\\[\nJ(w,b)=\\frac{1}{m}\\sum_{i=1}^{m}L\\bigl(f_{w,b}(x^{(i)}),y^{(i)}\\bigr).\n\\]\n视频指出，采用上述负对数损失函数后，整体代价函数将是凸函数，因此可以可靠地使用梯度下降并到达全局最小值。  \n需要注意论证边界：视频明确指出，严格证明该代价函数的凸性超出本课程范围；本视频只给出结论与直观解释。  \n与平方误差的对比是：  \n- 线性回归中的平方误差代价函数对其线性模型是凸的，梯度下降可收敛到全局最小值。  \n- 若将平方误差直接用于 logistic regression，则代价函数非凸，存在许多局部最小值，梯度下降可能卡住。  \n- 采用 logistic regression 的负对数损失后，整体代价函数重新成为凸函数，梯度下降可被保证收敛到全局最小值。\n\n## 8. 算法组织：逻辑回归参数学习\n\n本节按“目标—假设—步骤—代价函数—适用条件”的顺序组织视频中涉及的算法配置。视频主要讨论两种配置：推荐的负对数损失配置，以及作为反例的平方误差配置。\n\n### 8.1 逻辑回归 + 负对数损失配置（推荐）\n\n- **目标**：选择参数 \\(w,b\\)，使整体代价函数 \\(J(w,b)\\) 最小，从而得到一组较好的 logistic regression 参数。  \n- **假设**：任务为二分类，\\(y^{(i)}\\in\\{0,1\\}\\)；模型输出为概率估计 \\(f_{w,b}(x)\\in(0,1)\\)；训练集有 \\(m\\) 个样本，每个样本有 \\(n\\) 个特征；模型采用 sigmoid 形式  \n\\[\nf_{w,b}(x)=\\frac{1}{1+e^{-(w\\cdot x+b)}}.\n\\]\n- **步骤**：  \n  - 定义单个训练样本上的损失  \n\\[\nL(f,y)=\n\\begin{cases}\n-\\log(f), & y=1,\\\\\n-\\log(1-f), & y=0,\n\\end{cases}\n\\quad f=f_{w,b}(x).\n\\]\n  - 对所有训练样本的损失求和并取平均，得到整体代价函数  \n\\[\nJ(w,b)=\\frac{1}{m}\\sum_{i=1}^{m}L\\bigl(f_{w,b}(x^{(i)}),y^{(i)}\\bigr).\n\\]\n  - 初始化参数 \\(w,b\\)。  \n  - 使用梯度下降最小化 \\(J(w,b)\\)。标准概念形式为  \n\\[\nw_j:=w_j-\\alpha\\frac{\\partial J}{\\partial w_j},\\qquad\nb:=b-\\alpha\\frac{\\partial J}{\\partial b},\n\\]\n其中 \\(\\alpha\\) 为学习率；本视频未展开具体偏导数推导，后续视频会进一步处理。  \n  - 迭代更新直至收敛，输出参数 \\(w,b\\)。  \n- **代价函数**：  \n\\[\nJ(w,b)=\\frac{1}{m}\\sum_{i=1}^{m}L\\bigl(f_{w,b}(x^{(i)}),y^{(i)}\\bigr),\n\\]\n其中 \\(L\\) 为上述负对数损失。  \n- **适用条件**：适用于二分类 logistic regression；输出概率；采用该损失后整体代价函数为凸函数，因而在标准梯度下降设置下可可靠收敛到全局最小值。严格凸性证明超出本课程范围。\n\n### 8.2 逻辑回归 + 平方误差配置（反例，不推荐）\n\n- **目标**：尝试用平方误差代价函数选择 logistic regression 参数 \\(w,b\\)。  \n- **假设**：同样为二分类任务，\\(y^{(i)}\\in\\{0,1\\}\\)，模型输出为  \n\\[\nf_{w,b}(x)=\\frac{1}{1+e^{-(w\\cdot x+b)}}.\n\\]\n- **步骤**：将 logistic regression 模型代入平方误差代价函数，并尝试使用梯度下降最小化。  \n- **代价函数**：  \n\\[\nJ_{\\text{sq-log}}(w,b)\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\frac{1}{2}\n\\left(\n\\frac{1}{1+e^{-(w\\cdot x^{(i)}+b)}}-y^{(i)}\n\\right)^2.\n\\]\n- **适用条件**：不推荐用于 logistic regression。原因是该代价函数对 logistic regression 模型变成非凸函数，存在大量局部最小值，梯度下降可能卡在局部最小值而非全局最小值。平方误差更适合线性回归中的线性模型。\n\n## 9. 常见误解、边界情况与方法对比\n\n本节汇总视频中隐含或明确指出的易错点、边界情况与对比关系。  \n- **常见误解一：平方误差可用于所有回归任务。** 视频明确指出，平方误差对线性回归是凸的，但直接用于 logistic regression 会得到非凸代价函数，因此不是理想选择。  \n- **常见误解二：损失函数与代价函数是同一概念。** 损失函数 \\(L\\) 衡量单个训练样本上的误差；代价函数 \\(J\\) 是整个训练集上损失的平均值。  \n- **常见误解三：logistic regression 虽名为“回归”，但本视频讨论的是二分类任务。** 其输出 \\(f_{w,b}(x)\\) 是概率估计，标签 \\(y\\) 只取 \\(0\\) 或 \\(1\\)。  \n- **边界情况一：\\(y=1\\) 且 \\(f_{w,b}(x)\\to 0\\)。** 此时 \\(L=-\\log f\\to+\\infty\\)，模型受到极大惩罚。  \n- **边界情况二：\\(y=0\\) 且 \\(f_{w,b}(x)\\to 1\\)。** 此时 \\(L=-\\log(1-f)\\to+\\infty\\)，模型受到极大惩罚。  \n- **边界情况三：\\(f_{w,b}(x)\\) 的范围。** logistic regression 输出被限制在 \\(0\\) 到 \\(1\\) 之间，因此损失函数只需考察该区间；公式在端点处取极限，实际实现中需避免对 \\(0\\) 取对数。  \n- **方法对比一：线性回归 + 平方误差。** 对线性模型 \\(f(x)=w\\cdot x+b\\)，平方误差代价函数为凸函数，梯度下降可收敛到全局最小值。  \n- **方法对比二：logistic regression + 平方误差。** 代价函数非凸，存在许多局部最小值，梯度下降可能卡住。  \n- **方法对比三：logistic regression + 负对数损失。** 整体代价函数为凸函数，梯度下降可可靠收敛到全局最小值；严格凸性证明超出课程范围。  \n- **实验对比：可选 lab 的 surface plot。** 视频提到，在可选实验中可观察平方误差用于分类时产生的代价曲面非常“wiggly”，有许多局部最小值；而新的 logistic loss 产生平滑且凸的曲面，不具有那些局部最小值。\n\n## 10. 总结与下节预告\n\n本节主题是：logistic regression 需要专门设计的损失函数，而非直接沿用平方误差。  \n本视频说明了平方误差代价函数为何不适合 logistic regression：它会导致非凸代价函数和大量局部最小值。视频随后定义了单样本损失函数，并给出 logistic regression 的负对数损失：\n\\[\nL(f,y)=\n\\begin{cases}\n-\\log(f), & y=1,\\\\\n-\\log(1-f), & y=0.\n\\end{cases}\n\\]\n整体代价函数为\n\\[\nJ(w,b)=\\frac{1}{m}\\sum_{i=1}^{m}L\\bigl(f_{w,b}(x^{(i)}),y^{(i)}\\bigr).\n\\]\n采用该损失后，整体代价函数为凸函数，可可靠使用梯度下降寻找全局最小值。  \n下一视频将回到单样本损失函数，用它定义整个训练集上的整体代价函数，并给出一种更简单的代价函数写法，以便后续运行梯度下降来寻找 logistic regression 的良好参数。",
+  "transcript": {
+    "language": "en",
+    "full_text": "Remember that the cost function gives you a way to measure how well a specific set of parameters fits the training data and thereby gives you a way to try to choose better parameters. In this video, we'll look at how the squared error cost function is not an ideal cost function for the reduced regression and we'll take a look at a different cost function that can help us choose better parameters for the particular regression. Here's what the training set for a logistic regression model might look like, where here each row might correspond to a patient that was paying a visit to the doctor and wound up with some sort of diagnosis. As before, we'll use M to denote the number of training examples. Each training example has one or more features such as the tumor size, the patient's age and so on for a total of N features. And so, let's call the features X1 through XN. And since this is a binary classification task, the target label Y takes on only two values, either 0 or 1, and finally, the logistic regression model is defined by this equation. Okay, so the question you want to answer is, given this training set, how can you choose parameters W and B? Recall for linear regression, this is the squared error cost function. The only thing I've changed is that I put the one half inside the summation instead of outside the summation. And you might remember that in the case of linear regression, where F of X is the linear function W dot X plus B, the cost function looks like this is a convex function, or a bow shape or a hammock shape. And so, gradient descent will look like this, where you take one step, one step, one step, and so on to converge at the global minimum. Now, you could try to use the same cost function for logistic regression, but it turns out that if I were to write F of X, equals 1 over 1 plus e to the negative W X plus B, and plot the cost function using this value of F of X, then the cost will look like this. This becomes what's called a non-convex cost function is not convex, and what this means is that if you were to try to use gradient descent, there are lots of local minima that you can get stuck in. So it turns out that for logistic regression, this squared error cost function is not a good choice. Instead, there will be a different cost function that can make the cost function convex again, so the gradient descent can be guaranteed to converge to the global minimum. The only thing I've changed is that I put the one half inside the summation, instead of outside the summation, this will make the math you see later on the slide a little bit simpler. In order to build a new cost function, one that will use for logistic regression, I'm going to change a little bit the definition of the cost function J of W and B. In particular, if you look inside this summation, let's call this term inside the loss on a single training example. And I'm going to denote the loss via this capital L and is a function of the prediction of the learning algorithm F of X as well as of the true label Y. And so the loss given the predicted F of X and the true label Y is equal in this case to one half of the squared difference. We'll see shortly that by choosing a different form for this loss function, we'll be able to keep the overall cost function, which is one over M times some of these loss functions to be a convex function. Now, the loss function inputs F of X and the true label Y, and tells us how well we're doing on that example. I'm going to just write down here a definition of the loss function we're used for the just regression. If the label Y is equal to one, then the loss is negative log of F of X and if the label Y is equal to zero, then the loss is negative log of one minus F of X. Let's take a look at why this loss function hopefully makes sense. Let's first consider the case of Y equals one and plot what this function looks like to gain some intuition about what this loss function is doing. And remember, the loss function measures how well you're doing on one training example and is by summing up the losses on all of the training examples that you didn't get the cost function, which measures how well you're doing on the entire training set. So if you plot log of F, it looks like this curve here where F here is on the horizontal axis. And so, a plot of negative of the log of F looks like this where we just flip the curve along the horizontal axis. Notice that it intersects the horizontal axis at F equals one and continues down with from there. Now, F is the output of the just a regression. Thus, F is always between zero and one because the output of the just regression is always between zero and one. The only part of the function that relevance is therefore this part over here, first wanting to F between zero and one. So, let's zoom in and take a close look at this part of the graph. If the algorithm predicts a probability close to one and the true label is one, then the loss is very small is pretty much zero because you're very close to the right answer. Now, continue with the example of the true label Y being one, so say it really is a middle-income and tumor. If the algorithm predicts zero point five, then the loss is at this point here, which is a bit higher, but not that high. Whereas in contrast, if the algorithm were to have outputs zero point one, if it thinks that those only a 10% chance of the tumor being middle-income. But, why really is one, it really is malignant, then the loss is this much higher value over here. So, when Y is equal to one, the loss function incentivizes or it nudges or it helps push the algorithm to make more accurate predictions because the loss is low as when it predicts values close to one. Now, on this slide, we've been looking at what the loss is when Y is equal to one. On this slide, let's look at the second part of the loss function corresponding to when Y is equal to zero. In this case, the loss is negative log of one minus f of x. When this function is plotted, it actually looks like this. The range of f is limited to zero to one because legislative version only outputs values between zero and one. And if we zoom in, this is what it looks like. So, in this plot, corresponding to Y equals zero, the vertical axis shows the value of the loss for different values of f of x. So, when f is zero on very close to zero, the loss is also going to be very small, which means that if the true label is zero and the model's prediction is very close to zero, well you nearly got it right. So, the loss is appropriately very close to zero. And the larger the value of f of x gets, the bigger the loss, because the prediction is further from the true label zero. And in fact, as that prediction approaches one, the loss actually approaches infinity. Going back to the tumor prediction example, this is that if a model predicts that the patient's tumor is almost certain to be malignant, say 99.9% chance of malignacy, the turns out to actually not be malignant, so Y equals zero, then we penalize the model with a very high loss. So, in this case of Y equals zero, so in the case of Y equals one on a previous slide, the further the prediction f of x is away from the true value of Y, the higher the loss. And in fact, if f of x approaches zero, the loss here actually goes really, really large, and in fact approaches infinity. So, when the true label is one, the algorithm is strongly incentivized, not to predict something too close to zero. So, in this video, you saw why the squared error cost function doesn't work well for the logistic regression. We also defined the loss for a single training example, and came up with a new definition for the loss function for logistic regression. It turns out that with this choice of loss function, the overall cost function will be convex, and thus you can reliably use gradient descent to take you to the global minimum. Proving that this function is convex, this beyond the scope of this course. You may remember that the cost function is a function of the entire training set, and is therefore the average, or one of RIM times the sum of the loss function on the individual training examples. So, the cost on a certain set of parameters W and B is equal to one over RIM times the sum over all the training examples of the loss on the training examples. And if you can find the value of the parameters W and B that minimizes this, then you'd have a pretty good set of values for the parameters W and B for logistic regression. In the upcoming optional lab, you get to take a look at how the squared error cost function doesn't work very well for classification. Because you see that the surface plot results in a very wiggly cost surface with many local minima, then you take a look at the new logistic loss function. And as you can see here, this produces a nice and smooth convex surface plot that does not have all those local minima. So, please take a look at the code and the plots of this video. Alright, so we'll see the lot in this video. In the next video, let's go back and take the loss function for a single training example, and use that to define the overall cost function for the entire training set. And we'll also figure out a simpler way to write out the cost function, which will then later allow us to run great intercent to find good parameters for logistic regression. Let's go on to the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.0,
+        "text": "Remember that the cost function gives you a way to measure how well a specific set of"
+      },
+      {
+        "start": 7.0,
+        "end": 13.0,
+        "text": "parameters fits the training data and thereby gives you a way to try to choose better"
+      },
+      {
+        "start": 13.0,
+        "end": 19.0,
+        "text": "parameters. In this video, we'll look at how the squared error cost function is not an"
+      },
+      {
+        "start": 19.0,
+        "end": 24.0,
+        "text": "ideal cost function for the reduced regression and we'll take a look at a different cost"
+      },
+      {
+        "start": 25.0,
+        "end": 29.0,
+        "text": "function that can help us choose better parameters for the particular regression."
+      },
+      {
+        "start": 29.0,
+        "end": 34.0,
+        "text": "Here's what the training set for a logistic regression model might look like, where"
+      },
+      {
+        "start": 34.0,
+        "end": 40.0,
+        "text": "here each row might correspond to a patient that was paying a visit to the doctor"
+      },
+      {
+        "start": 40.0,
+        "end": 44.0,
+        "text": "and wound up with some sort of diagnosis."
+      },
+      {
+        "start": 44.0,
+        "end": 50.0,
+        "text": "As before, we'll use M to denote the number of training examples."
+      },
+      {
+        "start": 51.0,
+        "end": 57.0,
+        "text": "Each training example has one or more features such as the tumor size, the patient's"
+      },
+      {
+        "start": 57.0,
+        "end": 62.0,
+        "text": "age and so on for a total of N features."
+      },
+      {
+        "start": 62.0,
+        "end": 66.0,
+        "text": "And so, let's call the features X1 through XN."
+      },
+      {
+        "start": 66.0,
+        "end": 73.0,
+        "text": "And since this is a binary classification task, the target label Y takes on only two values,"
+      },
+      {
+        "start": 73.0,
+        "end": 81.0,
+        "text": "either 0 or 1, and finally, the logistic regression model is defined by this equation."
+      },
+      {
+        "start": 81.0,
+        "end": 87.0,
+        "text": "Okay, so the question you want to answer is, given this training set, how can you choose"
+      },
+      {
+        "start": 87.0,
+        "end": 95.0,
+        "text": "parameters W and B? Recall for linear regression, this is the squared error cost function."
+      },
+      {
+        "start": 95.0,
+        "end": 101.0,
+        "text": "The only thing I've changed is that I put the one half inside the summation instead of outside"
+      },
+      {
+        "start": 101.0,
+        "end": 108.0,
+        "text": "the summation. And you might remember that in the case of linear regression, where F of X is the linear function"
+      },
+      {
+        "start": 108.0,
+        "end": 116.0,
+        "text": "W dot X plus B, the cost function looks like this is a convex function, or a bow shape or a hammock shape."
+      },
+      {
+        "start": 116.0,
+        "end": 125.0,
+        "text": "And so, gradient descent will look like this, where you take one step, one step, one step, and so on to converge at the global minimum."
+      },
+      {
+        "start": 126.0,
+        "end": 133.0,
+        "text": "Now, you could try to use the same cost function for logistic regression, but it turns out that if I were to write F of X,"
+      },
+      {
+        "start": 133.0,
+        "end": 146.0,
+        "text": "equals 1 over 1 plus e to the negative W X plus B, and plot the cost function using this value of F of X, then the cost will look like this."
+      },
+      {
+        "start": 146.0,
+        "end": 157.0,
+        "text": "This becomes what's called a non-convex cost function is not convex, and what this means is that if you were to try to use gradient descent,"
+      },
+      {
+        "start": 157.0,
+        "end": 161.0,
+        "text": "there are lots of local minima that you can get stuck in."
+      },
+      {
+        "start": 161.0,
+        "end": 169.0,
+        "text": "So it turns out that for logistic regression, this squared error cost function is not a good choice."
+      },
+      {
+        "start": 169.0,
+        "end": 180.0,
+        "text": "Instead, there will be a different cost function that can make the cost function convex again, so the gradient descent can be guaranteed to converge to the global minimum."
+      },
+      {
+        "start": 180.0,
+        "end": 191.0,
+        "text": "The only thing I've changed is that I put the one half inside the summation, instead of outside the summation, this will make the math you see later on the slide a little bit simpler."
+      },
+      {
+        "start": 191.0,
+        "end": 202.0,
+        "text": "In order to build a new cost function, one that will use for logistic regression, I'm going to change a little bit the definition of the cost function J of W and B."
+      },
+      {
+        "start": 202.0,
+        "end": 212.0,
+        "text": "In particular, if you look inside this summation, let's call this term inside the loss on a single training example."
+      },
+      {
+        "start": 212.0,
+        "end": 227.0,
+        "text": "And I'm going to denote the loss via this capital L and is a function of the prediction of the learning algorithm F of X as well as of the true label Y."
+      },
+      {
+        "start": 227.0,
+        "end": 239.0,
+        "text": "And so the loss given the predicted F of X and the true label Y is equal in this case to one half of the squared difference."
+      },
+      {
+        "start": 239.0,
+        "end": 253.0,
+        "text": "We'll see shortly that by choosing a different form for this loss function, we'll be able to keep the overall cost function, which is one over M times some of these loss functions to be a convex function."
+      },
+      {
+        "start": 253.0,
+        "end": 264.0,
+        "text": "Now, the loss function inputs F of X and the true label Y, and tells us how well we're doing on that example."
+      },
+      {
+        "start": 264.0,
+        "end": 271.0,
+        "text": "I'm going to just write down here a definition of the loss function we're used for the just regression."
+      },
+      {
+        "start": 271.0,
+        "end": 289.0,
+        "text": "If the label Y is equal to one, then the loss is negative log of F of X and if the label Y is equal to zero, then the loss is negative log of one minus F of X."
+      },
+      {
+        "start": 289.0,
+        "end": 295.0,
+        "text": "Let's take a look at why this loss function hopefully makes sense."
+      },
+      {
+        "start": 295.0,
+        "end": 306.0,
+        "text": "Let's first consider the case of Y equals one and plot what this function looks like to gain some intuition about what this loss function is doing."
+      },
+      {
+        "start": 306.0,
+        "end": 322.0,
+        "text": "And remember, the loss function measures how well you're doing on one training example and is by summing up the losses on all of the training examples that you didn't get the cost function, which measures how well you're doing on the entire training set."
+      },
+      {
+        "start": 322.0,
+        "end": 332.0,
+        "text": "So if you plot log of F, it looks like this curve here where F here is on the horizontal axis."
+      },
+      {
+        "start": 332.0,
+        "end": 341.0,
+        "text": "And so, a plot of negative of the log of F looks like this where we just flip the curve along the horizontal axis."
+      },
+      {
+        "start": 341.0,
+        "end": 350.0,
+        "text": "Notice that it intersects the horizontal axis at F equals one and continues down with from there."
+      },
+      {
+        "start": 351.0,
+        "end": 363.0,
+        "text": "Now, F is the output of the just a regression. Thus, F is always between zero and one because the output of the just regression is always between zero and one."
+      },
+      {
+        "start": 363.0,
+        "end": 369.0,
+        "text": "The only part of the function that relevance is therefore this part over here,"
+      },
+      {
+        "start": 370.0,
+        "end": 373.0,
+        "text": "first wanting to F between zero and one."
+      },
+      {
+        "start": 373.0,
+        "end": 378.0,
+        "text": "So, let's zoom in and take a close look at this part of the graph."
+      },
+      {
+        "start": 378.0,
+        "end": 394.0,
+        "text": "If the algorithm predicts a probability close to one and the true label is one, then the loss is very small is pretty much zero because you're very close to the right answer."
+      },
+      {
+        "start": 394.0,
+        "end": 401.0,
+        "text": "Now, continue with the example of the true label Y being one, so say it really is a middle-income and tumor."
+      },
+      {
+        "start": 401.0,
+        "end": 412.0,
+        "text": "If the algorithm predicts zero point five, then the loss is at this point here, which is a bit higher, but not that high."
+      },
+      {
+        "start": 412.0,
+        "end": 422.0,
+        "text": "Whereas in contrast, if the algorithm were to have outputs zero point one, if it thinks that those only a 10% chance of the tumor being middle-income."
+      },
+      {
+        "start": 422.0,
+        "end": 430.0,
+        "text": "But, why really is one, it really is malignant, then the loss is this much higher value over here."
+      },
+      {
+        "start": 430.0,
+        "end": 445.0,
+        "text": "So, when Y is equal to one, the loss function incentivizes or it nudges or it helps push the algorithm to make more accurate predictions because the loss is low as when it predicts values close to one."
+      },
+      {
+        "start": 445.0,
+        "end": 450.0,
+        "text": "Now, on this slide, we've been looking at what the loss is when Y is equal to one."
+      },
+      {
+        "start": 450.0,
+        "end": 457.0,
+        "text": "On this slide, let's look at the second part of the loss function corresponding to when Y is equal to zero."
+      },
+      {
+        "start": 457.0,
+        "end": 463.0,
+        "text": "In this case, the loss is negative log of one minus f of x."
+      },
+      {
+        "start": 463.0,
+        "end": 468.0,
+        "text": "When this function is plotted, it actually looks like this."
+      },
+      {
+        "start": 468.0,
+        "end": 476.0,
+        "text": "The range of f is limited to zero to one because legislative version only outputs values between zero and one."
+      },
+      {
+        "start": 476.0,
+        "end": 480.0,
+        "text": "And if we zoom in, this is what it looks like."
+      },
+      {
+        "start": 480.0,
+        "end": 493.0,
+        "text": "So, in this plot, corresponding to Y equals zero, the vertical axis shows the value of the loss for different values of f of x."
+      },
+      {
+        "start": 493.0,
+        "end": 507.0,
+        "text": "So, when f is zero on very close to zero, the loss is also going to be very small, which means that if the true label is zero and the model's prediction is very close to zero, well you nearly got it right."
+      },
+      {
+        "start": 507.0,
+        "end": 511.0,
+        "text": "So, the loss is appropriately very close to zero."
+      },
+      {
+        "start": 511.0,
+        "end": 520.0,
+        "text": "And the larger the value of f of x gets, the bigger the loss, because the prediction is further from the true label zero."
+      },
+      {
+        "start": 520.0,
+        "end": 527.0,
+        "text": "And in fact, as that prediction approaches one, the loss actually approaches infinity."
+      },
+      {
+        "start": 527.0,
+        "end": 530.0,
+        "text": "Going back to the tumor prediction example,"
+      },
+      {
+        "start": 530.0,
+        "end": 538.0,
+        "text": "this is that if a model predicts that the patient's tumor is almost certain to be malignant, say 99.9% chance of malignacy,"
+      },
+      {
+        "start": 538.0,
+        "end": 547.0,
+        "text": "the turns out to actually not be malignant, so Y equals zero, then we penalize the model with a very high loss."
+      },
+      {
+        "start": 547.0,
+        "end": 559.0,
+        "text": "So, in this case of Y equals zero, so in the case of Y equals one on a previous slide, the further the prediction f of x is away from the true value of Y, the higher the loss."
+      },
+      {
+        "start": 559.0,
+        "end": 570.0,
+        "text": "And in fact, if f of x approaches zero, the loss here actually goes really, really large, and in fact approaches infinity."
+      },
+      {
+        "start": 570.0,
+        "end": 578.0,
+        "text": "So, when the true label is one, the algorithm is strongly incentivized, not to predict something too close to zero."
+      },
+      {
+        "start": 578.0,
+        "end": 585.0,
+        "text": "So, in this video, you saw why the squared error cost function doesn't work well for the logistic regression."
+      },
+      {
+        "start": 585.0,
+        "end": 597.0,
+        "text": "We also defined the loss for a single training example, and came up with a new definition for the loss function for logistic regression."
+      },
+      {
+        "start": 598.0,
+        "end": 610.0,
+        "text": "It turns out that with this choice of loss function, the overall cost function will be convex, and thus you can reliably use gradient descent to take you to the global minimum."
+      },
+      {
+        "start": 610.0,
+        "end": 615.0,
+        "text": "Proving that this function is convex, this beyond the scope of this course."
+      },
+      {
+        "start": 615.0,
+        "end": 630.0,
+        "text": "You may remember that the cost function is a function of the entire training set, and is therefore the average, or one of RIM times the sum of the loss function on the individual training examples."
+      },
+      {
+        "start": 630.0,
+        "end": 644.0,
+        "text": "So, the cost on a certain set of parameters W and B is equal to one over RIM times the sum over all the training examples of the loss on the training examples."
+      },
+      {
+        "start": 644.0,
+        "end": 657.0,
+        "text": "And if you can find the value of the parameters W and B that minimizes this, then you'd have a pretty good set of values for the parameters W and B for logistic regression."
+      },
+      {
+        "start": 657.0,
+        "end": 665.0,
+        "text": "In the upcoming optional lab, you get to take a look at how the squared error cost function doesn't work very well for classification."
+      },
+      {
+        "start": 665.0,
+        "end": 678.0,
+        "text": "Because you see that the surface plot results in a very wiggly cost surface with many local minima, then you take a look at the new logistic loss function."
+      },
+      {
+        "start": 678.0,
+        "end": 687.0,
+        "text": "And as you can see here, this produces a nice and smooth convex surface plot that does not have all those local minima."
+      },
+      {
+        "start": 687.0,
+        "end": 692.0,
+        "text": "So, please take a look at the code and the plots of this video."
+      },
+      {
+        "start": 692.0,
+        "end": 695.0,
+        "text": "Alright, so we'll see the lot in this video."
+      },
+      {
+        "start": 695.0,
+        "end": 705.0,
+        "text": "In the next video, let's go back and take the loss function for a single training example, and use that to define the overall cost function for the entire training set."
+      },
+      {
+        "start": 705.0,
+        "end": 716.0,
+        "text": "And we'll also figure out a simpler way to write out the cost function, which will then later allow us to run great intercent to find good parameters for logistic regression."
+      },
+      {
+        "start": 716.0,
+        "end": 719.0,
+        "text": "Let's go on to the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9905845522880554,
+      "duration": 719.4703125,
+      "duration_after_vad": 719.4703125,
+      "all_language_probs": [
+        [
+          "en",
+          0.9905845522880554
+        ],
+        [
+          "zh",
+          0.0037841845769435167
+        ],
+        [
+          "ko",
+          0.0012021337170153856
+        ],
+        [
+          "fr",
+          0.0006048294599168003
+        ],
+        [
+          "cy",
+          0.000586167152505368
+        ],
+        [
+          "la",
+          0.0005666143842972815
+        ],
+        [
+          "ja",
+          0.0005410148878581822
+        ],
+        [
+          "ms",
+          0.0002569057105574757
+        ],
+        [
+          "nl",
+          0.00022142053057905287
+        ],
+        [
+          "pt",
+          0.00019764596072491258
+        ],
+        [
+          "es",
+          0.00019621485262177885
+        ],
+        [
+          "nn",
+          0.00017117461538873613
+        ],
+        [
+          "de",
+          8.522791176801547e-05
+        ],
+        [
+          "ar",
+          7.922310032881796e-05
+        ],
+        [
+          "km",
+          7.84183430369012e-05
+        ],
+        [
+          "th",
+          7.491956057492644e-05
+        ],
+        [
+          "da",
+          7.075121538946405e-05
+        ],
+        [
+          "haw",
+          6.617570033995435e-05
+        ],
+        [
+          "vi",
+          6.495481648016721e-05
+        ],
+        [
+          "bo",
+          5.5326050642179325e-05
+        ],
+        [
+          "pl",
+          5.150879951543175e-05
+        ],
+        [
+          "ru",
+          3.8986032450338826e-05
+        ],
+        [
+          "sv",
+          2.8839502192568034e-05
+        ],
+        [
+          "it",
+          2.7085357942269184e-05
+        ],
+        [
+          "my",
+          2.7042848159908317e-05
+        ],
+        [
+          "jw",
+          2.604028304631356e-05
+        ],
+        [
+          "sl",
+          2.397632852080278e-05
+        ],
+        [
+          "mi",
+          2.2674714273307472e-05
+        ],
+        [
+          "he",
+          2.2455857106251642e-05
+        ],
+        [
+          "fi",
+          1.983940637728665e-05
+        ],
+        [
+          "yo",
+          1.6463733118143864e-05
+        ],
+        [
+          "el",
+          1.5851814168854617e-05
+        ],
+        [
+          "id",
+          1.3802930880046915e-05
+        ],
+        [
+          "tl",
+          1.3236907761893235e-05
+        ],
+        [
+          "sn",
+          1.2818142749893013e-05
+        ],
+        [
+          "fa",
+          1.1423579962865915e-05
+        ],
+        [
+          "no",
+          1.1322936188662425e-05
+        ],
+        [
+          "sw",
+          1.0057199688162655e-05
+        ],
+        [
+          "af",
+          9.848201443674043e-06
+        ],
+        [
+          "br",
+          9.812230018724222e-06
+        ],
+        [
+          "tr",
+          8.59079409565311e-06
+        ],
+        [
+          "hu",
+          8.119355697999708e-06
+        ],
+        [
+          "mn",
+          7.632894266862422e-06
+        ],
+        [
+          "uk",
+          5.462480203277664e-06
+        ],
+        [
+          "ur",
+          5.223118023423012e-06
+        ],
+        [
+          "bn",
+          4.922089374304051e-06
+        ],
+        [
+          "cs",
+          4.6273862608359195e-06
+        ],
+        [
+          "hi",
+          4.343637101555942e-06
+        ],
+        [
+          "si",
+          4.241018359607551e-06
+        ],
+        [
+          "bg",
+          4.122238806303358e-06
+        ],
+        [
+          "ht",
+          3.864014615828637e-06
+        ],
+        [
+          "ro",
+          3.7954407616780372e-06
+        ],
+        [
+          "sq",
+          3.27185875903524e-06
+        ],
+        [
+          "oc",
+          3.0547989808837883e-06
+        ],
+        [
+          "ml",
+          2.825221827151836e-06
+        ],
+        [
+          "yi",
+          2.7816220153908944e-06
+        ],
+        [
+          "gl",
+          2.496713705113507e-06
+        ],
+        [
+          "is",
+          2.114401695507695e-06
+        ],
+        [
+          "sa",
+          2.015066911553731e-06
+        ],
+        [
+          "eu",
+          1.473746806368581e-06
+        ],
+        [
+          "lv",
+          1.3679623407369945e-06
+        ],
+        [
+          "fo",
+          1.3628721262648469e-06
+        ],
+        [
+          "bs",
+          1.178229808829201e-06
+        ],
+        [
+          "mt",
+          1.1407200872781686e-06
+        ],
+        [
+          "ta",
+          1.0787953215185553e-06
+        ],
+        [
+          "hr",
+          8.038308010327455e-07
+        ],
+        [
+          "ca",
+          7.162290103224223e-07
+        ],
+        [
+          "sk",
+          5.624663117487216e-07
+        ],
+        [
+          "as",
+          5.590165415014781e-07
+        ],
+        [
+          "pa",
+          5.303935495248879e-07
+        ],
+        [
+          "ps",
+          5.264693072604132e-07
+        ],
+        [
+          "hy",
+          5.000098894925031e-07
+        ],
+        [
+          "te",
+          4.54289192930446e-07
+        ],
+        [
+          "sr",
+          4.086351736987126e-07
+        ],
+        [
+          "az",
+          3.446906191584276e-07
+        ],
+        [
+          "mk",
+          3.4105647728210897e-07
+        ],
+        [
+          "ne",
+          2.7404865932112443e-07
+        ],
+        [
+          "lt",
+          2.406470684945816e-07
+        ],
+        [
+          "lo",
+          2.387280915172596e-07
+        ],
+        [
+          "sd",
+          2.1630171431752387e-07
+        ],
+        [
+          "et",
+          2.0377476062094502e-07
+        ],
+        [
+          "be",
+          1.5882561399394035e-07
+        ],
+        [
+          "mr",
+          1.0805122485635366e-07
+        ],
+        [
+          "am",
+          1.0402805372677904e-07
+        ],
+        [
+          "ln",
+          8.15075296145551e-08
+        ],
+        [
+          "so",
+          7.589139983110726e-08
+        ],
+        [
+          "gu",
+          7.299713900010829e-08
+        ],
+        [
+          "ka",
+          5.799140367912514e-08
+        ],
+        [
+          "kk",
+          5.029431449088406e-08
+        ],
+        [
+          "kn",
+          2.5668819958468703e-08
+        ],
+        [
+          "lb",
+          2.094236783989345e-08
+        ],
+        [
+          "tt",
+          1.1350262063558603e-08
+        ],
+        [
+          "ha",
+          1.0452382959158513e-08
+        ],
+        [
+          "tg",
+          9.399777844976143e-09
+        ],
+        [
+          "su",
+          2.098782703185975e-09
+        ],
+        [
+          "mg",
+          1.9475203671959207e-09
+        ],
+        [
+          "ba",
+          1.123502402222698e-09
+        ],
+        [
+          "tk",
+          7.944593871656025e-10
+        ],
+        [
+          "uz",
+          1.44543627067506e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p34.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p34 2.1 逻辑回归中的代价函数",
+    "duration": 719.469,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p34",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "AI",
+        "神经网络",
+        "PYTHON",
+        "人工智能",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p34",
+      "_old_archive_ids": [
+        "bilibili 257977789_part34"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p34 2.1 逻辑回归中的代价函数",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=zosbv&nbs=1&uipk=5&trid=ce8202bed70a4aa5b2ace383db78804u&deadline=1796043179&platform=pc&mid=0&oi=0x2408864208914feeddf9014220fb3159&og=hw&upsig=2f70a6ace6893d8b04347968e2d43ee4&uparams=e,gen,os,nbs,uipk,trid,deadline,platform,mid,oi,og&bvc=vod&nettype=0&bw=67198&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.154,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.154,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6039402,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796043179&platform=pc&nbs=1&uipk=5&og=hw&trid=ce8202bed70a4aa5b2ace383db78804u&mid=0&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=hwbv&upsig=b0010b4650bc71101a7dd96c7ef52456&uparams=e,deadline,platform,nbs,uipk,og,trid,mid,oi,gen,os&bvc=vod&nettype=0&bw=119163&lrs=-1&V=v3.1.3&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.085,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.085,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 10709745,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&mid=0&nbs=1&trid=ce8202bed70a4aa5b2ace383db78804u&os=estgcos&og=hw&oi=0x2408864208914feeddf9014220fb3159&uipk=5&deadline=1796043179&platform=pc&upsig=25d33bab7a547aabfc1ca494d5af91f5&uparams=e,gen,mid,nbs,trid,os,og,oi,uipk,deadline,platform&bvc=vod&nettype=0&bw=119163&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.085,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.085,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 10709745,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&oi=0x2408864208914feeddf9014220fb3159&nbs=1&uipk=5&trid=ce8202bed70a4aa5b2ace383db78804u&deadline=1796043179&gen=playurlv3&os=estghw&og=hw&platform=pc&upsig=27bfc8ada0e043a1732dcb757233e056&uparams=e,mid,oi,nbs,uipk,trid,deadline,gen,os,og,platform&bvc=vod&nettype=0&bw=74727&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 74.689,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 74.689,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 6717052,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&gen=playurlv3&og=hw&oi=0x2408864208914feeddf9014220fb3159&nbs=1&trid=ce8202bed70a4aa5b2ace383db78804u&deadline=1796043179&platform=pc&os=estgcos&upsig=bb9c82db9a999c718f82cda17797ee6e&uparams=e,mid,uipk,gen,og,oi,nbs,trid,deadline,platform,os&bvc=vod&nettype=0&bw=66238&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 64.086,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 64.086,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 5763486,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=ali&platform=pc&oi=0x2408864208914feeddf9014220fb3159&nbs=1&uipk=5&deadline=1796043179&mid=0&trid=ce8202bed70a4aa5b2ace383db78804u&gen=playurlv3&os=estgoss&upsig=d09c32952c305472be12e01b8b9f7e85&uparams=e,og,platform,oi,nbs,uipk,deadline,mid,trid,gen,os&bvc=vod&nettype=0&bw=87504&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 87.46,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 87.46,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 7865594,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&og=hw&nbs=1&deadline=1796043179&os=cosbv&uipk=5&trid=ce8202bed70a4aa5b2ace383db78804u&platform=pc&mid=0&oi=0x2408864208914feeddf9014220fb3159&upsig=30548cb131e133d8536b477e790ab977&uparams=e,gen,og,nbs,deadline,os,uipk,trid,platform,mid,oi&bvc=vod&nettype=0&bw=101779&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 101.727,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 101.727,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 9148677,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&trid=ce8202bed70a4aa5b2ace383db78804u&deadline=1796043179&gen=playurlv3&os=hwbv&oi=0x2408864208914feeddf9014220fb3159&nbs=1&og=hw&platform=pc&upsig=2c1a58e06acf0b94c5447837105b4fa8&uparams=e,mid,uipk,trid,deadline,gen,os,oi,nbs,og,platform&bvc=vod&nettype=0&bw=83874&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 81.713,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 81.713,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 7348746,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&trid=ce8202bed70a4aa5b2ace383db78804u&deadline=1796043179&platform=pc&mid=0&og=hw&nbs=1&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estghw&upsig=bc2bb9798d91c10fb9293264d8c0144e&uparams=e,uipk,trid,deadline,platform,mid,og,nbs,oi,gen,os&bvc=vod&nettype=0&bw=123724&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 123.662,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 123.662,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 11121371,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          }
+        }
+      ],
+      "duration": 719.469,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=34",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=34",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p34",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p34 2.1 逻辑回归中的代价函数",
+      "duration_string": "11:59",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035977,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=34"
+          },
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&mid=0&nbs=1&trid=ce8202bed70a4aa5b2ace383db78804u&os=estgcos&og=hw&oi=0x2408864208914feeddf9014220fb3159&uipk=5&deadline=1796043179&platform=pc&upsig=25d33bab7a547aabfc1ca494d5af91f5&uparams=e,gen,mid,nbs,trid,os,og,oi,uipk,deadline,platform&bvc=vod&nettype=0&bw=119163&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.085,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.085,
+          "resolution": "audio only",
+          "filesize_approx": 10709745,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p34.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p34.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p34.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/90/18/761201890/761201890-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&mid=0&nbs=1&trid=ce8202bed70a4aa5b2ace383db78804u&os=estgcos&og=hw&oi=0x2408864208914feeddf9014220fb3159&uipk=5&deadline=1796043179&platform=pc&upsig=25d33bab7a547aabfc1ca494d5af91f5&uparams=e,gen,mid,nbs,trid,os,og,oi,uipk,deadline,platform&bvc=vod&nettype=0&bw=119163&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=3235d46a0690330200d3c1d46b0d558b&agrr=1&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.085,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.085,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 10709745,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="按任务需求获取训练输入数据及其对应标签的过程。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>数据收集 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>数据收集</h1><div class="aliases">Data Collection · data collection · 数据采集</div><p class="lede">按任务需求获取训练输入数据及其对应标签的过程。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>以语音识别为例，需要收集音频和对应的文本转写作为标签。数据收集不是一次性的：误差分析显示模型在某类场景表现差时，常需要回头定向补充该类型数据。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>项目初期搭建训练集与验证集</li><li>模型在特定场景表现差时定向补数据</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输入 X 和标签 y 要成对获取，缺一不可</li><li>按误差分析结论定向补数据，比盲目堆数据更有效</li><li>数据增强是低成本扩充训练数据的常用手段</li><li>数据覆盖度往往比模型选择更决定效果上限</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不是数据越多越好，需针对短板场景补充；同时要受隐私与用户授权约束。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.html">机器学习项目生命周期</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA.html">数据增强</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%A0%87%E7%AD%BE.html">标签</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>语音识别系统在汽车噪声下表现差，按本周期应该先做什么？</summary><div class="quiz-a">做误差分析确认短板场景，再回到数据收集，用数据增强等方式补充类似车内环境的语音数据。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=88" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p88 3.5 机器学习项目的完整周期</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E6%BC%82%E7%A7%BB.html">数据漂移</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.html">机器学习项目生命周期</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E9%A1%B9%E7%9B%AE%E8%8C%83%E5%9B%B4%E7%95%8C%E5%AE%9A.html">项目范围界定</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA.html"><small>上一张</small>数据增强</a><a class="next" href="../c/%E6%95%B0%E6%8D%AE%E6%BC%82%E7%A7%BB.html"><small>下一张</small>数据漂移</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

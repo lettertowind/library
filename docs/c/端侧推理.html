@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型在手机等终端本地完成推理，原始数据不上传到中心服务器">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>端侧推理 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>大模型</span></nav><article class="card"><h1>端侧推理</h1><div class="aliases">On-device inference · on-device inference · 本地推理</div><p class="lede">模型在手机等终端本地完成推理，原始数据不上传到中心服务器</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>端侧推理把模型部署在用户设备上运行，数据在本地产生、本地消化，只把必要的结果回传。它同时带来隐私收益（原始数据不外传）和工程收益（降低带宽与延迟依赖）。代价是受终端芯片算力和功耗限制，通常需要模型压缩。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>隐私敏感的语音助手、相册识别</li><li>网络不稳定或带宽昂贵的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>数据不出设备，是隐私保护工具箱中最直接的一层</li><li>依赖终端算力，复杂大模型难以完全本地化</li><li>同时降低传输成本与延迟，弱网环境更稳</li><li>与云端推理是部署位置的取舍，而非替代关系</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不等于绝对安全：本地数据仍可能被设备上的其他应用或系统读取。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%EF%BC%88inference%EF%BC%89.html">推理（inference）</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0.html">联邦学习</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%B7%AE%E5%88%86%E9%9A%90%E7%A7%81.html">差分隐私</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>端侧推理的主要代价是什么？</summary><div class="quiz-a">受终端芯片算力与功耗限制，往往需要模型压缩，复杂模型难以本地运行。</div></details>
+<details class="quiz"><summary>端侧推理与联邦学习的共同点和区别？</summary><div class="quiz-a">共同点是都避免原始数据上云；区别是端侧推理只做本地推断，联邦学习还要跨设备交换模型更新来训练全局模型。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=42" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p42 （选修）Andrew Ng对话Feifei Li-以人为本的人工智能研究</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0.html">联邦学习</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%B7%B1%E5%BA%A6%E7%9B%B8%E6%9C%BA.html">深度相机</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/GPT.html"><small>上一张</small>GPT</a><a class="next" href="../c/%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html"><small>下一张</small>语言模型</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

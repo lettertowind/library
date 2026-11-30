@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="描述智能体当前所处环境情况的信息量，记作 s∈S。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>状态（state） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>状态（state）</h1><div class="aliases">state · s · S · 状态集合 · state space</div><p class="lede">描述智能体当前所处环境情况的信息量，记作 s∈S。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>状态是策略与价值函数做决策时唯一的输入。它可以是离散有限集合（火星车 6 个位置），也可以是连续高维向量（直升机的位置、姿态、速度）。MDP 要求状态已充分概括历史信息，否则无法满足 Markov 性质。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为策略、价值函数的输入</li><li>界定问题的规模与表示方式</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>记作 s∈S，S 为状态集合</li><li>离散场景：火星车有 6 个编号状态</li><li>连续场景：直升机状态含位置、姿态、速度</li><li>国际象棋中状态≈棋子位置（课程做了简化）</li><li>状态表示不足时，Markov 性质不成立</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与「观测（observation）」不同：状态指决策所需的完整信息，部分可观测时智能体只能拿到观测。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B%EF%BC%88MDP%EF%BC%89.html">马尔可夫决策过程</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88.html">动作集合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%80%A7%E8%B4%A8.html">马尔可夫性质</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么国际象棋只用棋子位置表示状态是「简化」？</summary><div class="quiz-a">真实棋局还需要王车易位权、吃过路兵等规则相关信息，仅凭位置不足以唯一决定未来，严格说会破坏 Markov 性质。</div></details>
+<details class="quiz"><summary>连续状态空间相比离散状态空间增加了什么困难？</summary><div class="quiz-a">无法枚举所有状态，价值函数只能用函数逼近（如神经网络）表示，无法用表格存储。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>状态是强化学习中对「现在发生了什么」的编码，策略根据它选动作，价值函数根据它估计回报。状态可以是离散编号，也可以是连续向量；现实控制任务多为后者。状态设计得好不好，直接决定问题是否满足马尔可夫性。</p>
+<p>- 状态空间可为离散集合 {s₁…s_K}，也可为 S ⊆ ℝⁿ</p>
+<p>- 连续任务中状态是向量，可含位置、姿态、速度</p>
+<p>- 状态应尽量包含决策所需全部信息，避免非马尔可夫</p>
+<details class="quiz"><summary>如果一个任务里状态设计漏掉了速度信息，会出什么问题？</summary><div class="quiz-a">相同状态在不同速度下实际处境不同，策略无法区分，问题不再满足马尔可夫性，学习效果会变差。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=143" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p143 3.1 示例：连续状态空间应用</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=138" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p138 1.5 审查关键概念</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%80%A7%E8%B4%A8.html">马尔可夫性质</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88%EF%BC%88action%20set%EF%BC%89.html">动作集合（action set）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E5%90%91%E9%87%8F.html">状态向量</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%BB%88%E6%AD%A2%E7%8A%B6%E6%80%81.html">终止状态</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html">连续状态空间</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%88%9D%E5%A7%8B%E7%8A%B6%E6%80%81.html">初始状态</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html"><small>上一张</small>状态转移概率</a><a class="next" href="../c/%E7%8B%AC%E7%83%AD%E7%BC%96%E7%A0%81.html"><small>下一张</small>独热编码</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

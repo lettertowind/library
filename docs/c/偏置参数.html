@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="线性模型中不乘任何特征、直接加到预测值上的常数项，决定预测的基准水平。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏置参数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏置参数</h1><div class="aliases">bias parameter · bias · b · 截距项</div><p class="lede">线性模型中不乘任何特征、直接加到预测值上的常数项，决定预测的基准水平。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>模型写作 f(x)=w·x+b，b 让预测直线（或超平面）可以上下平移而不必穿过原点。正则化时惯例是不惩罚 b，因为 b 只影响整体偏移，不影响模型对特征变化的敏感度，压小它没有抑制过拟合的作用。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>让模型能拟合非零均值的标签</li><li>区分“该被正则化的权重”与“不该被正则化的偏移”</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>b 的偏导为 (1/m)Σ(f(x⁽ⁱ⁾)-y⁽ⁱ⁾)，不含任何 λ 项</li><li>正则化只惩罚 w_j，b 的更新公式与未正则化情形完全相同</li><li>b 调控整体偏移，w_j 调控各特征的敏感度</li><li>与特征一样参与同步更新</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与统计学中的“偏差（bias）”混淆：这里的 bias 是模型参数，不是偏差-方差权衡中的偏差。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">线性回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把 b 也纳入正则项，会损害模型的什么能力？</summary><div class="quiz-a">损害模型自由平移预测基准的能力，标签均值远离 0 时需要更大的 w 去补偿，反而可能更差。</div></details>
+<details class="quiz"><summary>b 的梯度为什么不含 λ 项？</summary><div class="quiz-a">因为正则项 (λ/2m)Σw_j² 中根本没有 b，对 b 求导该项为 0。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=40" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p40 4.4 用于线性回归的正则方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%EF%BC%88Bias%EF%BC%89.html">偏差（Bias）</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%89%A9%E5%93%81%E5%8F%82%E6%95%B0%EF%BC%88%E7%94%B5%E5%BD%B1%E5%8F%82%E6%95%B0%EF%BC%89.html">物品参数（电影参数）</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E7%BD%AE.html"><small>上一张</small>偏置</a><a class="next" href="../c/%E5%81%8F%E7%BD%AE%E9%A1%B9.html"><small>下一张</small>偏置项</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

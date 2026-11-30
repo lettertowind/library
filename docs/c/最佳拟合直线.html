@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在特征-目标散点图上最贴近全部训练数据的直线，是单变量线性模型的几何形态。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>最佳拟合直线 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>最佳拟合直线</h1><div class="aliases">best fit line · best-fit line · 拟合直线</div><p class="lede">在特征-目标散点图上最贴近全部训练数据的直线，是单变量线性模型的几何形态。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把训练集以输入特征 x 为横轴、输出目标 y 为纵轴画成散点图，模型 f_{w,b}(x)=wx+b 就对应图上一条直线；改变 w 改变斜率，改变 b 改变截距，直线随之移动。它把抽象的模型函数变成可观察的几何对象，让人直观看到调参的效果。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>可视化线性回归模型与训练数据的贴合程度</li><li>可选 lab 中手动选 W、B 观察直线变化</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>横轴 input feature x，纵轴 output target y</li><li>直线方程 f_{w,b}(x)=wx+b，w 定斜率、b 定截距</li><li>「最佳」的判据是代价函数，本段未给出公式</li><li>单变量时是平面直线，多变量时是高维超平面</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只有单特征时才能画成二维直线；拟合得好不代表能外推到训练数据范围之外。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">线性回归</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%8B%9F%E5%90%88.html">拟合</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>只增大 w、保持 b 不变，这条直线在图上会怎样变化？</summary><div class="quiz-a">斜率变陡（更倾斜），绕与纵轴交点附近转动，各点预测值随 x 变化更剧烈。</div></details>
+<details class="quiz"><summary>为什么不能凭肉眼看图就说某条直线是「最佳」？</summary><div class="quiz-a">「最佳」需要一个可量化的判据，即代价函数，否则只是主观感觉。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=10" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p10 3.2 线性回归模型-part-2</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%9C%80%E4%BC%98%E7%AD%96%E7%95%A5.html"><small>上一张</small>最优策略</a><a class="next" href="../c/%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6.html"><small>下一张</small>最大深度</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

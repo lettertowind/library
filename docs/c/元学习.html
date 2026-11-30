@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="利用多个任务的经验，让模型在新任务上用少量数据快速适应。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>元学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>元学习</h1><div class="aliases">Meta-Learning · learning to learn · 学会学习</div><p class="lede">利用多个任务的经验，让模型在新任务上用少量数据快速适应。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>元学习把「学习过程本身」当作优化对象：在任务分布上训练一个可快速适应的初始化、超参数或学习算法。外层优化评估「适应之后」的表现，内层优化只给少量数据完成适应，从而优化的是学习能力而非单个任务的解。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>机器人进入新厨房等新环境时快速适应</li><li>少样本分类与快速迁移</li><li>任何「任务多、单任务数据少」的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>外层优化元参数 θ，内层用训练数据适应得到 φ</li><li>最简情形只学学习率，复杂方法可学整个学习算法</li><li>依赖任务分布 p(T)：测试任务须与训练任务相关</li><li>运行时需要少量适应数据，不能替代从零学习全新任务</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>任务分布与测试任务差异过大、或完全没有适应数据时失效；也不等于「调学习率」这一种最简形式。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%B3%9B%E5%8C%96.html">泛化</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>元学习与普通监督学习在优化目标上的根本区别是什么？</summary><div class="quiz-a">普通学习优化单任务上的性能；元学习优化的是「在任务分布上适应之后的性能」，即学习能力本身。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=151" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p151 （选修）Andrew Ng 和 Chelsea Finn 谈人工智能和机器人技术</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Chelsea%20Finn.html">Chelsea Finn</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%B1%82%E4%BC%98%E5%8C%96.html">双层优化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%86%E5%B8%83%E5%A4%96%E9%80%82%E5%BA%94.html">分布外适应</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%9C%9F%E5%AE%9E%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">真实机器人强化学习</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%9D%9E%E5%8F%97%E6%8E%A7%E7%8E%AF%E5%A2%83.html">非受控环境</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%9C%E6%AD%A2%E5%88%86%E8%A3%82%E6%9D%A1%E4%BB%B6.html"><small>上一张</small>停止分裂条件</a><a class="next" href="../c/%E5%86%85%E9%83%A8%E8%8A%82%E7%82%B9.html"><small>下一张</small>内部节点</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="依据正例数量与异常是否会重复出现，决定用异常检测还是监督学习的判断框架。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>异常检测与监督学习的选择 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>异常检测与监督学习的选择</h1><div class="aliases">Anomaly Detection vs. Supervised Learning · 异常检测 vs 监督学习 · 方法选型</div><p class="lede">依据正例数量与异常是否会重复出现，决定用异常检测还是监督学习的判断框架。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当数据中 y=1 极少、y=0 很多时，两种方法都能勉强用，但看数据的方式不同：异常检测只对正常样本建模 p(x)，把显著偏离的东西判为异常；监督学习从已有正例中学习正例长什么样，判断新样本是否与已见正例相似。所以关键不是正例多不多，而是「未来的异常会不会是全新的类型」。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>正例稀缺的二分类任务选型</li><li>决定标注投入方向：是攒更多正例，还是把精力放在正常样本建模与特征调优上</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>正例极少（0 到 20 个并不罕见）且负例充足时，优先异常检测</li><li>正负样本都较多、足以学到正例模式时，监督学习更可行</li><li>未来异常可能是训练集从未出现的新类型 → 异常检测</li><li>未来正例大概率与已见正例相似、模式重复 → 监督学习</li><li>20 个正例也能试监督学习，数量不是硬性阈值，模式是否重复才是判据</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>0 到 20 个正例只是经验提示，不是硬阈值；两种方法也常并存，例如对已见欺诈形式用监督学习，对新型欺诈用异常检测。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">异常检测</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">监督学习</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%AD%A3%E7%B1%BB%E4%B8%8E%E8%B4%9F%E7%B1%BB.html">正类与负类</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某任务有 15 个欺诈样本，且欺诈手法每几个月就换一次新花样，你会选哪种方法？为什么？</summary><div class="quiz-a">异常检测。正例太少不足以覆盖异常方式，且未来异常是全新类型，应该对正常交易建模 p(x)，检测任何显著偏离正常模式的交易。</div></details>
+<details class="quiz"><summary>如果未来正例几乎一定与训练集正例相似，异常检测还合适吗？</summary><div class="quiz-a">不合适。异常检测只看是否偏离正常模式，会浪费「已知正例长什么样」这一信息；此时监督学习能更准确地识别同类样本。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=117" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p117 3.5 异常检测与监督学习对比</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html"><small>上一张</small>异常检测</a><a class="next" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E9%98%88%E5%80%BC.html"><small>下一张</small>异常检测阈值</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

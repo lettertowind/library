@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="按标签取值形态决定输出层用线性还是 sigmoid 激活的规则。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>输出层激活函数选择 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>输出层激活函数选择</h1><div class="aliases">output layer activation · 输出层激活选择</div><p class="lede">按标签取值形态决定输出层用线性还是 sigmoid 激活的规则。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>输出层激活要匹配预测目标的范围：回归任务输出可为任意实数，用线性激活；二分类 y∈{0,1}，用 logistic 激活输出概率；多分类则用 softmax。隐藏层始终用非线性激活，两者分开决定。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>确定网络最后一层结构</li><li>保证输出范围与标签定义一致</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>回归任务：输出层线性，可取负值或正值</li><li>二分类任务：输出层 sigmoid，输出为概率</li><li>输出层可用线性，但隐藏层不可——两者规则不同</li><li>激活选错会导致输出范围与标签不匹配</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>多分类需 softmax 或 one-vs-all 方案，本视频未展开。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82.html">输出层</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%9B%9E%E5%BD%92.html">回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>预测房价（连续正值）时输出层该用什么激活？为什么不用 sigmoid？</summary><div class="quiz-a">用线性激活（或不带激活的输出）；sigmoid 会把输出限制在 0~1，与房价量级和范围不符。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=64" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p64 2.3 为什么模型需要激活函数</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82.html"><small>上一张</small>输出层</a><a class="next" href="../c/%E9%80%90%E7%A5%9E%E7%BB%8F%E5%85%83%E7%A1%AC%E7%BC%96%E7%A0%81%E5%AE%9E%E7%8E%B0.html"><small>下一张</small>逐神经元硬编码实现</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

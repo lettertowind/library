@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="准备数据→声明层→Sequential 串联→compile→fit→predict 的固定建模流程。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Keras 建模工作流 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习框架</span></nav><article class="card"><h1>Keras 建模工作流</h1><div class="aliases">TensorFlow 建模流程 · Sequential 工作流 · 建模五步</div><p class="lede">准备数据→声明层→Sequential 串联→compile→fit→predict 的固定建模流程。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>这是 TensorFlow/Keras 中搭一个神经网络的标准套路：先把训练输入组织成矩阵 X、标签组织成数组 y，再按结构声明 Dense 层，用 Sequential 顺序串联，compile 配置训练参数，fit 在数据上拟合，最后 predict 对新样本推理。层数从两层扩到三层时，这套流程的代码结构基本不变。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>快速搭建前馈神经网络原型</li><li>把层按顺序堆叠的常规分类/回归任务</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>数据先行：输入为 NumPy 矩阵 X（样本数×特征数），标签为数组 y</li><li>层在 Sequential 中按顺序声明，前一层输出自动成为后一层输入</li><li>compile 只做配置，fit 才真正训练，predict 只做推理，三者职责不重叠</li><li>网络加深时只改层列表，compile/fit/predict 调用方式不变</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>仅适用于层可线性堆叠的网络；多输入、分支、跳跃连接等结构需要函数式 API，本素材未涉及。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Sequential%20%E6%A8%A1%E5%9E%8B.html">Sequential 模型</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Dense%20%E5%B1%82.html">Dense 层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.compile.html">model.compile</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.predict.html">model.predict</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把这套流程从两层网络换成三层网络，需要改哪些代码？</summary><div class="quiz-a">只需在 Sequential 的层列表里多声明一层，compile/fit/predict 的调用方式保持不变。</div></details>
+<details class="quiz"><summary>compile 和 fit 的分工是什么？</summary><div class="quiz-a">compile 配置训练相关参数（损失、优化器等），fit 才真正用数据训练模型参数。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=52" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p52 3.3 搭建一个神经网络</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/Keras%20%E5%87%BD%E6%95%B0%E5%BC%8F%20API.html"><small>上一张</small>Keras 函数式 API</a><a class="next" href="../c/PyTorch.html"><small>下一张</small>PyTorch</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="训练误差与基准性能之差，用于判断模型是否存在高偏差。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏差差距 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏差差距</h1><div class="aliases">bias gap · Δ_bias · J_train - J_baseline · 偏差差</div><p class="lede">训练误差与基准性能之差，用于判断模型是否存在高偏差。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它回答“模型在训练集上离合理可达到性能还有多远”。差距大说明模型连训练数据都没拟合到基准水平，通常对应高偏差。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>诊断高偏差</li><li>判断是否值得增加模型复杂度或特征</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>公式：J_train − J_baseline</li><li>差距大 ⇒ high bias</li><li>没有固定绝对阈值，需结合任务噪声</li><li>baseline 估计过低会夸大高偏差</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>这里的差距是诊断量，不是模型参数中的偏置 b；也不等同于统计学中的偏差。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%AB%98%E5%81%8F%E5%B7%AE.html">高偏差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE.html">训练误差</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%9F%BA%E5%87%86%E6%80%A7%E8%83%BD%E6%B0%B4%E5%B9%B3.html">基准性能水平</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>偏差差距大意味着什么？</summary><div class="quiz-a">训练误差明显高于合理可达到的基准性能，模型存在高偏差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=80" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p80 2.3 制定一个用于性能评估的基准</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E5%B7%AE%E2%80%94%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html"><small>上一张</small>偏差—方差权衡</a><a class="next" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html"><small>下一张</small>偏差方差改进措施</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

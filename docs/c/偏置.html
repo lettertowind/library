@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="神经元线性输出中被额外加上的可学习常数项 b，用来平移激活阈值。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏置 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏置</h1><div class="aliases">bias · b · 偏置向量 b^[l] · bias term</div><p class="lede">神经元线性输出中被额外加上的可学习常数项 b，用来平移激活阈值。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在 z = w·x + b 中，b 不乘任何输入，只把加权和整体平移，使神经元不必在输入为零时就输出固定值。它与权重一起作为参数被训练更新。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>构造神经元的线性计算 z=w·x+b</li><li>调节神经元的激活门槛</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>第 l 层偏置是长度等于该层神经元数的向量 b^[l]</li><li>单个神经元的偏置写作 b_i^[l]，课程代码中命名为 b1_1、b2_1</li><li>偏置与权重一同属于该层参数，一起被优化</li><li>计算方式：先做向量点积再加偏置，顺序不可省</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与权重混淆：偏置不乘输入、不参与点积，只做平移；参数值本身不是靠硬编码写死的，硬编码只为教学演示。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%9D%83%E9%87%8D%E7%9F%A9%E9%98%B5.html">权重矩阵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E7%82%B9%E7%A7%AF.html">向量点积</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>如果把某神经元的偏置从 -1 改成 0，其他不变，这个神经元的输出会怎么变？</summary><div class="quiz-a">加权和整体加 1，sigmoid 输入 z 变大，输出激活值单调上升，相当于降低了激活门槛。</div></details>
+<details class="quiz"><summary>为什么偏置不能并入权重向量里、直接靠点积算出来？</summary><div class="quiz-a">偏置不乘任何输入特征，它与输入的对应关系是常数 1；只有给输入补一个恒为 1 的分量才可并入，本质仍是独立的平移项。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>第 l 层的偏置 b^[l] 是长度 n_l 的向量，第 j 个元素只服务于第 j 个神经元。代码中用一维数组表示，如 B = [-1, 1, 2]。它让激活函数可以整体平移，避免必须过原点的限制。</p>
+<p>- b^[l] 长度等于本层单元数 n_l，每个单元一个偏置</p>
+<p>- 代码中写作一维数组，如 B = [-1, 1, 2]</p>
+<p>- 计算顺序是 dot(W 的列, 输入激活) 再加对应偏置 B_j</p>
+<details class="quiz"><summary>某层有 3 个神经元，若 B 长度为 2 会出什么问题？</summary><div class="quiz-a">第三个单元的 z 没有对应偏置，计算维度不匹配，说明偏置长度必须等于 units。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=54" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p54 4.2 前向传播的一般实现</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=53" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p53 4.1 单个网络层上的前向传播</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/dense%20%E5%87%BD%E6%95%B0.html">dense 函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%80%90%E7%A5%9E%E7%BB%8F%E5%85%83%E7%A1%AC%E7%BC%96%E7%A0%81%E5%AE%9E%E7%8E%B0.html">逐神经元硬编码实现</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E6%96%9C%E6%95%B0%E6%8D%AE%E9%9B%86.html"><small>上一张</small>偏斜数据集</a><a class="next" href="../c/%E5%81%8F%E7%BD%AE%E5%8F%82%E6%95%B0.html"><small>下一张</small>偏置参数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

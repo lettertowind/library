@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="控制正则化惩罚强度的超参数，值越大对参数的压制越强。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>正则化参数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>正则化参数</h1><div class="aliases">Regularization parameter · lambda · λ · 正则化系数</div><p class="lede">控制正则化惩罚强度的超参数，值越大对参数的压制越强。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>λ 出现在正则化项的系数 λ/2m 中，决定模型在「拟合训练数据」和「保持参数小」之间的权衡。它不是通过梯度下降学出来的参数，而是需要人为设定或通过交叉验证选择的超参数。λ=0 等价于不正则化，λ 过大则参数被压向 0、模型趋于简单。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>调节模型复杂度、抑制过拟合</li><li>在验证集/交叉验证上做超参数搜索</li><li>对比不同惩罚强度下的决策边界</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>λ 是超参数，不参与梯度下降更新</li><li>λ=0 时正则项为零，模型退化为未正则化版本</li><li>λ 过大导致参数被过度压制、有欠拟合风险</li><li>常用交叉验证集选择 λ 的取值</li><li>注意与学习率 α 区分：α 控制步长，λ 控制惩罚</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与学习率 α 混淆；也与「正则化项」区分——λ 是强度系数，正则化项是含 λ 的整个加项。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%A1%B9.html">正则化项</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">正则化逻辑回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>λ 是通过梯度下降训练出来的参数吗？</summary><div class="quiz-a">不是，它是人为设定、通常用交叉验证选择的超参数。</div></details>
+<details class="quiz"><summary>λ 设得极小和设得极大分别会带来什么问题？</summary><div class="quiz-a">极小几乎不起正则化作用、仍可能过拟合；极大则参数被压得过小，模型过于简单而欠拟合。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>λ 越大，参数 W 被压得越小，模型有效复杂度越低；λ=0 表示无正则化。它通过交叉验证选择，不由普通梯度下降学习。</p>
+<p>- λ=0：无正则化，可能高方差过拟合。</p>
+<p>- λ 极大：W≈0，模型近似常数，高偏差欠拟合。</p>
+<p>- λ 增大，J_train 通常上升。</p>
+<details class="quiz"><summary>λ 从 0 增大到极大，J_cv 通常怎样变？</summary><div class="quiz-a">先可能下降后上升，呈 U 形；太小高方差，太大高偏差，中间较优。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</p>
+<p>λ 越大惩罚越强，权重越接近零；λ 越小惩罚越弱。它不同于控制优化步长的学习率 α。</p>
+<p>- λ=0：无正则化，可能过拟合</p>
+<p>- λ=10¹⁰：w_j≈0，模型近似 f≈b，欠拟合</p>
+<p>- 合适 λ：保留特征但函数更平滑</p>
+<details class="quiz"><summary>λ 非常大时模型为什么欠拟合？</summary><div class="quiz-a">惩罚项迫使所有 w_j 接近零，预测近似只剩偏置 b，模型太简单。</div></details>
+<details class="quiz"><summary>λ 和学习率 α 是一回事吗？</summary><div class="quiz-a">不是，λ 控制正则化强度，α 控制优化算法步长。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=39" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p39 4.3 正则化</a> · 2026-11-30</p>
+<p>λ 决定数据损失与正则项之间的相对权重。在神经网络 L2 正则中它以 λ/2m 的形式出现，直接决定权重衰减的速度。</p>
+<p>- λ 越大，权重被压得越小，方差降低但偏差上升</p>
+<p>- 神经网络 L2 中正则项系数为 λ/2m，梯度贡献为 (λ/m)W</p>
+<p>- 通常不正则化偏置 b，因此 λ 只作用于权重</p>
+<details class="quiz"><summary>把 λ 从 0.01 调到 10，训练误差和交叉验证误差会怎么变？</summary><div class="quiz-a">训练误差上升（拟合受抑制），交叉验证误差先降后升；λ 过大时两者都差，变成高偏差。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=83" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p83 2.6 方差与偏差</a> · 2026-11-30</p>
+<p>λ 决定正则化项在代价函数中的权重。λ 过大时参数被压得过小、模型欠拟合；λ 过小时正则化几乎失效、模型易过拟合。训练后误差不可接受时，调整 λ 是候选改进动作之一，但要先判断 λ 是否真的是瓶颈。</p>
+<p>- λ 过大 → 参数被过度压制，模型欠拟合</p>
+<p>- λ 过小 → 正则化基本失效，易过拟合</p>
+<p>- 误差大时调整 λ 只是候选动作之一，不等于必然有效</p>
+<details class="quiz"><summary>λ 调得非常大时，模型会出现什么问题？</summary><div class="quiz-a">参数被压得接近零，模型过于简单，出现欠拟合，训练与预测误差都偏高。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=75" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p75 第三周 1.1 决定下一步做什么</a> · 2026-11-30</p>
+<p>λ 越大，参数惩罚越强，模型倾向于输出更平滑、更少弯曲的函数；λ 越小，训练误差项的权重越大，模型更贴近训练集。它因此成为同时调节偏差与方差的旋钮，需要在验证集上选择。</p>
+<p>- 增大 λ → 更重视正则项，函数更平滑，降低方差</p>
+<p>- 减小 λ → 更重视训练误差项，拟合更贴合，降低偏差</p>
+<p>- λ 是超参数，应在验证集上选，不能用训练集直接挑</p>
+<details class="quiz"><summary>交叉验证误差高、训练误差很低，应该增大还是减小 λ？为什么？</summary><div class="quiz-a">增大。训练误差低而交叉验证误差高说明过拟合（高方差），增强正则化可迫使函数更平滑。</div></details>
+<details class="quiz"><summary>为什么不能直接在训练集上挑选最优 λ？</summary><div class="quiz-a">训练集上 λ 越小越好，会选出几乎不正则化的值；必须用验证集/交叉验证误差衡量泛化表现。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=82" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p82 2.5 （修订）决定下一步做什么</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=41" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p41 4.5 用于逻辑回归的正则方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Frobenius%20%E8%8C%83%E6%95%B0.html">Frobenius 范数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/L2%20%E6%AD%A3%E5%88%99%E5%8C%96.html">L2 正则化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE.html">交叉验证误差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE%20J_cv.html">交叉验证误差 J_cv</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E9%80%89%E6%8B%A9%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">交叉验证选择正则化参数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差-方差权衡</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html">偏差方差改进措施</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0%20d.html">多项式次数 d</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%94%B6%E7%BC%A9%E5%8F%82%E6%95%B0.html">收缩参数</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">正则化逻辑回归</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%A1%B9.html">正则化项</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html"><small>上一张</small>正则化</a><a class="next" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html"><small>下一张</small>正则化线性回归</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="对一组实数取指数后除以指数和，把任意得分转成和为 1 的概率向量。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Softmax 函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>Softmax 函数</h1><div class="aliases">Softmax function · softmax · 归一化指数函数</div><p class="lede">对一组实数取指数后除以指数和，把任意得分转成和为 1 的概率向量。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>输入一组线性得分 z_1…z_n，输出 a_j = e^{z_j} / Σ_k e^{z_k}。指数运算保证各项为正且放大高分项的相对优势，共同分母保证归一化，因此输出可以直接解释为概率分布。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>多分类模型输出层把得分转成概率</li><li>需要「突出最大值且整体和为 1」的加权场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>指数函数恒正，故分母恒大于 0，归一化总是成立</li><li>得分差距会被指数放大：高分项占比更高</li><li>输出耦合，不能单独改某一项而不影响其余项</li><li>多项同加一个常数不改变输出（可做数值稳定处理）</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与 sigmoid 混淆：sigmoid 处理单个得分给出二类互补概率，Softmax 处理一组得分给出多类互斥概率。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Softmax%20%E5%9B%9E%E5%BD%92.html">Softmax 回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html">Sigmoid 函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/np.exp.html">np.exp</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>Softmax 分母为什么一定不为零？</summary><div class="quiz-a">分母是若干 e^{z_k} 之和，指数函数恒为正，只要得分有限和就恒大于 0。</div></details>
+<details class="quiz"><summary>把所有得分同时加 10，Softmax 输出会变吗？</summary><div class="quiz-a">不变，分子分母同乘 e^{10} 约掉。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>对向量 Z 的每个分量取指数后除以全部指数之和，得到同一组类别上的概率。与 sigmoid、ReLU 这类逐元素激活不同，它必须拿到整个向量一起算，因此被称为向量级激活。</p>
+<p>- 公式：A_i = e^{Z_i} / Σ_j e^{Z_j}</p>
+<p>- 输出非负且总和恒为 1，可解释为类别概率</p>
+<p>- 每个 A_i 依赖全部 Z_j，不能逐元素独立计算</p>
+<details class="quiz"><summary>把某类别的 logit 整体加 10，Softmax 输出会变吗？</summary><div class="quiz-a">不会。分子分母同时乘 e^10 被约掉，说明 Softmax 只关心 logits 之间的相对差距。</div></details>
+<details class="quiz"><summary>Softmax 输出为 0.6 是否意味着模型『60% 确信』？</summary><div class="quiz-a">不一定。它只是相对归一化后的数值，未经校准不能直接当置信度使用。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=67" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p67 3.3 神经网络的Softmax输出</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=66" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p66 3.2 Softmax</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%B4%9F%E5%AF%B9%E6%95%B0%E4%BC%BC%E7%84%B6.html">负对数似然</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html">Sigmoid 函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/Softmax%20%E5%9B%9E%E5%BD%92.html">Softmax 回归</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Softmax%20%E8%BE%93%E5%87%BA%E5%B1%82.html">Softmax 输出层</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%90%88%E5%B9%B6%E6%BF%80%E6%B4%BB%E4%B8%8E%E6%8D%9F%E5%A4%B1%E7%9A%84%E6%8D%9F%E5%A4%B1%E8%AE%A1%E7%AE%97%EF%BC%88from_logits%EF%BC%89.html">合并激活与损失的损失计算（from_logits）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/LogSumExp%20%E6%8A%80%E5%B7%A7.html">LogSumExp 技巧</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html"><small>上一张</small>Sigmoid 函数</a><a class="next" href="../c/Softmax%20%E5%9B%9E%E5%BD%92.html"><small>下一张</small>Softmax 回归</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

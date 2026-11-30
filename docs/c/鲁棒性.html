@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型在训练数据发生小幅变化或输入有扰动时，仍能保持稳定表现的能力。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>鲁棒性 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>鲁棒性</h1><div class="aliases">Robustness · robust · 稳健性</div><p class="lede">模型在训练数据发生小幅变化或输入有扰动时，仍能保持稳定表现的能力。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>鲁棒性衡量模型对扰动（样本增删改、噪声、采样差异）的敏感程度。单一决策树鲁棒性差：只改一个训练样本的属性，根节点的最优分裂特征就可能从耳朵形状变成胡须，进而导致整棵子树完全不同。集成方法通过聚合多棵树的输出降低对任一单树的依赖，从而提升整体鲁棒性。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>评估模型是否过度依赖个别样本或偶然特征</li><li>判断是否需要改用集成方法、正则化或更多数据</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>单棵决策树对数据小变化高度敏感，不算稳健</li><li>改一个样本即可改变根节点分裂特征与整棵树结构</li><li>多树投票让每棵树只占一票，稀释单树影响</li><li>鲁棒性与准确性是两个维度，需分开评估</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>鲁棒性不等于泛化误差本身；集成提升的是对扰动的稳定性，视频未讨论其代价（训练成本、可解释性下降）。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A0%91%E9%9B%86%E6%88%90.html">树集成</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%88%86%E8%A3%82.html">分裂</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>仅把一个训练样本从「尖耳、有胡须」改成「垂耳、无胡须」，为什么整棵树的结构会完全不同？</summary><div class="quiz-a">因为根节点选择特征依赖信息增益，单个样本改变会改变各候选特征的信息增益排序，根分裂特征从耳朵形状变为胡须，左右子集随之改变，递归下去子树也全都不同。</div></details>
+<details class="quiz"><summary>为什么三棵树的集成比单棵树更鲁棒？</summary><div class="quiz-a">每棵树只有一票，即使某棵树因数据扰动而判断错误，另两棵正确投票仍能决定最终结果，整体输出不再由任一单树主导。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=100" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p100 3.1 使用多个决策树</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html"><small>上一张</small>高方差</a><a class="next" href="../c/%E5%88%9D%E5%A7%8B%E7%8A%B6%E6%80%81.html"><small>下一张</small>初始状态</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

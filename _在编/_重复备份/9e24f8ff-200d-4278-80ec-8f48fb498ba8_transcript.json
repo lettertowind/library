@@ -1,0 +1,896 @@
+{
+  "language": "en",
+  "full_text": "So far, we've just been fitting straight lines to our data. Let's take the ideas of multiple linear regression and feature engineering to come up with a new algorithm called polynomial regression, which will let you fit curves, non-linear functions, geodata. Let's say you have a whole thing data set that looks like this, where a feature X is the size in square feet. It doesn't look like a straight line fits this data set very well. So maybe you want to fill a curve, maybe a quadratic function to the data like this, which includes a size X and also, X squared, which decides raised to the power of 2, and maybe that'll give you a better fit to the data. But then you may decide that your quadratic model doesn't really make sense, because a quadratic function eventually comes back down, and well, we wouldn't really expect housing prices to go down when the size increases, right? Big houses seem like they should usually cost more. So then you may choose a cubic function, where we now have not only X squared, but X cubed. So maybe this model produces this curve here, which is a somewhat better fit to the data, because the size does eventually come back up as the size increases. These are both examples of polynomial regression, because you took your optional feature X and raised it to the power of 2, or 3, or any other power. And in the case of the cubic function, the first feature is the size, the second feature is the size squared, and the third feature is the size cubed. I just want to point out one more thing. Which is that if you create features that are these powers, like the square of the arsenal features like this, then feature scaling becomes increasingly important. So if the size of the house ranges from say 1 to 1,000 square feet, then the second feature, which is the size squared, will range from 1 to a million, and the third feature, which is size cubed, ranges from 1 to a million. So these two features, X squared and X cubed, take on very different ranges of values compared to the optional feature X, and if you're using gradient descent, is important to apply feature scaling to get your features into comparable ranges of values. Finally, just one last example of how you really have a wide range of choices of features to use. Another reasonable alternative to taking the size squared and size cubed is to say use the square root of X. So your model may look like W1 times X plus W2 times the square root of X plus B. The square root function looks like this, and it becomes a bit less steep as X increases, but it doesn't ever completely fatten out, and it certainly never ever comes back down. So this would be another choice of features that might work well for this data set as well. So you may ask yourself, how do I decide what features to use? Later, in the second course in the specialization, you see how you can choose different features and different models that include or don't include these features, and you have a process for measuring how well these different models perform to help you decide which features include or not include. But now, I just want you to be aware that you have a choice in what features you use and by using feature engineering and polynomial functions, you can potentially get a much better model for your data. In the optional lab that follows this video, you will see some code that implements polynomial regression using features like X, X, X, and X cubed. So please take a look and run the code and see how it works. This also another optional lab after that one that shows how to use a popular open source toolkit that implements linear regression. Second learn is a very widely used open source machine learning library that is used by many practitioners in many of the top AI, internet, machine learning companies in the world. So if either now or in the future you're using machine learning in your job, there's a very pretty chance you'll be using tools like cycle learning to train your models. And so working through that optional lab will give you a chance to not only better understand linear regression but also see how this can be done in just a few lines of code using a library like cycle learning. For you to have a solid understanding of these algorithms and be able to apply them, I do think it's important that you know how to implement linear regression yourself and not just call some cycle learning function that is a black box, but cycle learning also has an important role in the way machine learning is done in practice today. So we're just about at the end of this week. Congratulations on finishing all of this week's videos. Please do take a look at the practice quizzes and also the practice lab which I hope will let you try out and practice ideas that we've discussed. In this week's practice lab you implement linear regression. I hope you have a lot of fun getting this learning algorithm to work for yourself. Best of luck with that and I also look forward to seeing you in next week's videos where we'll go beyond regression that is predicting numbers to talk about our first classification algorithm which can predict categories I'll see you next week.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.48,
+      "text": "So far, we've just been fitting straight lines to our data."
+    },
+    {
+      "start": 7.48,
+      "end": 12.48,
+      "text": "Let's take the ideas of multiple linear regression and feature engineering to come up with"
+    },
+    {
+      "start": 12.48,
+      "end": 17.2,
+      "text": "a new algorithm called polynomial regression, which will let you fit curves, non-linear"
+    },
+    {
+      "start": 17.2,
+      "end": 19.2,
+      "text": "functions, geodata."
+    },
+    {
+      "start": 19.2,
+      "end": 24.0,
+      "text": "Let's say you have a whole thing data set that looks like this, where a feature X is"
+    },
+    {
+      "start": 24.0,
+      "end": 26.32,
+      "text": "the size in square feet."
+    },
+    {
+      "start": 26.32,
+      "end": 30.32,
+      "text": "It doesn't look like a straight line fits this data set very well."
+    },
+    {
+      "start": 30.32,
+      "end": 36.96,
+      "text": "So maybe you want to fill a curve, maybe a quadratic function to the data like this,"
+    },
+    {
+      "start": 36.96,
+      "end": 44.6,
+      "text": "which includes a size X and also, X squared, which decides raised to the power of 2, and"
+    },
+    {
+      "start": 44.6,
+      "end": 48.24,
+      "text": "maybe that'll give you a better fit to the data."
+    },
+    {
+      "start": 48.24,
+      "end": 51.760000000000005,
+      "text": "But then you may decide that your quadratic model doesn't really make sense, because"
+    },
+    {
+      "start": 51.76,
+      "end": 57.0,
+      "text": "a quadratic function eventually comes back down, and well, we wouldn't really expect"
+    },
+    {
+      "start": 57.0,
+      "end": 61.0,
+      "text": "housing prices to go down when the size increases, right?"
+    },
+    {
+      "start": 61.0,
+      "end": 64.88,
+      "text": "Big houses seem like they should usually cost more."
+    },
+    {
+      "start": 64.88,
+      "end": 70.56,
+      "text": "So then you may choose a cubic function, where we now have not only X squared, but"
+    },
+    {
+      "start": 70.56,
+      "end": 72.68,
+      "text": "X cubed."
+    },
+    {
+      "start": 72.68,
+      "end": 77.88,
+      "text": "So maybe this model produces this curve here, which is a somewhat better fit to the"
+    },
+    {
+      "start": 77.88,
+      "end": 83.8,
+      "text": "data, because the size does eventually come back up as the size increases."
+    },
+    {
+      "start": 83.8,
+      "end": 88.84,
+      "text": "These are both examples of polynomial regression, because you took your optional feature"
+    },
+    {
+      "start": 88.84,
+      "end": 94.8,
+      "text": "X and raised it to the power of 2, or 3, or any other power."
+    },
+    {
+      "start": 94.8,
+      "end": 99.6,
+      "text": "And in the case of the cubic function, the first feature is the size, the second feature"
+    },
+    {
+      "start": 99.6,
+      "end": 104.44,
+      "text": "is the size squared, and the third feature is the size cubed."
+    },
+    {
+      "start": 104.44,
+      "end": 107.44,
+      "text": "I just want to point out one more thing."
+    },
+    {
+      "start": 107.44,
+      "end": 111.8,
+      "text": "Which is that if you create features that are these powers, like the square of the"
+    },
+    {
+      "start": 111.8,
+      "end": 117.67999999999999,
+      "text": "arsenal features like this, then feature scaling becomes increasingly important."
+    },
+    {
+      "start": 117.67999999999999,
+      "end": 124.75999999999999,
+      "text": "So if the size of the house ranges from say 1 to 1,000 square feet, then the second feature,"
+    },
+    {
+      "start": 124.75999999999999,
+      "end": 130.8,
+      "text": "which is the size squared, will range from 1 to a million, and the third feature, which"
+    },
+    {
+      "start": 130.8,
+      "end": 135.2,
+      "text": "is size cubed, ranges from 1 to a million."
+    },
+    {
+      "start": 135.2,
+      "end": 140.95999999999998,
+      "text": "So these two features, X squared and X cubed, take on very different ranges of values"
+    },
+    {
+      "start": 140.95999999999998,
+      "end": 146.04,
+      "text": "compared to the optional feature X, and if you're using gradient descent, is important"
+    },
+    {
+      "start": 146.04,
+      "end": 152.0,
+      "text": "to apply feature scaling to get your features into comparable ranges of values."
+    },
+    {
+      "start": 152.0,
+      "end": 158.07999999999998,
+      "text": "Finally, just one last example of how you really have a wide range of choices of features"
+    },
+    {
+      "start": 158.07999999999998,
+      "end": 159.07999999999998,
+      "text": "to use."
+    },
+    {
+      "start": 159.20000000000002,
+      "end": 164.52,
+      "text": "Another reasonable alternative to taking the size squared and size cubed is to say"
+    },
+    {
+      "start": 164.52,
+      "end": 166.92000000000002,
+      "text": "use the square root of X."
+    },
+    {
+      "start": 166.92000000000002,
+      "end": 175.88000000000002,
+      "text": "So your model may look like W1 times X plus W2 times the square root of X plus B."
+    },
+    {
+      "start": 175.88000000000002,
+      "end": 181.96,
+      "text": "The square root function looks like this, and it becomes a bit less steep as X increases,"
+    },
+    {
+      "start": 181.96,
+      "end": 187.8,
+      "text": "but it doesn't ever completely fatten out, and it certainly never ever comes back down."
+    },
+    {
+      "start": 187.8,
+      "end": 193.16000000000003,
+      "text": "So this would be another choice of features that might work well for this data set as well."
+    },
+    {
+      "start": 193.16000000000003,
+      "end": 197.84,
+      "text": "So you may ask yourself, how do I decide what features to use?"
+    },
+    {
+      "start": 197.84,
+      "end": 202.64000000000001,
+      "text": "Later, in the second course in the specialization, you see how you can choose different"
+    },
+    {
+      "start": 202.64000000000001,
+      "end": 207.56,
+      "text": "features and different models that include or don't include these features, and you"
+    },
+    {
+      "start": 207.56,
+      "end": 212.88000000000002,
+      "text": "have a process for measuring how well these different models perform to help you decide"
+    },
+    {
+      "start": 212.88000000000002,
+      "end": 215.84,
+      "text": "which features include or not include."
+    },
+    {
+      "start": 215.84,
+      "end": 220.88,
+      "text": "But now, I just want you to be aware that you have a choice in what features you use"
+    },
+    {
+      "start": 220.88,
+      "end": 225.84,
+      "text": "and by using feature engineering and polynomial functions, you can potentially get a much"
+    },
+    {
+      "start": 225.84,
+      "end": 228.96,
+      "text": "better model for your data."
+    },
+    {
+      "start": 228.96,
+      "end": 234.48000000000002,
+      "text": "In the optional lab that follows this video, you will see some code that implements polynomial"
+    },
+    {
+      "start": 234.48000000000002,
+      "end": 238.68,
+      "text": "regression using features like X, X, X, and X cubed."
+    },
+    {
+      "start": 238.68,
+      "end": 243.76,
+      "text": "So please take a look and run the code and see how it works."
+    },
+    {
+      "start": 243.76,
+      "end": 248.72,
+      "text": "This also another optional lab after that one that shows how to use a popular open source"
+    },
+    {
+      "start": 248.72,
+      "end": 253.64,
+      "text": "toolkit that implements linear regression."
+    },
+    {
+      "start": 253.64,
+      "end": 259.24,
+      "text": "Second learn is a very widely used open source machine learning library that is used by many"
+    },
+    {
+      "start": 259.24,
+      "end": 266.84,
+      "text": "practitioners in many of the top AI, internet, machine learning companies in the world."
+    },
+    {
+      "start": 266.84,
+      "end": 271.64,
+      "text": "So if either now or in the future you're using machine learning in your job, there's a very"
+    },
+    {
+      "start": 271.64,
+      "end": 277.76,
+      "text": "pretty chance you'll be using tools like cycle learning to train your models."
+    },
+    {
+      "start": 277.76,
+      "end": 282.59999999999997,
+      "text": "And so working through that optional lab will give you a chance to not only better understand"
+    },
+    {
+      "start": 282.59999999999997,
+      "end": 288.03999999999996,
+      "text": "linear regression but also see how this can be done in just a few lines of code using"
+    },
+    {
+      "start": 288.03999999999996,
+      "end": 291.32,
+      "text": "a library like cycle learning."
+    },
+    {
+      "start": 291.32,
+      "end": 296.28,
+      "text": "For you to have a solid understanding of these algorithms and be able to apply them,"
+    },
+    {
+      "start": 296.28,
+      "end": 300.88,
+      "text": "I do think it's important that you know how to implement linear regression yourself"
+    },
+    {
+      "start": 300.88,
+      "end": 305.88,
+      "text": "and not just call some cycle learning function that is a black box, but cycle learning"
+    },
+    {
+      "start": 305.88,
+      "end": 312.0,
+      "text": "also has an important role in the way machine learning is done in practice today."
+    },
+    {
+      "start": 312.0,
+      "end": 315.0,
+      "text": "So we're just about at the end of this week."
+    },
+    {
+      "start": 315.0,
+      "end": 318.32,
+      "text": "Congratulations on finishing all of this week's videos."
+    },
+    {
+      "start": 318.32,
+      "end": 323.2,
+      "text": "Please do take a look at the practice quizzes and also the practice lab which I hope"
+    },
+    {
+      "start": 323.2,
+      "end": 327.68,
+      "text": "will let you try out and practice ideas that we've discussed."
+    },
+    {
+      "start": 327.68,
+      "end": 331.56,
+      "text": "In this week's practice lab you implement linear regression."
+    },
+    {
+      "start": 331.56,
+      "end": 336.56,
+      "text": "I hope you have a lot of fun getting this learning algorithm to work for yourself."
+    },
+    {
+      "start": 336.56,
+      "end": 342.0,
+      "text": "Best of luck with that and I also look forward to seeing you in next week's videos where"
+    },
+    {
+      "start": 342.0,
+      "end": 346.96000000000004,
+      "text": "we'll go beyond regression that is predicting numbers to talk about our first classification"
+    },
+    {
+      "start": 346.96,
+      "end": 350.91999999999996,
+      "text": "algorithm which can predict categories I'll see you next week."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9968225955963135,
+    "duration": 351.944875,
+    "duration_after_vad": 351.944875,
+    "all_language_probs": [
+      [
+        "en",
+        0.9968225955963135
+      ],
+      [
+        "zh",
+        0.0007098933565430343
+      ],
+      [
+        "cy",
+        0.00047703273594379425
+      ],
+      [
+        "ja",
+        0.0004149404994677752
+      ],
+      [
+        "nn",
+        0.0003382120339665562
+      ],
+      [
+        "ms",
+        0.00028750693309120834
+      ],
+      [
+        "la",
+        0.00022047117818146944
+      ],
+      [
+        "ko",
+        0.0001103863978642039
+      ],
+      [
+        "km",
+        7.170235767262056e-05
+      ],
+      [
+        "fr",
+        6.718517397530377e-05
+      ],
+      [
+        "th",
+        6.479498551925644e-05
+      ],
+      [
+        "vi",
+        6.0246569773880765e-05
+      ],
+      [
+        "nl",
+        4.360034654382616e-05
+      ],
+      [
+        "tl",
+        2.6410749342176132e-05
+      ],
+      [
+        "sv",
+        2.4853514332789928e-05
+      ],
+      [
+        "haw",
+        1.813009293982759e-05
+      ],
+      [
+        "mi",
+        1.7714772184262984e-05
+      ],
+      [
+        "pt",
+        1.4513248970615678e-05
+      ],
+      [
+        "sl",
+        1.3701767784368712e-05
+      ],
+      [
+        "fi",
+        1.3245855370769277e-05
+      ],
+      [
+        "jw",
+        1.3238190149422735e-05
+      ],
+      [
+        "my",
+        1.3098442650516517e-05
+      ],
+      [
+        "bo",
+        1.2460025573091116e-05
+      ],
+      [
+        "es",
+        1.2009161764581222e-05
+      ],
+      [
+        "de",
+        1.1944410289288498e-05
+      ],
+      [
+        "ar",
+        1.0375495548942126e-05
+      ],
+      [
+        "pl",
+        9.458688509766944e-06
+      ],
+      [
+        "uk",
+        7.669907972740475e-06
+      ],
+      [
+        "hu",
+        7.261224709509406e-06
+      ],
+      [
+        "da",
+        6.196200047270395e-06
+      ],
+      [
+        "it",
+        6.158561518532224e-06
+      ],
+      [
+        "yo",
+        4.952952622261364e-06
+      ],
+      [
+        "sn",
+        4.618456387106562e-06
+      ],
+      [
+        "id",
+        4.603255092661129e-06
+      ],
+      [
+        "af",
+        4.122664904571138e-06
+      ],
+      [
+        "el",
+        3.994441158283735e-06
+      ],
+      [
+        "he",
+        3.909471161023248e-06
+      ],
+      [
+        "no",
+        3.535866198944859e-06
+      ],
+      [
+        "mn",
+        3.1289969228964765e-06
+      ],
+      [
+        "ru",
+        2.915519871748984e-06
+      ],
+      [
+        "cs",
+        2.899183300542063e-06
+      ],
+      [
+        "br",
+        2.8744964311044896e-06
+      ],
+      [
+        "ro",
+        2.741765001701424e-06
+      ],
+      [
+        "hi",
+        2.716495600907365e-06
+      ],
+      [
+        "fa",
+        2.685917934286408e-06
+      ],
+      [
+        "bn",
+        2.0214174583088607e-06
+      ],
+      [
+        "bg",
+        1.9655954019981436e-06
+      ],
+      [
+        "tr",
+        1.8439159248373471e-06
+      ],
+      [
+        "sw",
+        1.7892413097797544e-06
+      ],
+      [
+        "si",
+        1.7446060383008444e-06
+      ],
+      [
+        "ur",
+        1.295494826081267e-06
+      ],
+      [
+        "ta",
+        1.136278797275736e-06
+      ],
+      [
+        "lv",
+        1.1124431011921843e-06
+      ],
+      [
+        "yi",
+        1.0741412097559078e-06
+      ],
+      [
+        "sa",
+        9.273869636672316e-07
+      ],
+      [
+        "mt",
+        9.037329959937779e-07
+      ],
+      [
+        "fo",
+        9.019962590173236e-07
+      ],
+      [
+        "sq",
+        8.78013906913111e-07
+      ],
+      [
+        "hy",
+        5.217721081862692e-07
+      ],
+      [
+        "oc",
+        4.979477239430707e-07
+      ],
+      [
+        "ht",
+        4.945733280692366e-07
+      ],
+      [
+        "is",
+        4.262854531589255e-07
+      ],
+      [
+        "ml",
+        3.4199499054921034e-07
+      ],
+      [
+        "eu",
+        3.1331191507888434e-07
+      ],
+      [
+        "bs",
+        3.051453347779898e-07
+      ],
+      [
+        "hr",
+        2.9509405408134626e-07
+      ],
+      [
+        "ps",
+        2.594701129510213e-07
+      ],
+      [
+        "gl",
+        2.3408155414017529e-07
+      ],
+      [
+        "te",
+        2.2571637714463577e-07
+      ],
+      [
+        "as",
+        2.2240799069095374e-07
+      ],
+      [
+        "lo",
+        2.0516733911790652e-07
+      ],
+      [
+        "ca",
+        1.5489489157971548e-07
+      ],
+      [
+        "pa",
+        1.4805735304435075e-07
+      ],
+      [
+        "sk",
+        1.4429461714371428e-07
+      ],
+      [
+        "mr",
+        1.314005544372776e-07
+      ],
+      [
+        "mk",
+        1.2818844652429107e-07
+      ],
+      [
+        "et",
+        1.2723116071811091e-07
+      ],
+      [
+        "ne",
+        1.1459615478770502e-07
+      ],
+      [
+        "az",
+        1.1266391908293372e-07
+      ],
+      [
+        "lt",
+        1.0731147881415382e-07
+      ],
+      [
+        "sr",
+        1.047914253149429e-07
+      ],
+      [
+        "am",
+        7.549254377181569e-08
+      ],
+      [
+        "gu",
+        4.372474649017022e-08
+      ],
+      [
+        "be",
+        3.260428727003273e-08
+      ],
+      [
+        "sd",
+        3.03619742680894e-08
+      ],
+      [
+        "ka",
+        2.6547374076812957e-08
+      ],
+      [
+        "kk",
+        2.1091985047405615e-08
+      ],
+      [
+        "ln",
+        1.8502573695400315e-08
+      ],
+      [
+        "so",
+        1.1685128420424462e-08
+      ],
+      [
+        "kn",
+        9.332576489384792e-09
+      ],
+      [
+        "lb",
+        6.037263577951535e-09
+      ],
+      [
+        "tt",
+        5.5606528270857325e-09
+      ],
+      [
+        "ha",
+        3.504672552168131e-09
+      ],
+      [
+        "tg",
+        2.632318807371803e-09
+      ],
+      [
+        "su",
+        8.404510420945144e-10
+      ],
+      [
+        "mg",
+        7.338154528468976e-10
+      ],
+      [
+        "ba",
+        5.021750792977286e-10
+      ],
+      [
+        "tk",
+        3.443189899865473e-10
+      ],
+      [
+        "uz",
+        5.292654509103656e-11
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

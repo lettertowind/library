@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用同一函数值的曲线表示二维函数形状的图。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>等高线图 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html" title="返回数据分析"><span aria-hidden="true">↑</span>数据分析</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html">数据分析</a> <span class="sep">/</span> <span>可视化</span></nav><article class="card"><h1>等高线图</h1><div class="aliases">contour plot · contour · 水平集图</div><p class="lede">用同一函数值的曲线表示二维函数形状的图。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>等高线图把函数值相同的点连成线，用线条形状展示二维函数的起伏。在优化问题中，椭圆等高线可直观表示代价函数，椭圆中心对应极小值点，因此常用来解释梯度下降路径和 Adam 的自适应行为。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>可视化二维代价函数的形状与极小值位置</li><li>定性分析梯度下降路径、学习率大小和震荡现象</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>同一曲线上的点函数值相同，构成水平集。</li><li>椭圆中心对应代价函数极小值点。</li><li>用于定性观察梯度下降路径与学习率影响。</li><li>只适合二维或双参数可视化，不能替代收敛曲线。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>等高线图只做二维定性展示；高维神经网络参数空间无法直接用它完整表示。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>在优化问题的椭圆等高线图中，中心通常代表什么？</summary><div class="quiz-a">代价函数的极小值点，理想情况下是全局最小值。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>对曲面做水平切片，每层切片与曲面相交得到一条曲线，再把这些曲线投影到 (w,b) 平面，就得到等高线图。它用二维图像承载三维信息，特别适合定位函数的最小值中心。</p>
+<p>- 等高线可写成 C_α = {(w,b) | J(w,b) = α}，同一条线上参数不同但代价值相同</p>
+<p>- 本视频中横轴为 w、纵轴为 b，椭圆/oval 即等值线</p>
+<p>- 代价最小值在碗底，平面上表现为同心椭圆的中心点</p>
+<details class="quiz"><summary>同一条等高线上的三个点对应怎样的模型和代价值？</summary><div class="quiz-a">代价值完全相同，但 (w,b) 不同，因此是三个不同的模型函数，拟合效果可以各不相同。</div></details>
+<details class="quiz"><summary>如何从等高线图判断哪组参数最接近最优？</summary><div class="quiz-a">看同心椭圆的中心点，它对应三维曲面的碗底，即代价最小处。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=13" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p13 3.5 可视化代价函数</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=70" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p70 4.1 高级优化方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%89%E7%BB%B4%E6%9B%B2%E9%9D%A2%E5%9B%BE.html">三维曲面图</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%8D%95%E5%8F%82%E6%95%B0%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%20J%28W%29.html">单参数代价函数 J(W)</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%B8%89%E7%BB%B4%E6%9B%B2%E9%9D%A2%E5%9B%BE.html"><small>上一张</small>三维曲面图</a><a class="next" href="../c/%E9%AB%98%E7%BB%B4%E6%95%B0%E6%8D%AE%E5%8F%AF%E8%A7%86%E5%8C%96.html"><small>下一张</small>高维数据可视化</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

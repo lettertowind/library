@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="人工检查误分类样本，归纳错误类型并计数，以确定改进优先级的方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>误差分析 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>误差分析</h1><div class="aliases">error analysis · Error Analysis</div><p class="lede">人工检查误分类样本，归纳错误类型并计数，以确定改进优先级的方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>误差分析不是自动优化算法，而是手动查看交叉验证集上被误分类的样本，寻找共同主题或特征，并统计各类错误占比。它帮助判断应该收集哪类数据、设计哪类特征或优先修复哪类错误。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>模型已能跑通但误分类较多时，寻找主要错误来源</li><li>决定下一步数据收集和特征工程方向</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>通常在交叉验证集上检查误分类样本，而非训练集</li><li>对错误类型手工计数 N_k，并计算占误分类样本比例 p_k=N_k/N_err</li><li>错误类别可以重叠，同一误分类样本可计入多类</li><li>误分类样本很多时，可随机抽取约 100 个检查</li><li>修复某类错误的潜在收益上界约为 p_k，但只是近似</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>适合人类能判断错误原因的任务；若人类本身难以判断（如广告点击预测）效果受限；属于启发式诊断，不直接优化参数。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD.html">偏差-方差诊断</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%88%86%E7%B1%BB%E7%8E%87.html">误分类率</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>误差分析中 p_k=N_k/N_err 代表什么？为什么它不是精确收益？</summary><div class="quiz-a">代表第 k 类错误占全部误分类样本的比例；由于错误类别可能重叠，修复一类错误未必只消除该比例对应的样本，所以它只是近似上界。</div></details>
+<details class="quiz"><summary>为什么不能因为某类错误听起来严重就直接投入大量工程？</summary><div class="quiz-a">因为该类错误在误分类样本中占比可能很小，例如故意拼写错误只占 3%，修复它对整体误分类的净影响有限。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>做法是先把模型跑起来，再逐个看交叉验证集上出错的样本，归纳它们被误判的原因。在异常检测里，重点看被漏检的异常为什么在现有特征下看起来像正常样本。</p>
+<p>- 异常检测的误差分析对象是交叉验证集上被漏检的异常，不只是调阈值。</p>
+<p>- 要追问：这个异常为什么在现有特征下看不出异常？</p>
+<p>- 结论常常落到“缺一个能放大差异的特征”，而不是换模型。</p>
+<details class="quiz"><summary>异常检测做完误差分析后，最典型的下一步动作是什么？</summary><div class="quiz-a">针对被漏检的异常构造新特征（如比值特征），让该异常在新特征上取极端值，然后重训模型验证。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=118" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p118 3.6 选择使用什么特征</a> · 2026-11-30</p>
+<p>误差分析不只告诉你“错了多少”，更告诉你“错在哪一类”。它把错误按类别或子集拆开统计，从而让后续的数据采集、增强、合成或建模工作有的放矢，而不是盲目扩大数据量或乱改模型。</p>
+<p>- 输出的是按子集划分的错误分布，而不只是一个总体错误率</p>
+<p>- 是定向数据收集的前置步骤，决定补哪类样本</p>
+<p>- 定位若不准，后续补数据与造数据的投入都会打水漂</p>
+<details class="quiz"><summary>误差分析在“添加更多数据”这条工作流里起什么作用？</summary><div class="quiz-a">它先定位模型在哪些数据子集上表现最差，从而决定定向收集、增强或合成哪一类样本。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=86" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p86 3.3 添加更多数据</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=85" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p85 3.2 误差分析</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A5%E6%95%B0%E6%8D%AE%E4%B8%BA%E4%B8%AD%E5%BF%83%E7%9A%84%E6%96%B9%E6%B3%95.html">以数据为中心的方法</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD.html">偏差-方差诊断</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%9E%83%E5%9C%BE%E9%82%AE%E4%BB%B6%E5%88%86%E7%B1%BB.html">垃圾邮件分类</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AE%9A%E5%90%91%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86.html">定向数据收集</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E6%94%B6%E9%9B%86.html">数据收集</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E5%BC%80%E5%8F%91%E7%9A%84%E8%BF%AD%E4%BB%A3%E5%BE%AA%E7%8E%AF.html">机器学习开发的迭代循环</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E9%A1%B9%E7%9B%AE%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F.html">机器学习项目生命周期</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%84%E5%90%88%E7%89%B9%E5%BE%81.html">组合特征</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%AF%8A%E6%96%AD.html">诊断</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E8%AF%AF%E5%88%86%E7%B1%BB%E7%8E%87.html">误分类率</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AF%AF%E5%B7%AE.html"><small>上一张</small>误差</a><a class="next" href="../c/%E8%B4%9D%E5%B0%94%E6%9B%BC%E6%96%B9%E7%A8%8B.html"><small>下一张</small>贝尔曼方程</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

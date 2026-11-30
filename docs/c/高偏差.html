@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型带有过强的先验假设，导致系统性偏离真实模式的欠拟合状态。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>高偏差 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>高偏差</h1><div class="aliases">High bias · high bias</div><p class="lede">模型带有过强的先验假设，导致系统性偏离真实模式的欠拟合状态。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>偏差在这里指算法「先入为主地认为数据长什么样」。例如强行假设房价与面积严格线性相关，即使数据明显呈曲线趋势，模型也只能给出直线。先验越强、假设越死，模型越难贴合数据，于是表现为欠拟合。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释欠拟合的成因（模型假设 vs 数据真实形状）</li><li>在偏差—方差框架下定位模型问题</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>在本课程语境中，high bias ≈ 欠拟合</li><li>成因是算法的先验假设过强，而非数据有问题</li><li>表现为训练集上就存在系统性误差，且加大数据量帮助有限</li><li>与 high variance 互为两端，中间是「just right」</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>机器学习中 bias 至少有两义：一是指算法对性别、族裔等群体的偏见（需专门审查），二是指本节的技术含义「先验假设过强」。二者不可混淆。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html">高方差</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%8B%9F%E5%90%88.html">拟合</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么「假设房价只与面积成严格线性关系」会带来高偏差？</summary><div class="quiz-a">这是一个很强的先验：它把模型限制在直线族里。即便数据呈「先涨后趋缓」的非线性趋势，模型也无法表达，于是产生系统性偏差、拟合很差。</div></details>
+<details class="quiz"><summary>面试官说某模型有 bias 问题，你需要先澄清什么？</summary><div class="quiz-a">要区分是「算法偏见/公平性」问题，还是「高偏差≈欠拟合」的技术问题，两者排查方向完全不同。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>高偏差的本质是拟合能力不足，而非泛化不足。在深度学习中它表现为 J_train 相对 J_target（人类水平或基线）明显偏高，而不是 J_train 与 J_cv 之间的差距。</p>
+<p>- 判据：J_train 明显高于 J_target，而非只看 J_train 绝对值</p>
+<p>- 典型成因：模型过于简单，如用线性模型拟合非线性关系</p>
+<p>- 深度学习解法：增大网络（加隐藏层或加隐藏单元）直到 J_train 达标</p>
+<details class="quiz"><summary>J_train = 15%，J_cv = 16%，能否断定高偏差？</summary><div class="quiz-a">要看 J_target：若人类水平只有 1%，15% 说明确实高偏差；若基准本身就是 15% 左右，则偏差并不高。判据是相对目标水平，不是绝对差距。</div></details>
+<details class="quiz"><summary>发现高偏差后继续堆数据有用吗？</summary><div class="quiz-a">基本没用，训练集都拟合不好说明模型容量不足，应先增大网络。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=83" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p83 2.6 方差与偏差</a> · 2026-11-30</p>
+<p>高偏差说明模型连训练数据都没有拟合到合理水平，通常表现为偏差差距 J_train − J_baseline 较大。它不等同于训练误差绝对值高，需要和 baseline 比较。</p>
+<p>- 核心信号：J_train − J_baseline 大</p>
+<p>- 训练误差高不一定是高偏差，要看 baseline</p>
+<p>- 可通过更复杂模型、更多特征缓解</p>
+<details class="quiz"><summary>训练误差远高于 baseline，但验证误差只略高于训练误差，主要问题是什么？</summary><div class="quiz-a">主要问题是高偏差，因为偏差差距大而方差差距小。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=80" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p80 2.3 制定一个用于性能评估的基准</a> · 2026-11-30</p>
+<p>判据是 J_train 高，且 J_cv 通常与 J_train 接近。原因通常是模型复杂度不足或特征不足。多项式次数太小是典型来源。</p>
+<p>- 核心判据：J_train 高</p>
+<p>- J_cv 通常也高且与 J_train 接近</p>
+<p>- 等价于欠拟合</p>
+<details class="quiz"><summary>高偏差最核心的误差信号是什么？</summary><div class="quiz-a">训练误差 J_train 高。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=78" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p78 2.1 通过偏差与方法进行诊断</a> · 2026-11-30</p>
+<p>高偏差时模型连训练集都拟合不好，学习曲线呈现两条曲线都早早变平、平台明显高于基准水平（如人类水平性能）的形态。此时把学习曲线向右无限外推也不会下降，意味着单纯增加训练数据帮助有限，应改模型、改特征或加强模型表达能力。</p>
+<p>- 曲线特征：J_train 与 J_cv 都上升后趋于平台，且平台较高</p>
+<p>- 基线水平与 J_train 之间的差距大，是高偏差的关键信号</p>
+<p>- 曲线向右外推仍保持平坦，增加数据不会自动降误差</p>
+<details class="quiz"><summary>学习曲线上两条曲线很接近但都停在很高的位置，这是哪种问题？加数据有用吗？</summary><div class="quiz-a">高偏差（欠拟合）。加数据基本无用，曲线平台不会下降，应换更复杂的模型或改进特征。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=81" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p81 2.4 学习曲线</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=37" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p37 4.1 过拟合问题</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%BA%E7%B1%BB%E6%B0%B4%E5%B9%B3%E6%80%A7%E8%83%BD.html">人类水平性能</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD%E9%85%8D%E6%96%B9.html">偏差-方差诊断配方</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E2%80%94%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差—方差权衡</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E5%B7%AE%E8%B7%9D.html">偏差差距</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html">偏差方差改进措施</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%90%8C%E6%97%B6%E5%AD%98%E5%9C%A8%E9%AB%98%E5%81%8F%E5%B7%AE%E4%B8%8E%E9%AB%98%E6%96%B9%E5%B7%AE.html">同时存在高偏差与高方差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0.html">多项式次数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html">高方差</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%AA%8C%E8%AF%81%E9%9B%86.html"><small>上一张</small>验证集</a><a class="next" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html"><small>下一张</small>高方差</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="对所有训练样本的损失取平均得到的、关于参数的函数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>总体代价函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>总体代价函数</h1><div class="aliases">overall cost function · J(w · b) · 平均损失 · average loss</div><p class="lede">对所有训练样本的损失取平均得到的、关于参数的函数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把单样本损失在 m 个训练样本上求和再除以 m，就得到只与参数 w、b 有关的总体代价 J(w,b)。它是梯度下降要最小化的目标，值越小说明这组参数在训练集上拟合得越好。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为梯度下降的优化目标</li><li>比较不同参数组合的优劣</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>J(w,b) = (1/m)·Σ L(f(x⁽ⁱ⁾), y⁽ⁱ⁾)，m 为样本数</li><li>除以 m 是为了让代价与训练集规模无关，便于比较</li><li>逻辑回归用逻辑损失构造的 J 是凸函数，只有一个全局最小值</li><li>代价函数的取值只依赖参数 w、b，与输入样本无关（样本已固定）</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>训练集上的代价低不等于泛化好；它是训练目标而非评估指标。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%8D%95%E6%A0%B7%E6%9C%AC%E6%8D%9F%E5%A4%B1.html">单样本损失函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html">训练集</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>总体代价函数为什么可以写成只是 w 和 b 的函数？</summary><div class="quiz-a">因为训练样本是固定的，损失的求和结果只随参数变化，样本本身不参与变化。</div></details>
+<details class="quiz"><summary>如果训练集从 100 个样本增加到 1000 个，为什么仍用平均值而不是总和？</summary><div class="quiz-a">总和会随样本数线性膨胀，无法在不同规模数据间比较；取平均后代价尺度保持稳定。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在基于物品特征的推荐中，每个用户在自己已评分样本上算平方误差并加 L2 正则，再对所有用户求和，形成关于全部 (w^(j), b^(j)) 的联合目标函数。最小化它等于同时训练 n_u 个线性回归模型。</p>
+<p>- 形式为 Σ_j [ (1/2)Σ_{i:r(i,j)=1}((w^(j))ᵀx^(i)+b^(j)−y(i,j))² + (λ/2)Σ_k (w_k^(j))² ]</p>
+<p>- 常用系数 1/2，去掉 1/m_j 归一化不影响最优解</p>
+<p>- 优化变量共 n_u 组 (w,b)，通常用梯度下降求解</p>
+<details class="quiz"><summary>把每个用户代价前的 1/m_j 去掉，最优参数会变吗？</summary><div class="quiz-a">不会。对固定用户 m_j 是常数，去掉只是目标函数做常数缩放，argmin 不变。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=120" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p120 1.2 使用每个特征</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=34" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p34 2.1 逻辑回归中的代价函数</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%AF%8F%E7%94%A8%E6%88%B7%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">每用户线性回归</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%BD%92%E7%BA%B3%E5%81%8F%E7%BD%AE.html"><small>上一张</small>归纳偏置</a><a class="next" href="../c/%E6%88%BF%E5%B1%8B%E4%BB%B7%E6%A0%BC%E9%A2%84%E6%B5%8B.html"><small>下一张</small>房屋价格预测</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="算法可用于学习的训练样本数量，记为 m_train，是学习曲线的横轴。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>训练集大小 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>训练集大小</h1><div class="aliases">m_train · number of training examples · 训练样本数量</div><p class="lede">算法可用于学习的训练样本数量，记为 m_train，是学习曲线的横轴。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>训练集大小决定了模型「经验量」的多少。它和模型复杂度共同决定拟合程度：样本少时复杂模型能轻松把训练误差压到 0，样本多时同样复杂度的模型就难以完美拟合。诊断偏差方差时，正看误差随 m_train 变化的走向。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为学习曲线的横轴变量</li><li>评估增加数据对当前模型是否有帮助</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>m_train 很小时训练误差可接近 0，但这不代表泛化好</li><li>m_train 增大时 J_train 上升、J_cv 下降，二者趋于接近</li><li>高偏差下继续增大 m_train，两条曲线都停在原平台不再下降</li><li>高方差下增大 m_train 有望让 J_cv 靠近 J_train</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>注意区分 m_train（训练样本数）与 m_cv（验证集样本数），两者计算误差时分母不同。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF.html">学习曲线</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html">训练集</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE.html">训练误差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE.html">交叉验证误差</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么不能因为 m_train=2 时 J_train=0 就认为模型很好？</summary><div class="quiz-a">样本太少，任何有 2~3 个自由度的模型都能完美穿过，训练误差为 0 毫无信息量，必须看 J_cv。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=81" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p81 2.4 学习曲线</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html"><small>上一张</small>训练集</a><a class="next" href="../c/%E8%AE%AD%E7%BB%83%E9%AA%8C%E8%AF%81%E6%B5%8B%E8%AF%95%E9%9B%86%E5%88%92%E5%88%86.html"><small>下一张</small>训练验证测试集划分</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

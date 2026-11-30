@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="固定样本分配，把每个簇中心移到该簇所有样本的均值位置的步骤。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>簇中心更新步骤 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>簇中心更新步骤</h1><div class="aliases">move centroid step · update step · 移动簇中心 · 更新步骤</div><p class="lede">固定样本分配，把每个簇中心移到该簇所有样本的均值位置的步骤。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>对每个簇 k 取其样本集合 S_k，令 μ_k = (1/|S_k|)·Σ_{i∈S_k} x_i，即逐特征维度求平均。这正是在固定分配下最小化簇内平方距离和的最优解，因此该步不会让代价函数上升。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>K-means 每轮迭代的第二步</li><li>根据当前分组重新计算各组代表值</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>固定 c，只更新 μ_k</li><li>坐标按特征维度分别取平均</li><li>更新后簇内平方距离和只会下降或不变</li><li>|S_k|=0 时均值无定义，须处理空簇</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>均值对异常值敏感；若用 K-medians/K-medoids，中心定义改为中位数或真实样本点。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/K-means%20%E7%AE%97%E6%B3%95.html">K-means 算法</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E6%AD%A5%E9%AA%A4.html">簇分配步骤</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83.html">簇中心</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A9%BA%E7%B0%87.html">空簇</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某簇分配到的样本索引是 1、5、6、10，新中心如何算？</summary><div class="quiz-a">μ = (x1+x5+x6+x10)/4，逐特征维度分别求平均。</div></details>
+<details class="quiz"><summary>为什么把中心移到均值是最优的？</summary><div class="quiz-a">对簇内平方距离和关于 μ 求导并令其为零，解正是样本均值。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>该步骤对每个簇 k 取属于它的样本均值作为新 μ_k。对簇内平方距离和关于 μ_k 求导并令零，可证明均值正是使该目标最小的位置。</p>
+<p>- S_k={i|c^(i)=k}，μ_k=(1/|S_k|)Σ_{i∈S_k}x^(i)。</p>
+<p>- 固定 c^(i) 不变，只更新 μ_1…μ_K。</p>
+<p>- 取均值最小化簇内平方距离之和。</p>
+<details class="quiz"><summary>为什么簇中心要更新为簇内样本均值？</summary><div class="quiz-a">均值使该簇样本到质心的平方距离之和最小。</div></details>
+<details class="quiz"><summary>更新质心时哪些变量保持固定？</summary><div class="quiz-a">所有样本的簇分配 c^(i) 保持固定。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=110" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p110 2.4 优化目标</a> · 2026-11-30</p>
+<p>在样本归属固定的前提下，使平方距离和最小的中心位置正是这批点的平均坐标，即 μ_k = (1/|S_k|)Σx_i，可由对 μ_k 求偏导并令其为零得到。视频中表现为红叉、蓝叉分别跳到所有红点、蓝点的平均位置。中心一动，下一轮分配就可能改变。</p>
+<p>- 均值解来自 ∂J/∂μ_k = 0，是固定划分下的最优中心</p>
+<p>- 该步单独执行也使代价函数不增</p>
+<p>- 若某簇为空则均值无定义，需要额外处理</p>
+<details class="quiz"><summary>为什么用均值而不是中位数来更新中心？</summary><div class="quiz-a">因为目标是最小化平方距离和，均值为其解析最优解；若目标改为绝对距离和，中位数才最优。</div></details>
+<details class="quiz"><summary>一个簇里只有 3 个点，中心更新后会落在什么位置？</summary><div class="quiz-a">落在三点的重心处，一般不与任何一个样本点重合。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=108" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p108 2.2 K-means直观理解</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=109" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p109 2.3 K-means算法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E6%9B%BF%E4%BC%98%E5%8C%96.html">交替优化</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E5%88%9D%E5%A7%8B%E5%8C%96%E7%B0%87%E4%B8%AD%E5%BF%83.html">初始化簇中心</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%A9%BA%E7%B0%87.html">空簇</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83.html">簇中心</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E6%AD%A5%E9%AA%A4.html">簇分配步骤</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83.html"><small>上一张</small>簇中心</a><a class="next" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E6%AD%A5%E9%AA%A4.html"><small>下一张</small>簇分配步骤</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

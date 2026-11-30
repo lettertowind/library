@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="训练时固定某些层的参数不参与梯度更新，只更新其余层参数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>冻结层 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>冻结层</h1><div class="aliases">frozen layers · 固定参数 · freeze · 参数冻结</div><p class="lede">训练时固定某些层的参数不参与梯度更新，只更新其余层参数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在迁移学习中常用于数据极少的场景：把迁移来的前几层权重“锁住”当特征提取器，只训练新换上的输出层。核心作用是减少可训练参数量，抑制过拟合，同时保住通用低层特征。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>目标训练集只有数十到数千样本时</li><li>把预训练网络当固定特征提取器使用</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>被冻结层的参数在梯度下降中保持不变，只对未冻结层求梯度</li><li>可训练参数少，小数据下显著降低过拟合风险</li><li>代价是模型对目标任务的适配能力不如全参数微调</li><li>数据量增大后可解冻更多层，形成从冻结到微调的过渡</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>目标数据量与源任务差异很大时，长期冻结会导致特征不适配，需要解冻部分层。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BE%AE%E8%B0%83.html">微调</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0.html">迁移学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>冻结前四层后，反向传播时哪些参数会更新？</summary><div class="quiz-a">只有输出层的权重与偏置更新，前四层参数保持不变。</div></details>
+<details class="quiz"><summary>为什么冻结层能缓解小数据上的过拟合？</summary><div class="quiz-a">可训练参数大幅减少，模型容量受限，且保留的是通用特征而非拟合少量样本的噪声。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=87" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p87 3.4 迁移学习-使用其他任务中的数据</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%86%B3%E7%AD%96%E8%BE%B9%E7%95%8C.html"><small>上一张</small>决策边界</a><a class="next" href="../c/%E5%87%86%E7%A1%AE%E7%8E%87%EF%BC%88Accuracy%EF%BC%89.html"><small>下一张</small>准确率（Accuracy）</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

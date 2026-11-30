@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从全目录快速生成较小候选集，强调覆盖与速度而非精度。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>检索阶段 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>检索阶段</h1><div class="aliases">Retrieval · 召回阶段 · retrieval stage</div><p class="lede">从全目录快速生成较小候选集，强调覆盖与速度而非精度。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它用最近观看、相似物品、热门类型、国家热门等低成本规则或查表，把目录从 N 缩到数百。允许候选含用户不喜欢的物品，后续由排序阶段筛掉。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>大规模目录推荐候选生成</li><li>在线推荐低延迟召回</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>可用最近观看电影的相似电影、最常看类型、国家热门等规则。</li><li>依赖预计算的物品相似度表、热门榜单和向量。</li><li>候选需去重，并排除用户已看或已购物品。</li><li>目标不是精确排序，而是让相关物品大概率进入候选集。</li><li>检索数量过少会漏相关物品，过多会增加排序成本。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>检索规则质量取决于预计算表和热门榜单；不适合目录很小、可直接全量排序的场景。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%B8%A4%E9%98%B6%E6%AE%B5%E6%8E%A8%E8%8D%90%E6%A1%86%E6%9E%B6.html">两阶段推荐框架</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%9B%86.html">候选集</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%92%E5%BA%8F%E9%98%B6%E6%AE%B5.html">排序阶段</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A6%BB%E7%BA%BF%E9%A2%84%E8%AE%A1%E7%AE%97.html">离线预计算</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>检索阶段为什么不要求高精度？</summary><div class="quiz-a">它只需把可能相关的物品放进候选集，精确筛选由排序阶段完成。</div></details>
+<details class="quiz"><summary>检索阶段合并候选后必须做哪两类清理？</summary><div class="quiz-a">去重，并排除用户已观看或已购买物品。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=128" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p128 3.3 从大型目录中推荐</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%A4%E9%98%B6%E6%AE%B5%E6%8E%A8%E8%8D%90%E6%A1%86%E6%9E%B6.html">两阶段推荐框架</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%9B%86.html">候选集</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%9B%86%E8%A7%84%E6%A8%A1.html">候选集规模</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%92%E5%BA%8F%E9%98%B6%E6%AE%B5.html">排序阶段</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%98%BE%E5%BC%8F%E5%8F%8D%E9%A6%88.html"><small>上一张</small>显式反馈</a><a class="next" href="../c/%E6%AF%8F%E7%94%A8%E6%88%B7%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html"><small>下一张</small>每用户线性回归</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

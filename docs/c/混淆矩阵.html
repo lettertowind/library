@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="按预测与真实标签交叉计数 TP/FP/FN/TN 的二维表。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>混淆矩阵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>混淆矩阵</h1><div class="aliases">confusion matrix · 误差矩阵</div><p class="lede">按预测与真实标签交叉计数 TP/FP/FN/TN 的二维表。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它把二分类的全部结果拆成四格：真阳性、假阳性（误报）、假阴性（漏报）、真阴性。精确率、召回率、F1 都可由这四格直接算出，因此它是评估分类器的基础中间量。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>汇总分类结果并计算各类指标</li><li>看清模型是误报多还是漏报多</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>精确率 = TP / (TP + FP)，看预测为正的那一列</li><li>召回率 = TP / (TP + FN)，看真实为正的那一行</li><li>FP 对应误报，FN 对应漏报</li><li>类别不平衡时，单看准确率会被 TN 掩盖问题</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>标准混淆矩阵针对分类任务；回归任务没有对应形式，需要改用误差指标。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>假阴性 FN 增加会同时影响哪个指标？</summary><div class="quiz-a">只影响召回率（分母 TP+FN 不变、TP 减少使召回率下降），不影响精确率。</div></details>
+<details class="quiz"><summary>为什么类别极不平衡时准确率不可靠？</summary><div class="quiz-a">因为负类样本极多，全部判负也能有很高准确率，但 TP 为 0，混淆矩阵里召回率为 0。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=91" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p91 4.2 精确率与召回率的权衡</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/TPFPFNTN%20%E5%9B%9B%E9%A1%B9%E8%AE%A1%E6%95%B0.html">TPFPFNTN 四项计数</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%81%8F%E6%96%9C%E6%95%B0%E6%8D%AE%E9%9B%86.html">偏斜数据集</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%B7%B1%E5%BA%A6%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>上一张</small>深度强化学习</a><a class="next" href="../c/%E6%BA%90%E4%BB%BB%E5%8A%A1.html"><small>下一张</small>源任务</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

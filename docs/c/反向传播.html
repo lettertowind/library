@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从输出层反向逐层计算梯度以学习网络参数的算法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>反向传播 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>反向传播</h1><div class="aliases">backpropagation · backward propagation · 反向传播算法</div><p class="lede">从输出层反向逐层计算梯度以学习网络参数的算法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>与前向传播方向相反，它利用预测误差计算各层参数的梯度，供优化算法更新 W 和 b。前向传播负责推断，反向传播负责学习。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练神经网络时计算各层参数梯度</li><li>配合优化算法更新权重和偏置</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>方向与前向传播相反，从输出层回到输入层</li><li>核心是计算代价函数对各层参数的梯度</li><li>通常需要复用前向传播保存的中间激活值</li><li>与前向传播分工：推断 vs 学习</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节只作对比未展开细节；没有代价函数和优化算法时无法单独完成训练。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>反向传播解决什么问题？</summary><div class="quiz-a">计算各层参数的梯度，以便通过优化算法学习参数。</div></details>
+<details class="quiz"><summary>反向传播和前向传播方向相同吗？</summary><div class="quiz-a">不同，前向传播从输入到输出，反向传播从输出回到输入。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>反向传播先做前向传播得到输出与损失，再利用链式法则由后向前逐层求出 ∂J/∂W^[l] 与 ∂J/∂B^[l]。它只负责算梯度，不负责更新参数，更新由梯度下降或其它优化器完成。TensorFlow 把这一过程封装在 fit 中。</p>
+<p>- 只计算梯度，不更新参数</p>
+<p>- 依赖前向传播得到的中间结果</p>
+<p>- 按链式法则由输出层反向逐层求导</p>
+<details class="quiz"><summary>如果只有反向传播而没有优化器，模型参数会变吗？</summary><div class="quiz-a">不会，反向传播只产出梯度，必须由优化器按更新规则改动参数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=61" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p61 1.2 模型训练细节</a> · 2026-11-30</p>
+<p>前向计算完成后，反向传播从 J 对输出 a₂ 的导数开始，反向经过激活函数、仿射变换逐节点应用链式法则，一次反向即可得到全部参数的偏导。它复用中间结果，是训练神经网络的标准梯度计算方法。</p>
+<p>- 一次前向加一次反向即可得到全部参数梯度，约 n+p 步</p>
+<p>- 逐参数数值扰动约需 n×p 步，反向传播效率高得多</p>
+<p>- 反向传播不是对每个参数单独做数值扰动</p>
+<details class="quiz"><summary>反向传播的高效性主要来自什么？</summary><div class="quiz-a">沿计算图反向复用已算出的中间导数，一次反向得到全部参数梯度，而不是逐参数重新前向。</div></details>
+<details class="quiz"><summary>反向传播得到的梯度交给谁使用？</summary><div class="quiz-a">交给梯度下降或 Adam 等优化器更新参数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=74" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p74 5.3 大型神经网络案例（选修）</a> · 2026-11-30</p>
+<p>反向传播从输出节点 J 开始，按逆拓扑顺序把上游梯度与当前节点的局部导数相乘，逐节点求出 ∂J/∂w、∂J/∂b 等偏导。它通过复用中间梯度，使求所有参数梯度的代价远低于逐参数独立计算。</p>
+<p>- 方向与前向传播相反：从右到左、从输出端向输入端传播。</p>
+<p>- 每个节点使用链式法则：上游梯度乘以局部导数。</p>
+<p>- 中间梯度如 ∂J/∂a 只算一次，可同时供多个参数复用。</p>
+<details class="quiz"><summary>反向传播为什么从右到左计算？</summary><div class="quiz-a">因为求上游参数梯度依赖下游中间梯度，逆拓扑顺序可以先算出并复用这些下游梯度。</div></details>
+<details class="quiz"><summary>反向传播相对逐参数独立求导的效率优势来自什么？</summary><div class="quiz-a">来自梯度复用：中间梯度只算一次，可被多个参数共享。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=73" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p73 5.2 计算图（选修）</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=49" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p49 2.3 神经网络前向传播</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0.html">导数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E6%9F%A5.html">数值梯度检查</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E9%AA%8C.html">数值梯度检验</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86.html">自动微分</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%A1%E7%AE%97%E5%9B%BE.html">计算图</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8F%82%E6%95%B0%E9%80%89%E6%8B%A9.html"><small>上一张</small>参数选择</a><a class="next" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html"><small>下一张</small>召回率</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

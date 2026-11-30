@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="训练开始前为模型参数设定初始值的过程。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>参数初始化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>参数初始化</h1><div class="aliases">initialization · initial parameter values · 初始化参数</div><p class="lede">训练开始前为模型参数设定初始值的过程。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>梯度下降需要从某个初始 W 出发，初始点位置会影响第一步移动方向和后续路径。本讲用初始化在最小值左右两侧说明导数符号的作用。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>启动梯度下降训练</li><li>选择训练起点</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>梯度下降先选初始参数，再迭代更新</li><li>初始点在最小值右侧时导数为正，W 左移</li><li>初始点在最小值左侧时导数为负，W 右移</li><li>两种初始化下代价都下降，方向不同并不矛盾</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本讲只讨论单参数初始点对方向的影响，未讨论随机初始化等策略。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0%E9%A1%B9.html">导数项</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么初始化在最小值左侧和右侧时，W 的移动方向相反却都合理？</summary><div class="quiz-a">因为两侧导数符号相反，更新都朝降低 J 的方向移动。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>梯度下降必须从某个点出发，初始化就是选这个点。在线性回归的碗状成本函数上，起点影响不大，常直接取 W=0、B=0；但在有多个局部最小值的复杂曲面上，起点稍微右移几步就可能落到完全不同的谷底。</p>
+<p>- 线性回归常用 W=0、B=0，因为碗状曲面只有一个谷底。</p>
+<p>- 神经网络等复杂曲面上，初始化决定最终收敛到哪个局部最小值。</p>
+<p>- 起点不同 → 下降路径不同 → 结果可能不同。</p>
+<details class="quiz"><summary>为什么线性回归里直接把参数初始化为 0 通常没问题？</summary><div class="quiz-a">它的平方误差成本函数是碗状凸函数，从任何起点下降都会到同一个谷底。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=15" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p15 4.1 梯度下降</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=17" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BB%8E%E5%A4%B4%E8%AE%AD%E7%BB%83.html">从头训练</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/tf.Variable.html">tf.Variable</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8D%B3%E6%97%B6%E5%A5%96%E5%8A%B1.html"><small>上一张</small>即时奖励</a><a class="next" href="../c/%E5%8F%82%E6%95%B0%E6%9B%B4%E6%96%B0%E7%AC%A6%E5%8F%B7%E9%94%99%E8%AF%AF.html"><small>下一张</small>参数更新符号错误</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

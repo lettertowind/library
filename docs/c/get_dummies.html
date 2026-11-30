@@ -19,7 +19,7 @@
   </nav>
 </header>
 <main>
-<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/Pandas.html">Pandas</a></nav><article class="card"><h1>get_dummies</h1><div class="aliases">str.get_dummies · 哑变量编码 · one-hot 编码</div><p class="lede">把字符串按分隔符拆成多个 token 并生成 0/1 哑变量列的 Pandas 方法。</p><details class="toc"><summary>目录</summary><nav><a href="#用法">用法</a><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="用法">用法</h2><p><strong>语法</strong>：<code>Series.str.get_dummies(sep=&#x27;|&#x27;)</code></p>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/Pandas.html">Pandas</a></nav><article class="card"><h1>get_dummies</h1><div class="aliases">str.get_dummies · 哑变量编码 · one-hot 编码 · get_dummies（Pandas）</div><p class="lede">把字符串按分隔符拆成多个 token 并生成 0/1 哑变量列的 Pandas 方法。</p><details class="toc"><summary>目录</summary><nav><a href="#用法">用法</a><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="用法">用法</h2><p><strong>语法</strong>：<code>Series.str.get_dummies(sep=&#x27;|&#x27;)</code></p>
 <p><strong>参数</strong>：</p>
 <ul><li><code>sep</code>：分隔符字符串，默认为 <code>&#x27;|&#x27;</code>，按它把每个字符串切成多个 token</li></ul>
 <p><strong>示例</strong>：</p>
@@ -44,11 +44,11 @@ print(pd.get_dummies(s).columns.tolist())
 <p>- 属于 Series.str.get_dummies，与 pd.get_dummies 不是一回事</p>
 <details class="quiz"><summary>对「中远距离」用 sep=&#x27;距&#x27; 展开后，哪些列会记 1？</summary><div class="quiz-a">含「中」「远」「离」的列记 1，其他 token 列记 0。</div></details>
 <details class="quiz"><summary>str.get_dummies 与 pd.get_dummies 的核心区别是什么？</summary><div class="quiz-a">前者是对一列字符串按分隔符切分后展开多标签；后者是把已有的类别型取值做独热编码。</div></details>
-<p>- 出处：<a href="https://www.bilibili.com/video/BV1ji4y157uB?p=39" target="_blank" rel="noopener noreferrer">孙兴华中文讲Python数据分析三部曲入门篇 Numpy教程 Pandas教程 Matplotlib教程 p39 S02E24.字符串操作（下）</a> · 2026-11-17</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li>孙兴华《Python 数据分析三部曲》p2–p46（B站）· https://www.bilibili.com/video/BV1ji4y157uB · 2026-11-17</li></ul></section><nav class="pager"><a class="prev" href="../c/for%20%E5%BE%AA%E7%8E%AF%20%2B%20.at%20%E9%80%90%E6%A0%BC%E5%A1%AB%E5%85%85.html"><small>上一张</small>for 循环 + .at 逐格填充</a><a class="next" href="../c/groupby.html"><small>下一张</small>groupby</a></nav></article>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1ji4y157uB?p=39" target="_blank" rel="noopener noreferrer">孙兴华中文讲Python数据分析三部曲入门篇 Numpy教程 Pandas教程 Matplotlib教程 p39 S02E24.字符串操作（下）</a> · 2026-11-17</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li>孙兴华《Python 数据分析三部曲》p2–p46（B站）· https://www.bilibili.com/video/BV1ji4y157uB · 2026-11-17</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/One-hot%20%E7%BC%96%E7%A0%81.html">One-hot 编码</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%8B%AC%E7%83%AD%E7%BC%96%E7%A0%81.html">独热编码</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/for%20%E5%BE%AA%E7%8E%AF%20%2B%20.at%20%E9%80%90%E6%A0%BC%E5%A1%AB%E5%85%85.html"><small>上一张</small>for 循环 + .at 逐格填充</a><a class="next" href="../c/groupby.html"><small>下一张</small>groupby</a></nav></article>
 </main>
 <footer class="foot">
   <span>知识库</span>
-  <span>更新于 2026-11-30 18:24</span>
+  <span>更新于 2026-11-30 22:38</span>
 </footer>
 <script src="../assets/app.js?v=c99d81a0" defer></script>
 </body>

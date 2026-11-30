@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="标签以整数类别 id 直接给出时使用的多分类交叉熵损失。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>稀疏类别交叉熵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>稀疏类别交叉熵</h1><div class="aliases">sparse categorical cross entropy · sparse_categorical_crossentropy · SparseCategoricalCrossentropy</div><p class="lede">标签以整数类别 id 直接给出时使用的多分类交叉熵损失。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>多分类交叉熵在标签为 one-hot 时称 categorical cross entropy；当标签本身就是整数类别索引（如手写数字 0–9），省去 one-hot 编码的版本称 sparse。单样本损失退化为负对数：取模型给真实类别的那个概率取负对数。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>TensorFlow/Keras 多类别分类的 compile 损失参数</li><li>标签为整数类别编号、不想做 one-hot 编码时</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>categorical 表示输出属于若干类别之一</li><li>sparse 指标签用整数 id 表示，不是模型权重稀疏</li><li>单样本损失 = -log(模型给真实类别的概率)，平均后得到 J</li><li>对应的二分类版本是二元交叉熵</li><li>若标签已是 one-hot，应改用 categorical cross entropy</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>最容易误解的是 sparse 一词：它描述标签的表示形式，而非网络稀疏性；标签编码与损失函数必须匹配，否则训练结果错误。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%A4%9A%E5%88%86%E7%B1%BB%E9%97%AE%E9%A2%98.html">多分类问题</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1.html">二元交叉熵损失</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/Softmax%20%E8%BE%93%E5%87%BA%E5%B1%82.html">Softmax 输出层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A0%87%E7%AD%BE.html">标签</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>训练集标签已经做成 10 维 one-hot 向量，还应选 sparse categorical cross entropy 吗？</summary><div class="quiz-a">不应。one-hot 标签对应 categorical cross entropy；用 sparse 版本需先把标签转回整数索引。</div></details>
+<details class="quiz"><summary>为什么这里的损失可以只写成对真实类别概率取负对数，而不必写出 10 项求和？</summary><div class="quiz-a">因为除真实类别外其余标签都为 0，交叉熵中对应项整体为 0，只剩真实类别那一项。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>设有 K 个互斥类别，网络输出 logits z，经 softmax 得概率 p_k = exp(z_k)/Σexp(z_j)，真实类别为整数 y∈{1..K}，则损失为 -(1/N)Σ log p_{y^(i)}^(i)。它与普通 categorical cross entropy 的数学内容一致，区别只在于标签用整数索引而非 one-hot 向量，省去把标签展开成 K 维的开销。推导思路是极大似然的负对数：让真实类别的预测概率尽量大。</p>
+<p>- 标签是整数索引，不是 one-hot；用普通 categorical cross entropy 会报维度/形状不匹配</p>
+<p>- 内部先 softmax 把 logits 变成概率，再取真实类别的负对数</p>
+<p>- 等价于对真实类别做极大似然的负对数损失</p>
+<details class="quiz"><summary>把一份 one-hot 标签的数据直接喂给 sparse categorical cross entropy 会发生什么？</summary><div class="quiz-a">标签形状不匹配，损失计算错误或直接报错；应改用 categorical cross entropy 或先把标签转成整数索引。</div></details>
+<details class="quiz"><summary>为什么它内部需要 softmax，而二元交叉熵用 sigmoid 就够了？</summary><div class="quiz-a">它要在 K 个互斥类别上归一化成概率分布；两类情形只需一个概率 p 及其补 1-p。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=60" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p60 第二周 1.1 Tensorflow实现</a> · 2026-11-30</p>
+<p>它把 Softmax 与交叉熵合成一个损失，标签直接写 0…K-1 的类别编号而不用独热向量。配置 from_logits=True 时可接收未激活的 logits，实现数值更稳的计算。</p>
+<p>- 标签是整数索引，省去独热编码的内存与转换</p>
+<p>- 与独热标签版 CategoricalCrossentropy 数学等价</p>
+<p>- from_logits=True 时输入 logits，内部合并 Softmax 与交叉熵</p>
+<details class="quiz"><summary>SparseCategoricalCrossentropy 与 CategoricalCrossentropy 的关键差别在哪？</summary><div class="quiz-a">标签格式：前者用整数类别索引，后者用独热向量；两者计算的交叉熵在数学上等价。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=68" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p68 3.4 Softmax的改进实现</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=67" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p67 3.3 神经网络的Softmax输出</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%B4%9F%E5%AF%B9%E6%95%B0%E4%BC%BC%E7%84%B6.html">负对数似然</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E6%95%B4%E6%95%B0%E7%B1%BB%E5%88%AB%E6%A0%87%E7%AD%BE.html">整数类别标签</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Softmax%20%E8%BE%93%E5%87%BA%E5%B1%82.html">Softmax 输出层</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%90%88%E5%B9%B6%E6%BF%80%E6%B4%BB%E4%B8%8E%E6%8D%9F%E5%A4%B1%E7%9A%84%E6%8D%9F%E5%A4%B1%E8%AE%A1%E7%AE%97%EF%BC%88from_logits%EF%BC%89.html">合并激活与损失的损失计算（from_logits）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/TensorFlow%20%E8%AE%AD%E7%BB%83%E4%B8%89%E6%AD%A5%E6%B5%81%E7%A8%8B.html">TensorFlow 训练三步流程</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html"><small>上一张</small>离散状态空间</a><a class="next" href="../c/%E7%A9%BA%E7%B0%87.html"><small>下一张</small>空簇</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

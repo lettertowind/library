@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="先修训练误差再修交叉验证误差、循环迭代的建模流程。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏差-方差诊断配方 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏差-方差诊断配方</h1><div class="aliases">bias-variance recipe · 偏差方差诊断流程 · 神经网络偏差方差配方</div><p class="lede">先修训练误差再修交叉验证误差、循环迭代的建模流程。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>吴恩达给出的实用流程：训练模型后先测 J_train，若明显高于 J_target（人类水平或基线）则判为高偏差，通过增大网络（加隐藏层或加隐藏单元）降低；J_train 达标后再测 J_cv，若与 J_train 差距大则判为高方差，通过更多数据或更强正则化解决，如此循环直到两者都达标。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>深度学习项目调优时决定下一步动作</li><li>判断该加网络、加数据还是加正则化</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>判据一：J_train 显著高于 J_target → 高偏差</li><li>判据二：J_train 达标但 J_cv 差距大 → 高方差</li><li>修偏差：增大网络（更多隐藏层 / 更多隐藏单元）</li><li>修方差：获取更多训练数据、加强正则化</li><li>迭代性：修好偏差后常暴露方差，需回到循环中</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>增大网络不解决高方差；数据量有上限、算力不足或训练集极大时配方失效。该流程是诊断与改进流程，不是某个具体优化算法。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%AB%98%E5%81%8F%E5%B7%AE.html">高偏差</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E9%AB%98%E6%96%B9%E5%B7%AE.html">高方差</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE.html">训练误差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE.html">交叉验证误差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%9F%BA%E5%87%86%E6%80%A7%E8%83%BD%E6%B0%B4%E5%B9%B3.html">基准性能水平</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%90%B4%E6%81%A9%E8%BE%BE.html">吴恩达</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个模型 J_train 已经很低，但 J_cv 明显高，配方建议先做什么？</summary><div class="quiz-a">先判为高方差：优先获取更多训练数据或加强正则化，而不是继续增大网络。</div></details>
+<details class="quiz"><summary>为什么配方必须先看 J_train 再看 J_cv，顺序不能反？</summary><div class="quiz-a">因为高训练误差说明模型连拟合能力都不足，此时讨论泛化没有意义；必须先让 J_train 达到目标水平，交叉验证误差的偏高才能干净地归因为方差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=83" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p83 2.6 方差与偏差</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E2%80%94%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差—方差权衡</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD.html"><small>上一张</small>偏差-方差诊断</a><a class="next" href="../c/%E5%81%8F%E5%B7%AE%E2%80%94%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html"><small>下一张</small>偏差—方差权衡</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

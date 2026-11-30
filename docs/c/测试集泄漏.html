@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型选择或调参使用了测试集，使测试误差偏乐观">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>测试集泄漏 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>测试集泄漏</h1><div class="aliases">test set leakage · 测试集污染 · 测试集过拟合</div><p class="lede">模型选择或调参使用了测试集，使测试误差偏乐观</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>如果用测试集比较多个候选模型并挑误差最低者，测试集就间接参与了拟合。此时报告的测试误差不再是对新数据的公平估计。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>识别评估偏差</li><li>设计模型选择流程</li><li>审查实验规范</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>用测试集选模型等于把模型选择参数也拟合到测试集</li><li>反复根据测试误差调参同样会造成泄漏</li><li>泄漏后测试误差通常低于真实泛化误差</li><li>测试集应只在最终评估时使用一次</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与特征泄露混淆；这里特指模型选择阶段使用了测试集。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%B5%8B%E8%AF%95%E9%9B%86.html">测试集</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%A8%A1%E5%9E%8B%E9%80%89%E6%8B%A9.html">模型选择</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%B3%9B%E5%8C%96.html">泛化</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%B5%8B%E8%AF%95%E8%AF%AF%E5%B7%AE.html">测试误差</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>用测试集挑出最佳模型后，再报告该测试误差有什么问题？</summary><div class="quiz-a">测试集已被用于选择，误差会偏乐观，不再公平。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=77" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p77 1.3 模型选择&amp;交叉验证测试集的训练方法</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%B5%8B%E8%AF%95%E9%9B%86.html"><small>上一张</small>测试集</a><a class="next" href="../c/%E6%B7%B1%E5%BA%A6.html"><small>下一张</small>深度</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

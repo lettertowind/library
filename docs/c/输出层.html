@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="产生神经网络最终预测结果的最后一层">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>输出层 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>输出层</h1><div class="aliases">Output layer · output layer</div><p class="lede">产生神经网络最终预测结果的最后一层</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>输出层接收最后一个隐藏层传来的激活值，计算出最终预测。在需求预测示例中它只有一个神经元，输出 top seller 的概率 ŷ。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>输出分类概率或回归值</li><li>决定网络的预测形式</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输出层的激活值就是最终预测 ŷ</li><li>二分类任务中通常用 sigmoid 输出概率</li><li>只有一个神经元也仍然算作一个 layer</li><li>在多隐藏层网络中它是第 L 层</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>输出概率不等于分类结果，还需阈值或取最大概率才能得到类别</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E9%A2%84%E6%B5%8B%E5%80%BC%EF%BC%88%C5%B7%EF%BC%89.html">预测值（ŷ）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>输出层只有一个神经元，它还算一层吗？</summary><div class="quiz-a">算，层的定义是接收上一层激活并输出数值的一组神经元，一个神经元也构成一层。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>输出层的形式由任务决定：二分类用一个 sigmoid 单元，多类别分类用与类别数相同的 Softmax 单元，回归任务用线性单元。它决定了预测结果如何被解释，也决定了该配哪种损失函数。</p>
+<p>- 二分类：1 个 sigmoid 单元 + 二元交叉熵</p>
+<p>- k 类单标签分类：k 个 Softmax 单元 + 稀疏类别交叉熵</p>
+<p>- 回归：线性单元，不加压缩</p>
+<details class="quiz"><summary>把 10 类分类的输出层仍写成 1 个单元会怎样？</summary><div class="quiz-a">网络无法表达 10 个互斥类别，输出维度与标签维度不匹配，损失无法正确计算。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=67" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p67 3.3 神经网络的Softmax输出</a> · 2026-11-30</p>
+<p>对 L 层网络，输出层给出 ŷ = a^[L]。输出层的单元数和激活函数由任务类型决定：二分类用 1 个 sigmoid 单元，输出可解释为 P(y=1|x)。它也是 model.predict 返回值的来源。</p>
+<p>- 二分类任务：1 个 sigmoid 单元，输出 0~1 的概率值</p>
+<p>- 输出层单元数决定 predict 返回结果的形状</p>
+<p>- 输出层的激活值 a^[L] 就是最终预测 ŷ</p>
+<details class="quiz"><summary>做二分类时输出层应该怎么设置？为什么？</summary><div class="quiz-a">用 1 个 sigmoid 单元，输出 0~1 之间的值可直接当作属于正类的概率。</div></details>
+<details class="quiz"><summary>model.predict 返回的值对应网络中哪一部分？</summary><div class="quiz-a">对应输出层的激活值 a^[L]，也就是最终预测 ŷ。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=52" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p52 3.3 搭建一个神经网络</a> · 2026-11-30</p>
+<p>输出层的单元数和含义由任务决定。在多输出 Q 网络中，输出层为每个离散动作设置一个单元，每个单元输出对应动作的 Q 值。这样一次前向就能得到全部动作的价值估计。</p>
+<p>- 多输出 DQN 的输出层单元数等于离散动作数</p>
+<p>- 每个单元输出一个动作的 Q(S,a)</p>
+<p>- 输出层与隐藏层共享主干，不是每个动作独立网络</p>
+<details class="quiz"><summary>在 4 个离散动作的 DQN 多输出架构中，输出层应设几个单元？</summary><div class="quiz-a">4 个，每个对应一个动作的 Q 值。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=146" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p146 3.4 算法改进：改进的神经网络架构</a> · 2026-11-30</p>
+<p>输出层的激活函数不是随意选的，而要与真实标签 y 的语义匹配：是 0/1 类别、可正可负的连续值，还是非负连续值。选错会与标签取值范围冲突。</p>
+<p>- 激活函数由标签 y 的类型决定</p>
+<p>- y∈{0,1} 二分类 → sigmoid，输出概率</p>
+<p>- y 可正可负 → linear；y 非负 → ReLU</p>
+<details class="quiz"><summary>输出层激活函数的选择依据是什么？</summary><div class="quiz-a">真实标签 y 的类型和取值范围：二值用 sigmoid，可正可负连续值用 linear，非负连续值用 ReLU。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=63" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p63 2.2 如何选择激活函数</a> · 2026-11-30</p>
+<p>输出层接收最后一个隐藏层的激活向量，并通过自己的神经元计算最终输出。课程示例中输出层是 layer 2，只有 1 个神经元，输出 A_1^[2]=0.84；可保留为概率，也可按 0.5 阈值化为二值预测。</p>
+<p>- 本例输出层为 layer 2，只有 1 个神经元。</p>
+<p>- 输入是隐藏层激活向量 A^[1]，计算 A_1^[2]=g(W_1^[2]·A^[1]+b_1^[2])。</p>
+<p>- 单神经元输出为标量；多神经元输出为向量。</p>
+<details class="quiz"><summary>输出层只有一个神经元时，它的输出是向量还是标量？</summary><div class="quiz-a">可视为标量；若写成层激活向量，则是长度为 1 的向量。</div></details>
+<details class="quiz"><summary>输出概率 0.84 与预测标签 ŷ=1 有什么区别？</summary><div class="quiz-a">0.84 是连续概率输出，ŷ=1 是阈值化后的硬分类预测。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=47" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p47 2.1 神经网络中的网络层</a> · 2026-11-30</p>
+<p>输出层的节点数和激活函数由任务类型决定，而不是随意选择。它是把网络内部的向量映射成可解释预测的接口层。</p>
+<p>- 二分类：1 个节点 + sigmoid</p>
+<p>- 多类别分类：K 个节点 + softmax，节点数=类别数</p>
+<p>- 多标签分类：K 个节点 + sigmoid，节点数=标签数</p>
+<details class="quiz"><summary>给一个 K=5 的多标签任务设计输出层，节点数和激活函数怎么定？</summary><div class="quiz-a">5 个节点，每个节点用 sigmoid，输出 5 个独立的存在概率。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=69" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p69 3.5 多个输出的分类</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=45" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p45 1.3 需求预测</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%A4%9A%E8%BE%93%E5%87%BA%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">多输出神经网络</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Softmax%20%E8%BE%93%E5%87%BA%E5%B1%82.html">Softmax 输出层</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/sigmoid%20%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">sigmoid 激活函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%A1%94%E6%A8%A1%E5%9E%8B.html">双塔模型</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%BD%91%E7%BB%9C%E5%B1%82%E6%95%B0%E8%AE%A1%E6%95%B0%E7%BA%A6%E5%AE%9A.html">网络层数计数约定</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E9%80%89%E6%8B%A9.html">输出层激活函数选择</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BE%93%E5%85%A5%E5%B1%82.html"><small>上一张</small>输入层</a><a class="next" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0%E9%80%89%E6%8B%A9.html"><small>下一张</small>输出层激活函数选择</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

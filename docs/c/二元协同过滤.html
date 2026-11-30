@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用 sigmoid 输出参与概率、用二元交叉熵训练的协同过滤变体。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>二元协同过滤 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>二元协同过滤</h1><div class="aliases">binary label collaborative filtering · 二进制标签协同过滤 · 逻辑回归型协同过滤</div><p class="lede">用 sigmoid 输出参与概率、用二元交叉熵训练的协同过滤变体。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它把线性协同过滤的预测 w_jᵀx_i+b_j 送进 sigmoid 得到 P(y_ij=1)，再把平方误差换成二元交叉熵，并且只对 r_ij=1 的已观测样本求和。这样协同过滤就能直接处理点击、购买、收藏等二进制反馈，而不只是数值评分。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>隐式反馈推荐系统</li><li>广告与内容点击预测</li><li>未展示物品的参与概率排序</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>预测形式 f_ij = g(w_jᵀx_i + b_j)</li><li>代价 J(w,b,x) 为所有 r_ij=1 样本的二元交叉熵之和</li><li>待学参数仍是每用户 w_j、b_j 与每物品特征 x_i</li><li>问号项不进损失，但训练后可用 f_ij 排序推荐</li><li>与线性协同过滤的唯一差别是加 sigmoid、换损失</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>标签若是多级评分则不适用，应回到平方误差；本节的代价函数未含正则化项。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html">协同过滤</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E4%BA%A4%E5%8F%89%E7%86%B5%E6%8D%9F%E5%A4%B1.html">二元交叉熵损失</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html">Sigmoid 函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E9%9A%90%E5%BC%8F%E5%8F%8D%E9%A6%88.html">隐式反馈</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8C%87%E7%A4%BA%E5%8F%98%E9%87%8F%20r_ij.html">指示变量 r_ij</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>二元协同过滤的损失要对哪些 (i,j) 对求和？</summary><div class="quiz-a">只对 r_ij=1 的已观测对求和；r_ij=0 的未展示项不参与。</div></details>
+<details class="quiz"><summary>相比线性协同过滤，模型改动了哪两处？</summary><div class="quiz-a">在线性输出后加 sigmoid 得到概率，并把平方误差换成二元交叉熵。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=122" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p122 1.4 二进制标签</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%98%BE%E5%BC%8F%E5%8F%8D%E9%A6%88.html">显式反馈</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E4%BA%8C%E8%BF%9B%E5%88%B6%E6%A0%87%E7%AD%BE.html">二进制标签</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%B8%A4%E9%98%B6%E6%AE%B5%E6%8E%A8%E8%8D%90%E6%A1%86%E6%9E%B6.html"><small>上一张</small>两阶段推荐框架</a><a class="next" href="../c/%E4%BB%8E%E8%AF%84%E5%88%86%E5%8F%8D%E6%8E%A8%E7%89%A9%E5%93%81%E7%89%B9%E5%BE%81.html"><small>下一张</small>从评分反推物品特征</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="度量节点内类别分布不确定性的指标，类别越混杂熵越高，越纯熵越低。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>熵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>熵</h1><div class="aliases">Entropy · entropy · 信息熵</div><p class="lede">度量节点内类别分布不确定性的指标，类别越混杂熵越高，越纯熵越低。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>熵按各类别在节点中的比例计算：H(S) = -Σ p_i·log₂p_i，并约定 0·log₂0 = 0。它是信息增益的基准项，用来衡量分裂前节点有多“不纯”。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>衡量节点纯度</li><li>作为信息增益公式中的父节点项与子节点项</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>节点全部属于同一类别时熵为 0</li><li>二分类且两类各半时熵取最大值 1 bit</li><li>用 log₂ 计算时，熵与信息增益的单位是 bit</li><li>对离散类别分布定义，不用于回归方差</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节熵只针对离散类别标签定义；节点样本的加权方式（按样本比例）是另一件事，不要与熵本身混为一谈。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个节点里 8 个样本全是猫，另一个节点里 4 猫 4 狗，两者熵各是多少？</summary><div class="quiz-a">前者熵为 0（完全纯）；后者熵为 1 bit（二分类不确定性最大）。</div></details>
+<details class="quiz"><summary>熵为 0 在决策树构建中意味着什么？</summary><div class="quiz-a">该节点样本全属同一类别，已满足停止准则，应成为预测该类别的叶节点，不需继续分裂。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>熵越大表示集合中类别越混杂；二分类时 P1=0.5 熵最大为 1，P1=0 或 1 时熵为 0。决策树用熵衡量节点纯度，并据此选择分裂特征。</p>
+<p>- 二分类熵公式 H(P1)=-P1log2P1-(1-P1)log2(1-P1)</p>
+<p>- 使用 log2 使峰值归一为 1；换自然对数只缩放纵轴</p>
+<p>- 约定 0log0=0，保证边界情况下熵为 0</p>
+<details class="quiz"><summary>二分类熵在 P1=0.5 时是多少？说明什么？</summary><div class="quiz-a">熵为 1，表示集合最不纯（50-50 混合）。</div></details>
+<details class="quiz"><summary>为什么熵公式用 log2 而不是自然对数？</summary><div class="quiz-a">使用 log2 可使熵峰值归一为 1，便于解释；自然对数只改变数值尺度。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=94" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p94 2.1 纯度</a> · 2026-11-30</p>
+<p>在二分类节点里，熵只依赖正类比例 p₁：H(p₁) = −p₁log₂p₁ − (1−p₁)log₂(1−p₁)，单位为 bit。p₁ 越接近 0 或 1 熵越小（越纯），p₁ = 0.5 时熵最大为 1。它是信息增益计算的基准量。</p>
+<p>- 二元熵：H(p₁) = −p₁log₂p₁ − (1−p₁)log₂(1−p₁)</p>
+<p>- p₁ = 0.5 时 H = 1，为最大不纯度；p₁ → 0 或 1 时 H → 0</p>
+<p>- 对称性：H(p₁) = H(1−p₁)，如 H(0.8) = H(0.2) ≈ 0.72</p>
+<details class="quiz"><summary>一个节点正类占 90%，它的熵是接近 0 还是接近 1？为什么？</summary><div class="quiz-a">接近 0。因为绝大多数样本同类，节点很纯，只有少量不确定性。</div></details>
+<details class="quiz"><summary>为什么 H(0.8) 和 H(0.2) 数值相同？</summary><div class="quiz-a">把正负类标签互换不改变混杂程度，熵公式对 p₁ 与 1−p₁ 对称。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=95" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p95 2.2 选择拆分信息增益</a> · 2026-11-30</p>
+<p>熵越低，节点内样本越接近同一类。决策树用它作为节点不纯度度量，分裂时选择让熵下降最多的特征；下降量就是信息增益。</p>
+<p>- p_c 是节点中第 c 类样本所占比例</p>
+<p>- 节点纯时熵为 0；类别均匀混合时熵最大</p>
+<p>- 与基尼系数同属不纯度度量，作用类似</p>
+<details class="quiz"><summary>一个节点里 8 个样本全属同一类，它的熵是多少？</summary><div class="quiz-a">0。此时 p=1，−1·log₂1=0，表示节点完全纯。</div></details>
+<details class="quiz"><summary>为什么分裂时要看子节点熵的加权和，而不是简单相加？</summary><div class="quiz-a">因为子节点样本数不同，对整体不纯度的贡献不同，按 |S_v|/|S| 加权才反映分裂后真实的纯度变化。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=102" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p102 3.3 随机森林</a> · 2026-11-30</p>
+<p>熵在 0（节点全为同一类）到 1（正负各半）之间变化，是决策树判断「纯不纯」的标尺。本节用它计算根节点与左右子节点的混杂度，进而得到信息增益。</p>
+<p>- 约定 0·log₂0=0，避免 log(0) 无定义</p>
+<p>- H(0.5)=1，H(0)=H(1)=0</p>
+<p>- 示例：右子节点 3 正 5 负时 H(3/8)≈0.954</p>
+<details class="quiz"><summary>一个节点有 2 个样本（1 正 1 负），另一个节点有 100 个样本（50 正 50 负），两者熵相同，为什么信息增益仍不会把它们同等对待？</summary><div class="quiz-a">熵只看比例，但增益中子节点熵要乘以 |D_child|/|D|，小节点权重低。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=98" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p98 2.5 连续有价值的功能</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=96" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p96 2.3 整合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%8D%E7%BA%AF%E5%BA%A6.html">不纯度</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E4%BF%A1%E6%81%AF%E5%A2%9E%E7%9B%8A.html">信息增益</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%98%88%E5%80%BC.html">候选阈值</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%8A%A0%E6%9D%83%E5%B9%B3%E5%9D%87%E7%86%B5.html">加权平均熵</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%9F%BA%E5%B0%BC%E5%87%86%E5%88%99.html">基尼准则</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%AD%A3%E7%B1%BB%E6%AF%94%E4%BE%8B.html">正类比例</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%86%B5%E5%87%86%E5%88%99.html">熵准则</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%86%B5%E6%9B%B2%E7%BA%BF.html">熵曲线</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%BF%80%E6%B4%BB%E5%90%91%E9%87%8F.html"><small>上一张</small>激活向量</a><a class="next" href="../c/%E7%86%B5%E5%87%86%E5%88%99.html"><small>下一张</small>熵准则</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

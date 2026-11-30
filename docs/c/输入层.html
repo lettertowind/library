@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="接收原始特征向量的神经网络第一层">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>输入层 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>输入层</h1><div class="aliases">Input layer · input layer</div><p class="lede">接收原始特征向量的神经网络第一层</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>输入层不做任何计算，只把样本的特征向量 x 按顺序排好传入网络，其节点数等于特征维数（示例中为 4）。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把原始特征接入网络</li><li>确定网络输入维度</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>不含可训练参数，只负责传递数值</li><li>节点数 = 特征向量维数</li><li>每个输入值都会连到下一层的所有神经元</li></ul></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F.html">特征向量</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>输入层有需要训练的参数吗？</summary><div class="quiz-a">没有，它只是把特征向量传入网络，参数都在其后的层里。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=45" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p45 1.3 需求预测</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%BD%91%E7%BB%9C%E5%B1%82%E6%95%B0%E8%AE%A1%E6%95%B0%E7%BA%A6%E5%AE%9A.html">网络层数计数约定</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%A1%E7%AE%97%E5%9B%BE.html"><small>上一张</small>计算图</a><a class="next" href="../c/%E8%BE%93%E5%87%BA%E5%B1%82.html"><small>下一张</small>输出层</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

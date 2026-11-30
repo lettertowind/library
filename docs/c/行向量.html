@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="只有一行的 1×n 二维矩阵，例如 [[200, 17]]">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>行向量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>线性代数</span></nav><article class="card"><h1>行向量</h1><div class="aliases">row vector</div><p class="lede">只有一行的 1×n 二维矩阵，例如 [[200, 17]]</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>写成 np.array([[200, 17]]) 得到 shape 为 (1, 2) 的二维数组：外层方括号包一行，内层方括号是这一行的两个数。TensorFlow 中单个样本通常就用这种一行矩阵表示。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>表示单个样本的一行特征</li><li>作为 TF 网络的输入</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>形状为 1×n，两个维度都存在，只是其中一个为 1</li><li>与列向量数值相同但形状分别是 1×n 和 n×1</li><li>单层方括号 [200, 17] 不是行向量，而是一维向量</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>行向量是二维结构，不等同于一维向量，二者在矩阵运算中行为不同。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%88%97%E5%90%91%E9%87%8F%E5%B9%BF%E6%92%AD.html">列向量</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E4%B8%80%E7%BB%B4%E5%90%91%E9%87%8F.html">一维向量</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%BC%A0%E9%87%8F.html">张量</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>np.array([[200, 17]]) 的形状是什么？它有几个维度？</summary><div class="quiz-a">形状 (1, 2)，是两个维度的二维数组，只是第一维长度为 1。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=51" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p51 3.2 Tensorflow中数据形式</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%80%E7%BB%B4%E5%90%91%E9%87%8F.html">一维向量</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BA%BF%E6%80%A7%E5%87%BD%E6%95%B0%E5%A4%8D%E5%90%88.html"><small>上一张</small>线性函数复合</a><a class="next" href="../c/%E8%B0%83%E5%92%8C%E5%B9%B3%E5%9D%87%E6%95%B0.html"><small>下一张</small>调和平均数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

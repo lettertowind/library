@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型为在未见数据上泛化而内置的结构性假设。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>归纳偏置 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>归纳偏置</h1><div class="aliases">Inductive bias · inductive bias · 归纳偏好</div><p class="lede">模型为在未见数据上泛化而内置的结构性假设。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>归纳偏置是学习算法对数据规律所做的先验假设，例如卷积层假设输入具有局部相关性。不同的网络层类型提供不同的归纳偏置，从而影响模型的学习效率与泛化表现。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释不同网络架构为何适合不同任务</li><li>选择层类型与模型结构</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>卷积层的局部连接是一种归纳偏置</li><li>dense 层对应更弱的局部性假设</li><li>合适的归纳偏置可减少数据需求、提升泛化</li><li>视频用该词说明不同层类型的性质差异</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>归纳偏置不是具体算法；本视频只顺带提及，未展开理论。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8D%B7%E7%A7%AF%E5%B1%82.html">卷积层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%B3%9B%E5%8C%96.html">泛化</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>卷积层的局部连接为什么可视为一种归纳偏置？</summary><div class="quiz-a">因为它先验假设输入具有局部相关性，每个 unit 只需看局部窗口。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>归纳偏置决定模型在没见过的数据上倾向于得出什么规律，因此能帮助模型从较少数据中学到东西。视频用它解释为什么人类的数据效率远高于当前大模型。</p>
+<p>- 人类从有限数据中提取的信息远多于模型，可能源于面向世界结构的归纳偏置</p>
+<p>- Manning 主张给模型更多结构、更多归纳偏置和利用语言本质的机制</p>
+<p>- 但他不认为应把传统语言学规则显式编码进系统</p>
+<details class="quiz"><summary>归纳偏置为什么能提高数据效率？</summary><div class="quiz-a">它把“世界大致长什么样”的先验写进模型结构，模型无需从数据中重新学这些约束，因此更少样本就能收敛到合理规律。</div></details>
+<details class="quiz"><summary>Manning 对“把语言学规则写进模型”是什么态度？</summary><div class="quiz-a">反对显式编码规则，但支持通过结构设计引入更强的归纳偏置。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=105" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p105 （选修）Andrew Ng 和 Chris Manning 谈自然语言处理</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=71" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p71 4.2 其他的网络层类型</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%BD%A2%E5%BC%8F%E5%8C%96.html"><small>上一张</small>强化学习形式化</a><a class="next" href="../c/%E6%80%BB%E4%BD%93%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html"><small>下一张</small>总体代价函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

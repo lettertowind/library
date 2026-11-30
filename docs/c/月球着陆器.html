@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="强化学习的经典控制任务环境，智能体需操控飞行器平稳降落到月面指定区域">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>月球着陆器 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>月球着陆器</h1><div class="aliases">Lunar Lander · simulated moon lander · 模拟月球着陆器 · 登月着陆器</div><p class="lede">强化学习的经典控制任务环境，智能体需操控飞行器平稳降落到月面指定区域</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它是把强化学习算法跑通的载体：智能体观察位置、速度、姿态等连续状态，输出推进器动作，根据是否安全着陆、姿态与速度是否合理获得奖励。因为目标是可量化的、失败与成功界限清晰，学习者能直接观察策略是否真的被学出来。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为强化学习入门实战项目</li><li>验证策略学习算法在连续控制任务上是否收敛</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>状态与动作空间连续，属于控制类任务而非离散选择</li><li>奖励设计围绕安全着陆、姿态平稳、节省燃料等目标</li><li>成功标准明确，便于直观判断学到的策略好坏</li><li>课程中的最终产出是一个能让它成功着陆的强化学习系统</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>教学与基准环境，规模与复杂度远低于真实航天器控制问题</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0.html">奖励函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%80%E4%BC%98%E7%AD%96%E7%95%A5.html">最优策略</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html">状态转移概率</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么月球着陆器适合作为强化学习的第一个实战项目？</summary><div class="quiz-a">因为它需要连续控制、只能靠试错获得反馈，而成功标准（安全着陆）清晰可量化，能直观看出策略是否学到</div></details>
+<details class="quiz"><summary>如果取消奖励中的姿态惩罚项，学出来的策略可能变成什么样？</summary><div class="quiz-a">只要落地就算成功，智能体可能学会高速硬着陆或以危险姿态砸向地面，说明奖励设计直接塑造行为</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>智能体控制飞行器在月面平稳着陆，需连续决策。它状态连续、动作离散且规模小，是演示 DQN 的经典基准环境。</p>
+<p>- 状态 8 维：位置 x,y、速度 ẋ,ẏ、角度 θ、角速度 θ̇、左右腿是否着地 L,R</p>
+<p>- 动作 4 个：nothing、left、main（主引擎点火）、right</p>
+<p>- 动作需 one-hot 编码成 4 维后与状态拼接</p>
+<details class="quiz"><summary>为什么 Lunar Lander 适合直接用 DQN 的 max 形式，而机械臂控制不适合？</summary><div class="quiz-a">它的动作只有 4 个离散选项，可以穷举求最大 Q；连续动作空间无法穷举。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=145" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p145 3.3 学习状态值函数</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=106" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p106 第三课 第一周1.1 欢迎来到第三课</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6.html"><small>上一张</small>最大深度</a><a class="next" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html"><small>下一张</small>有放回抽样</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

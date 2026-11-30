@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="梯度下降中控制每次参数更新幅度的正数超参数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>学习率 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>学习率</h1><div class="aliases">learning rate · alpha · α · 步长</div><p class="lede">梯度下降中控制每次参数更新幅度的正数超参数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>学习率 α 决定沿梯度方向一次迈多远，更新量等于 α 乘以偏导数。它不参与模型对数据的预测，只影响优化过程走得多快、会不会冲过最小值，需要人为设定或调整。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>调节梯度下降的收敛速度与稳定性</li><li>训练发散时调小、收敛过慢时调大</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>过大：可能越过最小值来回震荡甚至发散</li><li>过小：每次更新太小，迭代次数多、训练慢</li><li>属于超参数，不由梯度下降本身学出来</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不要与模型参数 w、b 混淆：参数是优化对象，学习率是控制优化的设定值。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>训练时损失不降反增、数值越来越大，最该先怀疑哪个设置？</summary><div class="quiz-a">学习率过大，更新步长越过了最小值导致发散。</div></details>
+<details class="quiz"><summary>学习率是训练结束后会得到的模型参数吗？</summary><div class="quiz-a">不是，它是训练前设定的超参数，模型参数是 w 和 b。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>学习率 α 决定梯度下降每一步走多远。它同时影响收敛速度和能否收敛：太小则慢，太大则可能越过最小值甚至发散。即使 α 固定不变，随着接近最小值导数变小，实际步长也会自动减小。</p>
+<p>- 更新步长 ΔW = -α·dJ(W)/dW，由 α 与该点导数共同决定</p>
+<p>- α 过小：算法仍能工作，但每次只迈极小步，需大量迭代</p>
+<p>- α 过大：可能 overshoot，反复跨越最小值两侧，甚至发散</p>
+<details class="quiz"><summary>把 α 设成 1e-8，梯度下降会报错或失败吗？</summary><div class="quiz-a">不会失败，代价函数仍会下降，但每步移动极小，需要极多迭代才能接近最小值。</div></details>
+<details class="quiz"><summary>α 保持不变，为什么接近最小值时步长会自己变小？</summary><div class="quiz-a">因为步长等于 α 乘以导数，越接近最小值斜率越接近 0，乘积自然变小。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=18" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p18 4.4 学习率</a> · 2026-11-30</p>
+<p>学习率决定优化算法每一步沿更新方向走多远。太小会使迭代次数过多、收敛缓慢；太大可能越过极小值并来回震荡。Adam 会为每个参数自适应调整有效学习率，但仍需要传入一个初始全局学习率。</p>
+<p>- 控制每步更新幅度，必须大于 0。</p>
+<p>- 太小导致收敛慢，太大导致震荡或过冲。</p>
+<p>- Adam 示例初始全局学习率设为 10^-3。</p>
+<details class="quiz"><summary>使用 Adam 是否意味着完全不用设置学习率？</summary><div class="quiz-a">不是，仍需设置初始全局学习率，并建议尝试不同取值做少量调参。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=70" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p70 4.1 高级优化方法</a> · 2026-11-30</p>
+<p>它乘以导数项决定实际移动幅度；α 太大可能越过最小值，太小则更新缓慢。本讲只建立方向直觉，α 的取值留待后续讨论。</p>
+<p>- α 必须为正；负值会反转更新方向</p>
+<p>- 实际更新量 = α × 导数项</p>
+<p>- α 只缩放步长，不决定方向；方向由导数项符号决定</p>
+<details class="quiz"><summary>学习率决定更新方向还是步长？</summary><div class="quiz-a">步长；方向由导数项符号决定。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=17" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降</a> · 2026-11-30</p>
+<p>α 太小会让每次移动很短、收敛很慢；α 太大会越过最小值，出现震荡甚至不收敛。实际调参要结合代价函数随迭代次数的曲线，在稳定下降前提下选尽可能大的合理值。</p>
+<p>- α 过小：J 稳定下降但迭代次数很多</p>
+<p>- α 过大：J 震荡、有时上升甚至持续上升</p>
+<p>- 不能把极小 α 当最终配置，只适合调试</p>
+<details class="quiz"><summary>训练时 J 随迭代次数有时上升有时下降，可能原因有哪些？如何处理？</summary><div class="quiz-a">常见是 α 过大，也可能是代码 bug；先减小 α，仍异常则用小 α 检查实现。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=28" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率</a> · 2026-11-30</p>
+<p>α 决定沿梯度反方向迈多大一步：太小则收敛极慢，太大则可能越过最小值甚至使代价每轮上升、发散。它是需要通过诊断手段（观察学习曲线）来调整的关键超参数。</p>
+<p>- α 过大时 J 可能在每次迭代后上升，表现为学习曲线上翘。</p>
+<p>- α 过小时 J 持续下降但极其缓慢，训练耗时长。</p>
+<p>- α 是超参数，不在训练中被梯度下降直接学习得到。</p>
+<details class="quiz"><summary>学习曲线上 J 每轮小幅上升但从不下降，改变 α 应该往哪个方向调？</summary><div class="quiz-a">调小。步长过大导致每次越过谷底，减小 α 后 J 才会转为下降。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=27" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p27 2.3 判断梯度下降是否收敛</a> · 2026-11-30</p>
+<p>学习率通常取 0 到 1 之间的小正数，例如 0.01。它与导数项相乘，决定参数每次移动的幅度。学习率过大或过小都会影响训练过程。</p>
+<p>- 通常取小正数，如 0.01</p>
+<p>- α 很大时会迈出激进的大步</p>
+<p>- α 很小时会迈出 baby steps，收敛慢</p>
+<details class="quiz"><summary>学习率很大和很小时，梯度下降的步长行为分别如何？</summary><div class="quiz-a">很大时迈大步、较激进；很小时迈小步、收敛慢</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=16" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p16 4.2 梯度下降的实现</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=14" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p14 3.6 可视化举例</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%80%E9%99%A1%E4%B8%8B%E9%99%8D%E6%96%B9%E5%90%91.html">最陡下降方向</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Adam.html">Adam</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E8%BF%AD%E4%BB%A3%E6%9B%B2%E7%BA%BF.html">代价函数迭代曲线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BC%98%E5%8C%96%E5%99%A8.html">优化器</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%85%83%E5%AD%A6%E4%B9%A0.html">元学习</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87%E6%89%AB%E6%8F%8F.html">学习率扫描</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0%E9%A1%B9.html">导数项</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B0%8F%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E8%AF%95%E6%B3%95.html">小学习率调试法</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">正则化参数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%94%A8%E4%BA%8E%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">用于线性回归的梯度下降</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%87%AA%E9%80%82%E5%BA%94%E5%AD%A6%E4%B9%A0%E7%8E%87.html">自适应学习率</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%87%E5%86%B2.html">过冲</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF.html"><small>上一张</small>学习曲线</a><a class="next" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87%E6%89%AB%E6%8F%8F.html"><small>下一张</small>学习率扫描</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

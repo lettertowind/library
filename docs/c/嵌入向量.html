@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="神经网络学出的低维稠密向量，用来表示一个用户或一个物品。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>嵌入向量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>嵌入向量</h1><div class="aliases">embedding · Embedding · 表示向量 · representation vector · v_u · v_m</div><p class="lede">神经网络学出的低维稠密向量，用来表示一个用户或一个物品。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>原始特征（年龄、国家、主演）稀疏且维度不齐，网络把它们压成一个固定长度的稠密向量，语义相近的用户或物品在这个空间里彼此靠近。推荐系统里通常用内积衡量『匹配度』，用平方欧氏距离衡量『相似度』。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把异构的原始特征压缩成可比较的定长表示</li><li>通过向量相似度做召回、去重、相似推荐</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>维度是超参数，视频中用户向量与物品向量都取 32 维</li><li>两个嵌入做内积越大表示越匹配；做平方欧氏距离越小表示越相似</li><li>由内容特征经网络生成，而非像协同过滤那样作为自由参数直接学</li><li>同一空间下的向量可以预计算并存入向量索引供检索</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不要与输入的特征向量混淆：特征向量是网络输入，嵌入是网络输出，前者稀疏、后者稠密。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F.html">特征向量</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%AD%A6%E4%B9%A0.html">特征学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E7%82%B9%E7%A7%AF.html">向量点积</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%A1%94%E6%A8%A1%E5%9E%8B.html">双塔模型</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>同样两个向量的数值，什么时候用内积、什么时候用欧氏距离？</summary><div class="quiz-a">内积用于判断『匹配程度』并直接作为预测值；欧氏距离用于判断『两个物品有多像』，做相似物品检索。</div></details>
+<details class="quiz"><summary>为什么说嵌入向量比原始特征更适合做相似度计算？</summary><div class="quiz-a">原始特征维度不一、类型混杂且稀疏，无法直接比较；嵌入把两者映射到同一稠密空间的同一维度上，距离才有意义。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>嵌入向量用一组实数概括用户偏好或物品属性，便于做相似度或匹配计算。在基于内容的过滤中，用户向量 v_u^(j) 由用户特征映射得到，物品向量 v_m^(i) 由物品特征映射得到，二者点积可预测评分。原始特征维度可以不同，但嵌入后的向量必须同维。</p>
+<p>- 用户向量 v_u^(j) 概括用户偏好。</p>
+<p>- 物品向量 v_m^(i) 概括物品属性。</p>
+<p>- 嵌入维度 d 需相同，如均为 32 维。</p>
+<details class="quiz"><summary>为什么用户向量和物品向量必须同维？</summary><div class="quiz-a">预测评分要用二者点积，维度不同则点积无法定义。</div></details>
+<details class="quiz"><summary>基于内容过滤中 v_u 和 v_m 分别由什么得到？</summary><div class="quiz-a">v_u 由用户特征映射得到，v_m 由物品特征映射得到。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=126" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p126 3.1 协同过滤与基于内容过滤对比</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=127" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p127 3.2 基于内容过滤的深度学习方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%9F%BA%E4%BA%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4%E7%9A%84%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95.html">基于内容过滤的深度学习方法</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%94%A8%E6%88%B7%E7%89%B9%E5%BE%81.html">用户特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%9B%B8%E4%BC%BC%E7%89%A9%E5%93%81%E6%A3%80%E7%B4%A2.html">相似物品检索</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%A1%94%E6%A8%A1%E5%9E%8B.html">双塔模型</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%20L2%20%E5%BD%92%E4%B8%80%E5%8C%96.html">向量 L2 归一化</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%B1%80%E9%83%A8%E8%BF%9E%E6%8E%A5.html"><small>上一张</small>局部连接</a><a class="next" href="../c/%E5%BC%A0%E9%87%8F.html"><small>下一张</small>张量</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

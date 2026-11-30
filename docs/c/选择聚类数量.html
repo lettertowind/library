@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="为 K-means 确定簇数 K 的模型选择问题，而非单纯优化。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>选择聚类数量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>选择聚类数量</h1><div class="aliases">Choosing the number of clusters · choosing K · 选择 K · 簇数选择</div><p class="lede">为 K-means 确定簇数 K 的模型选择问题，而非单纯优化。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>K-means 必须预先给定 K，而无监督学习没有真实标签，同一数据常有多个合理解释。因此 K 不能由算法唯一确定，要结合肘部法、下游任务或业务成本来权衡。关键误区是不能选使代价函数 J 最小的 K。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>运行 K-means 前确定簇数</li><li>比较多个候选 K 的业务效果</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>聚类无标签，K 常本身模糊，同一数据可有多个合理解释。</li><li>不能用最小化 J 选 K：K 增大 J 通常单调不增，K=m 时 J=0。</li><li>肘部法看 J(K) 曲线拐点，但很多曲线没有清晰肘部。</li><li>更可靠的是按聚类结果在下游任务中的效用与成本选择。</li><li>K 是超参数，选择它属于模型选择。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不要追求数据中唯一正确的 K；K 模糊时需人工业务权衡。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/K-means%20%E7%AE%97%E6%B3%95.html">K-means 算法</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%82%98%E9%83%A8%E6%B3%95.html">肘部法</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E4%B8%8B%E6%B8%B8%E4%BB%BB%E5%8A%A1.html">下游任务</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">K-means 代价函数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么不能选使 J 最小的 K？</summary><div class="quiz-a">K 越大 J 越低，K=m 时 J=0，会总选最大 K。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=112" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p112 2.6 选择聚类数量</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%8B%E6%B8%B8%E4%BB%BB%E5%8A%A1.html">下游任务</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%82%98%E9%83%A8%E6%B3%95.html">肘部法</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/K-means%20%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9.html">K-means 图像压缩</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%80%86%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>上一张</small>逆强化学习</a><a class="next" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html"><small>下一张</small>逻辑回归</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="组合多棵决策树共同预测的集成学习方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>树集成 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>树集成</h1><div class="aliases">tree ensemble · ensemble of trees · 树集成模型</div><p class="lede">组合多棵决策树共同预测的集成学习方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>树集成通过训练多棵不同的决策树并综合它们的输出，降低单棵树的方差、提升泛化能力。构建时常用有放回抽样生成多个随机训练集，使每棵树在不同数据上训练，从而产生多样性。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>提升决策树模型的稳定性和准确率</li><li>随机森林、梯度提升树等集成方法的基础</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>由多棵决策树组合而成，而非依赖单棵树</li><li>通过数据随机化（如有放回抽样）增加树之间的多样性</li><li>综合多棵树的结果可降低过拟合与方差</li><li>有放回抽样是构建树集成的关键 building block</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>具体如何训练和组合多棵树（如随机森林、boosting）在后续内容展开，本节只介绍数据重采样基础。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>树集成为什么需要多棵不同的树？</summary><div class="quiz-a">多棵树提供多样性，综合预测可降低单棵树的方差和过拟合风险。</div></details>
+<details class="quiz"><summary>有放回抽样在树集成中起什么作用？</summary><div class="quiz-a">生成多个相似但不同的随机训练集，让不同树在不同数据上训练，从而增加树间多样性。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>树集成不依赖单棵树的判断，而是训练多棵「看似合理但略有差异」的决策树，预测时让每棵树各自推理再聚合。它解决的是单棵决策树对训练数据小扰动高度敏感的问题：多树投票稀释了任一单树的影响，使预测更准确、更稳健。本节示例用三棵树对同一测试样本投票，2 票 cat 对 1 票 not cat，最终输出 cat。</p>
+<p>- 定义为多棵决策树的集合，预测由聚合各树结果得到</p>
+<p>- 本节聚合方式为多数投票，各树等权；示例 m=3</p>
+<p>- 动机：单棵树对数据小变化敏感，根分裂特征可能翻转</p>
+<details class="quiz"><summary>树集成相对单棵决策树，改善的关键环节是训练阶段还是预测阶段？本节实际讲了哪个？</summary><div class="quiz-a">改善来自两者配合：训练阶段造出多棵有差异的树，预测阶段聚合。本节只讲了预测阶段的多数投票，训练侧的抽样方法留到后续。</div></details>
+<details class="quiz"><summary>如果集成中所有树都在同一份数据上用同样方式训练出来，会出什么问题？</summary><div class="quiz-a">各树高度相同、投票完全一致，集成就等价于单棵树，既拿不到鲁棒性收益，也白白增加训练与推理成本。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=100" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p100 3.1 使用多个决策树</a> · 2026-11-30</p>
+<p>通过 bagging 或 boosting 组合大量树，显著提升表格数据上的预测性能，代价是计算更贵、结构更难解释。</p>
+<p>- 表格数据上精度通常优于单棵决策树</p>
+<p>- 计算成本高于单树，但仍属训练较快的模型族</p>
+<p>- 作为整体难以直接阅读，需要专门可视化</p>
+<details class="quiz"><summary>树集成相比单棵决策树，性能与代价各有什么变化？</summary><div class="quiz-a">精度提升，尤其表格数据；代价是计算更贵、整体难以直接解释。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=104" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p104 3.5 何时使用决策树</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=101" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p101 3.2 有放回抽样</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Bagging%EF%BC%88%E8%87%AA%E5%8A%A9%E8%81%9A%E5%90%88%EF%BC%89.html">Bagging（自助聚合）</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/Boosting%EF%BC%88%E6%8F%90%E5%8D%87%E6%B3%95%EF%BC%89.html">Boosting（提升法）</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/XGBoost.html">XGBoost</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E6%95%B0%E6%8A%95%E7%A5%A8.html">多数投票</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%A8%A1%E5%9E%8B%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7.html">模型可解释性</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E6%A3%AE%E6%9E%97.html">随机森林</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%B2%81%E6%A3%92%E6%80%A7.html">鲁棒性</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%A0%87%E7%AD%BE.html"><small>上一张</small>标签</a><a class="next" href="../c/%E6%A0%B7%E6%9C%AC%E8%A1%8C%E5%B8%83%E5%B1%80%E7%BA%A6%E5%AE%9A.html"><small>下一张</small>样本行布局约定</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

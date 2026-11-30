@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="保存最近若干条经验元组、供训练时反复取样的数据缓冲区">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>经验回放缓冲区 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>经验回放缓冲区</h1><div class="aliases">replay buffer · 经验回放 · 经验池 · 回放缓冲区</div><p class="lede">保存最近若干条经验元组、供训练时反复取样的数据缓冲区</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>智能体与环境交互产生的 (s,a,r,s&#x27;) 不立即丢弃，而是存入固定容量的缓冲区。训练时从中采样构造训练集，使同一批数据被多次利用，也让样本之间相关性下降、训练更稳。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>离线或在线强化学习中复用交互数据</li><li>控制内存占用：只保留最近 N 条（如 10000 条）经验</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>常见实现是固定容量队列，满后丢弃最旧的经验</li><li>好处一：一条经验可被多次用于训练，样本效率高</li><li>好处二：打散时间上相邻的样本，减弱相关性</li><li>容量是内存与数据新鲜度的权衡，视频取最近 10000 条</li><li>好坏动作的经验都保留，不因奖励低而丢弃</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>并非「存全部历史」；容量过小会导致旧经验迅速丢失，过大则内存开销高且样本分布陈旧。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%BB%8F%E9%AA%8C%E5%85%83%E7%BB%84.html">经验元组</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/DQN%EF%BC%88Deep%20Q-Network%EF%BC%89.html">DQN（Deep Q-Network）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>如果去掉 replay buffer，每采一条数据就训练一次，会有什么问题？</summary><div class="quiz-a">样本只能被用一次、效率低，且连续样本高度相关，网络训练容易不稳定。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=145" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p145 3.3 学习状态值函数</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/DQN%EF%BC%88Deep%20Q-Network%EF%BC%89.html">DQN（Deep Q-Network）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F.html">小批量</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%8F%E9%AA%8C%E5%85%83%E7%BB%84.html">经验元组</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/Q%20%E7%BD%91%E7%BB%9C.html">Q 网络</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BD%AF%E6%9B%B4%E6%96%B0.html">软更新</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BB%8F%E9%AA%8C%E5%85%83%E7%BB%84.html"><small>上一张</small>经验元组</a><a class="next" href="../c/%E8%81%94%E9%82%A6%E5%AD%A6%E4%B9%A0.html"><small>下一张</small>联邦学习</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

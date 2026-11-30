@@ -4,6 +4,8 @@ aliases: [checkers playing program, 跳棋对弈程序, self-play checkers]
 kind: concept
 domain: 计算机/AI/基础
 tags: [概念/concept, 领域/计算机]
+stage: "P3 · 2.1 机器学习定义"
+order: 3
 created: 2026-11-30
 updated: 2026-11-30
 ---

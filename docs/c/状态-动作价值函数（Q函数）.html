@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在策略 π 下从状态 s 执行动作 a 后能获得的期望折扣回报">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>状态-动作价值函数（Q函数） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>状态-动作价值函数（Q函数）</h1><div class="aliases">Q函数 · Q(s · a) · state-action value function · action value function</div><p class="lede">在策略 π 下从状态 s 执行动作 a 后能获得的期望折扣回报</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Q(s,a) 给每个「状态—动作」对打分，衡量这个动作有多好。有了它，最优策略就是每个状态选 Q 值最大的动作，从而把「如何决策」转化为「如何准确估计 Q」。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>离散动作空间中的动作选择依据</li><li>作为 DQN 等算法的学习目标</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>本课用参数为 W,b 的神经网络 Q_{W,b}(s,a) 近似它</li><li>输入为 (s,a) 拼接向量（Lunar Lander 中是 12 维），输出一个标量</li><li>动作选择规则 a*=argmax_a Q(s,a)，需对每个动作各算一次</li><li>示例网络：两个 64 单元隐藏层 + 1 个输出单元</li><li>它与 Bellman 方程构成自洽关系，是训练的出发点</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>Q(s,a) 的值依赖所评估的策略 π；不同策略下的 Q 不可直接比较。动作连续时无法穷举 argmax。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%B4%9D%E5%B0%94%E6%9B%BC%E6%96%B9%E7%A8%8B.html">贝尔曼方程</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/DQN%EF%BC%88Deep%20Q-Network%EF%BC%89.html">DQN（Deep Q-Network）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%80%E4%BC%98%E7%AD%96%E7%95%A5.html">最优策略</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81.html">状态</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>已知 Q(s, nothing)=1.2、Q(s, left)=0.8、Q(s, main)=12.5、Q(s, right)=0.3，贪心策略会选哪个动作？为什么？</summary><div class="quiz-a">选 main（点火主引擎），因为它的 Q 值最大，argmax 取到它。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=145" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p145 3.3 学习状态值函数</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Bootstrapping%EF%BC%88%E8%87%AA%E4%B8%BE%EF%BC%89.html">Bootstrapping（自举）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/DQN%EF%BC%88Deep%20Q-Network%EF%BC%89.html">DQN（Deep Q-Network）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E8%BE%93%E5%87%BA%20Q%20%E7%BD%91%E7%BB%9C.html">多输出 Q 网络</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Q%20%E7%BD%91%E7%BB%9C.html">Q 网络</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html"><small>上一张</small>状态-动作价值函数</a><a class="next" href="../c/%E7%8A%B6%E6%80%81%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html"><small>下一张</small>状态价值函数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

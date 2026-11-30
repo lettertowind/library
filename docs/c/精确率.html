@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="被判为异常的样本中真正异常的比例，TP/(TP+FP)。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>精确率 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>精确率</h1><div class="aliases">Precision · 查准率</div><p class="lede">被判为异常的样本中真正异常的比例，TP/(TP+FP)。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>精确率回答『报警有多少是真的』。在异常检测里它直接对应误报率的高低：精确率低意味着大量正常样本被误标为异常，运维成本高。它只看模型报出来的那部分，不看漏掉的。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>衡量异常检测的误报代价</li><li>类别不平衡时替代准确率评估模型</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>分母是模型预测为正的样本数</li><li>只关心报警质量，不反映漏检</li><li>样本极度不平衡时，精确率比准确率更有信息量</li><li>与召回率通常此消彼长，随阈值移动</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>当正类极少且模型几乎不报警时，精确率可能很高却毫无实用价值，必须与召回率同看。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E4%B8%8D%E5%B9%B3%E8%A1%A1.html">类别不平衡</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个从不报警的异常检测器，精确率会怎样？</summary><div class="quiz-a">无定义或无意义（分母为 0），即使有值也不能说明模型可用。</div></details>
+<details class="quiz"><summary>精确率低在业务上意味着什么？</summary><div class="quiz-a">报警里混有大量正常样本，人工排查成本被浪费。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>Precision=TP/(TP+FP)，分母是「被模型判为正类的总数」。它回答：模型报警时，有多大比例是真警。补充信息：分母由 TP 与 FP 两部分组成，与 FN 无关；因此模型漏报很多也不会直接降低 precision。</p>
+<p>- 公式 TP/(TP+FP)，分母等于 #{Ŷ=1}</p>
+<p>- 只关心模型预测为正的那部分，忽略漏报的 FN</p>
+<p>- 模型从不预测正类时 TP=FP=0，为 0/0，实践中记 0</p>
+<details class="quiz"><summary>某模型 TP=15、FP=5、FN=10，precision 是多少？若它从不预测正类呢？</summary><div class="quiz-a">15/(15+5)=75%；从不预测正类时 0/0，实践中记 0。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=90" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p90 4.1 倾斜数据集的误差指标</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=116" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p116 3.4 开发与评估异常检测系统</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%B0%83%E5%92%8C%E5%B9%B3%E5%9D%87%E6%95%B0.html">调和平均数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/F1%20%E5%88%86%E6%95%B0.html">F1 分数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/P-R%20%E6%9B%B2%E7%BA%BF.html">P-R 曲线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/TPFPFNTN%20%E5%9B%9B%E9%A1%B9%E8%AE%A1%E6%95%B0.html">TPFPFNTN 四项计数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%87%86%E7%A1%AE%E7%8E%87%EF%BC%88Accuracy%EF%BC%89.html">准确率（Accuracy）</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5.html">混淆矩阵</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%B1%BB%E5%88%AB%E4%B8%8D%E5%B9%B3%E8%A1%A1.html">类别不平衡</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html">精确率-召回率权衡</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E9%98%88%E5%80%BC.html">阈值</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%B1%BB%E5%88%AB%E7%89%B9%E5%BE%81.html"><small>上一张</small>类别特征</a><a class="next" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html"><small>下一张</small>精确率-召回率权衡</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

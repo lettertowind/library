@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="以迭代次数为横轴、代价函数值为纵轴的训练诊断曲线。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>代价函数迭代曲线 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>代价函数迭代曲线</h1><div class="aliases">J-迭代曲线 · cost vs iterations plot · 代价函数曲线 · J 随迭代次数变化曲线</div><p class="lede">以迭代次数为横轴、代价函数值为纵轴的训练诊断曲线。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它把每次迭代后的 J 画出来，用来判断梯度下降是否稳定下降。正常时应持续下降并逐渐收敛；若有时上升有时下降，通常提示学习率过大或代码有 bug。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断梯度下降是否正常工作</li><li>比较不同学习率下的收敛表现</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>J 每次迭代下降：方向和实现基本正确</li><li>J 有时升有时降：可能 α 过大或代码 bug</li><li>J 持续上升：先减小 α，再检查符号等实现</li><li>单看曲线不能区分 α 过大与代码 bug</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>需要配合小学习率调试；不能仅凭曲线判断学习率最优。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E6%95%9B.html">收敛</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>J 每次迭代都下降，能否说明学习率最优？</summary><div class="quiz-a">不能；只说明更新方向与实现基本正确，α 可能仍偏小。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=28" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0%E6%9B%B4%E6%96%B0%E7%AC%A6%E5%8F%B7%E9%94%99%E8%AF%AF.html">参数更新符号错误</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87%E6%89%AB%E6%8F%8F.html">学习率扫描</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B0%8F%E5%AD%A6%E4%B9%A0%E7%8E%87%E8%B0%83%E8%AF%95%E6%B3%95.html">小学习率调试法</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E5%9B%BE%E5%83%8F.html"><small>上一张</small>代价函数图像</a><a class="next" href="../c/%E4%BB%A5%E6%95%B0%E6%8D%AE%E4%B8%BA%E4%B8%AD%E5%BF%83%E7%9A%84%E6%96%B9%E6%B3%95.html"><small>下一张</small>以数据为中心的方法</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

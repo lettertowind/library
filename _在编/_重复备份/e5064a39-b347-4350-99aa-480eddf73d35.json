@@ -1,0 +1,1199 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=31\n\n# (强推|双字)最新吴恩达机器学习 Deeplearning.ai 课程 p31 第三周 1.1 动机与目的\n\n## 课程定位与本节主题\n本节位于课程第三周，主题是从线性回归过渡到分类问题，并引出 **logistic regression**。讲师说明，完成第三周后，学习者将完成该 specialization 的第一门课程。上周学习的 **linear regression** 用于预测一个数值；本周学习的 **classification** 则要求输出变量 \\(y\\) 只能取少数几个可能值，而不是无限范围内的任意数。\n\n本节核心目标：\n- 明确 **classification** 与 **binary classification** 的定义和符号约定。\n- 说明为什么 **linear regression** 不适合直接用于分类。\n- 引出用于二分类的 **logistic regression**，并澄清其名称中 “regression” 容易造成的误解。\n\n## 分类问题与二分类定义\n**Classification** 指预测离散类别而非连续数值的任务。**Binary classification** 是只有两个可能输出的分类问题，即只有两个 possible classes 或 possible categories。视频中 “class” 与 “category” 基本可互换使用，均表示类别。\n\n二分类中通常记输出变量为：\n\\[\ny \\in \\{0,1\\}\n\\]\n其中 \\(0\\) 和 \\(1\\) 是两个类别标签。讲师通常使用数字 \\(0\\) 和 \\(1\\) 表示答案，因为这样更容易与后续学习算法实现相匹配；口头表述时也可说 no/yes 或 false/true。\n\n视频给出的二分类示例：\n- 判断一封电子邮件是否为垃圾邮件：输出为 no 或 yes。\n- 判断一笔在线金融交易是否为欺诈交易：给定交易，学习算法判断其是否 fraudulent。\n- 判断肿瘤是否为恶性：输出为 malignant 或 benign。\n\n## 正类与负类的约定\n二分类中常用以下标签约定：\n- false、no、\\(0\\)：常称为 **negative class**，即负类。\n- true、yes、\\(1\\)：常称为 **positive class**，即正类。\n\n应特别注意：negative 与 positive 并不必然表示“坏”与“好”或“邪恶”与“善良”。它们只表示某种属性的“缺失/不存在”与“存在”。例如：\n- 非垃圾邮件可称为 negative example，因为“是否为垃圾邮件”的答案为 no 或 \\(0\\)。\n- 垃圾邮件可称为 positive training example，因为“是否为垃圾邮件”的答案为 yes 或 \\(1\\)。\n- 同理，positive/negative 可表示欺诈活动的存在/缺失，或肿瘤恶性的存在/缺失。\n\n哪个类别记为 \\(0\\)、哪个记为 \\(1\\) 具有一定任意性，通常两种选择都可能工作。不同工程师可能交换正负类定义，例如把“好邮件的存在”“真实金融交易的存在”或“健康患者”作为 positive class。关键是与具体任务和后续实现保持一致。\n\n## 用线性回归处理分类：方法与阈值\n在肿瘤分类示例中，训练集展示如下：\n- 横轴：tumor size，即肿瘤大小。\n- 纵轴：标签 \\(y\\)。\n- malignant：class \\(1\\)，positive class，yes class。\n- benign：class \\(0\\)，negative class。\n\n讲师说明，第一周首次讨论分类时曾把类别画在数轴上；本节则将类别 \\(0\\) 和 \\(1\\) 画在纵轴上。视频未给出该示例的样本量、线性回归参数具体取值或完整数值表；可明确记录的实例参数是分类阈值 \\(0.5\\)。\n\n一种直接尝试是：对带 \\(0/1\\) 标签的数据使用已知的 **linear regression**，拟合一条直线。视频中以 \\(f(x)\\) 表示该拟合直线。若按线性回归常规记法，可写作：\n\\[\nf_{w,b}(x)=wx+b\n\\]\n但视频本节只称 \\(f(x)\\)，未展开参数与代价函数。\n\n线性回归的问题是：它不只预测 \\(0\\) 和 \\(1\\)，而会预测 \\(0\\) 到 \\(1\\) 之间的所有数，甚至可能预测小于 \\(0\\) 或大于 \\(1\\) 的值。但分类任务希望预测类别。\n\n一种可行尝试是设定阈值 \\(0.5\\)，并使用如下分类规则：\n\\[\n\\hat{y}=\n\\begin{cases}\n0, & f(x)<0.5 \\\\\n1, & f(x)\\ge 0.5\n\\end{cases}\n\\]\n其中 \\(\\hat{y}\\) 表示模型预测的类别。阈值 \\(0.5\\) 与最佳拟合直线相交于某一点；从该点作一条垂直线，左侧样本预测为 \\(y=0\\)，右侧样本预测为 \\(y=1\\)。这条垂直分界线在本视频中也被称为 **decision boundary**，即决策边界，下一视频会进一步讲解。\n\n在该初始数据集上，线性回归加 \\(0.5\\) 阈值看起来可能给出合理结果。\n\n## 反例：新增右侧样本导致决策边界偏移\n讲师通过增加一个额外训练样本说明线性回归用于分类的不稳健性。操作如下：\n- 在数据右侧很远处增加一个训练样本。\n- 同时延长横轴范围。\n- 直观上，这个新增样本不应改变原有数据点的分类结论。\n- 原先画出的垂直分界线仍应合理：小于该分界点对应肿瘤大小应分类为 \\(0\\)，大于该分界点应分类为 \\(1\\)。\n\n但是，一旦加入右侧额外样本，线性回归的最佳拟合直线会发生移动。继续使用阈值 \\(0.5\\) 时，\\(0.5\\) 与最佳拟合直线的新交点右移，因此 decision boundary 也右移。结果是：新分界点左侧全部预测为 \\(0\\)，即非恶性；右侧全部预测为 \\(1\\)，即恶性。\n\n这会带来错误分类风险：原本按旧边界应判为恶性的较大肿瘤，可能因为新边界右移而被判为良性；而直观上，肿瘤很大时算法应将其分类为 malignant。新增一个“远在右侧、似乎不应改变任何结论”的样本，却使学习到的分类函数明显变差。因此，线性回归用于分类时，最佳拟合直线和决策边界容易受极端样本影响。\n\n## Logistic Regression 的引出\n为避免上述问题，讲师引出 **logistic regression**。其关键特点是：\n- 用于分类，而不是一般连续数值回归。\n- 输出值始终位于 \\(0\\) 与 \\(1\\) 之间：\n\\[\n0 \\le f(x) \\le 1\n\\]\n- 可避免线性回归直接用于分类时出现的输出越界与决策边界受极端样本影响等问题。\n- 用于解决 **binary classification** 问题，输出标签 \\(y\\) 为 \\(0\\) 或 \\(1\\)。\n\n需要特别澄清：**logistic regression** 名字中虽含 “regression”，但实际上用于分类。这个名称是历史原因造成的。不要因为名称而误以为它用于回归连续数值；本节语境中，它用于二分类。\n\n## 算法要素梳理\n\n### Linear Regression 用于分类的尝试\n按“目标—假设—步骤—代价函数—适用条件”梳理如下：\n\n- **目标**：原本用于预测一个数值；若强行用于分类，则通过阈值把连续输出映射为 \\(0/1\\) 类别。\n- **假设**：用一条直线 \\(f(x)\\) 拟合带 \\(0/1\\) 标签的数据；\\(f(x)\\) 可输出任意实数，可能小于 \\(0\\)、位于 \\(0\\) 到 \\(1\\) 之间，或大于 \\(1\\)。若采用常规参数记法可写为 \\(f_{w,b}(x)=wx+b\\)，但视频本节仅以 \\(f(x)\\) 表示，未展开参数。\n- **步骤**：先对训练数据拟合最佳拟合直线；再选择阈值 \\(0.5\\)；最后按规则 \\(\\hat{y}=0\\)（若 \\(f(x)<0.5\\)）与 \\(\\hat{y}=1\\)（若 \\(f(x)\\ge0.5\\)）分类。\n- **代价函数**：本节视频未给出，未展开。\n- **适用条件**：适用于回归任务；不推荐用于 classification。虽然某些数据上可能“侥幸”工作，但通常效果不好，尤其当数据中存在远离主群的样本时，最佳拟合直线与 decision boundary 会明显偏移。\n\n### Logistic Regression（本节引入）\n按同一框架梳理如下：\n\n- **目标**：解决 **binary classification**，预测标签 \\(y\\in\\{0,1\\}\\)。\n- **假设**：模型输出值始终在 \\(0\\) 到 \\(1\\) 之间，即 \\(0\\le f(x)\\le1\\)。具体函数形式与参数化将在下一视频及后续展开。\n- **步骤**：本节只作动机性引入，未给出完整训练步骤；下一视频将介绍 logistic regression 用于分类。\n- **代价函数**：本节未给出。\n- **适用条件**：适用于二分类问题，输出标签为 \\(0\\) 或 \\(1\\)。名称虽含 regression，但用于 classification，而不是一般连续值回归。\n\n## 常见误解、边界情况与方法对比\n- **误解：logistic regression 因为名字含 regression，所以用于回归。**  \n  讲师明确指出，logistic regression 虽名为 regression，但实际用于分类；名称来自历史原因。\n\n- **误解：negative class 表示“坏”，positive class 表示“好”。**  \n  negative/positive 只表示某种属性的缺失/存在，不表示道德或质量上的坏/好。\n\n- **边界情况：哪个类别记为 \\(0\\)、哪个记为 \\(1\\) 并非绝对。**  \n  对非垃圾邮件与垃圾邮件，哪个称为 false/\\(0\\)、哪个称为 true/\\(1\\) 具有一定任意性；不同工程师可能交换正负类定义，例如把“好邮件”“真实交易”或“健康患者”作为 positive class。\n\n- **方法对比：linear regression 与 classification。**  \n  linear regression 预测一个数值，输出可为无限范围内的实数；classification 预测离散类别，二分类中 \\(y\\in\\{0,1\\}\\)。线性回归加阈值在初始简单数据上可能看似合理，但新增右侧极端样本后，最佳拟合直线移动，\\(0.5\\) 交点移动，decision boundary 右移，导致分类结论改变。\n\n- **实践建议：线性回归用于分类通常不佳。**  \n  讲师建议完成 optional lab，其中提供交互式图，尝试用线性回归在两个类别间分类；学习者可观察到这种做法经常效果不好。讲师本人不使用 linear regression 做 classification。随后课程将进入 logistic regression。\n\n## 本节结论\n- 分类任务预测离散类别；二分类只有两个类别，常用 \\(y\\in\\{0,1\\}\\) 表示。\n- \\(0\\)/false/no 常称 negative class，\\(1\\)/true/yes 常称 positive class；正负不代表好坏，且类别 \\(0/1\\) 的指定可交换。\n- 线性回归预测连续数值，不适合直接用于分类；用 \\(0.5\\) 阈值虽可能在简单数据上工作，但新增右侧极端样本会使最佳拟合直线和 decision boundary 偏移，导致分类变差。\n- logistic regression 用于二分类，输出值始终在 \\(0\\) 到 \\(1\\) 之间，可避免上述问题；其名称含 regression 但实际用于 classification。\n- 下一视频将详细讲解 logistic regression 与 decision boundary。",
+  "transcript": {
+    "language": "en",
+    "full_text": "Welcome to the third week of this course. By the end of this week, you have completed the first course of this specialization. So, let's jump in. Last week, you learned about linear regression, which predicts a number. This week, you learn about classification, where your output variable Y can take on only one of a small handful of possible values instead of any number in an infinite range of numbers. It turns out that linear regression is not a good algorithm for classification problems. Let's take a look at Y, and this will lead us into a different algorithm called logistic regression, which is one of the most popular and most widely used learning algorithms today. Here are some examples of classification problems. Recall the example of trying to figure out whether an email is spam. So, the answer you want to output is going to be either a no or a yes. Another example would be figuring out if an online financial transaction is fraudulent. Fiting online financial fraud is something I once worked on, and it was strangely exhilarating because I knew there were forces out there trying to steal money, and my team's job was to stop them. So, the problem is, given a financial transaction, can your learning algorithm figure out is this transaction fraudulent, such as what's the strategy called stolen. Another example with touched on before was trying to classify a tumor as the latent versus not. In each of these problems, the variable that you want to predict can only be one of two possible values, no or yes. This type of classification problem where there are only two possible outputs is called binary classification, where there were binary refers to there being only two possible classes or two possible categories. In these problems, I will use the terms class and category relatively interchangeably. They mean basically the same thing. By convention, we can refer it to these two classes or categories in a few common ways. We often designate classes as no or yes, or sometimes equivalently false or true, or very commonly using the numbers zero or one, following the common convention in computer science with zero denoting falls and one denoting true. I'm usually going to use the numbers zero and one to represent the answer why, because that would fit in most easily with the types of learning algorithms we want to implement. But when we talk about it, we'll often say no or yes, or false or true, as well. One of the technologies commonly used is to call the false or zero class the negative class and the true or the one class the positive class. For example, for spam classification and email that is not spam may be referred to as a negative example, because the output to the question of is the spam, the output is no or zero. In contrast, an email that is spam might be referred to as a positive training example, because the answer to is the spam is yes or true or one. To be clear, negative and positive do not necessarily mean bad versus good or evil versus good. It's just that negative and positive examples are used to convey the concepts of absence or zero or false versus a presence or true or one of something you might be looking for such as the absence or presence of the spam-iness or the spam property of an email or the absence of presence of fraud and activity or absence of presence of monolickness. Between non-s spam and spam emails, which one you call false or zero and which one you call true or one is a little bit arbitrary, often either choice could work. So different engineer might actually swap around and have the positive class be the presence of a good email or the positive class be the presence of a real financial transaction or a healthy patient. So, how do you build a classification algorithm? Here's the example of a training set for classifying if a tumor is malignant, a class one positive class, yes class or benign class zero or negative class. A plotted both the tumor size on the horizontal axis as well as the label Y on the vertical axis. By the way, in week one, when we first talked about classification, this is how we previously visualized it on the number line, except that now we're calling the classes zero and one and plotting them on the vertical axis. Now, one thing you could try on this training set is to apply the algorithm you already know, linear regression and try to find a straight line to the data. If you do that, maybe the straight line looks like this, right, and that's your f of x. Line regression predicts not just the values zero and one, but all numbers between zero and one or even less than zero or greater than one. But here, we want to predict categories. One thing you could try is to pick a threshold of say 0.5, so that if the model outputs the value below 0.5, then you predict why equals zero or not malignant. And if the model outputs the number equal to or greater than 0.5, then predict why equals one or malignant. Notice that this threshold value is 0.5 intersects the best fit straight line at this point. So if you draw this vertical line here, everything to the left ends up with a prediction of why equals zero and everything on the right ends up with a prediction of why equals one. Now, for this particular data set, it looks like linear regression could do something reasonable. But now, let's see what happens if your data set has one more training example. This one way over here on the right. Let's also extend the horizontal axis. Notice that this training example shouldn't really change how you classify the data points. This vertical dividing line that we drew just now still makes sense as the cut off where two miss smaller than this should be classified as zero and two miss greater than this should be classified as one. But once you've added this extra training example on the right, the best fit line for linear regression will shift over like this. And if you continue using the threshold of 0.5, you now notice that everything to the left of this point is predicted as zero, non malignant, and everything to the right of this point is predicted to be one or malignant. This isn't what we want, because adding that example way to the right shouldn't change any of our conclusions about how to classify malignant versus benign tumors. But if you try to do this with linear regression, adding this one example, which feels like it shouldn't be changing anything, it ends up with us learning a much worse function for this classification problem. Clearly, when the tumor is large, we want the algorithm to classify it as malignant. So what we just saw was linear regression causes the best fit line when we added one more example to the right, to shift over and thus the dividing line also called the decision boundary to shift over to the right. You learn more about the decision boundary in the next video. You also learn about an algorithm called logistic regression, where the output value of the outcome will always be between zero and one, and the algorithm will avoid these problems that we're seeing on the slide. By the way, one thing confusing about the name logistic regression is that even though it has the word regression in it, it's actually used for classification. Don't be confused by the name, which was given for historical reasons, it's actually used to solve binary classification problems with the output label y is either zero or one. In the upcoming optional lab, you also get to take a look at what happens when you try to use linear regression for classification. Sometimes you get lucky and it may work, but often it will not work well, which is why I don't use linear regression myself for classification. In the optional lab, you see an interactive plot that attempts to classify between two categories, and you hopefully notice how this often doesn't work very well. Which is okay, because at most of this need for a different model to do classification toss. So, please check out this optional lab, and after that, we'll go into the next video to look at logistic regression for classification.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "text": "Welcome to the third week of this course. By the end of this week, you have completed the first course of this specialization."
+      },
+      {
+        "start": 8.0,
+        "end": 10.0,
+        "text": "So, let's jump in."
+      },
+      {
+        "start": 10.0,
+        "end": 15.0,
+        "text": "Last week, you learned about linear regression, which predicts a number."
+      },
+      {
+        "start": 15.0,
+        "end": 26.0,
+        "text": "This week, you learn about classification, where your output variable Y can take on only one of a small handful of possible values instead of any number in an infinite range of numbers."
+      },
+      {
+        "start": 27.0,
+        "end": 43.0,
+        "text": "It turns out that linear regression is not a good algorithm for classification problems. Let's take a look at Y, and this will lead us into a different algorithm called logistic regression, which is one of the most popular and most widely used learning algorithms today."
+      },
+      {
+        "start": 43.0,
+        "end": 47.0,
+        "text": "Here are some examples of classification problems."
+      },
+      {
+        "start": 47.0,
+        "end": 52.0,
+        "text": "Recall the example of trying to figure out whether an email is spam."
+      },
+      {
+        "start": 52.0,
+        "end": 57.0,
+        "text": "So, the answer you want to output is going to be either a no or a yes."
+      },
+      {
+        "start": 57.0,
+        "end": 64.0,
+        "text": "Another example would be figuring out if an online financial transaction is fraudulent."
+      },
+      {
+        "start": 64.0,
+        "end": 77.0,
+        "text": "Fiting online financial fraud is something I once worked on, and it was strangely exhilarating because I knew there were forces out there trying to steal money, and my team's job was to stop them."
+      },
+      {
+        "start": 77.0,
+        "end": 89.0,
+        "text": "So, the problem is, given a financial transaction, can your learning algorithm figure out is this transaction fraudulent, such as what's the strategy called stolen."
+      },
+      {
+        "start": 89.0,
+        "end": 97.0,
+        "text": "Another example with touched on before was trying to classify a tumor as the latent versus not."
+      },
+      {
+        "start": 97.0,
+        "end": 106.0,
+        "text": "In each of these problems, the variable that you want to predict can only be one of two possible values, no or yes."
+      },
+      {
+        "start": 106.0,
+        "end": 121.0,
+        "text": "This type of classification problem where there are only two possible outputs is called binary classification, where there were binary refers to there being only two possible classes or two possible categories."
+      },
+      {
+        "start": 122.0,
+        "end": 132.0,
+        "text": "In these problems, I will use the terms class and category relatively interchangeably. They mean basically the same thing."
+      },
+      {
+        "start": 132.0,
+        "end": 138.0,
+        "text": "By convention, we can refer it to these two classes or categories in a few common ways."
+      },
+      {
+        "start": 138.0,
+        "end": 158.0,
+        "text": "We often designate classes as no or yes, or sometimes equivalently false or true, or very commonly using the numbers zero or one, following the common convention in computer science with zero denoting falls and one denoting true."
+      },
+      {
+        "start": 159.0,
+        "end": 170.0,
+        "text": "I'm usually going to use the numbers zero and one to represent the answer why, because that would fit in most easily with the types of learning algorithms we want to implement."
+      },
+      {
+        "start": 170.0,
+        "end": 177.0,
+        "text": "But when we talk about it, we'll often say no or yes, or false or true, as well."
+      },
+      {
+        "start": 177.0,
+        "end": 189.0,
+        "text": "One of the technologies commonly used is to call the false or zero class the negative class and the true or the one class the positive class."
+      },
+      {
+        "start": 189.0,
+        "end": 203.0,
+        "text": "For example, for spam classification and email that is not spam may be referred to as a negative example, because the output to the question of is the spam, the output is no or zero."
+      },
+      {
+        "start": 203.0,
+        "end": 216.0,
+        "text": "In contrast, an email that is spam might be referred to as a positive training example, because the answer to is the spam is yes or true or one."
+      },
+      {
+        "start": 216.0,
+        "end": 223.0,
+        "text": "To be clear, negative and positive do not necessarily mean bad versus good or evil versus good."
+      },
+      {
+        "start": 223.0,
+        "end": 245.0,
+        "text": "It's just that negative and positive examples are used to convey the concepts of absence or zero or false versus a presence or true or one of something you might be looking for such as the absence or presence of the spam-iness or the spam property of an email or the absence of presence of fraud and activity or absence of presence of monolickness."
+      },
+      {
+        "start": 245.0,
+        "end": 260.0,
+        "text": "Between non-s spam and spam emails, which one you call false or zero and which one you call true or one is a little bit arbitrary, often either choice could work."
+      },
+      {
+        "start": 260.0,
+        "end": 273.0,
+        "text": "So different engineer might actually swap around and have the positive class be the presence of a good email or the positive class be the presence of a real financial transaction or a healthy patient."
+      },
+      {
+        "start": 274.0,
+        "end": 278.0,
+        "text": "So, how do you build a classification algorithm?"
+      },
+      {
+        "start": 278.0,
+        "end": 291.0,
+        "text": "Here's the example of a training set for classifying if a tumor is malignant, a class one positive class, yes class or benign class zero or negative class."
+      },
+      {
+        "start": 291.0,
+        "end": 299.0,
+        "text": "A plotted both the tumor size on the horizontal axis as well as the label Y on the vertical axis."
+      },
+      {
+        "start": 299.0,
+        "end": 314.0,
+        "text": "By the way, in week one, when we first talked about classification, this is how we previously visualized it on the number line, except that now we're calling the classes zero and one and plotting them on the vertical axis."
+      },
+      {
+        "start": 315.0,
+        "end": 325.0,
+        "text": "Now, one thing you could try on this training set is to apply the algorithm you already know, linear regression and try to find a straight line to the data."
+      },
+      {
+        "start": 325.0,
+        "end": 332.0,
+        "text": "If you do that, maybe the straight line looks like this, right, and that's your f of x."
+      },
+      {
+        "start": 332.0,
+        "end": 342.0,
+        "text": "Line regression predicts not just the values zero and one, but all numbers between zero and one or even less than zero or greater than one."
+      },
+      {
+        "start": 342.0,
+        "end": 346.0,
+        "text": "But here, we want to predict categories."
+      },
+      {
+        "start": 346.0,
+        "end": 361.0,
+        "text": "One thing you could try is to pick a threshold of say 0.5, so that if the model outputs the value below 0.5, then you predict why equals zero or not malignant."
+      },
+      {
+        "start": 361.0,
+        "end": 370.0,
+        "text": "And if the model outputs the number equal to or greater than 0.5, then predict why equals one or malignant."
+      },
+      {
+        "start": 370.0,
+        "end": 378.0,
+        "text": "Notice that this threshold value is 0.5 intersects the best fit straight line at this point."
+      },
+      {
+        "start": 378.0,
+        "end": 390.0,
+        "text": "So if you draw this vertical line here, everything to the left ends up with a prediction of why equals zero and everything on the right ends up with a prediction of why equals one."
+      },
+      {
+        "start": 391.0,
+        "end": 397.0,
+        "text": "Now, for this particular data set, it looks like linear regression could do something reasonable."
+      },
+      {
+        "start": 397.0,
+        "end": 402.0,
+        "text": "But now, let's see what happens if your data set has one more training example."
+      },
+      {
+        "start": 402.0,
+        "end": 405.0,
+        "text": "This one way over here on the right."
+      },
+      {
+        "start": 405.0,
+        "end": 409.0,
+        "text": "Let's also extend the horizontal axis."
+      },
+      {
+        "start": 409.0,
+        "end": 415.0,
+        "text": "Notice that this training example shouldn't really change how you classify the data points."
+      },
+      {
+        "start": 415.0,
+        "end": 427.0,
+        "text": "This vertical dividing line that we drew just now still makes sense as the cut off where two miss smaller than this should be classified as zero and two miss greater than this should be classified as one."
+      },
+      {
+        "start": 427.0,
+        "end": 435.0,
+        "text": "But once you've added this extra training example on the right, the best fit line for linear regression will shift over like this."
+      },
+      {
+        "start": 436.0,
+        "end": 453.0,
+        "text": "And if you continue using the threshold of 0.5, you now notice that everything to the left of this point is predicted as zero, non malignant, and everything to the right of this point is predicted to be one or malignant."
+      },
+      {
+        "start": 453.0,
+        "end": 464.0,
+        "text": "This isn't what we want, because adding that example way to the right shouldn't change any of our conclusions about how to classify malignant versus benign tumors."
+      },
+      {
+        "start": 465.0,
+        "end": 477.0,
+        "text": "But if you try to do this with linear regression, adding this one example, which feels like it shouldn't be changing anything, it ends up with us learning a much worse function for this classification problem."
+      },
+      {
+        "start": 477.0,
+        "end": 483.0,
+        "text": "Clearly, when the tumor is large, we want the algorithm to classify it as malignant."
+      },
+      {
+        "start": 483.0,
+        "end": 501.0,
+        "text": "So what we just saw was linear regression causes the best fit line when we added one more example to the right, to shift over and thus the dividing line also called the decision boundary to shift over to the right."
+      },
+      {
+        "start": 501.0,
+        "end": 519.0,
+        "text": "You learn more about the decision boundary in the next video. You also learn about an algorithm called logistic regression, where the output value of the outcome will always be between zero and one, and the algorithm will avoid these problems that we're seeing on the slide."
+      },
+      {
+        "start": 519.0,
+        "end": 529.0,
+        "text": "By the way, one thing confusing about the name logistic regression is that even though it has the word regression in it, it's actually used for classification."
+      },
+      {
+        "start": 529.0,
+        "end": 541.0,
+        "text": "Don't be confused by the name, which was given for historical reasons, it's actually used to solve binary classification problems with the output label y is either zero or one."
+      },
+      {
+        "start": 541.0,
+        "end": 550.0,
+        "text": "In the upcoming optional lab, you also get to take a look at what happens when you try to use linear regression for classification."
+      },
+      {
+        "start": 550.0,
+        "end": 561.0,
+        "text": "Sometimes you get lucky and it may work, but often it will not work well, which is why I don't use linear regression myself for classification."
+      },
+      {
+        "start": 561.0,
+        "end": 572.0,
+        "text": "In the optional lab, you see an interactive plot that attempts to classify between two categories, and you hopefully notice how this often doesn't work very well."
+      },
+      {
+        "start": 572.0,
+        "end": 578.0,
+        "text": "Which is okay, because at most of this need for a different model to do classification toss."
+      },
+      {
+        "start": 578.0,
+        "end": 587.0,
+        "text": "So, please check out this optional lab, and after that, we'll go into the next video to look at logistic regression for classification."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9963985681533813,
+      "duration": 587.6041875,
+      "duration_after_vad": 587.6041875,
+      "all_language_probs": [
+        [
+          "en",
+          0.9963985681533813
+        ],
+        [
+          "cy",
+          0.0005621911841444671
+        ],
+        [
+          "la",
+          0.00052300636889413
+        ],
+        [
+          "ja",
+          0.000441588053945452
+        ],
+        [
+          "zh",
+          0.00042922154534608126
+        ],
+        [
+          "pt",
+          0.00014001227100379765
+        ],
+        [
+          "fr",
+          0.0001226481981575489
+        ],
+        [
+          "ms",
+          0.00012173228606116027
+        ],
+        [
+          "ar",
+          0.00011716439621523023
+        ],
+        [
+          "nn",
+          0.00011441710375947878
+        ],
+        [
+          "nl",
+          0.00010759548604255542
+        ],
+        [
+          "ko",
+          0.00010314449900761247
+        ],
+        [
+          "hu",
+          5.8295488997828215e-05
+        ],
+        [
+          "km",
+          5.6956261687446386e-05
+        ],
+        [
+          "tl",
+          5.59575273655355e-05
+        ],
+        [
+          "vi",
+          5.3024105000076815e-05
+        ],
+        [
+          "es",
+          4.9603429943090305e-05
+        ],
+        [
+          "pl",
+          4.623988934326917e-05
+        ],
+        [
+          "haw",
+          4.252244616509415e-05
+        ],
+        [
+          "sv",
+          4.186095975455828e-05
+        ],
+        [
+          "de",
+          3.410322096897289e-05
+        ],
+        [
+          "sl",
+          3.3172269468195736e-05
+        ],
+        [
+          "fa",
+          3.256865602452308e-05
+        ],
+        [
+          "th",
+          2.5385210392414592e-05
+        ],
+        [
+          "ru",
+          2.3737016817904077e-05
+        ],
+        [
+          "fi",
+          2.3569504264742136e-05
+        ],
+        [
+          "no",
+          2.0202754967613146e-05
+        ],
+        [
+          "he",
+          1.7645843399805017e-05
+        ],
+        [
+          "id",
+          1.6636346117593348e-05
+        ],
+        [
+          "jw",
+          1.5457759218406864e-05
+        ],
+        [
+          "bo",
+          1.4772026588616427e-05
+        ],
+        [
+          "it",
+          1.2889355275547132e-05
+        ],
+        [
+          "af",
+          9.829879672906827e-06
+        ],
+        [
+          "hi",
+          9.81313223746838e-06
+        ],
+        [
+          "el",
+          9.646475518820807e-06
+        ],
+        [
+          "tr",
+          8.55469534144504e-06
+        ],
+        [
+          "br",
+          7.801880201441236e-06
+        ],
+        [
+          "yo",
+          6.572373877133941e-06
+        ],
+        [
+          "sw",
+          6.422935712180333e-06
+        ],
+        [
+          "ur",
+          6.351200681820046e-06
+        ],
+        [
+          "mt",
+          6.11849509368767e-06
+        ],
+        [
+          "uk",
+          5.672363386111101e-06
+        ],
+        [
+          "bg",
+          4.786513272847515e-06
+        ],
+        [
+          "sq",
+          4.757682745548664e-06
+        ],
+        [
+          "sn",
+          4.73314958071569e-06
+        ],
+        [
+          "mi",
+          4.6990217015263624e-06
+        ],
+        [
+          "ro",
+          4.673534022003878e-06
+        ],
+        [
+          "yi",
+          4.104309482499957e-06
+        ],
+        [
+          "si",
+          3.6657179407484364e-06
+        ],
+        [
+          "da",
+          3.504273081489373e-06
+        ],
+        [
+          "my",
+          3.406052883292432e-06
+        ],
+        [
+          "sa",
+          3.1602241961081745e-06
+        ],
+        [
+          "bn",
+          2.9491129680536687e-06
+        ],
+        [
+          "cs",
+          2.5306735551566817e-06
+        ],
+        [
+          "lv",
+          2.0792190298379865e-06
+        ],
+        [
+          "fo",
+          1.6780527403170709e-06
+        ],
+        [
+          "ml",
+          1.443870473849529e-06
+        ],
+        [
+          "is",
+          1.3710255188925657e-06
+        ],
+        [
+          "mn",
+          1.321105287388491e-06
+        ],
+        [
+          "ta",
+          1.308356445406389e-06
+        ],
+        [
+          "ps",
+          1.020635409076931e-06
+        ],
+        [
+          "hy",
+          1.0019660976468003e-06
+        ],
+        [
+          "hr",
+          9.098789632844273e-07
+        ],
+        [
+          "oc",
+          8.204024197766557e-07
+        ],
+        [
+          "ca",
+          7.155110779422102e-07
+        ],
+        [
+          "eu",
+          6.96251902354561e-07
+        ],
+        [
+          "bs",
+          6.494419153568742e-07
+        ],
+        [
+          "te",
+          6.426315053431608e-07
+        ],
+        [
+          "gl",
+          6.12853057191387e-07
+        ],
+        [
+          "ht",
+          5.506644811248407e-07
+        ],
+        [
+          "mk",
+          5.398829330260924e-07
+        ],
+        [
+          "az",
+          4.942069153912598e-07
+        ],
+        [
+          "lt",
+          4.0674962065168074e-07
+        ],
+        [
+          "sk",
+          3.2054643384071824e-07
+        ],
+        [
+          "et",
+          2.9085333608236397e-07
+        ],
+        [
+          "pa",
+          2.6354308602094534e-07
+        ],
+        [
+          "sr",
+          2.633870508361724e-07
+        ],
+        [
+          "be",
+          1.4297262396212318e-07
+        ],
+        [
+          "ne",
+          1.397824576088169e-07
+        ],
+        [
+          "am",
+          1.2995378995128704e-07
+        ],
+        [
+          "mr",
+          1.1235381691676594e-07
+        ],
+        [
+          "lo",
+          1.0335723032994792e-07
+        ],
+        [
+          "as",
+          9.84672112736007e-08
+        ],
+        [
+          "kk",
+          5.5589264746913614e-08
+        ],
+        [
+          "ka",
+          5.5151616606963216e-08
+        ],
+        [
+          "sd",
+          5.077472664538618e-08
+        ],
+        [
+          "gu",
+          3.976735740707227e-08
+        ],
+        [
+          "so",
+          3.076648624755762e-08
+        ],
+        [
+          "kn",
+          2.4429077427612356e-08
+        ],
+        [
+          "ln",
+          2.3364158607819263e-08
+        ],
+        [
+          "tt",
+          1.6100104360816658e-08
+        ],
+        [
+          "lb",
+          1.1973508406981637e-08
+        ],
+        [
+          "tg",
+          1.0292634300412828e-08
+        ],
+        [
+          "ha",
+          5.949436943097908e-09
+        ],
+        [
+          "su",
+          1.5413802456620829e-09
+        ],
+        [
+          "mg",
+          1.177739683555501e-09
+        ],
+        [
+          "ba",
+          8.02673927324804e-10
+        ],
+        [
+          "tk",
+          6.93047119693091e-10
+        ],
+        [
+          "uz",
+          1.5393228358639988e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p31.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p31 第三周 1.1 动机与目的",
+    "duration": 587.603,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p31",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33341,
+      "tags": [
+        "AI",
+        "人工智能",
+        "神经网络",
+        "PYTHON",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p31",
+      "_old_archive_ids": [
+        "bilibili 257977789_part31"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p31 第三周 1.1 动机与目的",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&trid=7826ced538f04fc5b1f2968ec73f18cu&os=hwbv&uipk=5&platform=pc&oi=0x2408864208914feeddf9014220fb3159&deadline=1796042962&gen=playurlv3&og=hw&nbs=1&upsig=bee50b5a4d81b6343bff7171883f20ab&uparams=e,mid,trid,os,uipk,platform,oi,deadline,gen,og,nbs&bvc=vod&nettype=0&bw=67226&lrs=-1&V=v3.1.4.0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.157,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.157,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 4932706,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&mid=0&trid=7826ced538f04fc5b1f2968ec73f18cu&gen=playurlv3&deadline=1796042962&nbs=1&platform=pc&os=estghw&og=hw&oi=0x2408864208914feeddf9014220fb3159&upsig=da0838957d0f8bd28aff7bcfad731ac2&uparams=e,uipk,mid,trid,gen,deadline,nbs,platform,os,og,oi&bvc=vod&nettype=0&bw=120127&lrs=-1&V=v3.1.4.0&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.004,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.004,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 8814338,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&uipk=5&mid=0&deadline=1796042962&nbs=1&platform=pc&gen=playurlv3&os=estgcos&og=hw&upsig=4468379d9e3860b12e84dd3230e10b9d&uparams=e,trid,oi,uipk,mid,deadline,nbs,platform,gen,os,og&bvc=vod&nettype=0&bw=120127&lrs=-1&V=v3.1.4.0&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.004,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.004,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 8814338,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&os=estgoss&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&deadline=1796042962&nbs=1&platform=pc&og=ali&uipk=5&mid=0&upsig=354cc06e9244659b3e43fe5332e9ac6d&uparams=e,gen,os,trid,oi,deadline,nbs,platform,og,uipk,mid&bvc=vod&nettype=0&bw=82424&lrs=-1&V=v3.1.4.0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 82.354,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 82.354,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 6048932,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&og=ali&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&deadline=1796042962&mid=0&os=estgoss&nbs=1&uipk=5&platform=pc&upsig=46312bc7cccd7a7f1e4c86995019b739&uparams=e,gen,og,trid,oi,deadline,mid,os,nbs,uipk,platform&bvc=vod&nettype=0&bw=74435&lrs=-1&V=v3.1.4.0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 72.248,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 72.248,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 5306642,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796042962&nbs=1&uipk=5&platform=pc&os=estghw&og=hw&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&mid=0&gen=playurlv3&upsig=f7c08cd1862fa4dbfb40628993c58bba&uparams=e,deadline,nbs,uipk,platform,os,og,trid,oi,mid,gen&bvc=vod&nettype=0&bw=97033&lrs=-1&V=v3.1.4.0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 96.95,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 96.95,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 7121013,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&gen=playurlv3&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&deadline=1796042962&nbs=1&uipk=5&mid=0&os=estgoss&og=ali&platform=pc&upsig=e278f8daf375ac51c31398c45dc52aa2&uparams=e,gen,trid,oi,deadline,nbs,uipk,mid,os,og,platform&bvc=vod&nettype=0&bw=113414&lrs=-1&V=v3.1.4.0&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 113.317,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 113.317,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 8323176,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&os=estghw&trid=7826ced538f04fc5b1f2968ec73f18cu&deadline=1796042962&nbs=1&uipk=5&gen=playurlv3&og=hw&oi=0x2408864208914feeddf9014220fb3159&platform=pc&upsig=12e769fc36f884dc2028a2192bdc919e&uparams=e,mid,os,trid,deadline,nbs,uipk,gen,og,oi,platform&bvc=vod&nettype=0&bw=96383&lrs=-1&V=v3.1.4.0&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 94.177,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 94.177,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6917335,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796042962&platform=pc&gen=playurlv3&og=hw&trid=7826ced538f04fc5b1f2968ec73f18cu&nbs=1&uipk=5&os=estghw&mid=0&oi=0x2408864208914feeddf9014220fb3159&upsig=ef3b5d6070281ce806a694841a156d38&uparams=e,deadline,platform,gen,og,trid,nbs,uipk,os,mid,oi&bvc=vod&nettype=0&bw=138285&lrs=-1&V=v3.1.4.0&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 138.168,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 138.168,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 10148491,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          }
+        }
+      ],
+      "duration": 587.603,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=31",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=31",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p31",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p31 第三周 1.1 动机与目的",
+      "duration_string": "9:47",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035760,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=31"
+          },
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&uipk=5&mid=0&deadline=1796042962&nbs=1&platform=pc&gen=playurlv3&os=estgcos&og=hw&upsig=4468379d9e3860b12e84dd3230e10b9d&uparams=e,trid,oi,uipk,mid,deadline,nbs,platform,gen,os,og&bvc=vod&nettype=0&bw=120127&lrs=-1&V=v3.1.4.0&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.004,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.004,
+          "resolution": "audio only",
+          "filesize_approx": 8814338,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p31.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p31.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p31.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/94/13/761201394/761201394-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=7826ced538f04fc5b1f2968ec73f18cu&oi=0x2408864208914feeddf9014220fb3159&uipk=5&mid=0&deadline=1796042962&nbs=1&platform=pc&gen=playurlv3&os=estgcos&og=hw&upsig=4468379d9e3860b12e84dd3230e10b9d&uparams=e,trid,oi,uipk,mid,deadline,nbs,platform,gen,os,og&bvc=vod&nettype=0&bw=120127&lrs=-1&V=v3.1.4.0&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bcc6d3bea52a2654004257156b0d54b2&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 120.004,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 120.004,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 8814338,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

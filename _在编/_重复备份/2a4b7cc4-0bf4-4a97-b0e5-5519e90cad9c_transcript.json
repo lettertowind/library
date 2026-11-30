@@ -1,0 +1,916 @@
+{
+  "language": "en",
+  "full_text": "Now, let's dive more deeply into gradient descent to gain better intuition about what is doing and why it might make sense. Here's the gradient descent algorithm that you saw in the previous video. And as a reminder, this variable, this Greek symbol alpha, is the learning rate. And the learning rate controls how big of a step you take when updating the model's parameters W and B. So this term here, this D over DW, this is the derivative term. And by convention and math, this D is written with this funny font here. And in case anyone watching this has a PhD in math or is an expert in multivariacalculus, they may be wondering, that's not the derivative, that's the partial derivative, and yes, they'd be right. But for the purposes of implementing a machine learning algorithm, I'm just going to call it derivative and don't worry about these null distinctions. So what we're going to focus on now is get more intuition about what this learning rate and what this derivative are doing and why, when multiplied together like this, it results in updates to parameters W and B that make sense. In order to do this, let's use a slightly simpler example where we work on minimizing just one parameter. So let's say that you have a cos function j of just one parameter to W, which W is a number. This means that gradient descent now looks like this. W is updated to W minus the learning rate alpha times D over DW of j of W. And you're trying to minimize the cos by adjusting the parameter to W. So this is like our previous example where we had temporarily set B equal to 0. With one parameter W instead of 2, you can look at two dimensional graphs of the cos function j instead of 3 dimensional graphs. Let's look at what gradient descent does on this function j of W. Here on the horizontal axis is parameter W and on the vertical axis is the cos j of W. Now let's initialize gradient descent with some starting value for W. Let's initialize it at this location. So imagine that you start off at this point right here on the function j, what gradient descent would do is it will update W to be W minus learning rate alpha times D over DW of j of W. Let's look at what this derivative term here means. A way to think about the derivative at this point on the line is to draw a tangent line, which is a straight line that touches this curve at that point. In math, the slope of this line is the derivative of the function j at this point. And to get the slope, you can draw a little triangle like this. And if you compute the height divided by the width of this triangle, that is the slope. So, for example, the slope might be, you know, two over one, for instance. And when the tangent line is pointing up into the right, the slope is positive, which means that this derivative is a positive number, so it's greater than zero. And so the updated W is going to be W minus the learning rate times some positive number. The learning rate is always a positive number, so if you take W minus a positive number, you end up with a new value for W that is smaller. So, on the graph, you are moving to the left, you're decreasing the value of W. And you may notice that this is the right thing to do if you go as a decrease to cost j, because when we move toward the left on this curve, the cost j decreases and it can close to the minimum for j, which is over here. So, so far, gradient descent seems to be doing the right thing. Now, let's look at another example. Let's take the same function j of W as above, and now let's say that you initialize gradient descent at a different location, say by choosing a starting value for W that's over here on the left. So, that's this point of the function j. Now, the derivative term, remember, is d over d W of j of W. And when we look at a tangent line at this point over here, the slope of this line is a derivative of j at this point, but this tangent line is sloping down into the right. And so, this line, sloping down into the right, has a negative slope. In other words, the derivative j at this point is a negative number. For instance, if you draw a triangle, then the height like this is negative 2 and the width is 1. So, the slope is negative 2 divided by 1, which is negative 2, which is a negative number. So, when you update W, you get W minus the learning rate times a negative number. And so, this means you subtract from W, a negative number. But subtracting a negative number means adding a positive number. And so, you end up increasing W. Because subtracting a negative number, this is the same as adding a positive number to W. So, this step of gradient descent causes W to increase, which means you're moving to the right of the graph, and your cos j has decreased down to here. And again, it looks like gradient descent is doing something reasonable. Let's get in U closer to the minimum. So, hopefully, these last two examples show some of the intuition behind what the derivative term is doing, and why this helps gradient descent change W to get U closer to the minimum. I hope this video gave you some sense, but why the derivative term in gradient descent makes sense. One other key quantity in the gradient descent algorithm is the learning rate alpha. How do you choose alpha? What happens if it's too small or what happens if it's too big? In the next video, let's take a deeper look at the parameter alpha to help build intuitions about what it does, as was how to make a good choice for a good value of alpha for your implementation of gradient descent.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.84,
+      "text": "Now, let's dive more deeply into gradient descent to gain better intuition about what"
+    },
+    {
+      "start": 7.84,
+      "end": 10.84,
+      "text": "is doing and why it might make sense."
+    },
+    {
+      "start": 10.84,
+      "end": 15.48,
+      "text": "Here's the gradient descent algorithm that you saw in the previous video."
+    },
+    {
+      "start": 15.48,
+      "end": 21.52,
+      "text": "And as a reminder, this variable, this Greek symbol alpha, is the learning rate."
+    },
+    {
+      "start": 21.52,
+      "end": 26.44,
+      "text": "And the learning rate controls how big of a step you take when updating the model's parameters"
+    },
+    {
+      "start": 26.44,
+      "end": 28.96,
+      "text": "W and B."
+    },
+    {
+      "start": 28.96,
+      "end": 35.24,
+      "text": "So this term here, this D over DW, this is the derivative term."
+    },
+    {
+      "start": 35.24,
+      "end": 40.84,
+      "text": "And by convention and math, this D is written with this funny font here."
+    },
+    {
+      "start": 40.84,
+      "end": 45.480000000000004,
+      "text": "And in case anyone watching this has a PhD in math or is an expert in multivariacalculus,"
+    },
+    {
+      "start": 45.480000000000004,
+      "end": 49.6,
+      "text": "they may be wondering, that's not the derivative, that's the partial derivative, and"
+    },
+    {
+      "start": 49.6,
+      "end": 51.0,
+      "text": "yes, they'd be right."
+    },
+    {
+      "start": 51.0,
+      "end": 55.0,
+      "text": "But for the purposes of implementing a machine learning algorithm, I'm just going to call"
+    },
+    {
+      "start": 55.0,
+      "end": 60.12,
+      "text": "it derivative and don't worry about these null distinctions."
+    },
+    {
+      "start": 60.12,
+      "end": 65.44,
+      "text": "So what we're going to focus on now is get more intuition about what this learning"
+    },
+    {
+      "start": 65.44,
+      "end": 72.12,
+      "text": "rate and what this derivative are doing and why, when multiplied together like this,"
+    },
+    {
+      "start": 72.12,
+      "end": 77.68,
+      "text": "it results in updates to parameters W and B that make sense."
+    },
+    {
+      "start": 77.68,
+      "end": 83.8,
+      "text": "In order to do this, let's use a slightly simpler example where we work on minimizing"
+    },
+    {
+      "start": 83.8,
+      "end": 86.48,
+      "text": "just one parameter."
+    },
+    {
+      "start": 86.48,
+      "end": 94.2,
+      "text": "So let's say that you have a cos function j of just one parameter to W, which W is a number."
+    },
+    {
+      "start": 94.2,
+      "end": 97.6,
+      "text": "This means that gradient descent now looks like this."
+    },
+    {
+      "start": 97.6,
+      "end": 107.08,
+      "text": "W is updated to W minus the learning rate alpha times D over DW of j of W."
+    },
+    {
+      "start": 107.08,
+      "end": 112.6,
+      "text": "And you're trying to minimize the cos by adjusting the parameter to W."
+    },
+    {
+      "start": 112.60000000000001,
+      "end": 119.36000000000001,
+      "text": "So this is like our previous example where we had temporarily set B equal to 0."
+    },
+    {
+      "start": 119.36000000000001,
+      "end": 124.68,
+      "text": "With one parameter W instead of 2, you can look at two dimensional graphs of the cos"
+    },
+    {
+      "start": 124.68,
+      "end": 128.28,
+      "text": "function j instead of 3 dimensional graphs."
+    },
+    {
+      "start": 128.28,
+      "end": 135.24,
+      "text": "Let's look at what gradient descent does on this function j of W."
+    },
+    {
+      "start": 135.24,
+      "end": 143.88,
+      "text": "Here on the horizontal axis is parameter W and on the vertical axis is the cos j of W."
+    },
+    {
+      "start": 143.88,
+      "end": 148.08,
+      "text": "Now let's initialize gradient descent with some starting value for W."
+    },
+    {
+      "start": 148.08,
+      "end": 151.0,
+      "text": "Let's initialize it at this location."
+    },
+    {
+      "start": 151.0,
+      "end": 157.24,
+      "text": "So imagine that you start off at this point right here on the function j, what gradient"
+    },
+    {
+      "start": 157.32000000000002,
+      "end": 168.12,
+      "text": "descent would do is it will update W to be W minus learning rate alpha times D over DW of j of W."
+    },
+    {
+      "start": 168.12,
+      "end": 172.04000000000002,
+      "text": "Let's look at what this derivative term here means."
+    },
+    {
+      "start": 172.04000000000002,
+      "end": 179.64000000000001,
+      "text": "A way to think about the derivative at this point on the line is to draw a tangent line,"
+    },
+    {
+      "start": 179.64000000000001,
+      "end": 184.04000000000002,
+      "text": "which is a straight line that touches this curve at that point."
+    },
+    {
+      "start": 184.04,
+      "end": 190.44,
+      "text": "In math, the slope of this line is the derivative of the function j at this point."
+    },
+    {
+      "start": 190.44,
+      "end": 194.92,
+      "text": "And to get the slope, you can draw a little triangle like this."
+    },
+    {
+      "start": 194.92,
+      "end": 201.32,
+      "text": "And if you compute the height divided by the width of this triangle, that is the slope."
+    },
+    {
+      "start": 201.32,
+      "end": 207.32,
+      "text": "So, for example, the slope might be, you know, two over one, for instance."
+    },
+    {
+      "start": 207.32,
+      "end": 212.6,
+      "text": "And when the tangent line is pointing up into the right, the slope is positive,"
+    },
+    {
+      "start": 212.6,
+      "end": 219.4,
+      "text": "which means that this derivative is a positive number, so it's greater than zero."
+    },
+    {
+      "start": 219.4,
+      "end": 227.32,
+      "text": "And so the updated W is going to be W minus the learning rate times some positive number."
+    },
+    {
+      "start": 227.32,
+      "end": 233.95999999999998,
+      "text": "The learning rate is always a positive number, so if you take W minus a positive number,"
+    },
+    {
+      "start": 233.95999999999998,
+      "end": 238.51999999999998,
+      "text": "you end up with a new value for W that is smaller."
+    },
+    {
+      "start": 238.52,
+      "end": 244.60000000000002,
+      "text": "So, on the graph, you are moving to the left, you're decreasing the value of W."
+    },
+    {
+      "start": 245.48000000000002,
+      "end": 250.44,
+      "text": "And you may notice that this is the right thing to do if you go as a decrease to cost j,"
+    },
+    {
+      "start": 251.0,
+      "end": 256.28000000000003,
+      "text": "because when we move toward the left on this curve, the cost j decreases and it can"
+    },
+    {
+      "start": 256.28000000000003,
+      "end": 259.32,
+      "text": "close to the minimum for j, which is over here."
+    },
+    {
+      "start": 260.76,
+      "end": 264.36,
+      "text": "So, so far, gradient descent seems to be doing the right thing."
+    },
+    {
+      "start": 264.6,
+      "end": 268.6,
+      "text": "Now, let's look at another example."
+    },
+    {
+      "start": 268.6,
+      "end": 274.44,
+      "text": "Let's take the same function j of W as above, and now let's say that you initialize gradient descent"
+    },
+    {
+      "start": 274.44,
+      "end": 281.24,
+      "text": "at a different location, say by choosing a starting value for W that's over here on the left."
+    },
+    {
+      "start": 282.2,
+      "end": 284.2,
+      "text": "So, that's this point of the function j."
+    },
+    {
+      "start": 285.15999999999997,
+      "end": 292.59999999999997,
+      "text": "Now, the derivative term, remember, is d over d W of j of W."
+    },
+    {
+      "start": 293.4,
+      "end": 299.0,
+      "text": "And when we look at a tangent line at this point over here, the slope of this line is a derivative"
+    },
+    {
+      "start": 299.0,
+      "end": 304.12,
+      "text": "of j at this point, but this tangent line is sloping down into the right."
+    },
+    {
+      "start": 304.76,
+      "end": 309.48,
+      "text": "And so, this line, sloping down into the right, has a negative slope."
+    },
+    {
+      "start": 309.48,
+      "end": 313.56,
+      "text": "In other words, the derivative j at this point is a negative number."
+    },
+    {
+      "start": 314.36,
+      "end": 321.0,
+      "text": "For instance, if you draw a triangle, then the height like this is negative 2 and the width is 1."
+    },
+    {
+      "start": 321.8,
+      "end": 328.2,
+      "text": "So, the slope is negative 2 divided by 1, which is negative 2, which is a negative number."
+    },
+    {
+      "start": 329.32,
+      "end": 335.0,
+      "text": "So, when you update W, you get W minus the learning rate times a negative number."
+    },
+    {
+      "start": 336.12,
+      "end": 340.36,
+      "text": "And so, this means you subtract from W, a negative number."
+    },
+    {
+      "start": 341.32,
+      "end": 346.36,
+      "text": "But subtracting a negative number means adding a positive number."
+    },
+    {
+      "start": 347.08000000000004,
+      "end": 349.88,
+      "text": "And so, you end up increasing W."
+    },
+    {
+      "start": 350.84000000000003,
+      "end": 356.52000000000004,
+      "text": "Because subtracting a negative number, this is the same as adding a positive number to W."
+    },
+    {
+      "start": 357.64,
+      "end": 364.36,
+      "text": "So, this step of gradient descent causes W to increase, which means you're moving to the right of the"
+    },
+    {
+      "start": 364.36,
+      "end": 368.52000000000004,
+      "text": "graph, and your cos j has decreased down to here."
+    },
+    {
+      "start": 370.12,
+      "end": 373.8,
+      "text": "And again, it looks like gradient descent is doing something reasonable."
+    },
+    {
+      "start": 373.8,
+      "end": 376.04,
+      "text": "Let's get in U closer to the minimum."
+    },
+    {
+      "start": 377.0,
+      "end": 383.0,
+      "text": "So, hopefully, these last two examples show some of the intuition behind what the"
+    },
+    {
+      "start": 383.0,
+      "end": 390.68,
+      "text": "derivative term is doing, and why this helps gradient descent change W to get U closer to the minimum."
+    },
+    {
+      "start": 391.32,
+      "end": 397.56,
+      "text": "I hope this video gave you some sense, but why the derivative term in gradient descent makes sense."
+    },
+    {
+      "start": 398.2,
+      "end": 403.24,
+      "text": "One other key quantity in the gradient descent algorithm is the learning rate alpha."
+    },
+    {
+      "start": 403.24,
+      "end": 407.56,
+      "text": "How do you choose alpha? What happens if it's too small or what happens if it's too big?"
+    },
+    {
+      "start": 407.56,
+      "end": 412.44,
+      "text": "In the next video, let's take a deeper look at the parameter alpha to help build"
+    },
+    {
+      "start": 412.44,
+      "end": 418.04,
+      "text": "intuitions about what it does, as was how to make a good choice for a good value of alpha"
+    },
+    {
+      "start": 418.04,
+      "end": 421.24,
+      "text": "for your implementation of gradient descent."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9932811260223389,
+    "duration": 421.6279375,
+    "duration_after_vad": 421.6279375,
+    "all_language_probs": [
+      [
+        "en",
+        0.9932811260223389
+      ],
+      [
+        "zh",
+        0.0011531017953529954
+      ],
+      [
+        "la",
+        0.0007093086605891585
+      ],
+      [
+        "ja",
+        0.0005964303272776306
+      ],
+      [
+        "ko",
+        0.0005209138034842908
+      ],
+      [
+        "ms",
+        0.0004273533704690635
+      ],
+      [
+        "nl",
+        0.00036938811535947025
+      ],
+      [
+        "nn",
+        0.0003427474875934422
+      ],
+      [
+        "sv",
+        0.00030668414547108114
+      ],
+      [
+        "pt",
+        0.0002660785394255072
+      ],
+      [
+        "cy",
+        0.000254700513323769
+      ],
+      [
+        "fr",
+        0.00018805278523359448
+      ],
+      [
+        "fi",
+        0.00014420569641515613
+      ],
+      [
+        "km",
+        0.00010667066089808941
+      ],
+      [
+        "th",
+        0.00010028314864030108
+      ],
+      [
+        "vi",
+        9.403424337506294e-05
+      ],
+      [
+        "id",
+        9.167617827188224e-05
+      ],
+      [
+        "ar",
+        8.068943134276196e-05
+      ],
+      [
+        "bo",
+        7.915004243841395e-05
+      ],
+      [
+        "no",
+        7.854877185309306e-05
+      ],
+      [
+        "hu",
+        7.730651122983545e-05
+      ],
+      [
+        "pl",
+        6.969249807298183e-05
+      ],
+      [
+        "tl",
+        5.6741846492514014e-05
+      ],
+      [
+        "it",
+        5.39608154213056e-05
+      ],
+      [
+        "haw",
+        5.231698014540598e-05
+      ],
+      [
+        "de",
+        4.9638743803370744e-05
+      ],
+      [
+        "sl",
+        4.542440001387149e-05
+      ],
+      [
+        "ru",
+        4.4834217987954617e-05
+      ],
+      [
+        "da",
+        4.424267535796389e-05
+      ],
+      [
+        "jw",
+        3.396975444047712e-05
+      ],
+      [
+        "es",
+        3.335891233291477e-05
+      ],
+      [
+        "af",
+        2.1778387235826813e-05
+      ],
+      [
+        "fa",
+        2.0313031200203113e-05
+      ],
+      [
+        "el",
+        1.844798134698067e-05
+      ],
+      [
+        "uk",
+        1.5016206816653721e-05
+      ],
+      [
+        "mt",
+        1.4891437785991002e-05
+      ],
+      [
+        "tr",
+        1.3857780686521437e-05
+      ],
+      [
+        "my",
+        1.0276949069520924e-05
+      ],
+      [
+        "yo",
+        1.0039496373792645e-05
+      ],
+      [
+        "lv",
+        8.490049367537722e-06
+      ],
+      [
+        "cs",
+        8.302255992020946e-06
+      ],
+      [
+        "sn",
+        7.396273758786265e-06
+      ],
+      [
+        "bg",
+        7.3902383519453e-06
+      ],
+      [
+        "hi",
+        7.360036761383526e-06
+      ],
+      [
+        "ro",
+        5.736546427215217e-06
+      ],
+      [
+        "ur",
+        5.718145075661596e-06
+      ],
+      [
+        "sq",
+        5.509332822839497e-06
+      ],
+      [
+        "yi",
+        4.912197255180217e-06
+      ],
+      [
+        "bn",
+        4.751330379804131e-06
+      ],
+      [
+        "br",
+        4.750274911202723e-06
+      ],
+      [
+        "ml",
+        4.633902335626772e-06
+      ],
+      [
+        "mi",
+        4.516537046583835e-06
+      ],
+      [
+        "he",
+        4.457035174709745e-06
+      ],
+      [
+        "is",
+        3.989526248915354e-06
+      ],
+      [
+        "sw",
+        3.7079032608744456e-06
+      ],
+      [
+        "mn",
+        3.170382569805952e-06
+      ],
+      [
+        "sa",
+        3.052339479836519e-06
+      ],
+      [
+        "si",
+        2.8235235731699504e-06
+      ],
+      [
+        "lt",
+        2.4850610316207167e-06
+      ],
+      [
+        "fo",
+        2.450056854286231e-06
+      ],
+      [
+        "ta",
+        2.0486811536102323e-06
+      ],
+      [
+        "ht",
+        1.6750534541642992e-06
+      ],
+      [
+        "oc",
+        1.551351942907786e-06
+      ],
+      [
+        "bs",
+        1.4527158782584593e-06
+      ],
+      [
+        "hr",
+        1.331058342657343e-06
+      ],
+      [
+        "te",
+        1.119243961511529e-06
+      ],
+      [
+        "ps",
+        8.83110487848171e-07
+      ],
+      [
+        "et",
+        7.432792017425527e-07
+      ],
+      [
+        "az",
+        7.226458933473623e-07
+      ],
+      [
+        "hy",
+        6.599510697924416e-07
+      ],
+      [
+        "ca",
+        6.062951456442534e-07
+      ],
+      [
+        "sr",
+        5.761979195995082e-07
+      ],
+      [
+        "gl",
+        5.472757607094536e-07
+      ],
+      [
+        "mk",
+        5.403646241575188e-07
+      ],
+      [
+        "eu",
+        4.794364372173732e-07
+      ],
+      [
+        "as",
+        3.58460653160364e-07
+      ],
+      [
+        "lo",
+        3.5835196854350215e-07
+      ],
+      [
+        "sk",
+        3.323563930734963e-07
+      ],
+      [
+        "pa",
+        3.15276366791295e-07
+      ],
+      [
+        "ne",
+        3.058302695535531e-07
+      ],
+      [
+        "am",
+        1.9868252820742782e-07
+      ],
+      [
+        "be",
+        1.4742614951046562e-07
+      ],
+      [
+        "kk",
+        1.2357801892903808e-07
+      ],
+      [
+        "mr",
+        8.391928929540882e-08
+      ],
+      [
+        "sd",
+        6.786547857018377e-08
+      ],
+      [
+        "so",
+        3.354744038119861e-08
+      ],
+      [
+        "ka",
+        3.117461133683719e-08
+      ],
+      [
+        "tt",
+        3.0749653490147466e-08
+      ],
+      [
+        "lb",
+        3.013282068309309e-08
+      ],
+      [
+        "gu",
+        2.881014182776198e-08
+      ],
+      [
+        "ln",
+        2.2935344290431203e-08
+      ],
+      [
+        "kn",
+        2.1427036145382772e-08
+      ],
+      [
+        "tg",
+        1.62168536377294e-08
+      ],
+      [
+        "ha",
+        7.60375939989899e-09
+      ],
+      [
+        "su",
+        3.1172810999180456e-09
+      ],
+      [
+        "mg",
+        1.6537133884497734e-09
+      ],
+      [
+        "ba",
+        1.3765603101845159e-09
+      ],
+      [
+        "tk",
+        1.0154146412588716e-09
+      ],
+      [
+        "uz",
+        1.730397075627721e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

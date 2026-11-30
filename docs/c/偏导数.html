@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="多元函数对某一个变量求导、其余变量视为常数时的导数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏导数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>微积分</span></nav><article class="card"><h1>偏导数</h1><div class="aliases">partial derivative · ∂J/∂w_j · 偏导</div><p class="lede">多元函数对某一个变量求导、其余变量视为常数时的导数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>梯度下降每一步要知道代价函数沿每个参数方向分别往哪走、走多陡，这个信息就是偏导 ∂J/∂w_j。把所有偏导排成一个向量就是梯度。多元线性回归的偏导为 (1/m)Σ(f-y)x_j^(i)，b 的偏导则不含 x 项。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>推导梯度下降的更新公式</li><li>判断某个参数对代价的影响方向</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>记号 ∂，对 w_j 求偏导时 b 和其他 w 都当常数</li><li>梯度 = 各偏导组成的向量</li><li>对 w_j 的偏导带因子 x_j^(i)，对 b 的偏导不带</li><li>误差项统一为“预测值减目标值”</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与全导数不同：全导数考虑所有变量同时变化，偏导只动一个。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>求 ∂J/∂w_2 时，w_1 和 b 怎么处理？</summary><div class="quiz-a">都视为常数，只对 w_2 求导。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>代价函数有两个参数 w、b，分别求偏导才能分别更新。在平方误差代价函数中，两个偏导形式几乎一样，区别只在于对 w 的式子末尾多乘一个 x⁽ⁱ⁾。</p>
+<p>- 求某个参数的偏导时，其他参数当常数处理</p>
+<p>- ∂J/∂w = (1/m)Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)·x⁽ⁱ⁾</p>
+<p>- ∂J/∂b = (1/m)Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)，末尾不带 x⁽ⁱ⁾</p>
+<details class="quiz"><summary>∂J/∂w 与 ∂J/∂b 的表达式差在哪里，为什么？</summary><div class="quiz-a">∂J/∂w 在求和项末尾多乘 x⁽ⁱ⁾，因为内部 wx+b−y 对 w 求导得 x⁽ⁱ⁾，对 b 求导得 1。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=19" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降</a> · 2026-11-30</p>
+<p>它回答“只动这一个参数时，函数值往哪个方向变、变多快”，是梯度下降更新参数的直接依据。对代价函数分别求 ∂J/∂w 与 ∂J/∂b 就得到两个更新方向。</p>
+<p>- ∂J/∂w = (1/m)Σ(f(w,b)(x⁽ⁱ⁾) − y⁽ⁱ⁾)·x⁽ⁱ⁾，残差乘以对应特征</p>
+<p>- ∂J/∂b = (1/m)Σ(f(w,b)(x⁽ⁱ⁾) − y⁽ⁱ⁾)，因 b 的系数为 1 不额外乘 x</p>
+<p>- 偏导为 0 是取得最小值（凸函数下即全局最小）的必要条件</p>
+<details class="quiz"><summary>为什么 ∂J/∂b 里没有乘以 x⁽ⁱ⁾？</summary><div class="quiz-a">因为 b 在预测式里系数恒为 1，对 b 求偏导时残差项原样保留，不产生额外的 x 因子。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=13" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p13 3.5 可视化代价函数</a> · 2026-11-30</p>
+<p>在 J(W,B) 中，∂J/∂W 表示只改变 W 时代价的变化率。梯度下降多参数更新时分别计算各参数的偏导数。</p>
+<p>- 多变量情形下严格应称偏导数，而非普通导数</p>
+<p>- ∂J/∂W 把 B 视为常数，∂J/∂B 把 W 视为常数</p>
+<p>- 课程实现中常把偏导数项简称为 derivative term</p>
+<details class="quiz"><summary>J(W,B) 对 W 的偏导数与对 B 的偏导数有什么区别？</summary><div class="quiz-a">前者固定 B 只看 W 变化，后者固定 W 只看 B 变化。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=17" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p17 4.3 理解梯度下降</a> · 2026-11-30</p>
+<p>∂J/∂v 表示变量 v 微小增加 ε 时 J 的近似变化量。计算图反向传播逐节点求的就是 J 对各中间量和参数的偏导，用来指导参数更新。</p>
+<p>- 求偏导时只让目标变量变化，其他变量保持不变。</p>
+<p>- 可用微扰验证：v 增加 ε，J 约变化 ε·∂J/∂v。</p>
+<p>- 示例：∂J/∂w=-4 表示 w 增 0.01 时 J 约下降 0.04。</p>
+<details class="quiz"><summary>∂J/∂b=2 的微扰含义是什么？</summary><div class="quiz-a">b 增加一个很小的 ε 时，J 大约增加 2ε。</div></details>
+<details class="quiz"><summary>偏导数和普通导数的主要区别是什么？</summary><div class="quiz-a">偏导数只考察一个变量的变化，其他变量保持不变。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=73" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p73 5.2 计算图（选修）</a> · 2026-11-30</p>
+<p>当代价函数依赖多个参数如 J(w,b) 时，需要分别看每个参数的影响，于是对某个 w_i 求偏导、把其它参数当常数。记法上单变量用 d/dw，多变量用 ∂/∂w_i，含义都是“该参数微小变化时函数的变化比例”。</p>
+<p>- 单变量写 d/dw J，多变量对某个参数写 ∂J/∂w_i，历史教材区分两者但含义一致</p>
+<p>- 吴恩达课程中为简化，常统一写成 d/dw_i J 或 ∂_{w_i}J</p>
+<p>- 神经网络代价函数实际依赖多个 w 和 b，严格记号应使用偏导</p>
+<details class="quiz"><summary>J(w,b)=w²+3b，∂J/∂w 和 ∂J/∂b 分别是多少？</summary><div class="quiz-a">∂J/∂w=2w，∂J/∂b=3。</div></details>
+<details class="quiz"><summary>为什么课程里把 ∂J/∂w 简写成 dJ/dw 不算错？</summary><div class="quiz-a">两者都表示“该参数微小变化时 J 的变化比例”，简化记号只是省去单变量与多变量的书写区分，含义一致。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=72" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p72 5.1 什么是导数（选修）</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=24" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p24 1.4 用于多元线性回归的梯度下降法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%80%E9%99%A1%E4%B8%8B%E9%99%8D%E6%96%B9%E5%90%91.html">最陡下降方向</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6.html">梯度</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0.html">导数</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E9%93%BE%E5%BC%8F%E6%B3%95%E5%88%99.html">链式法则</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%B9%E6%95%B0%E4%BC%BC%E7%84%B6.html">对数似然</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1.html">最大似然估计</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E6%9F%A5.html">数值梯度检查</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E9%AA%8C.html">数值梯度检验</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%87%AA%E7%84%B6%E5%B8%B8%E6%95%B0%20e.html"><small>上一张</small>自然常数 e</a><a class="next" href="../c/%E5%88%87%E7%BA%BF.html"><small>下一张</small>切线</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

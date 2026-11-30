@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="某个主成分解释的方差占总方差的比例，衡量该轴保留了多少信息。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>解释方差比例 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>解释方差比例</h1><div class="aliases">explained_variance_ratio_ · explained variance ratio · 方差解释率</div><p class="lede">某个主成分解释的方差占总方差的比例，衡量该轴保留了多少信息。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>第 j 个主成分的比例等于它的方差除以全部特征方差之和。它回答“降到 k 维后我丢掉了多少信息”，是选择 k 和判断降维是否可接受的主要依据。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断降维后保留了多少原始变异性</li><li>为 n_components 选值提供依据</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>计算公式为 r_j = λ_j / Σλ，λ_j 为该主成分方向上的方差</li><li>各主成分比例相加等于累计保留的信息比例</li><li>保留全部 n 个主成分时比例之和为 1</li><li>例：二维数据得到 [0.992, 0.008]，说明第一轴几乎包含全部信息</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>它只衡量方差（线性意义上的信息），方差小不代表该方向对预测任务无用，做监督任务降维时不能只看它。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90.html">主成分分析</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE.html">方差</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/PCA%20%E7%B1%BB%EF%BC%88scikit-learn%EF%BC%89.html">PCA 类（scikit-learn）</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某数据集降到 3 维后解释方差比例为 [0.8, 0.15, 0.03]，你如何向别人描述降维代价？</summary><div class="quiz-a">三维共保留了 98% 的方差，丢掉约 2% 的信息，降维基本无损。</div></details>
+<details class="quiz"><summary>第一主成分的比例是 0.992，能否据此断言第一主成分对分类最有判别力？</summary><div class="quiz-a">不能，解释方差比例只看方差大小，与类别标签无关，判别方向可能是方差较小的那个。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=133" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p133 4.3 PCA代码实现（选修）</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/PCA%20%E7%B1%BB%EF%BC%88scikit-learn%EF%BC%89.html">PCA 类（scikit-learn）</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%A2%8B%E8%A3%85%E5%86%B3%E7%AD%96%E6%A0%91.html"><small>上一张</small>袋装决策树</a><a class="next" href="../c/%E8%AE%AD%E7%BB%83-%E6%B5%8B%E8%AF%95%E9%9B%86%E5%88%92%E5%88%86.html"><small>下一张</small>训练-测试集划分</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

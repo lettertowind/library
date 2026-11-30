@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="回合结束、不再产生后续动作和奖励的状态。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>终端状态 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>终端状态</h1><div class="aliases">terminal state · 终止状态 · terminal</div><p class="lede">回合结束、不再产生后续动作和奖励的状态。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在终端状态，动作选择对后续没有影响，价值直接取终端奖励。计算折扣回报时奖励序列在此截断，Q 值通常也直接设为终端奖励。它是回报定义和 Q/V 计算的边界条件。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>定义回报的结束条件</li><li>处理 Q/V 的终止值</li><li>回合制强化学习建模</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>终端状态之后没有后续奖励。</li><li>Q 值可直接取终端奖励，如 100 或 40。</li><li>计算回报时序列在终端状态截断。</li><li>终端状态的动作选择通常无关紧要。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与吸收状态不同：吸收状态可自循环并继续产生奖励，终端状态通常结束回合。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%9B%9E%E6%8A%A5%EF%BC%88return%EF%BC%89.html">回报</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%81%AB%E6%98%9F%E8%BD%A6%E7%A4%BA%E4%BE%8B%EF%BC%88Mars%20rover%EF%BC%89.html">火星车示例（Mars rover）</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>终端状态的 Q(s,a) 为什么常与动作无关？</summary><div class="quiz-a">因为回合已结束，动作不会改变后续回报，Q 值直接取终端奖励。</div></details>
+<details class="quiz"><summary>计算折扣回报时，终端状态起什么作用？</summary><div class="quiz-a">奖励序列在终端状态截断，之后不再有折扣奖励。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>终端状态是轨迹结束的地方，执行动作后不存在 S&#x27;，所以贝尔曼方程中的折扣未来项消失。本讲中终端奖励 100 和 40 直接成为相应终端状态的 Q 值。处理终端状态是计算 Q 值时的边界条件。</p>
+<p>- 终端状态无下一状态 S&#x27;</p>
+<p>- Bellman 方程退化为 Q(S,A)=R(S)</p>
+<p>- 示例终端奖励 100、40 直接作为 Q 值</p>
+<details class="quiz"><summary>终端状态的 Bellman 方程为什么只剩 R(S)？</summary><div class="quiz-a">因为没有下一状态 S&#x27;，折扣未来回报项为零。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=141" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p141 2.3 贝尔曼方程</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=139" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p139 2.1 状态-动作价值函数定义</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BB%88%E6%AD%A2%E7%8A%B6%E6%80%81.html"><small>上一张</small>终止状态</a><a class="next" href="../c/%E7%BB%8F%E9%AA%8C%E5%85%83%E7%BB%84.html"><small>下一张</small>经验元组</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

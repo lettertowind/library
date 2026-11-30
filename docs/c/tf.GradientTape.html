@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TensorFlow 中记录前向运算、用于自动求导的上下文管理器。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>tf.GradientTape · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习框架</span></nav><article class="card"><h1>tf.GradientTape</h1><div class="aliases">GradientTape · 梯度带 · tf.GradientTape()</div><p class="lede">TensorFlow 中记录前向运算、用于自动求导的上下文管理器。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把需要求导的前向计算写在 with tf.GradientTape() as tape 块内，TensorFlow 会记录这些运算构成的计算图；之后调用 tape.gradient(目标, 变量) 即可得到导数。它让实现者只需写出代价函数 J，不必手推公式。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>自定义代价函数（非标准层模型）时自动求梯度</li><li>替代手工推导梯度公式，如协同过滤、双层优化</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>代价函数 J 必须在 with 块内由可训练变量计算得到，否则梯度为 None</li><li>tape.gradient(J, [x, w, b]) 的目标须是标量，返回与变量列表同序的梯度列表</li><li>求得的梯度常与 zip(grads, variables) 配对后交给 optimizer.apply_gradients</li><li>梯度带只记录一次前向，块外的运算不会进入求导路径</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>它只负责求导，不负责更新参数；更新规则由梯度下降、Adam 等优化器决定。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86.html">自动微分</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Adam.html">Adam</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/tf.Variable.html">tf.Variable</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>如果把计算代价函数 J 的代码写在 with tf.GradientTape() 块之外，会发生什么？</summary><div class="quiz-a">梯度带没有记录这些运算，tape.gradient 拿不到求导路径，返回 None 或报错。</div></details>
+<details class="quiz"><summary>tape.gradient 求出的结果能否直接当作新参数值使用？</summary><div class="quiz-a">不能，它只是导数；必须再经优化器或手写的更新公式作用于变量。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=124" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p124 2.2 协同过滤TensorFlow实现</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/tf.Variable.html">tf.Variable</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/model.predict.html"><small>上一张</small>model.predict</a><a class="next" href="../c/tf.Variable.html"><small>下一张</small>tf.Variable</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

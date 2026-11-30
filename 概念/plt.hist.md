@@ -4,10 +4,10 @@ aliases: [hist, Matplotlib 直方图函数]
 kind: method
 domain: Matplotlib
 tags: [概念/concept, 领域/Matplotlib]
-stage: "S03E17 · 直方图"
-order: 66
+stage: "P118 · 3.6 选择使用什么特征"
+order: 118
 created: 2026-11-17
-updated: 2026-11-17
+updated: 2026-11-30
 ---
 
 # plt.hist
@@ -46,6 +46,17 @@ updated: 2026-11-17
 
 长条彼此粘连看不清边界，改哪个参数最直接？::加 edgecolor（如 edgecolor='white'）设置边框色，也可用 alpha 降低透明度。
 plt.hist(data['身高'], bins=30) 里的 30 是什么意思？::把身高的取值范围切成 30 个分箱，不是 30 这个数值本身。
+
+
+### 补充 · 2026-11-30
+
+传入一维数值数组即可画出分布，是检查特征形状最快的手段。异常检测里用它判断特征是否接近高斯，从而决定要不要做对数或幂变换。
+
+- bins 控制分箱数，bins=50 比默认更细，更容易看清形状。
+- 也支持颜色等样式参数，但重点是观察分布形状。
+- 画完可立刻改变换参数重画，在 notebook 里试错极快。
+把 bins 从默认值改成 50 会带来什么变化？::分箱更细，直方图分辨率更高，能更清楚地看出分布是单峰钟形还是偏斜多峰，便于判断是否接近高斯。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p118 3.6 选择使用什么特征](https://www.bilibili.com/video/BV1Pa411X76s?p=118) · 2026-11-30
 
 ## 出处
 

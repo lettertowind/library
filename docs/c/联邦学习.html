@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="多方本地训练、只交换模型更新而不集中原始数据的分布式学习范式">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>联邦学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>联邦学习</h1><div class="aliases">Federated learning · federated learning · 联邦机器学习</div><p class="lede">多方本地训练、只交换模型更新而不集中原始数据的分布式学习范式</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>联邦学习让各数据持有方在自己本地用私有数据训练模型，只把模型参数或梯度上传聚合，从而尽量避免原始数据离开本地。它主要用于跨机构、跨设备的隐私敏感场景，如医院之间联合建模。Fei-Fei Li 在访谈中指出它仍处于早期阶段，隐私保护也不是绝对的。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>多家医院在不共享病历的前提下联合训练诊断模型</li><li>手机等终端设备上利用本地数据改进全局模型</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>核心是「数据不动、模型动」：交换模型更新而非原始记录</li><li>需要聚合算法与通信机制，访谈未展开具体实现</li><li>模型更新本身仍可能泄露信息，需叠加差分隐私等手段</li><li>Fei-Fei Li 判断该方向仍处 early stage，前景可期</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易被误解为「绝对隐私保护」；它只降低原始数据集中风险，不消除成员推断等攻击面。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%B7%AE%E5%88%86%E9%9A%90%E7%A7%81.html">差分隐私</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.html">端侧推理</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>联邦学习为什么不能等同于绝对隐私保护？</summary><div class="quiz-a">原始数据虽不出本地，但上传的模型更新仍可能被反推出个体信息，需要叠加差分隐私等机制。</div></details>
+<details class="quiz"><summary>什么条件下联邦学习才成立？</summary><div class="quiz-a">各参与方各自持有本地数据，且能交换模型更新而非原始数据。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=42" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p42 （选修）Andrew Ng对话Feifei Li-以人为本的人工智能研究</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B7%AE%E5%88%86%E9%9A%90%E7%A7%81.html">差分隐私</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.html">端侧推理</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BB%8F%E9%AA%8C%E5%9B%9E%E6%94%BE%E7%BC%93%E5%86%B2%E5%8C%BA.html"><small>上一张</small>经验回放缓冲区</a><a class="next" href="../c/%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95.html"><small>下一张</small>聚类算法</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,1064 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=19\n\n## 1. 课程定位与符号约定\n\n本节说明如何将线性回归模型、平方误差代价函数与梯度下降算法结合，用于训练线性回归模型拟合直线数据。视频的核心内容是：给定线性模型与平方误差代价函数，利用梯度下降不断更新参数 $w$ 与 $b$，使代价函数最小化。\n\n符号约定如下：\n\n- $m$：训练样本数量。\n- $x^{(i)}$：第 $i$ 个训练样本的输入特征；本视频中的线性回归形式为单变量线性回归。\n- $y^{(i)}$：第 $i$ 个训练样本的真实标签。\n- $w$：模型权重，在线性回归中对应直线的斜率。\n- $b$：模型偏置，在线性回归中对应直线的截距。\n- $f_{w,b}(x)$：由参数 $w,b$ 确定的线性回归模型预测函数。\n- $J(w,b)$：代价函数 cost function，用于衡量模型预测与真实标签之间的误差。\n- $\\alpha$：学习率 learning rate，控制每次梯度下降更新步长。\n- $\\frac{\\partial J}{\\partial w}$、$\\frac{\\partial J}{\\partial b}$：代价函数分别对 $w$ 与 $b$ 的偏导数。\n- 收敛 convergence：参数更新后代价函数不再显著下降，或参数逐渐稳定到最优点附近。\n\n本视频未给出具体样本量、参数初值或数值演算过程；以下内容均为通用公式与算法流程记录，不虚构具体数值实例。\n\n## 2. 线性回归模型与平方误差代价函数\n\n本节定义线性回归模型及用于训练的平方误差代价函数。线性回归模型为：\n\n$$\nf_{w,b}(x)=wx+b\n$$\n\n对第 $i$ 个训练样本，其预测值为：\n\n$$\nf_{w,b}(x^{(i)})=w x^{(i)}+b\n$$\n\n平方误差代价函数定义为：\n\n$$\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n$$\n\n等价地，将线性模型代入可得：\n\n$$\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(w x^{(i)}+b-y^{(i)}\\right)^2\n$$\n\n其中 $f_{w,b}(x^{(i)})-y^{(i)}$ 表示第 $i$ 个样本的预测误差。代价函数中的 $\\frac{1}{m}$ 表示对 $m$ 个样本的平方误差取平均；$\\frac{1}{2}$ 的作用是简化后续求导，使平方项求导产生的因子 $2$ 与 $\\frac{1}{2}$ 抵消。\n\n线性回归训练的目标是寻找参数 $w$ 与 $b$，使代价函数 $J(w,b)$ 尽可能小。该代价函数成立的前提是：模型为线性模型，损失采用平方误差，且 $m>0$。\n\n## 3. 偏导数推导与 $\\frac{1}{2}$ 因子的作用\n\n本节给出代价函数 $J(w,b)$ 对 $w$ 与 $b$ 的偏导数公式，并说明关键推导步骤。讲师指出，这些公式由微积分推导得到；若不熟悉微积分，可以跳过下一张推导幻灯片，仍然可以直接实现梯度下降。\n\n对 $w$ 的偏导数推导如下。由\n\n$$\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(w x^{(i)}+b-y^{(i)}\\right)^2\n$$\n\n对 $w$ 求偏导：\n\n$$\n\\frac{\\partial J}{\\partial w}\n=\n\\frac{\\partial}{\\partial w}\n\\left[\n\\frac{1}{2m}\\sum_{i=1}^{m}\\left(w x^{(i)}+b-y^{(i)}\\right)^2\n\\right]\n$$\n\n$$\n=\n\\frac{1}{2m}\\sum_{i=1}^{m}\n2\\left(w x^{(i)}+b-y^{(i)}\\right)\n\\frac{\\partial}{\\partial w}\n\\left(w x^{(i)}+b-y^{(i)}\\right)\n$$\n\n由于\n\n$$\n\\frac{\\partial}{\\partial w}\\left(w x^{(i)}+b-y^{(i)}\\right)=x^{(i)}\n$$\n\n因此：\n\n$$\n\\frac{\\partial J}{\\partial w}\n=\n\\frac{1}{2m}\\sum_{i=1}^{m}\n2\\left(w x^{(i)}+b-y^{(i)}\\right)x^{(i)}\n$$\n\n因子 $2$ 与 $\\frac{1}{2}$ 抵消，得到：\n\n$$\n\\frac{\\partial J}{\\partial w}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(w x^{(i)}+b-y^{(i)}\\right)x^{(i)}\n$$\n\n也可写为：\n\n$$\n\\frac{\\partial J}{\\partial w}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x^{(i)}\n$$\n\n对 $b$ 的偏导数推导类似。由\n\n$$\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(w x^{(i)}+b-y^{(i)}\\right)^2\n$$\n\n对 $b$ 求偏导：\n\n$$\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{2m}\\sum_{i=1}^{m}\n2\\left(w x^{(i)}+b-y^{(i)}\\right)\n\\frac{\\partial}{\\partial b}\n\\left(w x^{(i)}+b-y^{(i)}\\right)\n$$\n\n由于\n\n$$\n\\frac{\\partial}{\\partial b}\\left(w x^{(i)}+b-y^{(i)}\\right)=1\n$$\n\n因此：\n\n$$\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{2m}\\sum_{i=1}^{m}\n2\\left(w x^{(i)}+b-y^{(i)}\\right)\n$$\n\n因子 $2$ 与 $\\frac{1}{2}$ 抵消，得到：\n\n$$\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(w x^{(i)}+b-y^{(i)}\\right)\n$$\n\n也可写为：\n\n$$\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n$$\n\n对比可知，$\\frac{\\partial J}{\\partial b}$ 与 $\\frac{\\partial J}{\\partial w}$ 的形式相似，但 $\\frac{\\partial J}{\\partial b}$ 的求和项末尾不乘以 $x^{(i)}$。上述推导成立的前提是：代价函数可微、样本数有限且 $m>0$，并且采用平方误差代价函数。$\\frac{1}{2}$ 因子的设计目的正是抵消平方项求导产生的因子 $2$，从而得到更简洁的偏导表达式。\n\n## 4. 用于线性回归的梯度下降算法\n\n本节按“目标—假设—步骤—代价函数—适用条件”的顺序组织用于线性回归的梯度下降算法。\n\n- **目标**：通过迭代更新参数 $w$ 与 $b$，最小化平方误差代价函数 $J(w,b)$，使线性回归模型 $f_{w,b}(x)=wx+b$ 拟合训练数据。\n\n- **假设**：模型为线性回归模型；代价函数为平方误差代价函数；代价函数关于 $w,b$ 可微；学习率 $\\alpha$ 选择适当；对于平方误差线性回归，代价函数为凸函数，因而梯度下降在合适学习率下可收敛到全局最小值。\n\n- **步骤**：初始化参数 $w$ 与 $b$。视频未指定具体初始化数值，只说明在梯度下降算法中反复更新参数直到收敛。每次迭代执行以下计算与更新：\n\n  先计算当前模型对第 $i$ 个样本的预测值：\n\n  $$\n  f_{w,b}(x^{(i)})=w x^{(i)}+b\n  $$\n\n  再计算两个偏导数：\n\n  $$\n  \\frac{\\partial J}{\\partial w}\n  =\n  \\frac{1}{m}\\sum_{i=1}^{m}\n  \\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x^{(i)}\n  $$\n\n  $$\n  \\frac{\\partial J}{\\partial b}\n  =\n  \\frac{1}{m}\\sum_{i=1}^{m}\n  \\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n  $$\n\n  然后同步更新参数：\n\n  $$\n  w := w-\\alpha\\frac{\\partial J(w,b)}{\\partial w}\n  $$\n\n  $$\n  b := b-\\alpha\\frac{\\partial J(w,b)}{\\partial b}\n  $$\n\n  展开后即为：\n\n  $$\n  w := w-\\alpha\n  \\frac{1}{m}\\sum_{i=1}^{m}\n  \\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x^{(i)}\n  $$\n\n  $$\n  b := b-\\alpha\n  \\frac{1}{m}\\sum_{i=1}^{m}\n  \\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n  $$\n\n  需要注意：更新 $w$ 与 $b$ 时必须同时进行。也就是说，先用当前参数 $w,b$ 计算两个偏导数，再同时更新 $w$ 与 $b$；不能先更新 $w$，再用更新后的 $w$ 去计算 $b$ 的梯度。\n\n  重复上述更新过程，直到收敛。\n\n- **代价函数**：本算法使用的代价函数为\n\n  $$\n  J(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\n  \\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n  =\n  \\frac{1}{2m}\\sum_{i=1}^{m}\n  \\left(w x^{(i)}+b-y^{(i)}\\right)^2\n  $$\n\n- **适用条件**：适用于线性回归模型与平方误差代价函数；学习率 $\\alpha$ 必须选择适当；由于平方误差线性回归的代价函数为凸函数，在合适学习率下梯度下降会收敛到全局最小值。将上述偏导数公式直接实现到代码中即可工作。\n\n## 5. 收敛性、凸性与常见误解\n\n本节说明梯度下降在线性回归平方误差代价函数中的收敛性质，并澄清局部最小值与全局最小值之间的区别。全局最小值 global minimum 指在所有可能参数点中使代价函数 $J$ 取得最低值的点；局部最小值 local minimum 指在某个邻域内最低、但未必是全局最低的点。\n\n一般情况下，梯度下降可能陷入局部最小值，而不是全局最小值。讲师用“室外公园中有若干山丘”的曲面作为直观例子说明：非凸代价函数可能有多个局部最小值，参数 $w,b$ 的初始化位置不同，可能最终到达不同的局部最小值。\n\n但是，当线性回归使用平方误差代价函数时，代价函数 $J(w,b)$ 呈碗状，不会出现多个局部最小值，而是只有一个全局最小值。该性质的技术术语是：该代价函数为凸函数 convex function。形式上，凸函数可理解为碗状函数，除唯一的全局最小值外不能存在其他局部最小值。\n\n因此，在平方误差线性回归中实现梯度下降时，只要学习率 $\\alpha$ 选择适当，算法总会收敛到全局最小值。常见误解是“梯度下降一定会陷入局部最小值”；对于一般的非凸函数，这种风险存在，但对于平方误差线性回归的凸代价函数，该问题不会发生。边界情况是：学习率必须适当；若学习率选择不当，可能影响收敛；同时参数更新必须同步执行。\n\n与其他情形的对比可归纳为：\n\n- 非凸代价函数：可能存在多个局部最小值，初始化不同可能导致收敛到不同局部最小值。\n- 平方误差线性回归的凸代价函数：只有一个全局最小值，在合适学习率下梯度下降收敛到该全局最小值。\n- 微积分推导是可选的：不熟悉微积分或不感兴趣时，可以跳过推导幻灯片，直接使用偏导数公式实现梯度下降，仍然可以完成课程并正常训练模型。\n\n## 6. 小结与实施要点\n\n本节总结用于线性回归的梯度下降的核心公式与实施注意事项。线性回归模型为 $f_{w,b}(x)=wx+b$，平方误差代价函数为\n\n$$\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n$$\n\n其偏导数为\n\n$$\n\\frac{\\partial J}{\\partial w}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x^{(i)}\n$$\n\n$$\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{1}{m}\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n$$\n\n梯度下降更新规则为\n\n$$\nw := w-\\alpha\\frac{\\partial J}{\\partial w}\n$$\n\n$$\nb := b-\\alpha\\frac{\\partial J}{\\partial b}\n$$\n\n实施时应确保：使用当前参数同时计算两个偏导数，并同步更新 $w$ 与 $b$；重复更新直到收敛；学习率 $\\alpha$ 选择适当；利用平方误差线性回归代价函数的凸性，可保证在合适学习率下收敛到全局最小值。视频未提供具体样本量、参数初值或数值迭代过程，因此本笔记不补充虚构数值。视频最后指出，下一个视频将展示该算法在实际中的运行效果。",
+  "transcript": {
+    "language": "en",
+    "full_text": "So previously, you took a look at the linear regression model and then the cost function and then the gradient descent algorithm. In this video, we're going to pull all together and use the square error cost function for the linear regression model with gradient descent. This will allow us to train the linear regression model to fit a straight line to a straight data. Let's get to it. Here's the linear regression model and to the right is the squared error cost function. And below is the gradient descent algorithm. It turns out if you calculate these derivatives, these are the terms you would get. The derivative with respect to W is this. One other M, some from I equals one through M, then the error term that is the difference between the predicted and the actual values times the input feature XI. And the derivative respect to B is this formula over here, which loves the same as the equation above except that it doesn't have that XI term at the end. And if you use these formulas to compute these two derivatives and implement straight into sense this way, it will work. Now, you may be wondering, where did I get these formulas from? They're derived using calculus. If you want to see the full derivation, I'll quickly run through the derivation on the next slide. But if you don't remember or aren't interested in the calculus, don't worry about it. You can skip the materials on the next slide entirely and still be able to implement gradient descent and finish the class and everything will work just fine. So, in this slide, which is one of the most mathematical slides of the entire specialization and again is completely optional, we'll show you how to calculate the derivative terms. Let's start with the first term. The derivative of the cos function J, we're respect to W. We'll start by plugging in the definition of the cos function J, so J of WB is this. So, one over two m times this sum of the squared error terms. And now, remember also that F of WB of x i is equal to this term over here, which is Wx i plus b. And so what we would like to do is compute the derivative, also called the partial derivative. We'll respect to W of this equation right here on the right. If you take a calculus class before and again is totally fine if you haven't, you may know that by the rules of calculus, the derivative is equal to this term over here, which is why the two here and the two here cancel out, leaving us with this equation that you saw on the previous slide. So, this, by the way, is why we had to find the cos function with the one half earlier this week, is because it makes the partial derivative meter. It cancels out the two that appears from computing the derivative. For the other derivative more perspective b, this is quite similar. I can write it out like this, and once again plug in the definition of F of x i, giving this equation. And by the rules of calculus, this is equal to this, where there's no x i anymore at the end, and so the two cancel once more, and you end up with this expression for the derivative with respect to b. And so now you have these two expressions for the derivatives, and you can plug them into the gradient's descent algorithm. So, here's the gradient descent algorithm for linear regression. You repeatedly carry out these updates to W and b until convergence. Remember that this F of x is a linear regression model, so it's equal to W times x plus b. This expression here is the derivative of the cos function with respect to W, and this expression is the derivative of the cos function with respect to b. And just as a reminder, you want to update W and b simultaneously on each step. Now, let's give the familiar with how gradient descent works. One issue we saw with gradient descent is that they can lead to a local minimum instead of a global minimum, where the global minimum means the point that has the lowest possible value for the cos function j, all of all possible points. You may recall this surface spot that looks like an outdoor park with a few hills with the cross and the birds is relaxing out the hill. This function has more than one local minimum. Remember, depending on where you initialize the parameters W and b, you can end up at different local minimum. You can end up here or you can end up here. But in terms of when you're using a square error cos function with linear regression, the cos function does not and will never have multiple local minimum. It has a single global minimum because of this bow shape. The technical term for this is that this cos function is a convex function. In formally, a convex function is a bow shaped function and it cannot have any local minimum other than the single global minimum. So, when you implement gradient descent on a convex function, one nice property is that, so long as you're learning rate, this chosen appropriately, it will always converge to the global minimum. Congratulations, you now know how to implement gradient descent for linear regression. We have just one last video for this week, and that video will see this error in action. Let's go to that last video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 10.0,
+        "text": "So previously, you took a look at the linear regression model and then the cost function and then the gradient descent algorithm."
+      },
+      {
+        "start": 10.0,
+        "end": 19.0,
+        "text": "In this video, we're going to pull all together and use the square error cost function for the linear regression model with gradient descent."
+      },
+      {
+        "start": 19.0,
+        "end": 27.0,
+        "text": "This will allow us to train the linear regression model to fit a straight line to a straight data. Let's get to it."
+      },
+      {
+        "start": 27.0,
+        "end": 34.0,
+        "text": "Here's the linear regression model and to the right is the squared error cost function."
+      },
+      {
+        "start": 34.0,
+        "end": 45.0,
+        "text": "And below is the gradient descent algorithm. It turns out if you calculate these derivatives, these are the terms you would get."
+      },
+      {
+        "start": 45.0,
+        "end": 50.0,
+        "text": "The derivative with respect to W is this."
+      },
+      {
+        "start": 50.0,
+        "end": 63.0,
+        "text": "One other M, some from I equals one through M, then the error term that is the difference between the predicted and the actual values times the input feature XI."
+      },
+      {
+        "start": 63.0,
+        "end": 76.0,
+        "text": "And the derivative respect to B is this formula over here, which loves the same as the equation above except that it doesn't have that XI term at the end."
+      },
+      {
+        "start": 76.0,
+        "end": 84.0,
+        "text": "And if you use these formulas to compute these two derivatives and implement straight into sense this way, it will work."
+      },
+      {
+        "start": 84.0,
+        "end": 97.0,
+        "text": "Now, you may be wondering, where did I get these formulas from? They're derived using calculus. If you want to see the full derivation, I'll quickly run through the derivation on the next slide."
+      },
+      {
+        "start": 97.0,
+        "end": 110.0,
+        "text": "But if you don't remember or aren't interested in the calculus, don't worry about it. You can skip the materials on the next slide entirely and still be able to implement gradient descent and finish the class and everything will work just fine."
+      },
+      {
+        "start": 110.0,
+        "end": 124.0,
+        "text": "So, in this slide, which is one of the most mathematical slides of the entire specialization and again is completely optional, we'll show you how to calculate the derivative terms. Let's start with the first term."
+      },
+      {
+        "start": 124.0,
+        "end": 129.0,
+        "text": "The derivative of the cos function J, we're respect to W."
+      },
+      {
+        "start": 129.0,
+        "end": 145.0,
+        "text": "We'll start by plugging in the definition of the cos function J, so J of WB is this. So, one over two m times this sum of the squared error terms."
+      },
+      {
+        "start": 145.0,
+        "end": 168.0,
+        "text": "And now, remember also that F of WB of x i is equal to this term over here, which is Wx i plus b. And so what we would like to do is compute the derivative, also called the partial derivative."
+      },
+      {
+        "start": 168.0,
+        "end": 197.0,
+        "text": "We'll respect to W of this equation right here on the right. If you take a calculus class before and again is totally fine if you haven't, you may know that by the rules of calculus, the derivative is equal to this term over here, which is why the two here and the two here cancel out, leaving us with this equation that you saw on the previous slide."
+      },
+      {
+        "start": 199.0,
+        "end": 214.0,
+        "text": "So, this, by the way, is why we had to find the cos function with the one half earlier this week, is because it makes the partial derivative meter. It cancels out the two that appears from computing the derivative."
+      },
+      {
+        "start": 214.0,
+        "end": 229.0,
+        "text": "For the other derivative more perspective b, this is quite similar. I can write it out like this, and once again plug in the definition of F of x i, giving this equation."
+      },
+      {
+        "start": 230.0,
+        "end": 247.0,
+        "text": "And by the rules of calculus, this is equal to this, where there's no x i anymore at the end, and so the two cancel once more, and you end up with this expression for the derivative with respect to b."
+      },
+      {
+        "start": 247.0,
+        "end": 256.0,
+        "text": "And so now you have these two expressions for the derivatives, and you can plug them into the gradient's descent algorithm."
+      },
+      {
+        "start": 256.0,
+        "end": 276.0,
+        "text": "So, here's the gradient descent algorithm for linear regression. You repeatedly carry out these updates to W and b until convergence. Remember that this F of x is a linear regression model, so it's equal to W times x plus b."
+      },
+      {
+        "start": 276.0,
+        "end": 294.0,
+        "text": "This expression here is the derivative of the cos function with respect to W, and this expression is the derivative of the cos function with respect to b. And just as a reminder, you want to update W and b simultaneously on each step."
+      },
+      {
+        "start": 294.0,
+        "end": 313.0,
+        "text": "Now, let's give the familiar with how gradient descent works. One issue we saw with gradient descent is that they can lead to a local minimum instead of a global minimum, where the global minimum means the point that has the lowest possible value for the cos function j, all of all possible points."
+      },
+      {
+        "start": 313.0,
+        "end": 325.0,
+        "text": "You may recall this surface spot that looks like an outdoor park with a few hills with the cross and the birds is relaxing out the hill. This function has more than one local minimum."
+      },
+      {
+        "start": 325.0,
+        "end": 336.0,
+        "text": "Remember, depending on where you initialize the parameters W and b, you can end up at different local minimum. You can end up here or you can end up here."
+      },
+      {
+        "start": 337.0,
+        "end": 352.0,
+        "text": "But in terms of when you're using a square error cos function with linear regression, the cos function does not and will never have multiple local minimum. It has a single global minimum because of this bow shape."
+      },
+      {
+        "start": 352.0,
+        "end": 359.0,
+        "text": "The technical term for this is that this cos function is a convex function."
+      },
+      {
+        "start": 359.0,
+        "end": 369.0,
+        "text": "In formally, a convex function is a bow shaped function and it cannot have any local minimum other than the single global minimum."
+      },
+      {
+        "start": 369.0,
+        "end": 382.0,
+        "text": "So, when you implement gradient descent on a convex function, one nice property is that, so long as you're learning rate, this chosen appropriately, it will always converge to the global minimum."
+      },
+      {
+        "start": 382.0,
+        "end": 388.0,
+        "text": "Congratulations, you now know how to implement gradient descent for linear regression."
+      },
+      {
+        "start": 388.0,
+        "end": 396.0,
+        "text": "We have just one last video for this week, and that video will see this error in action. Let's go to that last video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9890261292457581,
+      "duration": 396.202125,
+      "duration_after_vad": 396.202125,
+      "all_language_probs": [
+        [
+          "en",
+          0.9890261292457581
+        ],
+        [
+          "zh",
+          0.006402358878403902
+        ],
+        [
+          "ms",
+          0.0006373260403051972
+        ],
+        [
+          "cy",
+          0.0004650378250516951
+        ],
+        [
+          "ja",
+          0.0004179845564067364
+        ],
+        [
+          "nn",
+          0.00034931846312247217
+        ],
+        [
+          "ko",
+          0.00029697376885451376
+        ],
+        [
+          "km",
+          0.0002942038991022855
+        ],
+        [
+          "la",
+          0.0002682637423276901
+        ],
+        [
+          "vi",
+          0.00019262224668636918
+        ],
+        [
+          "th",
+          0.00018173700664192438
+        ],
+        [
+          "ar",
+          0.00016046923701651394
+        ],
+        [
+          "fr",
+          0.00013910997950006276
+        ],
+        [
+          "nl",
+          0.00013030340778641403
+        ],
+        [
+          "haw",
+          0.00010875593579839915
+        ],
+        [
+          "bo",
+          9.489987132837996e-05
+        ],
+        [
+          "da",
+          8.340484055224806e-05
+        ],
+        [
+          "tl",
+          7.023390935501084e-05
+        ],
+        [
+          "jw",
+          6.456204573623836e-05
+        ],
+        [
+          "my",
+          5.880117168999277e-05
+        ],
+        [
+          "pt",
+          5.7571705838199705e-05
+        ],
+        [
+          "id",
+          5.582377707469277e-05
+        ],
+        [
+          "sv",
+          5.563653394347057e-05
+        ],
+        [
+          "fi",
+          3.805968663073145e-05
+        ],
+        [
+          "de",
+          3.1841176678426564e-05
+        ],
+        [
+          "es",
+          2.7725607651518658e-05
+        ],
+        [
+          "ru",
+          2.6126950615434907e-05
+        ],
+        [
+          "no",
+          2.4393253625021316e-05
+        ],
+        [
+          "pl",
+          1.976858220587019e-05
+        ],
+        [
+          "it",
+          1.8555532733444124e-05
+        ],
+        [
+          "sl",
+          1.806400359782856e-05
+        ],
+        [
+          "af",
+          1.449105820938712e-05
+        ],
+        [
+          "mi",
+          1.4482146980299149e-05
+        ],
+        [
+          "ml",
+          1.2569523278216366e-05
+        ],
+        [
+          "el",
+          9.522792424832005e-06
+        ],
+        [
+          "he",
+          9.299332305090502e-06
+        ],
+        [
+          "ur",
+          9.169376426143572e-06
+        ],
+        [
+          "fa",
+          8.37763673189329e-06
+        ],
+        [
+          "mn",
+          8.236300345743075e-06
+        ],
+        [
+          "br",
+          6.6632455855142325e-06
+        ],
+        [
+          "tr",
+          6.454981757997302e-06
+        ],
+        [
+          "hu",
+          6.239317826839397e-06
+        ],
+        [
+          "hi",
+          5.984703420836013e-06
+        ],
+        [
+          "ta",
+          5.937150035606464e-06
+        ],
+        [
+          "si",
+          5.466956736199791e-06
+        ],
+        [
+          "sn",
+          5.326799964677775e-06
+        ],
+        [
+          "yo",
+          5.081443305243738e-06
+        ],
+        [
+          "uk",
+          4.787196758115897e-06
+        ],
+        [
+          "sa",
+          4.252155576978112e-06
+        ],
+        [
+          "sw",
+          4.020346750621684e-06
+        ],
+        [
+          "fo",
+          3.6831536363024497e-06
+        ],
+        [
+          "sq",
+          2.939943442470394e-06
+        ],
+        [
+          "mt",
+          2.906626150434022e-06
+        ],
+        [
+          "ro",
+          2.6578140932542738e-06
+        ],
+        [
+          "is",
+          2.6547058951109648e-06
+        ],
+        [
+          "bn",
+          2.466219484631438e-06
+        ],
+        [
+          "cs",
+          2.1358459889597725e-06
+        ],
+        [
+          "yi",
+          2.0776385554199805e-06
+        ],
+        [
+          "bg",
+          1.7591052028365084e-06
+        ],
+        [
+          "lv",
+          1.7358159993818845e-06
+        ],
+        [
+          "ht",
+          1.6522585610800888e-06
+        ],
+        [
+          "oc",
+          1.0369203664595261e-06
+        ],
+        [
+          "te",
+          7.660551091248635e-07
+        ],
+        [
+          "gl",
+          7.61889850764419e-07
+        ],
+        [
+          "lo",
+          7.08819015926565e-07
+        ],
+        [
+          "hy",
+          6.352303785206459e-07
+        ],
+        [
+          "ne",
+          6.100555651755712e-07
+        ],
+        [
+          "ps",
+          5.704843601961329e-07
+        ],
+        [
+          "bs",
+          5.579614708040026e-07
+        ],
+        [
+          "eu",
+          5.47084482604987e-07
+        ],
+        [
+          "et",
+          5.106819571665255e-07
+        ],
+        [
+          "hr",
+          4.449708796983032e-07
+        ],
+        [
+          "pa",
+          4.283280929939792e-07
+        ],
+        [
+          "mr",
+          4.173923855432804e-07
+        ],
+        [
+          "lt",
+          3.69638257780025e-07
+        ],
+        [
+          "as",
+          3.516419155857875e-07
+        ],
+        [
+          "az",
+          3.354283535372815e-07
+        ],
+        [
+          "am",
+          3.339893908105296e-07
+        ],
+        [
+          "ca",
+          2.421406577468588e-07
+        ],
+        [
+          "sd",
+          2.1619902668135182e-07
+        ],
+        [
+          "mk",
+          2.12333418403432e-07
+        ],
+        [
+          "sr",
+          1.9429643316470901e-07
+        ],
+        [
+          "sk",
+          1.504260040974259e-07
+        ],
+        [
+          "gu",
+          1.3820172739542613e-07
+        ],
+        [
+          "be",
+          1.0994354937565731e-07
+        ],
+        [
+          "kk",
+          9.771645892442393e-08
+        ],
+        [
+          "so",
+          8.380895621939999e-08
+        ],
+        [
+          "kn",
+          6.17985023154688e-08
+        ],
+        [
+          "ln",
+          4.293674749078491e-08
+        ],
+        [
+          "ka",
+          2.1551771922645457e-08
+        ],
+        [
+          "lb",
+          1.3686342725804934e-08
+        ],
+        [
+          "tt",
+          1.1523011878011857e-08
+        ],
+        [
+          "tg",
+          7.492262810160355e-09
+        ],
+        [
+          "ha",
+          7.441391502993611e-09
+        ],
+        [
+          "su",
+          2.290260203707817e-09
+        ],
+        [
+          "mg",
+          1.6370248490105155e-09
+        ],
+        [
+          "ba",
+          1.059607068754076e-09
+        ],
+        [
+          "tk",
+          8.194633860370004e-10
+        ],
+        [
+          "uz",
+          1.7731605073123546e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p19.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降",
+    "duration": 396.201,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p19",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33341,
+      "tags": [
+        "PYTHON",
+        "神经网络",
+        "人工智能",
+        "AI",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p19",
+      "_old_archive_ids": [
+        "bilibili 257977789_part19"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&gen=playurlv3&os=hwbv&trid=9e3434767e694aa5ba8323a0b84e43du&mid=0&og=hw&oi=0x2408864208914feeddf9014220fb3159&deadline=1796042121&nbs=1&uipk=5&upsig=4fb1df7e6d19174a73d42769cbe77e59&uparams=e,platform,gen,os,trid,mid,og,oi,deadline,nbs,uipk&bvc=vod&nettype=0&bw=67202&lrs=-1&V=v3.1.4.0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.168,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.168,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 3326503,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&deadline=1796042121&uipk=5&mid=0&gen=playurlv3&nbs=1&platform=pc&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&os=estghw&og=hw&upsig=f80a578b14913a117b2f915d481e3d67&uparams=e,deadline,uipk,mid,gen,nbs,platform,oi,trid,os,og&bvc=vod&nettype=0&bw=119230&lrs=-1&V=v3.1.4.0&build=0&dl=0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.169,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.169,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5901859,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&gen=playurlv3&platform=pc&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&os=estgoss&og=ali&deadline=1796042121&upsig=783281df0eaa1bb2efebd5a288c938cc&uparams=e,nbs,uipk,gen,platform,mid,oi,trid,os,og,deadline&bvc=vod&nettype=0&bw=119230&lrs=-1&V=v3.1.4.0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.169,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.169,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5901859,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&deadline=1796042121&nbs=1&uipk=5&gen=playurlv3&og=ali&mid=0&os=estgoss&upsig=ff754aca6e198c163ec52532ccda40bf&uparams=e,platform,oi,trid,deadline,nbs,uipk,gen,og,mid,os&bvc=vod&nettype=0&bw=56883&lrs=-1&V=v3.1.4.0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 56.869,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 56.869,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 2816444,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/15/23/761202315/761202315-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&deadline=1796042121&uipk=5&platform=pc&oi=0x2408864208914feeddf9014220fb3159&nbs=1&mid=0&trid=9e3434767e694aa5ba8323a0b84e43du&gen=playurlv3&os=hwbv&upsig=b1334c3289ff264ebf662ebf09adf069&uparams=e,og,deadline,uipk,platform,oi,nbs,mid,trid,gen,os&bvc=vod&nettype=0&bw=75313&lrs=-1&V=v3.1.4.0&build=0&dl=0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 73.173,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 73.173,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3623901,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/15/23/761202315/761202315-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&deadline=1796042121&nbs=1&mid=0&og=ali&uipk=5&platform=pc&gen=playurlv3&os=estgoss&upsig=e938c24c1b872dab37a897ca0d9b4db9&uparams=e,oi,trid,deadline,nbs,mid,og,uipk,platform,gen,os&bvc=vod&nettype=0&bw=97125&lrs=-1&V=v3.1.4.0&dl=0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 97.101,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 97.101,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4808939,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&platform=pc&gen=playurlv3&og=cos&trid=9e3434767e694aa5ba8323a0b84e43du&deadline=1796042121&uipk=5&mid=0&oi=0x2408864208914feeddf9014220fb3159&os=cosbv&upsig=0974c8a4f253623add107da8315e7c8b&uparams=e,nbs,platform,gen,og,trid,deadline,uipk,mid,oi,os&bvc=vod&nettype=0&bw=88996&lrs=-1&V=v3.1.4.0&build=0&dl=0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 88.974,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 88.974,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4406448,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/15/23/761202315/761202315-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=9e3434767e694aa5ba8323a0b84e43du&gen=playurlv3&platform=pc&mid=0&os=bdbv&og=hw&deadline=1796042121&nbs=1&uipk=5&oi=0x2408864208914feeddf9014220fb3159&upsig=3746940a07494117dfa25c7796f01060&uparams=e,trid,gen,platform,mid,os,og,deadline,nbs,uipk,oi&bvc=vod&nettype=0&bw=97109&lrs=-1&V=v3.1.4.0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 94.962,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 94.962,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4703004,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/15/23/761202315/761202315-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&gen=playurlv3&og=hw&deadline=1796042121&uipk=5&platform=pc&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&os=estgcos&upsig=8bc8d4067cbd6699b48d590df5f2b005&uparams=e,nbs,gen,og,deadline,uipk,platform,mid,oi,trid,os&bvc=vod&nettype=0&bw=140864&lrs=-1&V=v3.1.4.0&f=u_0_0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 140.829,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 140.829,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6974573,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          }
+        }
+      ],
+      "duration": 396.201,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=19",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=19",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p19",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p19 4.5 用于线性回归的梯度下降",
+      "duration_string": "6:36",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796034919,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=19"
+          },
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&gen=playurlv3&platform=pc&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&os=estgoss&og=ali&deadline=1796042121&upsig=783281df0eaa1bb2efebd5a288c938cc&uparams=e,nbs,uipk,gen,platform,mid,oi,trid,os,og,deadline&bvc=vod&nettype=0&bw=119230&lrs=-1&V=v3.1.4.0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.169,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.169,
+          "resolution": "audio only",
+          "filesize_approx": 5901859,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p19.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p19.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p19.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/15/23/761202315/761202315_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&uipk=5&gen=playurlv3&platform=pc&mid=0&oi=0x2408864208914feeddf9014220fb3159&trid=9e3434767e694aa5ba8323a0b84e43du&os=estgoss&og=ali&deadline=1796042121&upsig=783281df0eaa1bb2efebd5a288c938cc&uparams=e,nbs,uipk,gen,platform,mid,oi,trid,os,og,deadline&bvc=vod&nettype=0&bw=119230&lrs=-1&V=v3.1.4.0&qn_dyeid=1bdbb72dcc12d0a900ceadfe6b0d5169&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.169,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.169,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 5901859,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

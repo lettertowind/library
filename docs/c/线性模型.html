@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用输入特征的加权和再加偏置得到预测值的模型。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>线性模型 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>线性模型</h1><div class="aliases">Linear model · linear model</div><p class="lede">用输入特征的加权和再加偏置得到预测值的模型。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>线性模型形式如 F(X)=W1X1+W2X2+B，简单且可解释。权重能反映各特征对预测的相对重要性，因此常作为理解特征工程效果的基线模型。加入新特征时，只是增加一个可学习权重。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>回归或分类任务的基线模型</li><li>展示特征权重和特征重要性</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>预测值为各特征加权求和再加偏置项。</li><li>加入新特征只是多一个待学习权重，不改模型形式。</li><li>权重由数据学习，可反映特征的相对重要性。</li><li>仅靠线性组合不能直接表达曲线关系。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>线性模型本身不能自动拟合非线性关系；需要借助特征变换或特征工程扩展表示能力。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B.html">机器学习模型</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%BB%84%E5%90%88%E7%89%B9%E5%BE%81.html">组合特征</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.html">特征工程</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>线性模型中的权重 W 和偏置 B 分别起什么作用？</summary><div class="quiz-a">权重决定各特征对预测的影响方向和大小，偏置是整体平移项。</div></details>
+<details class="quiz"><summary>加入面积特征后，线性模型如何判断它是否重要？</summary><div class="quiz-a">通过训练数据学习面积特征对应的权重，权重大小和方向反映其相对重要性。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>线性模型先计算参数向量与特征向量的点积，再加偏置，得到预测 f=W^T x+b。向量化后可用 np.dot(W,x)+b 一行实现，适合特征维度很大的场景。</p>
+<p>- 预测值是特征加权和加偏置。</p>
+<p>- W 与 x 必须维度一致。</p>
+<p>- f=W^T x+b 是向量化公式。</p>
+<details class="quiz"><summary>线性预测的向量化公式和 NumPy 写法？</summary><div class="quiz-a">f=W^T x+b；f = np.dot(W, x) + b。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=22" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p22 1.2 向量化-part-1</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=29" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p29 2.5 特征工程</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%9D%9E%E7%BA%BF%E6%80%A7%E5%87%BD%E6%95%B0.html">非线性函数</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%BA%BF%E6%80%A7%E5%BE%97%E5%88%86.html"><small>上一张</small>线性得分</a><a class="next" href="../c/%E7%BB%84%E5%90%88%E7%89%B9%E5%BE%81.html"><small>下一张</small>组合特征</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

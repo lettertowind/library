@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把连续激活值按阈值映射为离散类别标签的操作。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>阈值化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>阈值化</h1><div class="aliases">thresholding · 阈值判断 · 0.5 阈值 · 硬判决</div><p class="lede">把连续激活值按阈值映射为离散类别标签的操作。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>二分类推理中，网络输出 a 是 0 到 1 的连续值；以 0.5 为阈值可将其转为 ŷ=1 或 0。课程明确阈值化是可选的，只在需要硬判决时使用。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>二分类输出转类别标签</li><li>评估或展示预测结果</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>常用阈值是 0.5</li><li>代码判断条件为 a&gt;=0.5 时判为正类</li><li>输出恰好等于 0.5 时判为正类</li><li>网络输出本身是连续激活值，阈值化不是必须</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适用于需要离散类别输出的场景；若要用概率值则不做阈值化。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BA%8C%E5%88%86%E7%B1%BB.html">二分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html">Sigmoid 函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%EF%BC%88inference%EF%BC%89.html">推理（inference）</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>输出 a=0.5 时按课程代码判为正类还是负类？</summary><div class="quiz-a">正类，因为条件是 a&gt;=0.5。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>例如取阈值 0.5，f(x)&lt;0.5 判为 0，f(x)≥0.5 判为 1。它让任何实数输出都能转成类别，但类别结果同时依赖模型输出和阈值两个因素，阈值选得不好会系统性地偏向某一类。</p>
+<p>- 规则：f(x)&lt;0.5 → 0；f(x)≥0.5 → 1</p>
+<p>- 决策边界出现在 f(x)=阈值 的位置</p>
+<p>- 阈值化本身不能修复模型输出范围不当的问题</p>
+<details class="quiz"><summary>阈值化能否解决“线性回归输出可能大于 1”的问题？</summary><div class="quiz-a">不能。阈值化只决定如何切分，输出越界说明模型本身不适合，需换用输出受限的模型如逻辑回归。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=31" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p31 第三周 1.1 动机与目的</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=50" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p50 3.1 如何用代码实现推理</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%94%A8%E4%BA%8E%E5%88%86%E7%B1%BB.html">线性回归用于分类</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%92%96%E5%95%A1%E7%83%98%E7%84%99%E8%B4%A8%E9%87%8F%E5%88%86%E7%B1%BB.html">咖啡烘焙质量分类</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%98%88%E5%80%BC%20%CE%B5.html"><small>上一张</small>阈值 ε</a><a class="next" href="../c/%E9%99%8D%E7%BB%B4.html"><small>下一张</small>降维</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

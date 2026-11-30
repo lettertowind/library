@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="让模型从人脸图像直接判断人物身份或身份概率的视觉任务。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>人脸识别 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>应用</span></nav><article class="card"><h1>人脸识别</h1><div class="aliases">Face recognition · face recognition</div><p class="lede">让模型从人脸图像直接判断人物身份或身份概率的视觉任务。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>输入是人脸图像的全部像素值，输出是这张图属于某个人的概率。吴恩达课程用它作为神经网络处理图像的入门示例：把一个百万维的像素向量映射成一个身份判断，整个过程不靠人工设计规则。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>门禁、相册自动聚类、身份核验</li><li>作为讲解神经网络端到端图像识别的示例任务</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输入通常是展平后的百万维像素向量</li><li>输出层估计 P(y=k|x)，即属于某一人物的概率</li><li>网络靠多层隐藏层从像素自动学到面部部件</li><li>多身份识别可自然扩展成多分类输出</li><li>高层特征由数据决定，换数据集特征含义就变</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>课程此节只讲直觉，未给出具体损失函数、softmax 多分类输出与训练公式；人脸识别也不等于一般物体识别，后者类别更多、类内差异更大。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89.html">计算机视觉</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F.html">特征向量</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%9B%BE%E5%83%8F%E5%B1%95%E5%B9%B3.html">图像展平</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/Softmax%20%E5%9B%9E%E5%BD%92.html">Softmax 回归</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么人脸识别网络要把 1000×1000 的图像展平成 100 万维向量再输入？</summary><div class="quiz-a">因为示例用的是全连接式前馈网络，输入层接受的是一维特征向量，图像矩阵必须先展开成一维逐像素送入。</div></details>
+<details class="quiz"><summary>如果网络输出层只有一个概率值，它能同时识别 10 个人的身份吗？</summary><div class="quiz-a">不能，单值输出只回答是不是某一个人，要做多身份识别需输出多个类别概率（如 softmax 多分类）。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=46" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p46 1.4 举例-图像感知</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E4%B9%B3%E8%85%BA%E7%99%8C%E6%A3%80%E6%B5%8B.html"><small>上一张</small>乳腺癌检测</a><a class="next" href="../c/%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4.html"><small>下一张</small>内容过滤</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

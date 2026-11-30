@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="隐藏层神经元学到的、专门响应某种局部模式的功能单元。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>特征检测器 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>特征检测器</h1><div class="aliases">Feature detector · feature detectors · 特征检测器神经元</div><p class="lede">隐藏层神经元学到的、专门响应某种局部模式的功能单元。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>特征检测器是解释隐藏层可视化的说法：浅层神经元对短边缘、定向线响应，中层对眼睛、鼻子这类面部部件响应，深层对完整人脸形状响应。关键在于这些检测器不是人工设计，而是训练过程中从数据里长出来的。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释各层学到了什么、模型是否学到了有意义的模式</li><li>做特征可视化与模型诊断</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>浅层检测边缘、定向线等低层模式</li><li>中层把边缘组合成眼睛、鼻子等物体部件</li><li>深层把部件聚合成完整物体形状</li><li>换成汽车数据训练，高层检测器会变成汽车部件</li><li>检测什么由参数决定，参数由数据和任务决定</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>“一个神经元检测一种东西”是为教学方便做的简化，真实网络中特征高度分布式，单个神经元的响应往往并不对应单一语义。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84.html">特征层次结构</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%84%9F%E5%8F%97%E9%87%8E.html">感受野</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>用同一算法分别在人脸图片和汽车侧面图片上训练，哪类特征检测器最可能相似？</summary><div class="quiz-a">第一隐藏层的边缘、定向线检测器，因为边缘是各类图像共有的底层统计规律。</div></details>
+<details class="quiz"><summary>如果有人说“是我们规定了第一层去找边缘”，这句话错在哪？</summary><div class="quiz-a">错在隐含人工设计特征；实际只规定了网络结构和学习算法，边缘特征是训练中由数据自动学出的结果。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=46" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p46 1.4 举例-图像感知</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84.html">特征层次结构</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E6%84%9F%E5%8F%97%E9%87%8E.html">感受野</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E6%95%B0%E9%87%8F%E8%B0%83%E6%95%B4.html"><small>上一张</small>特征数量调整</a><a class="next" href="../c/%E7%89%B9%E5%BE%81%E7%AC%A6%E5%8F%B7%E8%AE%B0%E6%B3%95.html"><small>下一张</small>特征符号记法</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

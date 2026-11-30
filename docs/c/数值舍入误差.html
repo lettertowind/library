@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="计算机用有限位表示实数，舍入过程使数学等价的表达式算出不同结果。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>数值舍入误差 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>编程</span> <span class="sep">/</span> <span>数值计算</span></nav><article class="card"><h1>数值舍入误差</h1><div class="aliases">numerical round-off error · round-off error · 浮点舍入误差</div><p class="lede">计算机用有限位表示实数，舍入过程使数学等价的表达式算出不同结果。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>每个浮点数只能存有限位数，每一步运算都会对中间结果舍入，误差随计算顺序和中间量表示精度累积。因此同一个数学公式的不同实现写法可能得到不同精度的结果，损失函数实现方式会直接影响数值准确性。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断某段数值计算是否需要稳定化改写</li><li>解释等价公式为何跑出不同结果</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>课程示例：(1+1/10000)-(1-1/10000) 与 2/10000 数学相等但结果有偏差</li><li>中间量的存储精度和运算顺序决定最终误差</li><li>Softmax 中先算概率 a 再取对数会放大误差</li><li>让框架重排表达式可减少舍入带来的偏差</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>数学等价不等于数值等价；误差严重程度取决于数值量级，Logistic 回归的原始实现通常仍能正常工作。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%90%88%E5%B9%B6%E6%BF%80%E6%B4%BB%E4%B8%8E%E6%8D%9F%E5%A4%B1%E7%9A%84%E6%8D%9F%E5%A4%B1%E8%AE%A1%E7%AE%97%EF%BC%88from_logits%EF%BC%89.html">合并激活与损失的损失计算（from_logits）</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/LogSumExp%20%E6%8A%80%E5%B7%A7.html">LogSumExp 技巧</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么两个数学上完全相等的表达式，在程序里会得到不一样的结果？</summary><div class="quiz-a">浮点数只能存有限位数，运算过程中间结果被舍入，不同计算顺序导致不同的累积误差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=68" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p68 3.4 Softmax的改进实现</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%90%88%E5%B9%B6%E6%BF%80%E6%B4%BB%E4%B8%8E%E6%8D%9F%E5%A4%B1%E7%9A%84%E6%8D%9F%E5%A4%B1%E8%AE%A1%E7%AE%97%EF%BC%88from_logits%EF%BC%89.html">合并激活与损失的损失计算（from_logits）</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/LogSumExp%20%E6%8A%80%E5%B7%A7.html"><small>上一张</small>LogSumExp 技巧</a><a class="next" href="../c/%E6%A0%88%E4%B8%8E%E9%98%9F%E5%88%97.html"><small>下一张</small>栈与队列</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

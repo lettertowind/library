@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="图像中单个像素的亮度数值，本课程示例取值范围为 0 到 255。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>像素强度 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>计算机视觉</span></nav><article class="card"><h1>像素强度</h1><div class="aliases">Pixel intensity · pixel brightness · 像素亮度 · 像素值</div><p class="lede">图像中单个像素的亮度数值，本课程示例取值范围为 0 到 255。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>计算机看到的图像是一个由像素强度组成的网格，每个格子只是一个数字。神经网络的全部输入信息都来自这些数字，所以“看懂图像”本质上是让模型从大量数值里推断出结构。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>图像数字化的起点</li><li>把视觉任务转化为矩阵或向量形式的数值输入</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>0 表示纯黑，255 表示最亮，对应 8 位量化</li><li>彩色图像每个像素含 RGB 三个通道的强度值</li><li>1000×1000 图像共含 1,000,000 个像素强度值</li><li>网络本身不理解像素语义，只处理数值</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>0–255 是整数量化约定；以浮点表示时通常归一化到 0–1，两种表示会影响训练稳定性与收敛速度。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F.html">特征向量</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%9B%BE%E5%83%8F%E5%B1%95%E5%B9%B3.html">图像展平</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89.html">计算机视觉</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一张 1000×1000 的灰度图进入神经网络前，最初以什么形态存在于计算机中？</summary><div class="quiz-a">一个 1000×1000 的像素强度矩阵，每个元素是 0–255 的亮度值。</div></details>
+<details class="quiz"><summary>为什么同一张图归一化到 0–1 后训练往往更稳？</summary><div class="quiz-a">数值量级变小后梯度尺度更均衡，参数更新不易被大步长冲乱，收敛更快更稳。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=46" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p46 1.4 举例-图像感知</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%9B%BE%E5%83%8F%E5%B1%95%E5%B9%B3.html">图像展平</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Photo%20OCR.html"><small>上一张</small>Photo OCR</a><a class="next" href="../c/%E5%9B%BE%E5%83%8F%E5%B1%95%E5%B9%B3.html"><small>下一张</small>图像展平</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

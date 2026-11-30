@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Python 的符号计算库，能对数学表达式做精确求导、化简和代入。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>SymPy · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>科学计算</span> <span class="sep">/</span> <span>符号计算</span></nav><article class="card"><h1>SymPy</h1><div class="aliases">sympy · Python 符号计算库</div><p class="lede">Python 的符号计算库，能对数学表达式做精确求导、化简和代入。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>先用符号变量定义表达式，SymPy 再按解析规则求导，直接得到像 2w、-1/w² 这样的精确解析式，最后用 subs 代入具体数值。它给出精确结果，可与数值扰动得到的近似值互相印证。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>验证手推的导数公式是否正确</li><li>教学演示中快速生成解析导数并求某点取值</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>典型流程：定义符号 → diff 求导 → subs 代入数值</li><li>输出解析式而非近似值，可与 ε 扰动法交叉验证</li><li>适合函数级验证与推导核对，不做大规模数值运算</li><li>神经网络训练中的求导由框架自动微分完成，不用 SymPy</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与数值求导（近似值）不同，SymPy 给精确符号结果；它不替代深度框架的自动微分。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%AF%BC%E6%95%B0.html">导数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E9%AA%8C.html">数值梯度检验</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/TensorFlow.html">TensorFlow</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>想验证 d/dw(1/w) 在 w=2 处等于 -0.25，用 SymPy 该怎么写？</summary><div class="quiz-a">定义符号 w 和表达式 1/w，对其 diff 得 -1/w²，再 subs(w,2)，得到 -1/4。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=72" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p72 5.1 什么是导数（选修）</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/GPU.html"><small>上一张</small>GPU</a><a class="next" href="../c/Python%20%E5%85%B3%E9%94%AE%E5%AD%97.html"><small>下一张</small>Python 关键字</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

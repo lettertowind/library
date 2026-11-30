@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每个输出单元与上一层所有单元相连的全连接层，由 units 和 activation 定义。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Dense 层 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>Dense 层</h1><div class="aliases">Dense layer · 全连接层 · Fully connected layer · Dense</div><p class="lede">每个输出单元与上一层所有单元相连的全连接层，由 units 和 activation 定义。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Dense 层是 TensorFlow/Keras 中最基础的层类型，计算 z=W a+b 再经激活函数得到输出。课程当前所有隐藏层和输出层都用 Dense 层实现。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>搭建前馈神经网络</li><li>定义隐藏层和输出层</li><li>调整 units 与激活函数适配任务</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>Dense 是层类型，不是激活函数</li><li>units 决定该层输出维度/神经元个数</li><li>activation 指定该层使用的激活函数，如 sigmoid</li><li>第一层 3 个 units 则输出 a1 是 3 维向量</li><li>后续课程还会介绍其他层类型</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节只使用 Dense 层；卷积层、循环层等其他层类型未涉及。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%BF%80%E6%B4%BB%E5%87%BD%E6%95%B0.html">激活函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9D%83%E9%87%8D%E7%9F%A9%E9%98%B5.html">权重矩阵</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/TensorFlow.html">TensorFlow</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>Dense(units=3) 输出几个激活值？</summary><div class="quiz-a">3 个。</div></details>
+<details class="quiz"><summary>Dense 层里的 activation 参数作用是什么？</summary><div class="quiz-a">指定该层使用的激活函数。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>Dense 层中，第 l 层每个 unit 的输入是前一层所有 activations，通过权重、偏置和激活函数计算本层 activation。它是此前课程中所有神经网络层的基础类型，可与卷积层等局部连接层对比。</p>
+<p>- 每个 unit 接收前一层全部 n^[l-1] 个 activations</p>
+<p>- 计算为加权和加偏置后过激活函数 g</p>
+<p>- 仅用 dense 层也能构建强大的学习算法</p>
+<details class="quiz"><summary>Dense 层中一个 unit 的输入来自哪里？</summary><div class="quiz-a">前一层全部 activations。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=71" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p71 4.2 其他的网络层类型</a> · 2026-11-30</p>
+<p>Dense 层做的是 z = W a_prev + b，再套一个激活函数输出 a。构造时通过第一个参数指定该层单元数（即输出维度），通过 activation 指定激活函数。多个 Dense 层顺序串联就构成最常见的全连接网络。</p>
+<p>- Dense(3, activation=&#x27;sigmoid&#x27;) 表示 3 个单元、sigmoid 激活</p>
+<p>- 单元数等于该层的输出维度，也决定下一层的输入维度</p>
+<p>- 相邻层必须维度匹配，否则无法串联</p>
+<details class="quiz"><summary>Dense(3, activation=&#x27;sigmoid&#x27;) 里的 3 指的是什么？</summary><div class="quiz-a">该层的单元数，也就是这一层的输出维度。</div></details>
+<details class="quiz"><summary>为什么第一层是 3 个单元时，第二层的输入维度必须是 3？</summary><div class="quiz-a">因为前一层的输出直接作为后一层的输入，矩阵乘法要求维度对齐。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=52" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p52 3.3 搭建一个神经网络</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=50" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p50 3.1 如何用代码实现推理</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/dense%20%E5%87%BD%E6%95%B0.html">dense 函数</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%8D%B7%E7%A7%AF%E5%B1%82.html">卷积层</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">卷积神经网络</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E5%8C%96%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">向量化前向传播</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B1%80%E9%83%A8%E8%BF%9E%E6%8E%A5.html">局部连接</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/Dot%20%E5%B1%82.html">Dot 层</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/Keras%20%E5%BB%BA%E6%A8%A1%E5%B7%A5%E4%BD%9C%E6%B5%81.html">Keras 建模工作流</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/Sequential%20%E6%A8%A1%E5%9E%8B.html">Sequential 模型</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/TensorFlow.html">TensorFlow</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/.numpy%28%29%20%E6%96%B9%E6%B3%95.html"><small>上一张</small>.numpy() 方法</a><a class="next" href="../c/LSTM.html"><small>下一张</small>LSTM</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

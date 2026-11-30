@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="以参数平方和作为惩罚项的正则化形式，惩罚力度随参数绝对值增大而增大。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>L2 正则化 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>L2 正则化</h1><div class="aliases">L2 regularization · L2 范数正则化 · 平方惩罚</div><p class="lede">以参数平方和作为惩罚项的正则化形式，惩罚力度随参数绝对值增大而增大。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在代价函数中加 (λ/2m)Σw_j²，对 w_j 求导正好得到 (λ/m)w_j，形式简洁且随参数线性增长，因此梯度下降实现非常自然。它倾向于把参数整体压小而非压到恰好为 0。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>线性回归、逻辑回归中抑制过拟合</li><li>特征多而样本少时的默认正则手段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>惩罚项为 (λ/2m)Σ_{j=1}^{n} w_j²，系数 1/2 是为了求导后消去 2</li><li>导数形式简单：∂/∂w_j 得 (λ/m)w_j，可直接并入梯度</li><li>通常只惩罚权重 w，不惩罚偏置 b</li><li>倾向于让参数变小但不为零，与产生稀疏解的 L1 不同</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与 L1 正则化（绝对值惩罚、可产生稀疏解）容易混淆；选择哪种取决于是否需要特征选择式的稀疏效果。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%A1%B9.html">正则化项</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">正则化参数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么 L2 惩罚项的分母要写成 2m 而不是 m？</summary><div class="quiz-a">为了让平方项求导产生的系数 2 与 1/2 相消，使梯度中只留下 (λ/m)w_j。</div></details>
+<details class="quiz"><summary>L2 正则化会把某些 w_j 压成恰好 0 吗？</summary><div class="quiz-a">一般不会，它只是持续缩小参数；产生精确零解是 L1 正则化的典型性质。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>L2 正则化惩罚 Σw_j²，使权重趋向较小但不完全为零，降低模型对训练数据扰动的敏感度。通常只惩罚权重 w_j，不惩罚偏置 b；λ 控制惩罚强度。</p>
+<p>- 惩罚项为 (λ/2m)Σw_j²。</p>
+<p>- 只惩罚 W，通常不惩罚 b。</p>
+<p>- λ=0 等价于无正则化。</p>
+<details class="quiz"><summary>为什么极端大的 λ 下模型近似为 f≈b？</summary><div class="quiz-a">正则项只惩罚 w_j，W 被压向 0，但偏置 b 不受惩罚，所以只剩 b。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</p>
+<p>L2 正则化在代价函数中加入 λ/(2m) * Σw_j²，使权重整体偏小但不为零。它常用于线性回归、逻辑回归等模型。</p>
+<p>- 惩罚项为权重平方和，不含偏置 b</p>
+<p>- 权重被压小，但通常不会精确为 0</p>
+<p>- 与均方误差同按 1/(2m) 缩放</p>
+<details class="quiz"><summary>L2 正则化会让权重精确变成 0 吗？</summary><div class="quiz-a">通常不会，它只是把权重压小；正则化不是显式删除特征。</div></details>
+<details class="quiz"><summary>L2 正则化为什么能缓解过拟合？</summary><div class="quiz-a">它惩罚过大的权重，使模型更简单、更平滑，从而降低对训练数据的过度拟合。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=39" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p39 4.3 正则化</a> · 2026-11-30</p>
+<p>神经网络中写作 J = J_data + (λ/2m)·Σ_l‖W^(l)‖_F²，对所有层的权重矩阵统一施加平方惩罚。求导后每步梯度会多出 (λ/m)W 项，等价于让权重在更新时按比例衰减。</p>
+<p>- 神经网络形式：J_data + (λ/2m)·Σ_l‖W^(l)‖_F²（Frobenius 范数）</p>
+<p>- 梯度额外项：(λ/m)W^(l)_ij，效果类似权重衰减</p>
+<p>- 通常只正则化权重 W，不正则化偏置 b，是否正则 b 影响很小</p>
+<details class="quiz"><summary>L2 正则化在梯度下降中的实际效果等价于什么？</summary><div class="quiz-a">每一步把权重按比例缩小一点，即权重衰减，所以权重不会无限增大。</div></details>
+<details class="quiz"><summary>为什么一般不对偏置 b 做正则化？</summary><div class="quiz-a">偏置不控制输入方向的敏感度，对过拟合影响很小，正则它对性能几乎没有帮助，通常省略。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=83" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p83 2.6 方差与偏差</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=40" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p40 4.4 用于线性回归的正则方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Frobenius%20%E8%8C%83%E6%95%B0.html">Frobenius 范数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E7%BC%A9%E5%8F%82%E6%95%B0.html">收缩参数</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/K-means%20%E7%AE%97%E6%B3%95.html"><small>上一张</small>K-means 算法</a><a class="next" href="../c/MNIST%20%E6%95%B0%E6%8D%AE%E9%9B%86.html"><small>下一张</small>MNIST 数据集</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

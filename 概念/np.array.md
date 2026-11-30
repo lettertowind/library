@@ -5,9 +5,9 @@ kind: method
 domain: Numpy
 tags: [概念/method, 领域/Numpy]
 created: 2026-11-17
-updated: 2026-11-17
-order: 4
-stage: "S01E03 · 创建数组"
+updated: 2026-11-30
+order: 51
+stage: "P51 · 3.2 Tensorflow中数据形式"
 ---
 
 # np.array
@@ -90,6 +90,17 @@ np.array() 接收列表、元组、已有数组或其他序列，返回内容相
 np.array((1,2,3)) 和 np.array([1,2,3]) 结果有区别吗？::没有，列表和元组都能被转换成同样的 ndarray。
 为什么 np.array 内部还需要再写一对方括号？::外层括号属于 np.array 这个方法，内层方括号才是被转换的列表数据。
 - 出处：[孙兴华中文讲Python数据分析三部曲入门篇 Numpy教程 Pandas教程 Matplotlib教程 p04 S01E03.创建数组](https://www.bilibili.com/video/BV1ji4y157uB?p=4) · 2026-11-17
+
+
+### 补充 · 2026-11-30
+
+np.array([[1, 2, 3], [4, 5, 6]]) 每个内层列表是矩阵的一行，外层方括号把它们组合起来，得到 2×3 二维数组。只用一层方括号则得到一维数组，因此方括号层数是控制维度的关键。
+
+- 内层列表的个数 = 行数，内层元素个数 = 列数
+- 单层方括号得 1D，双层方括号得 2D
+- np.array([[1,2,3],[4,5,6]]) 是 2 行 3 列矩阵，共 6 个元素
+想构造一个 4 行 2 列的矩阵，np.array 的括号应该怎么写？::外层一个方括号，里面放 4 个内层列表，每个列表含 2 个数。
+- 出处：[(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p51 3.2 Tensorflow中数据形式](https://www.bilibili.com/video/BV1Pa411X76s?p=51) · 2026-11-30
 
 ## 出处
 

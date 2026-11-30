@@ -1,0 +1,796 @@
+{
+  "language": "en",
+  "full_text": "When running gradient descent, how can you tell if it is converging? That is, whether it's helping you to find parameters close to the global minimum of the cost function. By learning to recognize what a well-running implementation of gradient descent looks like, we will also, in a later video, be better able to choose a good learning rate alpha. Let's take a look. As we remind her, here's the gradient descent rule, and one of the key choices is the choice of the learning rate alpha. Here's something that I often do to make sure that gradient descent is working well. Recall that the job of gradient descent is to find parameters W and B that hopefully minimise the cost function J. So what I often do is plot the cost function J, which is calculated on the training set, and I plot the value of J at each iteration of gradient descent. Remember that each iteration means after each simultaneous update of the parameters W and B, so in this plot, the horizontal axis is the number of iterations of gradient descent that you run so far, and so you may get a curve that looks like this. Notice that the horizontal axis is the number of iterations of gradient descent, and not the parameter like W or B. This differs from previous graphs you've seen, where the vertical axis was cost J, and the horizontal axis was a single parameter like W or B. This curve is also called a learning curve. Note that there are a few different types of learning curves use in machine learning, and you see some of the types later in this course as well. Concretly, if you look at this point on the curve, this means that after you've run gradient descent for 100 iterations, meaning 100 simultaneous updates of the parameters, you have some learned values for W and B, and if you compute the cost, J W B for those values of W and B, the ones you got after 100 iterations, you get this value for the cost J, that is this point on the vertical axis, and this point here corresponds to the value of J for the parameters that you got after 200 iterations of gradient descent. So looking at this graph helps you to see how your cost J changes after each iteration of gradient descent. If gradient descent is working properly, then the cost J should decrease after every single iteration. If J ever increases after one iteration, that means either alpha is chosen poorly, and it usually means alpha is too large, or there could be bug in the code. Another useful thing that this point can tell you is that if you look at this curve, by the time you reach maybe 300 iterations or so, the cost J is leveling off, and is no longer decreasing much, and by 400 iterations, it looks like the curve has fat enough. So this means that gradient descent has more or less converged, because the curve is no longer decreasing. So looking at this learning curve, you can try to spot what are not gradient descent is converging. By the way, the number of iterations that gradient descent takes the converge can vary a lot between different applications. In one application, in a converge after just 30 iterations, for a different application, it could take a thousand or a hundred thousand iterations. It turns out to be very difficult to tell an advance how many iterations gradient descent needs to converge, which is why you can create a draft like this, a learning curve, to try to find out when you can stop training your particular model. Another way to decide when your model is done training is with an automatic convergence test. So let's let epsilon. This here is the Greek alphabet epsilon. Let's let epsilon be a variable representing a small number, such as 0.001 or tens of power of negative 3. If the cosj decreases by less than this number epsilon on one iteration, then you likely on this flattened part of the curve that you see on the left, and you can declare convergence. Remember, convergence hopefully indicates that you found parameters w and b that are close to the minimum possible value of j. I usually find that choosing the right threshold epsilon is pretty difficult, so I actually tend to look at graphs like this one on the left rather than rely on automatic convergence tests. Looking at the solid figure can tell you or give you at some advanced warning if maybe gradient descent is not working correctly as well. So you've now seen what the learning curve should look like when gradient descent is running well. Let's take these insights and in the next video take look at how to choose an appropriate learning rate.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.72,
+      "text": "When running gradient descent, how can you tell if it is converging?"
+    },
+    {
+      "start": 5.72,
+      "end": 10.44,
+      "text": "That is, whether it's helping you to find parameters close to the global minimum of the"
+    },
+    {
+      "start": 10.44,
+      "end": 12.16,
+      "text": "cost function."
+    },
+    {
+      "start": 12.16,
+      "end": 16.72,
+      "text": "By learning to recognize what a well-running implementation of gradient descent looks like,"
+    },
+    {
+      "start": 16.72,
+      "end": 22.72,
+      "text": "we will also, in a later video, be better able to choose a good learning rate alpha."
+    },
+    {
+      "start": 22.72,
+      "end": 23.96,
+      "text": "Let's take a look."
+    },
+    {
+      "start": 23.96,
+      "end": 29.12,
+      "text": "As we remind her, here's the gradient descent rule, and one of the key choices is"
+    },
+    {
+      "start": 29.12,
+      "end": 32.96,
+      "text": "the choice of the learning rate alpha."
+    },
+    {
+      "start": 32.96,
+      "end": 38.04,
+      "text": "Here's something that I often do to make sure that gradient descent is working well."
+    },
+    {
+      "start": 38.04,
+      "end": 43.88,
+      "text": "Recall that the job of gradient descent is to find parameters W and B that hopefully minimise"
+    },
+    {
+      "start": 43.88,
+      "end": 51.24,
+      "text": "the cost function J. So what I often do is plot the cost function J, which is calculated"
+    },
+    {
+      "start": 51.24,
+      "end": 59.08,
+      "text": "on the training set, and I plot the value of J at each iteration of gradient descent."
+    },
+    {
+      "start": 59.08,
+      "end": 65.4,
+      "text": "Remember that each iteration means after each simultaneous update of the parameters"
+    },
+    {
+      "start": 65.4,
+      "end": 74.6,
+      "text": "W and B, so in this plot, the horizontal axis is the number of iterations of gradient descent"
+    },
+    {
+      "start": 74.6,
+      "end": 80.44,
+      "text": "that you run so far, and so you may get a curve that looks like this."
+    },
+    {
+      "start": 80.44,
+      "end": 86.44,
+      "text": "Notice that the horizontal axis is the number of iterations of gradient descent, and not"
+    },
+    {
+      "start": 86.44,
+      "end": 94.36,
+      "text": "the parameter like W or B. This differs from previous graphs you've seen, where the vertical"
+    },
+    {
+      "start": 94.36,
+      "end": 103.56,
+      "text": "axis was cost J, and the horizontal axis was a single parameter like W or B. This curve"
+    },
+    {
+      "start": 103.56,
+      "end": 110.2,
+      "text": "is also called a learning curve. Note that there are a few different types of learning curves"
+    },
+    {
+      "start": 110.2,
+      "end": 115.0,
+      "text": "use in machine learning, and you see some of the types later in this course as well."
+    },
+    {
+      "start": 115.88,
+      "end": 123.24000000000001,
+      "text": "Concretly, if you look at this point on the curve, this means that after you've run gradient descent"
+    },
+    {
+      "start": 123.24000000000001,
+      "end": 130.68,
+      "text": "for 100 iterations, meaning 100 simultaneous updates of the parameters, you have some learned values"
+    },
+    {
+      "start": 130.68,
+      "end": 139.48000000000002,
+      "text": "for W and B, and if you compute the cost, J W B for those values of W and B,"
+    },
+    {
+      "start": 139.56,
+      "end": 147.32,
+      "text": "the ones you got after 100 iterations, you get this value for the cost J, that is this point"
+    },
+    {
+      "start": 147.32,
+      "end": 155.32,
+      "text": "on the vertical axis, and this point here corresponds to the value of J for the parameters"
+    },
+    {
+      "start": 155.32,
+      "end": 163.0,
+      "text": "that you got after 200 iterations of gradient descent. So looking at this graph helps you to see"
+    },
+    {
+      "start": 163.0,
+      "end": 169.39999999999998,
+      "text": "how your cost J changes after each iteration of gradient descent. If gradient descent is working"
+    },
+    {
+      "start": 169.4,
+      "end": 177.4,
+      "text": "properly, then the cost J should decrease after every single iteration. If J ever increases after"
+    },
+    {
+      "start": 177.4,
+      "end": 185.32,
+      "text": "one iteration, that means either alpha is chosen poorly, and it usually means alpha is too large,"
+    },
+    {
+      "start": 185.32,
+      "end": 191.48000000000002,
+      "text": "or there could be bug in the code. Another useful thing that this point can tell you is that"
+    },
+    {
+      "start": 191.48000000000002,
+      "end": 198.6,
+      "text": "if you look at this curve, by the time you reach maybe 300 iterations or so, the cost J is"
+    },
+    {
+      "start": 198.6,
+      "end": 206.35999999999999,
+      "text": "leveling off, and is no longer decreasing much, and by 400 iterations, it looks like the curve has"
+    },
+    {
+      "start": 206.35999999999999,
+      "end": 214.04,
+      "text": "fat enough. So this means that gradient descent has more or less converged, because the curve"
+    },
+    {
+      "start": 214.04,
+      "end": 221.24,
+      "text": "is no longer decreasing. So looking at this learning curve, you can try to spot what are not"
+    },
+    {
+      "start": 221.24,
+      "end": 228.36,
+      "text": "gradient descent is converging. By the way, the number of iterations that gradient descent takes"
+    },
+    {
+      "start": 228.36,
+      "end": 234.36,
+      "text": "the converge can vary a lot between different applications. In one application, in a converge"
+    },
+    {
+      "start": 234.36,
+      "end": 240.36,
+      "text": "after just 30 iterations, for a different application, it could take a thousand or a hundred"
+    },
+    {
+      "start": 240.36,
+      "end": 248.36,
+      "text": "thousand iterations. It turns out to be very difficult to tell an advance how many iterations"
+    },
+    {
+      "start": 248.44000000000003,
+      "end": 255.24,
+      "text": "gradient descent needs to converge, which is why you can create a draft like this, a learning curve,"
+    },
+    {
+      "start": 255.24,
+      "end": 261.96000000000004,
+      "text": "to try to find out when you can stop training your particular model. Another way to decide"
+    },
+    {
+      "start": 261.96000000000004,
+      "end": 269.40000000000003,
+      "text": "when your model is done training is with an automatic convergence test. So let's let"
+    },
+    {
+      "start": 269.40000000000003,
+      "end": 276.76,
+      "text": "epsilon. This here is the Greek alphabet epsilon. Let's let epsilon be a variable representing"
+    },
+    {
+      "start": 276.76,
+      "end": 286.12,
+      "text": "a small number, such as 0.001 or tens of power of negative 3. If the cosj decreases by less than"
+    },
+    {
+      "start": 286.12,
+      "end": 292.84,
+      "text": "this number epsilon on one iteration, then you likely on this flattened part of the curve that you"
+    },
+    {
+      "start": 292.84,
+      "end": 299.48,
+      "text": "see on the left, and you can declare convergence. Remember, convergence hopefully indicates that"
+    },
+    {
+      "start": 299.48,
+      "end": 306.68,
+      "text": "you found parameters w and b that are close to the minimum possible value of j. I usually find"
+    },
+    {
+      "start": 306.68,
+      "end": 311.96,
+      "text": "that choosing the right threshold epsilon is pretty difficult, so I actually tend to look at graphs"
+    },
+    {
+      "start": 311.96,
+      "end": 317.64,
+      "text": "like this one on the left rather than rely on automatic convergence tests. Looking at the"
+    },
+    {
+      "start": 317.64,
+      "end": 324.44,
+      "text": "solid figure can tell you or give you at some advanced warning if maybe gradient descent is not"
+    },
+    {
+      "start": 324.44,
+      "end": 330.52,
+      "text": "working correctly as well. So you've now seen what the learning curve should look like when"
+    },
+    {
+      "start": 330.59999999999997,
+      "end": 335.47999999999996,
+      "text": "gradient descent is running well. Let's take these insights and in the next video take"
+    },
+    {
+      "start": 335.47999999999996,
+      "end": 341.08,
+      "text": "look at how to choose an appropriate learning rate."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9958957433700562,
+    "duration": 339.8008125,
+    "duration_after_vad": 339.8008125,
+    "all_language_probs": [
+      [
+        "en",
+        0.9958957433700562
+      ],
+      [
+        "la",
+        0.0011225045891478658
+      ],
+      [
+        "cy",
+        0.0005799666978418827
+      ],
+      [
+        "zh",
+        0.0004728974890895188
+      ],
+      [
+        "ko",
+        0.00035329392994754016
+      ],
+      [
+        "ja",
+        0.0002590879157651216
+      ],
+      [
+        "nn",
+        0.00016947314725257456
+      ],
+      [
+        "nl",
+        0.00011266737419646233
+      ],
+      [
+        "fr",
+        0.00010308104538125917
+      ],
+      [
+        "ms",
+        7.975838525453582e-05
+      ],
+      [
+        "th",
+        7.24827332305722e-05
+      ],
+      [
+        "fi",
+        6.55293624731712e-05
+      ],
+      [
+        "km",
+        6.321996625047177e-05
+      ],
+      [
+        "pt",
+        5.149711432750337e-05
+      ],
+      [
+        "ar",
+        4.757534043164924e-05
+      ],
+      [
+        "de",
+        4.5707922254223377e-05
+      ],
+      [
+        "sv",
+        4.558051296044141e-05
+      ],
+      [
+        "vi",
+        4.215162334730849e-05
+      ],
+      [
+        "haw",
+        3.5797849704977125e-05
+      ],
+      [
+        "jw",
+        3.307581937406212e-05
+      ],
+      [
+        "af",
+        2.5685732907732017e-05
+      ],
+      [
+        "es",
+        2.3981567210284993e-05
+      ],
+      [
+        "bo",
+        2.3768609025864862e-05
+      ],
+      [
+        "pl",
+        1.834008980949875e-05
+      ],
+      [
+        "mi",
+        1.8254151655128226e-05
+      ],
+      [
+        "tl",
+        1.8057717170449905e-05
+      ],
+      [
+        "hu",
+        1.7818376363720745e-05
+      ],
+      [
+        "sl",
+        1.66834652191028e-05
+      ],
+      [
+        "da",
+        1.614086613699328e-05
+      ],
+      [
+        "ru",
+        1.299089035455836e-05
+      ],
+      [
+        "no",
+        1.1244330380577594e-05
+      ],
+      [
+        "el",
+        9.835232049226761e-06
+      ],
+      [
+        "it",
+        9.446884178032633e-06
+      ],
+      [
+        "bn",
+        7.811981959093828e-06
+      ],
+      [
+        "fa",
+        7.617006303917151e-06
+      ],
+      [
+        "my",
+        6.7961382228531875e-06
+      ],
+      [
+        "he",
+        6.402861799870152e-06
+      ],
+      [
+        "sn",
+        6.389070676959818e-06
+      ],
+      [
+        "hi",
+        6.12384019404999e-06
+      ],
+      [
+        "yi",
+        5.81770336793852e-06
+      ],
+      [
+        "lv",
+        5.308599611453246e-06
+      ],
+      [
+        "br",
+        5.0969456424354576e-06
+      ],
+      [
+        "sw",
+        4.875502327195136e-06
+      ],
+      [
+        "uk",
+        4.585328497341834e-06
+      ],
+      [
+        "id",
+        4.315210389904678e-06
+      ],
+      [
+        "is",
+        4.293802248866996e-06
+      ],
+      [
+        "tr",
+        3.91330422644387e-06
+      ],
+      [
+        "mn",
+        3.833122264040867e-06
+      ],
+      [
+        "mt",
+        3.6691478726424975e-06
+      ],
+      [
+        "yo",
+        3.516629021760309e-06
+      ],
+      [
+        "cs",
+        3.4588977086968953e-06
+      ],
+      [
+        "bg",
+        3.308798113721423e-06
+      ],
+      [
+        "ur",
+        3.1694985409558285e-06
+      ],
+      [
+        "sa",
+        3.14703538606409e-06
+      ],
+      [
+        "si",
+        3.1453130304726074e-06
+      ],
+      [
+        "ml",
+        2.857734216377139e-06
+      ],
+      [
+        "fo",
+        2.5196195565513335e-06
+      ],
+      [
+        "ta",
+        1.6615878166703624e-06
+      ],
+      [
+        "sq",
+        1.6394396880059503e-06
+      ],
+      [
+        "ro",
+        1.3427477369987173e-06
+      ],
+      [
+        "oc",
+        1.2715839829979814e-06
+      ],
+      [
+        "te",
+        8.659300760882616e-07
+      ],
+      [
+        "lt",
+        7.694092118981644e-07
+      ],
+      [
+        "ht",
+        7.452144359376689e-07
+      ],
+      [
+        "hy",
+        7.055083983686927e-07
+      ],
+      [
+        "bs",
+        7.047202643661876e-07
+      ],
+      [
+        "hr",
+        5.683155563929176e-07
+      ],
+      [
+        "gl",
+        5.53882387066551e-07
+      ],
+      [
+        "eu",
+        4.4932730247637664e-07
+      ],
+      [
+        "az",
+        4.248850018484518e-07
+      ],
+      [
+        "ps",
+        3.5538920428734855e-07
+      ],
+      [
+        "et",
+        2.767530986602651e-07
+      ],
+      [
+        "sk",
+        2.53940129368857e-07
+      ],
+      [
+        "pa",
+        2.379616574899046e-07
+      ],
+      [
+        "ne",
+        2.3480966149236338e-07
+      ],
+      [
+        "sr",
+        2.1390756899108965e-07
+      ],
+      [
+        "as",
+        2.0721722648886498e-07
+      ],
+      [
+        "mk",
+        1.9947127327668568e-07
+      ],
+      [
+        "ca",
+        1.7967153098652489e-07
+      ],
+      [
+        "lo",
+        1.6848198924890312e-07
+      ],
+      [
+        "mr",
+        1.5218627424928854e-07
+      ],
+      [
+        "sd",
+        1.2882014743809123e-07
+      ],
+      [
+        "be",
+        1.0248862736261799e-07
+      ],
+      [
+        "am",
+        1.0000245964647547e-07
+      ],
+      [
+        "kk",
+        9.519577304217819e-08
+      ],
+      [
+        "gu",
+        4.149620025373224e-08
+      ],
+      [
+        "so",
+        4.031819500482925e-08
+      ],
+      [
+        "ka",
+        3.829442718483733e-08
+      ],
+      [
+        "kn",
+        3.406431758889994e-08
+      ],
+      [
+        "lb",
+        1.414993988646529e-08
+      ],
+      [
+        "tt",
+        1.2594077780647694e-08
+      ],
+      [
+        "ln",
+        1.2382683323153287e-08
+      ],
+      [
+        "tg",
+        8.023014252955818e-09
+      ],
+      [
+        "ha",
+        4.055216606957401e-09
+      ],
+      [
+        "su",
+        1.1517425901885758e-09
+      ],
+      [
+        "mg",
+        9.808778234088322e-10
+      ],
+      [
+        "ba",
+        7.52972184603351e-10
+      ],
+      [
+        "tk",
+        6.296432264463192e-10
+      ],
+      [
+        "uz",
+        1.151533313148434e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

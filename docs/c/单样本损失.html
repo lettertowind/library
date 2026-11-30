@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="衡量模型在单个训练样本上预测好坏的函数，记为 L(f(x), y)。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>单样本损失 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>单样本损失</h1><div class="aliases">single training example loss · loss function · 单样本损失函数 · L</div><p class="lede">衡量模型在单个训练样本上预测好坏的函数，记为 L(f(x), y)。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>单样本损失只关注一个样本，把预测值 f(x) 与真实标签 y 的差异转成一个标量惩罚。总体代价函数则是所有样本损失的平均，因此区分 L 和 J 有助于理解代价函数的构造。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>构造和解释总体代价函数</li><li>分析模型在单个样本上的惩罚行为</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>输入是预测值 f(x) 和真实标签 y</li><li>平方误差对应 L=1/2(f-y)^2</li><li>逻辑回归对应分段的对数损失</li><li>总体代价 J 是 L 在 m 个样本上的平均</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>单样本损失不是总体代价函数；前者衡量一个样本，后者衡量整个训练集。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E6%8D%9F%E5%A4%B1.html">逻辑损失</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">平方误差代价函数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>单样本损失 L 与总体代价函数 J 的核心区别是什么？</summary><div class="quiz-a">L 衡量单个训练样本上的损失，J 是全部样本 L 的平均，衡量整个训练集上的表现。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>它是构建总体代价函数的积木：先定义单个样本上的损失，再把所有样本的损失平均起来。逻辑回归中按真实标签分两种情况取值，预测越接近真实标签，损失越小；预测得越离谱，损失惩罚越重。</p>
+<p>- y=1 时取 -log(f)，预测概率越接近 1 损失越小</p>
+<p>- y=0 时取 -log(1-f)，预测概率越接近 0 损失越小</p>
+<p>- 预测完全错误时损失趋于无穷大，惩罚极重</p>
+<details class="quiz"><summary>若某样本真实标签 y=1，模型预测 f=0.99，损失大约是多少？如果 f=0.01 呢？</summary><div class="quiz-a">f=0.99 时损失≈0.01，几乎不惩罚；f=0.01 时损失≈4.6，惩罚极大。</div></details>
+<details class="quiz"><summary>为什么单样本损失不能直接用来评判整组参数的好坏？</summary><div class="quiz-a">它只看一个样本，无法反映模型在整个训练集上的表现，需要对所有样本取平均得到总体代价函数。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=34" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p34 2.1 逻辑回归中的代价函数</a> · 2026-11-30</p>
+<p>逻辑回归中它原本按标签分两段定义：y=1 用 -log f(x)，y=0 用 -log(1-f(x))。利用 y 只取 0 或 1，两段可合并成一个统一式子 -y log f(x) -(1-y) log(1-f(x))，与分段写法完全等价。代价函数就是它的平均值。</p>
+<p>- 统一式 -y log f -(1-y) log(1-f) 与分段写法等价</p>
+<p>- 等价前提是标签 y 只能取 0 或 1</p>
+<p>- 统一后代码无需写 if 分支，直接套公式</p>
+<details class="quiz"><summary>把单样本损失写成统一式，除了代码更短，还有什么好处？</summary><div class="quiz-a">整个式子可微且形式统一，便于直接求导和向量化，也让它能自然推广成最大似然视角下的损失。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=35" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p35 2.2 简化逻辑回归代价函数</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=34" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p34 2.1 逻辑回归中的代价函数</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%80%BB%E4%BD%93%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">总体代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">逻辑回归代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/model.compile.html">model.compile</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8D%95%E5%8F%82%E6%95%B0%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%20J%28W%29.html"><small>上一张</small>单参数代价函数 J(W)</a><a class="next" href="../c/%E5%8D%B3%E6%97%B6%E5%A5%96%E5%8A%B1.html"><small>下一张</small>即时奖励</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

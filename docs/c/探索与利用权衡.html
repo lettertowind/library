@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在尝试新动作以获取信息、与沿用已知最优动作拿回报之间的取舍。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>探索与利用权衡 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>探索与利用权衡</h1><div class="aliases">exploration versus exploitation trade-off · exploration-exploitation tradeoff · 探索-利用权衡 · EE tradeoff</div><p class="lede">在尝试新动作以获取信息、与沿用已知最优动作拿回报之间的取舍。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>强化学习智能体的训练数据由自己的动作产生，因此策略决定了它能见到什么经验。探索太少会锁死在错误认知里，探索太多则浪费回报、学得慢。ε-greedy、ε 调度都是处理这一权衡的具体手段。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>设计在线学习型决策算法时的核心取舍</li><li>判断算法在早期为何需要随机性</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>探索：采取随机或非当前最优动作，目的是获取环境信息。</li><li>利用：按当前 Q 估计选期望回报最大的动作。</li><li>数据分布由策略决定，这是 RL 与监督学习的关键差异。</li><li>exploitation 是历史术语，指利用已学知识，与伦理意义的「剥削」无关。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不要与监督学习里的过拟合/欠拟合混为一谈：那是模型复杂度问题，这里是采样决策问题。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%CE%B5-%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">ε-贪婪策略</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么监督学习不存在这个权衡？</summary><div class="quiz-a">监督学习的数据集是给定的，模型不决定采样；而 RL 的训练数据由智能体自己的动作产生。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=147" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p147 3.5 算法改进：ε-贪婪策略</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%CE%B5%20%E8%B0%83%E5%BA%A6.html">ε 调度</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%CE%B5-%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">ε-贪婪策略</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">贪婪策略</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%8B%9F%E5%90%88.html"><small>上一张</small>拟合</a><a class="next" href="../c/%E6%8E%A8%E8%8D%90%E7%9B%AE%E6%A0%87.html"><small>下一张</small>推荐目标</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

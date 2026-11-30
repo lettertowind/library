@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="左矩阵每行与右矩阵每列做点积并求和，得到新矩阵的运算。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>矩阵乘法 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>线性代数</span></nav><article class="card"><h1>矩阵乘法</h1><div class="aliases">Matrix Multiplication · matmul · np.matmul · @ 运算符</div><p class="lede">左矩阵每行与右矩阵每列做点积并求和，得到新矩阵的运算。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>矩阵乘法要求左矩阵的列数等于右矩阵的行数，结果形状为 (m×n)·(n×p)→(m×p)。它不是逐元素相乘，而是一次性把所有行与列的线性组合都算出来。神经网络一层的前向传播本质上就是一次矩阵乘法再加偏置。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>神经网络一层的向量化前向传播 Z = AᵀW + B</li><li>任何需要批量计算线性组合的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>形状规则：(m×n)·(n×p)→(m×p)，内维 n 必须相等</li><li>不满足交换律，AᵀW 与 WAᵀ 结果不同、且往往维度不匹配</li><li>NumPy 中写 np.matmul(AT, W) 或 AT @ W，二者等价</li><li>与逐元素乘法（NumPy 的 *）完全不同，别混用</li><li>偏置 B 是乘法之后单独相加，不属于矩阵乘法本身</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>多维数组时 np.matmul 按最后两维做矩阵乘、前面的维度当批次广播；若只想对应元素相乘要用 *。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%82%B9%E7%A7%AF.html">点积</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E8%BD%AC%E7%BD%AE.html">转置</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%B9%BF%E6%92%AD%E6%9C%BA%E5%88%B6.html">广播机制</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%80%90%E5%85%83%E7%B4%A0%E8%BF%90%E7%AE%97.html">逐元素运算</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>Aᵀ 是 1×2，W 是 2×3，AᵀW 的结果形状是多少？为什么？</summary><div class="quiz-a">1×3。内维 2 匹配，结果取外维 1 和 3。</div></details>
+<details class="quiz"><summary>代码里 Z = AT * W + B 错在哪？</summary><div class="quiz-a">* 是逐元素乘法，要求形状一致并逐元素相乘；这里需要 np.matmul(AT, W) 或 AT @ W 做行×列点积。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>矩阵乘法不是逐元素相乘，而是按「左行右列点积」规则组织的大量点积。写成 A^T W 时，A^T 的第 i 行来自 A 的第 i 列，因此结果的第 i 行等于 A 第 i 列转置后左乘 W——矩阵—矩阵乘法就是若干个向量—矩阵乘法按行堆叠的结果。</p>
+<p>- 元素公式：(A^T W)_ij = Σ_k A_ki·W_kj，即 A 第 i 列与 W 第 j 列的点积</p>
+<p>- A^T W 的第 i 行 = A 第 i 列转置后左乘 W，再按行堆叠</p>
+<p>- 内维匹配：左侧矩阵列数必须等于右侧矩阵行数，否则不可乘</p>
+<details class="quiz"><summary>为什么说矩阵乘法本质上是「大量点积」？</summary><div class="quiz-a">因为结果矩阵的每一个元素，都是由左矩阵的一行与右矩阵的一列做一次完整点积得到的，没有任何元素来自逐元素相乘。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=57" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p57 6.2 矩阵乘法</a> · 2026-11-30</p>
+<p>结果矩阵的每个元素 z_ij 等于第一个矩阵第 i 行与第二个矩阵第 j 列的内积。矩阵乘法把大量向量点积打包成一次运算，是神经网络向量化实现的核心工具。</p>
+<p>- z_ij = A^T 的第 i 行与 W 的第 j 列做内积</p>
+<p>- 输出第 i 行只由第一个矩阵的第 i 行决定</p>
+<p>- 输出第 j 列只由第二个矩阵的第 j 列决定</p>
+<details class="quiz"><summary>A^T 是 3×2，W 是 2×4，Z=A^T W 是什么维度？</summary><div class="quiz-a">3×4：行数取第一个矩阵的行数，列数取第二个矩阵的列数。</div></details>
+<details class="quiz"><summary>为什么不能直接把长度 2 的向量和长度 3 的向量做内积？</summary><div class="quiz-a">内积要求对应位置一一相乘再求和，长度不同就无法逐位对应。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=58" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p58 6.3 矩阵乘法规则</a> · 2026-11-30</p>
+<p>矩阵乘法把一个矩阵的每一行与另一个矩阵的每一列做点积，天然地把「对多个神经元、多个样本的循环」压缩成一次运算。NumPy 用 np.matmul（或 @）执行，底层调用优化的 BLAS 例程，在 GPU 上可大规模并行。</p>
+<p>- np.matmul 执行矩阵-矩阵乘法，不是逐元素相乘</p>
+<p>- 形状要求：(m×n)·(n×p) → m×p，相邻维必须相等</p>
+<p>- 底层可调用 BLAS/GPU，是深度学习高效的根本原因之一</p>
+<details class="quiz"><summary>为什么把神经元循环改写成矩阵乘法后速度提升那么大？</summary><div class="quiz-a">循环在解释器里逐次调度，矩阵乘法则把成千上万次乘加交给底层优化例程和并行硬件一次性完成。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=56" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p56 6.1 神经网络为何如此高效</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=59" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p59 6.4 矩阵乘法代码</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%86%85%E7%BB%B4%E5%8C%B9%E9%85%8D.html">内维匹配</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E2%80%94%E7%9F%A9%E9%98%B5%E4%B9%98%E6%B3%95.html">向量—矩阵乘法</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%8C%89%E5%88%97%E5%88%86%E5%9D%97.html">按列分块</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%82%B9%E7%A7%AF.html">点积</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%A0%B7%E6%9C%AC%E8%A1%8C%E5%B8%83%E5%B1%80%E7%BA%A6%E5%AE%9A.html">样本行布局约定</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E5%8C%96%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">向量化前向传播</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3.html"><small>上一张</small>特征值分解</a><a class="next" href="../c/%E7%BA%BF%E6%80%A7%E5%87%BD%E6%95%B0%E5%A4%8D%E5%90%88.html"><small>下一张</small>线性函数复合</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,1324 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=33\n\n# 课程笔记：Logistic Regression 的决策边界（Decision Boundary）\n\n## 1. 主题与符号定义\n\n本视频的主题是：在 Logistic Regression 模型完成输出计算后，如何通过 **decision boundary（决策边界）** 理解模型如何进行二分类预测。\n\n记输入特征向量为 \\(x\\)，模型参数为 \\(w\\) 与 \\(b\\)，其中 \\(w\\cdot x\\) 表示向量内积。Logistic Regression 的输出分两步计算：\n\n- 先计算线性组合：\n  \\[\n  z=w\\cdot x+b\n  \\]\n- 再对 \\(z\\) 应用 sigmoid 函数 \\(g\\)：\n  \\[\n  f(x)=g(z)=g(w\\cdot x+b)\n  \\]\n\n其中 sigmoid 函数，也称为 logistic function，定义为：\n\\[\ng(z)=\\sigma(z)=\\frac{1}{1+e^{-z}}\n\\]\n\n因此模型输出可完整写为：\n\\[\nf_{w,b}(x)=g(w\\cdot x+b)=\\frac{1}{1+e^{-(w\\cdot x+b)}}\n\\]\n\n该输出被解释为：在给定 \\(x\\) 与参数 \\(w,b\\) 时，\\(y=1\\) 的概率：\n\\[\nf_{w,b}(x)=P(y=1\\mid x;w,b)\n\\]\n\n因此 \\(f(x)\\) 是介于 \\(0\\) 与 \\(1\\) 之间的数，例如 \\(0.7\\) 或 \\(0.3\\)。\n\n## 2. 阈值与预测规则\n\n若希望模型输出离散类别预测 \\(\\hat y\\in\\{0,1\\}\\)，需要设置阈值。视频中采用常见阈值 \\(0.5\\)：\n\n\\[\n\\hat y=\n\\begin{cases}\n1, & f(x)\\ge 0.5,\\\\\n0, & f(x)<0.5.\n\\end{cases}\n\\]\n\n也就是说，若预测概率 \\(f(x)\\) 大于或等于 \\(0.5\\)，则预测 \\(y=1\\)；若小于 \\(0.5\\)，则预测 \\(y=0\\)。\n\n## 3. 从概率输出推导决策边界\n\n因为\n\\[\nf(x)=g(z)\n\\]\n且 sigmoid 函数 \\(g(z)\\) 在 \\(z=0\\) 处取值为 \\(0.5\\)，并且是单调递增函数，所以：\n\n\\[\nf(x)\\ge 0.5\n\\iff g(z)\\ge 0.5\n\\iff z\\ge 0\n\\]\n\n又因为\n\\[\nz=w\\cdot x+b\n\\]\n因此：\n\n\\[\nf(x)\\ge 0.5\n\\iff w\\cdot x+b\\ge 0\n\\]\n\n类似地：\n\\[\nf(x)<0.5\n\\iff w\\cdot x+b<0\n\\]\n\n因此模型预测规则可等价写为：\n\n\\[\n\\hat y=\n\\begin{cases}\n1, & w\\cdot x+b\\ge 0,\\\\\n0, & w\\cdot x+b<0.\n\\end{cases}\n\\]\n\n决策边界定义为使模型刚好处于中性判断的位置，即：\n\\[\nw\\cdot x+b=0\n\\]\n或等价地：\n\\[\nz=0\n\\]\n\n该边界上的点对应 \\(f(x)=0.5\\)。决策边界由模型参数与特征形式决定；不同参数会得到不同决策边界。\n\n## 4. 线性决策边界实例\n\n视频给出一个二特征分类问题，特征为 \\(x_1\\) 与 \\(x_2\\)。\n\n训练集标记如下：\n\n- 红色叉号表示正例，即 \\(y=1\\)。\n- 蓝色圆圈表示负例，即 \\(y=0\\)。\n\n此时模型中的 \\(z\\) 为：\n\\[\nz=w_1x_1+w_2x_2+b\n\\]\n\n视频中设定参数为：\n\\[\nw_1=1,\\quad w_2=1,\\quad b=-3\n\\]\n\n因此：\n\\[\nz=1\\cdot x_1+1\\cdot x_2-3=x_1+x_2-3\n\\]\n\n决策边界满足 \\(z=0\\)，即：\n\\[\nx_1+x_2-3=0\n\\]\n整理得：\n\\[\nx_1+x_2=3\n\\]\n\n该直线即为该组参数下的 decision boundary。视频中说明：\n\n- 位于该直线一侧且满足 \\(w\\cdot x+b\\ge 0\\) 的区域预测 \\(y=1\\)。\n- 位于另一侧且满足 \\(w\\cdot x+b<0\\) 的区域预测 \\(y=0\\)。\n- 视频描述为：特征点位于该线右侧时预测 \\(1\\)，位于该线左侧时预测 \\(0\\)。\n\n若参数不同，决策边界会变成另一条直线。\n\n## 5. 多项式特征与圆形决策边界\n\nLogistic Regression 可以使用多项式特征，类似于线性回归中使用多项式特征的方式。\n\n视频中令：\n\\[\nz=w_1x_1^2+w_2x_2^2+b\n\\]\n\n并选取参数：\n\\[\nw_1=1,\\quad w_2=1,\\quad b=-1\n\\]\n\n于是：\n\\[\nz=1\\cdot x_1^2+1\\cdot x_2^2-1=x_1^2+x_2^2-1\n\\]\n\n决策边界为 \\(z=0\\)，即：\n\\[\nx_1^2+x_2^2-1=0\n\\]\n整理得：\n\\[\nx_1^2+x_2^2=1\n\\]\n\n该边界是一个圆。对应预测区域为：\n\n- 当\n  \\[\n  x_1^2+x_2^2\\ge 1\n  \\]\n  即位于圆外或圆上时，预测 \\(y=1\\)。\n- 当\n  \\[\n  x_1^2+x_2^2<1\n  \\]\n  即位于圆内时，预测 \\(y=0\\)。\n\n因此，通过引入二次多项式特征，Logistic Regression 可以得到非线性的圆形决策边界。\n\n## 6. 高阶多项式与更复杂决策边界\n\n视频进一步说明，可以通过更高阶多项式项得到更复杂的决策边界。例如给出形式：\n\\[\nz=w_1x_1+w_2x_2+w_3x_1^2+w_4x_1x_2+w_5x_2^2\n\\]\n\n转录中该处未显式写出偏置项 \\(b\\)，一般形式中可额外加入 \\(b\\)。\n\n通过选择不同参数，模型可以得到更复杂的决策边界，例如：\n\n- 椭圆形状的边界。\n- 更复杂、非规则形状的边界。\n\n视频中给出一个复杂形状示例：模型在该形状内部预测 \\(y=1\\)，在形状外部预测 \\(y=0\\)。需要注意，哪一侧预测 \\(1\\) 或 \\(0\\) 取决于参数符号与具体形式；例如前一个圆形例子中，圆外预测 \\(1\\)，圆内预测 \\(0\\)。\n\n结论是：加入多项式特征后，Logistic Regression 可以学习拟合相当复杂的数据分布与决策边界。\n\n## 7. 算法化总结：Logistic Regression 的预测与决策边界\n\n- **目标**：给定输入特征 \\(x\\) 与参数 \\(w,b\\)，输出二分类预测 \\(\\hat y\\in\\{0,1\\}\\)，并刻画预测为 \\(1\\) 与预测为 \\(0\\) 的输入区域。\n\n- **假设**：标签为二分类 \\(y\\in\\{0,1\\}\\)；模型输出通过 sigmoid 函数解释为 \\(P(y=1\\mid x;w,b)\\)；默认采用阈值 \\(0.5\\)；特征可以是原始特征，也可以是多项式特征。\n\n- **步骤**：\n  - 计算线性组合 \\(z=w\\cdot x+b\\)。\n  - 计算概率输出 \\(f(x)=g(z)=\\frac{1}{1+e^{-z}}\\)。\n  - 按阈值判断：\n    \\[\n    \\hat y=\n    \\begin{cases}\n    1, & f(x)\\ge 0.5,\\\\\n    0, & f(x)<0.5.\n    \\end{cases}\n    \\]\n  - 决策边界由 \\(z=0\\)，即 \\(w\\cdot x+b=0\\) 给出。\n  - 若使用多项式特征，则将 \\(z\\) 替换为相应多项式表达式，再令 \\(z=0\\) 求边界。\n\n- **代价函数**：本视频未给出 Logistic Regression 的代价函数。讲师在结尾说明，后续视频将先讨论 Logistic Regression 的 cost function，再讨论如何应用 gradient descent 进行训练。\n\n- **适用条件**：若仅使用原始特征 \\(x_1,x_2,\\dots\\) 而不加入高阶多项式项，Logistic Regression 的决策边界始终是线性的，即一条直线或超平面。若加入二次或更高阶多项式特征，则可以得到圆、椭圆以及更复杂的非线性决策边界。\n\n## 8. 易混淆点、边界情况与方法对比\n\n- 决策边界不是概率输出本身。概率输出 \\(f(x)\\) 是连续值；决策边界是满足 \\(f(x)=0.5\\) 或 \\(w\\cdot x+b=0\\) 的输入集合。\n\n- 阈值 \\(0.5\\) 是视频中采用的常见选择，对应 \\(z=0\\)。因此讨论决策边界时，本质上是在讨论 \\(w\\cdot x+b=0\\) 的位置。\n\n- 当仅使用原始特征 \\(x_1,x_2\\) 时，边界为直线。视频明确指出：若不包含高阶多项式项，Logistic Regression 的决策边界将始终是线性的。\n\n- 引入多项式特征后，决策边界可以变为圆、椭圆或更复杂形状。这与线性回归中使用多项式特征的思想类似，但在 Logistic Regression 中用于分类决策边界。\n\n- 决策边界由参数决定。视频中同一模型形式下，不同参数会得到不同直线或不同曲线。\n\n## 9. 下节衔接\n\n视频最后指出：现在已经了解了 \\(f(x)\\) 可以计算什么，以及如何通过决策边界理解预测区域；接下来将讨论如何实际训练 Logistic Regression 模型，首先从 Logistic Regression 的代价函数开始，再研究如何对其应用 gradient descent。\n\n此外，视频提到后续 optional lab 中会展示决策边界的代码实现；实验示例包含两个特征，因此决策边界会以一条直线形式呈现。",
+  "transcript": {
+    "language": "en",
+    "full_text": "In the last video, you learned about the logistic regression model. Now, let's take a look at the decision boundary to get by the sense of how logistic regression is computing its predictions. To recap, here's how the logistic regression models outputs are computed in two steps. In the first step, you compute z as w dot x plus b. Then, you apply the sigma function g to this value z. And here, again, is a formula for the sigma function. Another way to write this is, we can say f of x is equal to g, the sigma function, also called the logistic function, apply to w dot x plus b, where this is, of course, the value of z. And if you take the definition of the sigma function, and plug in the definition of z, then you find that f of x is equal to this formula over here. 1 over 1 plus e to the negative z, where z is w x plus b. And you may remember, we said in the previous video that we interpreted this as the probability that y is equal to 1, given x and with parameters w and b. And so this is going to be a number, like maybe 0.7 or 0.3. Now, what if you want the learning algorithm to predict, is the value of y going to be 0 or 1? Well, one thing you might do is set a threshold above which you predict y is 1, or you set y hat, the prediction to be equal to 1. And below which you might say y hat, my prediction is going to be equal to 0. So, a common choice would be to pick a threshold of 0.5, so that if f of x is greater than or equal to 0.5, then predict y is 1. And we write that prediction as y hat equals 1, or if f of x is less than 0.5, then predict y is 0. Or, in other words, the prediction y hat is equal to 0. So, now let's dive deeper into when the model will predict 1. In other words, when is f of x greater than or equal to 0.5? Well, recall that f of x is just equal to g of z. And so f is greater than or equal to 0.5, whenever g of z is greater than or equal to 0.5. But when is g of z greater than or equal to 0.5? Well, here's the second one function over here. And so g of z is greater than or equal to 0.5, whenever z is greater than or equal to 0, right? That is whenever z is on the right half of this axis. And finally, when is z greater than or equal to 0? Well, z is equal to w dot x plus b. And so z is greater than or equal to 0 whenever w dot x plus b is greater than or equal to 0. So, to recap, what you've seen here is that the model predicts 1. Whenever w dot x plus b is greater than or equal to 0. And conversely, when w dot x plus b is less than 0, the average predicts y is 0. So, given this, let's now visualize how the model makes predictions. I'm going to take an example of a classification problem where you have two features x1 and x2 instead of just one feature. Here's a training set where the little red crosses denote the positive examples and the little blue circles denote negative examples. So, the red crosses corresponds to y equals 1 and the blue circles corresponds to y equals 0. So, the logistic regression model will make predictions using this function f of x equals g of z, where z is now this expression over here w1 x1 plus w2 x2 plus b because we have two features x1 and x2. And let's just say, for this example, that the value of the parameters are w1 equals 1, w2 equals 1, and b equals x3. And let's not take a look at how logistic regression makes predictions. In particular, let's figure out when w x plus b is greater than equal to 0, and when w x plus b is less than 0. To figure that out, there's a very interesting line to look at, which is when w x plus b is exactly equal to 0. It turns out that this line is also called the decision boundary because that's the line where you just almost neutral about whether y is 0 or y is 1. Now, for the values of the parameters w1, w2 and b that we had written down above, this decision boundary is just x1 plus x2 minus 3. And so, when is x1 plus x2 minus 3 equal to 0? Well, that will correspond to the line x1 plus x2 equals 3. And that is this line shown over here. And so, this line turns out to be the decision boundary where if the features x are to the right of this line, which is the regression where predict 1, and to the left of this line, which is the regression with predict 0. In other words, what we have just visualized is the decision boundary for the decision regression, when the parameters w1, w2 and b are 1, 1, and negative 3. Of course, if you had a different choice of the parameters, the decision boundary would be a different line. Now, let's look at a more complex example where the decision boundary is no longer a straight line. As before, cross this denote the class y equals 1, and the little circles denote the class y equals 0. Earlier last week, you saw how to use polynomials in linear regression, and you can do the same in logistic regression. So, let's set z to be w1 x1 squared plus w2 x2 squared plus b. With this choice of features, polynomial features into a logistic regression, so f of x, which equals g of z, is now g of this expression over here. And let's say that we end up choosing w1 and w2 to be 1, and b to be negative 1. So, z is equal to 1 times x1 squared plus 1 times x2 squared minus 1. And the decision boundary, as before, will correspond to when z is equal to 0, and so this expression will be equal to 0 when x1 squared plus x2 squared is equal to 1. And if you plot on the diagram on the left, the curve corresponding to x1 squared plus x2 squared equals 1, this turns out to be this circle. When x1 squared plus x2 squared is greater than or equal to 1, that's this area outside the circle, and that's when you predict y to be 1. Conversely, when x1 squared plus x2 squared is less than 1, that's this area inside the circle, and that's when you predict y to be 0. So, can we come up with even more complex decision boundaries in these? Yes, you can. You can do so by having even higher order polynomial terms. Say, z is w1x1 plus w2x2 plus w3x1 squared plus w4x1x2 plus w5x2 squared. Then, as possible, you can get even more complex decision boundaries. The model can define decision boundaries, such as this example and ellipse that's like this, or with different choice of the parameters. You can even get more complex decision boundaries, which can look like functions that maybe looks like that. So, this is an example of an even more complex decision boundary than the ones we've seen previously. And this implementation of the just regression would predict y equals 1 inside this shape, and outside the shape will predict y equals 0. So, with these polynomial features, you can get very complex decision boundaries. In other words, the just regression can learn to fit pretty complex data. Although, if you were to not include any of these higher order polynomials, so if the only features you use are x1x2x2 and so on, then the decision boundary for the just regression will always be linear, will always be a straight line. In the upcoming optional lab, you also get to see the code implementation of the decision boundary. In the example in the lab, there will be two features, so you can see the decision boundary as a line. So, with these specialization, I hope that you now have a sense of the range of possible models you can get with the just regression. Now that you've seen what f of x can potentially compute, let's take a look at how you can actually train a logistic regression model. We'll start by looking at the cost function for the just regression, and after that, figure out how to apply gradient descent to it. Let's go on to the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 5.5,
+        "text": "In the last video, you learned about the logistic regression model."
+      },
+      {
+        "start": 5.5,
+        "end": 13.5,
+        "text": "Now, let's take a look at the decision boundary to get by the sense of how logistic regression is computing its predictions."
+      },
+      {
+        "start": 13.5,
+        "end": 20.5,
+        "text": "To recap, here's how the logistic regression models outputs are computed in two steps."
+      },
+      {
+        "start": 20.5,
+        "end": 26.0,
+        "text": "In the first step, you compute z as w dot x plus b."
+      },
+      {
+        "start": 26.5,
+        "end": 31.0,
+        "text": "Then, you apply the sigma function g to this value z."
+      },
+      {
+        "start": 31.0,
+        "end": 35.5,
+        "text": "And here, again, is a formula for the sigma function."
+      },
+      {
+        "start": 35.5,
+        "end": 43.0,
+        "text": "Another way to write this is, we can say f of x is equal to g, the sigma function,"
+      },
+      {
+        "start": 43.0,
+        "end": 52.5,
+        "text": "also called the logistic function, apply to w dot x plus b, where this is, of course, the value of z."
+      },
+      {
+        "start": 52.5,
+        "end": 59.5,
+        "text": "And if you take the definition of the sigma function, and plug in the definition of z,"
+      },
+      {
+        "start": 59.5,
+        "end": 64.5,
+        "text": "then you find that f of x is equal to this formula over here."
+      },
+      {
+        "start": 64.5,
+        "end": 71.5,
+        "text": "1 over 1 plus e to the negative z, where z is w x plus b."
+      },
+      {
+        "start": 71.5,
+        "end": 79.5,
+        "text": "And you may remember, we said in the previous video that we interpreted this as the probability that y is equal to 1,"
+      },
+      {
+        "start": 79.5,
+        "end": 82.5,
+        "text": "given x and with parameters w and b."
+      },
+      {
+        "start": 82.5,
+        "end": 87.5,
+        "text": "And so this is going to be a number, like maybe 0.7 or 0.3."
+      },
+      {
+        "start": 87.5,
+        "end": 95.5,
+        "text": "Now, what if you want the learning algorithm to predict, is the value of y going to be 0 or 1?"
+      },
+      {
+        "start": 95.5,
+        "end": 101.5,
+        "text": "Well, one thing you might do is set a threshold above which you predict y is 1,"
+      },
+      {
+        "start": 101.5,
+        "end": 105.5,
+        "text": "or you set y hat, the prediction to be equal to 1."
+      },
+      {
+        "start": 105.5,
+        "end": 111.5,
+        "text": "And below which you might say y hat, my prediction is going to be equal to 0."
+      },
+      {
+        "start": 111.5,
+        "end": 122.5,
+        "text": "So, a common choice would be to pick a threshold of 0.5, so that if f of x is greater than or equal to 0.5, then predict y is 1."
+      },
+      {
+        "start": 122.5,
+        "end": 130.5,
+        "text": "And we write that prediction as y hat equals 1, or if f of x is less than 0.5, then predict y is 0."
+      },
+      {
+        "start": 130.5,
+        "end": 135.5,
+        "text": "Or, in other words, the prediction y hat is equal to 0."
+      },
+      {
+        "start": 135.5,
+        "end": 139.5,
+        "text": "So, now let's dive deeper into when the model will predict 1."
+      },
+      {
+        "start": 139.5,
+        "end": 144.5,
+        "text": "In other words, when is f of x greater than or equal to 0.5?"
+      },
+      {
+        "start": 144.5,
+        "end": 150.5,
+        "text": "Well, recall that f of x is just equal to g of z."
+      },
+      {
+        "start": 150.5,
+        "end": 158.5,
+        "text": "And so f is greater than or equal to 0.5, whenever g of z is greater than or equal to 0.5."
+      },
+      {
+        "start": 158.5,
+        "end": 162.5,
+        "text": "But when is g of z greater than or equal to 0.5?"
+      },
+      {
+        "start": 162.5,
+        "end": 166.5,
+        "text": "Well, here's the second one function over here."
+      },
+      {
+        "start": 166.5,
+        "end": 176.5,
+        "text": "And so g of z is greater than or equal to 0.5, whenever z is greater than or equal to 0, right?"
+      },
+      {
+        "start": 176.5,
+        "end": 182.5,
+        "text": "That is whenever z is on the right half of this axis."
+      },
+      {
+        "start": 182.5,
+        "end": 186.5,
+        "text": "And finally, when is z greater than or equal to 0?"
+      },
+      {
+        "start": 186.5,
+        "end": 191.5,
+        "text": "Well, z is equal to w dot x plus b."
+      },
+      {
+        "start": 191.5,
+        "end": 199.5,
+        "text": "And so z is greater than or equal to 0 whenever w dot x plus b is greater than or equal to 0."
+      },
+      {
+        "start": 199.5,
+        "end": 206.5,
+        "text": "So, to recap, what you've seen here is that the model predicts 1."
+      },
+      {
+        "start": 206.5,
+        "end": 212.5,
+        "text": "Whenever w dot x plus b is greater than or equal to 0."
+      },
+      {
+        "start": 212.5,
+        "end": 222.5,
+        "text": "And conversely, when w dot x plus b is less than 0, the average predicts y is 0."
+      },
+      {
+        "start": 222.5,
+        "end": 228.5,
+        "text": "So, given this, let's now visualize how the model makes predictions."
+      },
+      {
+        "start": 228.5,
+        "end": 238.5,
+        "text": "I'm going to take an example of a classification problem where you have two features x1 and x2 instead of just one feature."
+      },
+      {
+        "start": 238.5,
+        "end": 248.5,
+        "text": "Here's a training set where the little red crosses denote the positive examples and the little blue circles denote negative examples."
+      },
+      {
+        "start": 248.5,
+        "end": 258.5,
+        "text": "So, the red crosses corresponds to y equals 1 and the blue circles corresponds to y equals 0."
+      },
+      {
+        "start": 258.5,
+        "end": 266.5,
+        "text": "So, the logistic regression model will make predictions using this function f of x equals g of z,"
+      },
+      {
+        "start": 266.5,
+        "end": 277.5,
+        "text": "where z is now this expression over here w1 x1 plus w2 x2 plus b because we have two features x1 and x2."
+      },
+      {
+        "start": 277.5,
+        "end": 287.5,
+        "text": "And let's just say, for this example, that the value of the parameters are w1 equals 1, w2 equals 1,"
+      },
+      {
+        "start": 287.5,
+        "end": 290.5,
+        "text": "and b equals x3."
+      },
+      {
+        "start": 290.5,
+        "end": 295.5,
+        "text": "And let's not take a look at how logistic regression makes predictions."
+      },
+      {
+        "start": 295.5,
+        "end": 300.5,
+        "text": "In particular, let's figure out when w x plus b is greater than equal to 0,"
+      },
+      {
+        "start": 300.5,
+        "end": 304.5,
+        "text": "and when w x plus b is less than 0."
+      },
+      {
+        "start": 304.5,
+        "end": 313.5,
+        "text": "To figure that out, there's a very interesting line to look at, which is when w x plus b is exactly equal to 0."
+      },
+      {
+        "start": 313.5,
+        "end": 326.5,
+        "text": "It turns out that this line is also called the decision boundary because that's the line where you just almost neutral about whether y is 0 or y is 1."
+      },
+      {
+        "start": 326.5,
+        "end": 342.5,
+        "text": "Now, for the values of the parameters w1, w2 and b that we had written down above, this decision boundary is just x1 plus x2 minus 3."
+      },
+      {
+        "start": 343.5,
+        "end": 349.5,
+        "text": "And so, when is x1 plus x2 minus 3 equal to 0?"
+      },
+      {
+        "start": 349.5,
+        "end": 356.5,
+        "text": "Well, that will correspond to the line x1 plus x2 equals 3."
+      },
+      {
+        "start": 356.5,
+        "end": 361.5,
+        "text": "And that is this line shown over here."
+      },
+      {
+        "start": 361.5,
+        "end": 370.5,
+        "text": "And so, this line turns out to be the decision boundary where if the features x are to the right of this line,"
+      },
+      {
+        "start": 370.5,
+        "end": 379.5,
+        "text": "which is the regression where predict 1, and to the left of this line, which is the regression with predict 0."
+      },
+      {
+        "start": 379.5,
+        "end": 386.5,
+        "text": "In other words, what we have just visualized is the decision boundary for the decision regression,"
+      },
+      {
+        "start": 386.5,
+        "end": 392.5,
+        "text": "when the parameters w1, w2 and b are 1, 1, and negative 3."
+      },
+      {
+        "start": 392.5,
+        "end": 399.5,
+        "text": "Of course, if you had a different choice of the parameters, the decision boundary would be a different line."
+      },
+      {
+        "start": 399.5,
+        "end": 405.5,
+        "text": "Now, let's look at a more complex example where the decision boundary is no longer a straight line."
+      },
+      {
+        "start": 405.5,
+        "end": 416.5,
+        "text": "As before, cross this denote the class y equals 1, and the little circles denote the class y equals 0."
+      },
+      {
+        "start": 416.5,
+        "end": 426.5,
+        "text": "Earlier last week, you saw how to use polynomials in linear regression, and you can do the same in logistic regression."
+      },
+      {
+        "start": 427.5,
+        "end": 436.5,
+        "text": "So, let's set z to be w1 x1 squared plus w2 x2 squared plus b."
+      },
+      {
+        "start": 436.5,
+        "end": 446.5,
+        "text": "With this choice of features, polynomial features into a logistic regression, so f of x, which equals g of z, is now g of this expression over here."
+      },
+      {
+        "start": 446.5,
+        "end": 455.5,
+        "text": "And let's say that we end up choosing w1 and w2 to be 1, and b to be negative 1."
+      },
+      {
+        "start": 456.5,
+        "end": 463.5,
+        "text": "So, z is equal to 1 times x1 squared plus 1 times x2 squared minus 1."
+      },
+      {
+        "start": 463.5,
+        "end": 470.5,
+        "text": "And the decision boundary, as before, will correspond to when z is equal to 0,"
+      },
+      {
+        "start": 470.5,
+        "end": 477.5,
+        "text": "and so this expression will be equal to 0 when x1 squared plus x2 squared is equal to 1."
+      },
+      {
+        "start": 477.5,
+        "end": 489.5,
+        "text": "And if you plot on the diagram on the left, the curve corresponding to x1 squared plus x2 squared equals 1, this turns out to be this circle."
+      },
+      {
+        "start": 489.5,
+        "end": 499.5,
+        "text": "When x1 squared plus x2 squared is greater than or equal to 1, that's this area outside the circle, and that's when you predict y to be 1."
+      },
+      {
+        "start": 499.5,
+        "end": 511.5,
+        "text": "Conversely, when x1 squared plus x2 squared is less than 1, that's this area inside the circle, and that's when you predict y to be 0."
+      },
+      {
+        "start": 511.5,
+        "end": 516.5,
+        "text": "So, can we come up with even more complex decision boundaries in these?"
+      },
+      {
+        "start": 516.5,
+        "end": 522.5,
+        "text": "Yes, you can. You can do so by having even higher order polynomial terms."
+      },
+      {
+        "start": 522.5,
+        "end": 533.5,
+        "text": "Say, z is w1x1 plus w2x2 plus w3x1 squared plus w4x1x2 plus w5x2 squared."
+      },
+      {
+        "start": 533.5,
+        "end": 549.5,
+        "text": "Then, as possible, you can get even more complex decision boundaries. The model can define decision boundaries, such as this example and ellipse that's like this, or with different choice of the parameters."
+      },
+      {
+        "start": 549.5,
+        "end": 556.5,
+        "text": "You can even get more complex decision boundaries, which can look like functions that maybe looks like that."
+      },
+      {
+        "start": 556.5,
+        "end": 563.5,
+        "text": "So, this is an example of an even more complex decision boundary than the ones we've seen previously."
+      },
+      {
+        "start": 563.5,
+        "end": 574.5,
+        "text": "And this implementation of the just regression would predict y equals 1 inside this shape, and outside the shape will predict y equals 0."
+      },
+      {
+        "start": 574.5,
+        "end": 585.5,
+        "text": "So, with these polynomial features, you can get very complex decision boundaries. In other words, the just regression can learn to fit pretty complex data."
+      },
+      {
+        "start": 585.5,
+        "end": 601.5,
+        "text": "Although, if you were to not include any of these higher order polynomials, so if the only features you use are x1x2x2 and so on, then the decision boundary for the just regression will always be linear, will always be a straight line."
+      },
+      {
+        "start": 601.5,
+        "end": 608.5,
+        "text": "In the upcoming optional lab, you also get to see the code implementation of the decision boundary."
+      },
+      {
+        "start": 608.5,
+        "end": 615.5,
+        "text": "In the example in the lab, there will be two features, so you can see the decision boundary as a line."
+      },
+      {
+        "start": 615.5,
+        "end": 623.5,
+        "text": "So, with these specialization, I hope that you now have a sense of the range of possible models you can get with the just regression."
+      },
+      {
+        "start": 623.5,
+        "end": 632.5,
+        "text": "Now that you've seen what f of x can potentially compute, let's take a look at how you can actually train a logistic regression model."
+      },
+      {
+        "start": 632.5,
+        "end": 642.5,
+        "text": "We'll start by looking at the cost function for the just regression, and after that, figure out how to apply gradient descent to it. Let's go on to the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.99297696352005,
+      "duration": 642.61225,
+      "duration_after_vad": 642.61225,
+      "all_language_probs": [
+        [
+          "en",
+          0.99297696352005
+        ],
+        [
+          "zh",
+          0.0025603692047297955
+        ],
+        [
+          "la",
+          0.0008093924843706191
+        ],
+        [
+          "ja",
+          0.0006613103323616087
+        ],
+        [
+          "ms",
+          0.0006345268338918686
+        ],
+        [
+          "cy",
+          0.0002674826537258923
+        ],
+        [
+          "nn",
+          0.0002411504101473838
+        ],
+        [
+          "ko",
+          0.00021024687157478184
+        ],
+        [
+          "fr",
+          0.00018180572078563273
+        ],
+        [
+          "pt",
+          0.00015711573360022157
+        ],
+        [
+          "th",
+          0.0001399507309542969
+        ],
+        [
+          "km",
+          0.00011530800838954747
+        ],
+        [
+          "id",
+          8.931376942200586e-05
+        ],
+        [
+          "nl",
+          8.627460920251906e-05
+        ],
+        [
+          "tl",
+          6.955896242288873e-05
+        ],
+        [
+          "vi",
+          6.56791016808711e-05
+        ],
+        [
+          "sv",
+          5.984234667266719e-05
+        ],
+        [
+          "es",
+          5.1848634029738605e-05
+        ],
+        [
+          "fi",
+          5.1776394684566185e-05
+        ],
+        [
+          "ar",
+          5.129210330778733e-05
+        ],
+        [
+          "pl",
+          4.083416206412949e-05
+        ],
+        [
+          "de",
+          3.8062131352489814e-05
+        ],
+        [
+          "my",
+          3.7022407923359424e-05
+        ],
+        [
+          "haw",
+          3.2960517273750156e-05
+        ],
+        [
+          "no",
+          3.223398016416468e-05
+        ],
+        [
+          "jw",
+          3.213704621884972e-05
+        ],
+        [
+          "bo",
+          2.6369847546448e-05
+        ],
+        [
+          "sl",
+          2.3912216420285404e-05
+        ],
+        [
+          "hu",
+          2.3448103092960082e-05
+        ],
+        [
+          "it",
+          2.318115730304271e-05
+        ],
+        [
+          "ru",
+          1.962494570761919e-05
+        ],
+        [
+          "da",
+          1.6791196685517207e-05
+        ],
+        [
+          "cs",
+          1.482810330344364e-05
+        ],
+        [
+          "el",
+          1.1311490197840612e-05
+        ],
+        [
+          "hi",
+          1.1068379535572603e-05
+        ],
+        [
+          "tr",
+          1.0008836397901177e-05
+        ],
+        [
+          "he",
+          9.552411029289942e-06
+        ],
+        [
+          "af",
+          9.261058039555792e-06
+        ],
+        [
+          "si",
+          7.437191015924327e-06
+        ],
+        [
+          "ur",
+          6.746744929841952e-06
+        ],
+        [
+          "fa",
+          6.668002697551856e-06
+        ],
+        [
+          "ml",
+          6.143285645521246e-06
+        ],
+        [
+          "sq",
+          5.774193596153054e-06
+        ],
+        [
+          "mn",
+          5.49052310816478e-06
+        ],
+        [
+          "sw",
+          5.392523235059343e-06
+        ],
+        [
+          "br",
+          4.698143584391801e-06
+        ],
+        [
+          "yo",
+          4.450480446394067e-06
+        ],
+        [
+          "bn",
+          4.330969204602297e-06
+        ],
+        [
+          "sa",
+          4.19825983044575e-06
+        ],
+        [
+          "mt",
+          4.0345671550312545e-06
+        ],
+        [
+          "bg",
+          3.902876869688043e-06
+        ],
+        [
+          "ta",
+          3.6519247714750236e-06
+        ],
+        [
+          "mi",
+          3.641227522166446e-06
+        ],
+        [
+          "sn",
+          3.2218167689279653e-06
+        ],
+        [
+          "lv",
+          2.887998562073335e-06
+        ],
+        [
+          "uk",
+          2.647524070198415e-06
+        ],
+        [
+          "ro",
+          2.1382800241553923e-06
+        ],
+        [
+          "is",
+          2.102173993989709e-06
+        ],
+        [
+          "yi",
+          1.8279529285791796e-06
+        ],
+        [
+          "fo",
+          1.788828171811474e-06
+        ],
+        [
+          "oc",
+          1.7551863038534066e-06
+        ],
+        [
+          "te",
+          1.2377103075777995e-06
+        ],
+        [
+          "ht",
+          9.624710628486355e-07
+        ],
+        [
+          "gl",
+          7.72620467159868e-07
+        ],
+        [
+          "eu",
+          7.356165383498592e-07
+        ],
+        [
+          "hy",
+          6.544306643263553e-07
+        ],
+        [
+          "ps",
+          6.336242677207338e-07
+        ],
+        [
+          "pa",
+          6.257939730858197e-07
+        ],
+        [
+          "et",
+          6.236152216843038e-07
+        ],
+        [
+          "az",
+          5.932813564868411e-07
+        ],
+        [
+          "hr",
+          5.674438057212683e-07
+        ],
+        [
+          "as",
+          5.59047180104244e-07
+        ],
+        [
+          "bs",
+          5.569515906245215e-07
+        ],
+        [
+          "lt",
+          3.8597713114540966e-07
+        ],
+        [
+          "ca",
+          3.048570533792372e-07
+        ],
+        [
+          "ne",
+          2.9783620902890107e-07
+        ],
+        [
+          "mk",
+          2.864451289497083e-07
+        ],
+        [
+          "sk",
+          2.8631430382120016e-07
+        ],
+        [
+          "lo",
+          2.1788936521716096e-07
+        ],
+        [
+          "sr",
+          1.9771641746046953e-07
+        ],
+        [
+          "am",
+          1.506793267935791e-07
+        ],
+        [
+          "sd",
+          1.471684925036243e-07
+        ],
+        [
+          "mr",
+          1.426737981091719e-07
+        ],
+        [
+          "kk",
+          9.65012745268723e-08
+        ],
+        [
+          "so",
+          6.586956402543365e-08
+        ],
+        [
+          "be",
+          6.32046877058201e-08
+        ],
+        [
+          "kn",
+          3.585722652132972e-08
+        ],
+        [
+          "ka",
+          3.14902379727755e-08
+        ],
+        [
+          "ln",
+          3.0362635072833655e-08
+        ],
+        [
+          "gu",
+          2.6962782229134064e-08
+        ],
+        [
+          "lb",
+          8.662333961240165e-09
+        ],
+        [
+          "tg",
+          8.156670006087552e-09
+        ],
+        [
+          "tt",
+          6.052487844243615e-09
+        ],
+        [
+          "ha",
+          4.029812039618719e-09
+        ],
+        [
+          "su",
+          1.6707845107433172e-09
+        ],
+        [
+          "mg",
+          1.349388045746025e-09
+        ],
+        [
+          "ba",
+          8.508519444561102e-10
+        ],
+        [
+          "tk",
+          7.332550677752181e-10
+        ],
+        [
+          "uz",
+          1.796750803695346e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p33.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p33 1.3 决策边界",
+    "duration": 642.611,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p33",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "神经网络",
+        "PYTHON",
+        "人工智能",
+        "AI",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p33",
+      "_old_archive_ids": [
+        "bilibili 257977789_part33"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p33 1.3 决策边界",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&os=estgcos&og=cos&mid=0&platform=pc&nbs=1&deadline=1796043310&uipk=5&trid=8c660fcdd2c5468697dc089152f557eu&upsig=5a53fa244f6d394dbb622ea684383b04&uparams=e,oi,gen,os,og,mid,platform,nbs,deadline,uipk,trid&bvc=vod&nettype=0&bw=67218&lrs=-1&V=v3.1.3&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.154,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.154,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5394237,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&gen=playurlv3&os=estghw&og=hw&platform=pc&nbs=1&deadline=1796043310&trid=8c660fcdd2c5468697dc089152f557eu&oi=0x2408864208914feeddf9014220fb3159&upsig=726b290f19159d74af03b353889f4c00&uparams=e,mid,uipk,gen,os,og,platform,nbs,deadline,trid,oi&bvc=vod&nettype=0&bw=119336&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.222,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.222,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 9576671,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043310&nbs=1&mid=0&uipk=5&platform=pc&trid=8c660fcdd2c5468697dc089152f557eu&gen=playurlv3&os=zosbv&og=hw&upsig=b6dcb5690982ef26d120cda0ef7680c7&uparams=e,oi,deadline,nbs,mid,uipk,platform,trid,gen,os,og&bvc=vod&nettype=0&bw=119336&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.222,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.222,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 9576671,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&gen=playurlv3&os=cosbv&og=cos&deadline=1796043310&oi=0x2408864208914feeddf9014220fb3159&mid=0&uipk=5&platform=pc&trid=8c660fcdd2c5468697dc089152f557eu&upsig=9990166496f754971b59749553ef17c1&uparams=e,nbs,gen,os,og,deadline,oi,mid,uipk,platform,trid&bvc=vod&nettype=0&bw=63572&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 63.519,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 63.519,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 5102251,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&nbs=1&uipk=5&platform=pc&gen=playurlv3&og=cos&mid=0&deadline=1796043310&trid=8c660fcdd2c5468697dc089152f557eu&os=cosbv&upsig=93d4d390a475a2023f9f1e474504794e&uparams=e,oi,nbs,uipk,platform,gen,og,mid,deadline,trid,os&bvc=vod&nettype=0&bw=57472&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 55.302,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 55.302,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4442209,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&oi=0x2408864208914feeddf9014220fb3159&nbs=1&mid=0&os=estgcos&og=hw&platform=pc&trid=8c660fcdd2c5468697dc089152f557eu&deadline=1796043310&gen=playurlv3&upsig=986934c5a66e894135f99810af7ab42a&uparams=e,uipk,oi,nbs,mid,os,og,platform,trid,deadline,gen&bvc=vod&nettype=0&bw=78850&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 78.785,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 78.785,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 6328513,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&trid=8c660fcdd2c5468697dc089152f557eu&oi=0x2408864208914feeddf9014220fb3159&nbs=1&mid=0&platform=pc&deadline=1796043310&uipk=5&gen=playurlv3&os=estghw&upsig=0dbc8e671fdb197f4e527360a063336e&uparams=e,og,trid,oi,nbs,mid,platform,deadline,uipk,gen,os&bvc=vod&nettype=0&bw=85031&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 84.961,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 84.961,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6824609,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&nbs=1&mid=0&uipk=5&gen=playurlv3&platform=pc&trid=8c660fcdd2c5468697dc089152f557eu&deadline=1796043310&os=estgcos&og=hw&upsig=543818e5791861b6ddbf583ec2365873&uparams=e,oi,nbs,mid,uipk,gen,platform,trid,deadline,os,og&bvc=vod&nettype=0&bw=73221&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 71.038,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 71.038,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5706225,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&mid=0&trid=8c660fcdd2c5468697dc089152f557eu&oi=0x2408864208914feeddf9014220fb3159&nbs=1&gen=playurlv3&os=cosbv&og=cos&deadline=1796043310&uipk=5&upsig=51b065417f44cb41511ab1f5d44e8cbf&uparams=e,platform,mid,trid,oi,nbs,gen,os,og,deadline,uipk&bvc=vod&nettype=0&bw=110179&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 110.088,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 110.088,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 8842969,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          }
+        }
+      ],
+      "duration": 642.611,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=33",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=33",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p33",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p33 1.3 决策边界",
+      "duration_string": "10:42",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796036108,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=33"
+          },
+          "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043310&nbs=1&mid=0&uipk=5&platform=pc&trid=8c660fcdd2c5468697dc089152f557eu&gen=playurlv3&os=zosbv&og=hw&upsig=b6dcb5690982ef26d120cda0ef7680c7&uparams=e,oi,deadline,nbs,mid,uipk,platform,trid,gen,os,og&bvc=vod&nettype=0&bw=119336&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.222,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.222,
+          "resolution": "audio only",
+          "filesize_approx": 9576671,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p33.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p33.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p33.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/87/15/761201587/761201587-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&deadline=1796043310&nbs=1&mid=0&uipk=5&platform=pc&trid=8c660fcdd2c5468697dc089152f557eu&gen=playurlv3&os=zosbv&og=hw&upsig=b6dcb5690982ef26d120cda0ef7680c7&uparams=e,oi,deadline,nbs,mid,uipk,platform,trid,gen,os,og&bvc=vod&nettype=0&bw=119336&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=6ab237d9876190c300f04b2c6b0d560e&agrr=1&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.222,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.222,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 9576671,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

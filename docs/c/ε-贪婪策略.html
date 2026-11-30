@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="以概率 ε 随机选动作、以概率 1−ε 选当前 Q 值最大动作的动作选择策略。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>ε-贪婪策略 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>ε-贪婪策略</h1><div class="aliases">ε-greedy policy · epsilon-greedy · ε-greedy · epsilon greedy policy</div><p class="lede">以概率 ε 随机选动作、以概率 1−ε 选当前 Q 值最大动作的动作选择策略。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>用于 Q 函数还没学准、智能体却必须边学边行动的强化学习场景。以 a=argmax Q(s,a) 为主，偶尔随机尝试，既利用当前估计，又能获得纠正错误估计所需的新经验。实现上生成 u~Uniform(0,1)，u&lt;ε 就随机选动作，否则选贪婪动作。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>强化学习中边学习边决策时的动作选择</li><li>避免因随机初始化或早期估计偏差导致某些动作永远不被尝试</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>ε 是随机探索概率，不是贪婪概率：ε=0.05 表示 95% 时间贪婪、5% 时间随机。</li><li>随机选动作那一步叫 exploration step，选最大 Q 值那一步叫 greedy/exploitation step。</li><li>动作空间需可枚举，才能计算 argmax；连续空间要先离散化。</li><li>它只改变经验采样与探索行为，不改变 Q 学习本身的目标函数。</li><li>边界值：ε=1 完全随机，ε=0 退化为纯贪婪策略。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>名称与含义相反，被戏称为「1−ε 贪婪策略」，因历史原因沿用；它解决的是探索问题，不能修复 Q 函数本身建模错误。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%EF%BC%88policy%EF%BC%89.html">策略（policy）</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">贪婪策略</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%8E%A2%E7%B4%A2%E4%B8%8E%E5%88%A9%E7%94%A8%E6%9D%83%E8%A1%A1.html">探索与利用权衡</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%CE%B5%20%E8%B0%83%E5%BA%A6.html">ε 调度</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>ε 设为 0.1 时，智能体大约有多少比例的时间在做贪婪动作？</summary><div class="quiz-a">约 90%，因为 1−ε=0.9。</div></details>
+<details class="quiz"><summary>为什么在 Q 尚未学准时不能只用纯贪婪策略？</summary><div class="quiz-a">错误先验会让某些动作永远不被尝试，智能体也就永远得不到纠正这些估计的经验。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=147" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p147 3.5 算法改进：ε-贪婪策略</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%CE%B5%20%E8%B0%83%E5%BA%A6.html">ε 调度</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%A2%E7%B4%A2%E4%B8%8E%E5%88%A9%E7%94%A8%E6%9D%83%E8%A1%A1.html">探索与利用权衡</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">贪婪策略</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%CE%B5%20%E8%B0%83%E5%BA%A6.html"><small>上一张</small>ε 调度</a><a class="next" href="../c/%E4%B8%8A%E6%A0%87%E6%96%B9%E6%8B%AC%E5%8F%B7%E8%AE%B0%E6%B3%95.html"><small>下一张</small>上标方括号记法</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

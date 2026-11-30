@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="多棵有放回采样训练的决策树，节点分裂只用随机特征子集，投票预测">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>随机森林 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>随机森林</h1><div class="aliases">Random Forest · random forest · RF</div><p class="lede">多棵有放回采样训练的决策树，节点分裂只用随机特征子集，投票预测</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>随机森林是树集成算法：先用有放回采样生成 B 个训练集、各训一棵决策树，再让每个节点只从随机抽出的 k 个特征里挑分裂特征，最后汇总所有树的预测。相比单棵决策树，它对训练数据的微小扰动不敏感，预测更准也更稳。可概括为「bagging + 节点级特征随机化 + 多树投票」。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>表格数据的分类与回归建模</li><li>需要较准又不想大量调参的基线模型</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>树数量 B 典型约 100，推荐 64~128；再增大收益递减、计算变慢</li><li>特征数 n 较大时，每个节点的候选特征数 k 取 √n</li><li>两处随机性：有放回采样造样本差异，节点特征随机化造分裂差异</li><li>鲁棒性来自对多份数据扰动和多组候选分裂的探索与平均</li><li>效果通常优于单棵决策树与袋装决策树，但常不及 boosted tree</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>特征数很少时（如 n=3）节点级特征随机化收益有限，它主要面向 n 较大的问题。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%A2%8B%E8%A3%85%E5%86%B3%E7%AD%96%E6%A0%91.html">袋装决策树</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%8A%82%E7%82%B9%E7%BA%A7%E7%89%B9%E5%BE%81%E9%9A%8F%E6%9C%BA%E5%8C%96.html">节点级特征随机化</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A0%91%E9%9B%86%E6%88%90.html">树集成</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%89%E6%94%BE%E5%9B%9E%E6%8A%BD%E6%A0%B7.html">有放回抽样</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/XGBoost.html">XGBoost</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>随机森林比袋装决策树多做的那一步是什么？它为什么有用？</summary><div class="quiz-a">每个节点只从随机抽出的 k 个特征中选分裂特征。它让各棵树在根节点和近根节点也难以选到同一特征，树间差异更大，投票更准更稳。</div></details>
+<details class="quiz"><summary>把 B 从 100 加到 1000 通常划算吗？</summary><div class="quiz-a">不划算。性能在约 100 棵树后已基本饱和，再增加只显著增加训练与预测开销。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=102" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p102 3.3 随机森林</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%8A%82%E7%82%B9%E7%BA%A7%E7%89%B9%E5%BE%81%E9%9A%8F%E6%9C%BA%E5%8C%96.html">节点级特征随机化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%A2%8B%E8%A3%85%E5%86%B3%E7%AD%96%E6%A0%91.html">袋装决策树</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%99%8D%E7%BB%B4.html"><small>上一张</small>降维</a><a class="next" href="../c/%E9%9A%8F%E6%9C%BA%E7%8E%AF%E5%A2%83%EF%BC%88Stochastic%20Environment%EF%BC%89.html"><small>下一张</small>随机环境（Stochastic Environment）</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

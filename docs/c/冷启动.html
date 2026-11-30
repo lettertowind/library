@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="新用户或新物品缺乏历史交互数据时难以给出推荐的问题">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>冷启动 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>冷启动</h1><div class="aliases">Cold start · cold start problem · 新用户问题</div><p class="lede">新用户或新物品缺乏历史交互数据时难以给出推荐的问题</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>协同过滤依赖用户-物品评分矩阵，新用户或新物品在该矩阵中没有记录，因此无法计算相似度。基于内容的过滤只要拿到用户特征或物品特征，就能通过对应网络算出向量并打分，因此能部分缓解冷启动。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>评估推荐系统在新用户/新物品上的表现</li><li>选择基于内容而非协同的建模方案</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>分新用户冷启动与新物品冷启动两类</li><li>是协同过滤的固有弱点</li><li>基于内容的过滤靠特征而非共现，可部分缓解</li><li>特征缺失时基于内容的方案同样失效</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>基于内容的过滤只是缓解而非彻底解决；新物品若特征也不完整，仍需其他手段（如利用物品属性、探索策略）。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html">协同过滤</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%9F%BA%E4%BA%8E%E5%86%85%E5%AE%B9%E7%9A%84%E8%BF%87%E6%BB%A4.html">基于内容的过滤</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F.html">推荐系统</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么协同过滤天然难以处理新物品？</summary><div class="quiz-a">新物品在用户-物品评分矩阵里没有任何交互记录，无法据此计算相似度。</div></details>
+<details class="quiz"><summary>基于内容的过滤为什么能缓解冷启动，又为什么会失效？</summary><div class="quiz-a">它能靠物品/用户特征直接算向量，无需历史评分；但如果特征本身拿不到或信息量不足，同样给不出准确推荐。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>新用户没有评分时，协同过滤的误差项不含其数据，正则化会把参数拉向零，导致预测全 0 星。均值归一化用电影历史平均分作为新用户初始猜测，缓解新用户冷启动。新物品冷启动则可用列归一化或基于内容特征。</p>
+<p>- 新用户无评分：其数据不进入平方误差，正则化使 w 趋零。</p>
+<p>- 若 b 也初始化为 0，模型会预测新用户对所有电影打 0 星。</p>
+<p>- 行归一化（按电影均值）可把新用户初始预测拉到电影平均分。</p>
+<details class="quiz"><summary>新用户冷启动在协同过滤中为什么会得到 0 星预测？</summary><div class="quiz-a">无评分项进入损失，正则化迫使 w=0，b 默认 0，预测为 0。</div></details>
+<details class="quiz"><summary>均值归一化如何缓解新用户冷启动？</summary><div class="quiz-a">预测时加回电影均值，使新用户初始预测接近该电影平均评分。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=123" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p123 2.1 均值归一化</a> · 2026-11-30</p>
+<p>协同过滤依赖评分数据学习参数，因此有两个薄弱面：目录里刚上架、几乎没人评分的新物品，无法被准确排序或推荐；只评价过极少数物品的新用户，也难以得到合理内容。均值归一化能显著缓解评分缺失带来的偏差，但并不能彻底解决，仍需借助侧信息或更好的建模方法。</p>
+<p>- 两种情况：新物品缺评分、新用户缺历史行为</p>
+<p>- 协同过滤对两者的结果都可能不准</p>
+<p>- 均值归一化缓解效果明显但不彻底</p>
+<details class="quiz"><summary>为什么做了均值归一化，新物品问题依然存在？</summary><div class="quiz-a">归一化只修正了用户评分基准的偏差，新物品的特征向量仍缺少评分数据去学习，没有信息可依据。</div></details>
+<details class="quiz"><summary>哪类方法天然更适合处理新物品？</summary><div class="quiz-a">基于内容的过滤——它能直接用物品自身的属性（类型、演员等）建立表示，不依赖该物品是否被评分过。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=125" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p125 2.3 寻找相关特征</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=130" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p130 3.5 基于内容过滤的TensorFlow实现</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BE%A7%E4%BF%A1%E6%81%AF.html">侧信息</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%80%99%E9%80%89%E9%9B%86%E8%A7%84%E6%A8%A1.html"><small>上一张</small>候选集规模</a><a class="next" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html"><small>下一张</small>协同过滤</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

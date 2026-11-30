@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="对参数完成一次同时更新所累计的次数，是学习曲线的横轴与停止训练的参照。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>迭代次数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>迭代次数</h1><div class="aliases">number of iterations · iteration count · t · 迭代轮数</div><p class="lede">对参数完成一次同时更新所累计的次数，是学习曲线的横轴与停止训练的参照。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>每执行一次 w := w − α∂J/∂w 与 b := b − α∂J/∂b 的同步更新，迭代次数加一，记该轮的参数为 w⁽ᵗ⁾,b⁽ᵗ⁾、代价为 J⁽ᵗ⁾。它衡量的是训练进行到哪一步，而不是模型容量或数据量。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>作为学习曲线的横坐标定位训练进度</li><li>决定训练何时停止（配合曲线或收敛测试）</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>迭代次数是训练过程的计数，与「参数个数」「样本数」是完全不同的量。</li><li>收敛所需的迭代次数差异极大，从几十次到十万次都有可能。</li><li>不能给所有模型预设统一迭代次数，应观察曲线后决定。</li><li>上标 (t) 表示第 t 次迭代后的参数取值，不是幂次。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>迭代次数多不等于模型更好；它只说明更新执行了多少次，是否有效要看代价是否下降。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF.html">学习曲线</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0.html">同步更新</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把迭代次数设为 10000 次就一定训练充分吗？</summary><div class="quiz-a">不一定。可能在 300 次时就已收敛，后续迭代只是浪费；也可能 10000 次仍不够，要看学习曲线是否已平坦。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=27" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p27 2.3 判断梯度下降是否收敛</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/epoch%EF%BC%88%E8%AE%AD%E7%BB%83%E8%BD%AE%E6%AC%A1%EF%BC%89.html">epoch（训练轮次）</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF.html">学习曲线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html"><small>上一张</small>连续状态马尔可夫决策过程</a><a class="next" href="../c/%E9%80%86%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>下一张</small>逆强化学习</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

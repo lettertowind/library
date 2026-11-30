@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="多个随机变量的联合概率等于各自概率的乘积。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>统计独立 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>概率统计</span></nav><article class="card"><h1>统计独立</h1><div class="aliases">Statistical Independence · independent · 相互独立 · 独立性假设</div><p class="lede">多个随机变量的联合概率等于各自概率的乘积。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>若 X1…Xn 统计独立，则 p(x1,…,xn)=∏p(xj)。异常检测的乘积模型正好对应这一假设：把联合密度拆成每个特征的高斯密度连乘。吴恩达特别指出，即使特征实际上并不独立，该算法通常仍能工作良好，所以理解独立不是使用它的前提。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断联合分布能否拆成单变量分布相乘</li><li>简化多特征概率建模</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>判据是 p(x1,x2)=p(x1)p(x2)</li><li>乘积模型等价于隐含的独立性假设</li><li>独立不是使用异常检测的必要条件，只是简化建模的理由</li><li>特征强相关时乘积会重复计入信息，但实践中往往仍能给出可用的相对排序</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>严格独立在真实数据中很少见；相关性强时乘积值不等于真实联合概率，只是相对大小仍有参考意义。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83.html">高斯分布</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1.html">密度估计</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">异常检测</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%9B%B8%E5%85%B3%E7%B3%BB%E6%95%B0.html">相关系数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>两个特征高度相关时，乘积模型算出的 p(x) 等于真实联合概率吗？</summary><div class="quiz-a">不等于，乘积隐含独立假设，会把相关信息重复计算；但异常检测通常仍能给出可用的相对排序。</div></details>
+<details class="quiz"><summary>如果不能理解统计独立，还能用异常检测算法吗？</summary><div class="quiz-a">能，独立只是乘积模型的推导理由，不是使用算法的必要条件。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=115" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p115 3.3 异常检测算法</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BF%9E%E4%B9%98%E7%AC%A6%E5%8F%B7%20%E2%88%8F.html"><small>上一张</small>连乘符号 ∏</a><a class="next" href="../c/%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E6%80%A7%E8%B4%A8.html"><small>下一张</small>马尔可夫性质</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

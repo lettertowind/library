@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把未来各步奖励按折扣因子加权求和，用来衡量一条动作序列的长期价值。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>回报（Return） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>回报（Return）</h1><div class="aliases">return · G_t · 折扣回报 · discounted return · 累积奖励 · 回报</div><p class="lede">把未来各步奖励按折扣因子加权求和，用来衡量一条动作序列的长期价值。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>回报解决了「一组奖励比另一组奖励更好吗」这个比较问题。它给第 k+1 步的奖励乘以权重 γ^k，使得越早拿到的奖励权重越大，从而把「早拿小奖励」和「晚拿大奖励」放在同一把尺子上比较。强化学习的目标就是选择策略使期望回报最大。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>比较不同动作序列或不同策略的优劣</li><li>为强化学习算法提供统一的目标函数与评价指标</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>定义式：G = R₁ + γR₂ + γ²R₃ + γ³R₄ + …，紧凑写作 Σγ^k·R_{k+1}</li><li>第一步奖励权重为 1，第 k+1 步奖励权重为 γ^k，越晚权重越小</li><li>回报取决于奖励，奖励取决于动作，所以回报取决于动作序列（策略）</li><li>终止状态的回报就是它的终止奖励本身，例如 state1 为 100、state6 为 40</li><li>同一策略下起始状态不同回报不同：γ=0.5 时始终向左，state2=50、state4=12.5、state5=6.25</li><li>按状态选动作的混合策略可在局部超过全局固定策略，如 state5 改为向右得 20 而非 6.25</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>回报不是单步奖励的大小，也不是奖励的简单求和；它是折现累计量，必须结合折扣因子理解。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0.html">奖励函数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%EF%BC%88policy%EF%BC%89.html">策略（policy）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%88%E6%AD%A2%E7%8A%B6%E6%80%81.html">终止状态</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>两条路径总奖励都是 100，但一条马上拿到、一条要 10 步后才拿到，回报会一样吗？为什么？</summary><div class="quiz-a">不一样。晚拿的那条每步都被 γ^k 折现，γ&lt;1 时回报明显更小，所以回报刻画了时间偏好。</div></details>
+<details class="quiz"><summary>为什么说回报比「单步奖励最大」更适合作为强化学习的目标？</summary><div class="quiz-a">因为很多动作的即期奖励很小甚至为负，但能带来更高的长期累计收益；只有折现累计的回报才能反映长期后果。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>单步奖励只说明当下这一步好不好，回报把后续各步奖励累加起来，才能评价一整套行为规则。强化学习的所有优化目标最终都落在最大化回报上。</p>
+<p>- 可写成策略的函数 Return(π)，从而在不同策略之间做比较</p>
+<p>- 是“累计”量而非单步奖励，强调长期后果</p>
+<p>- 最大化 Return 是策略优化的总目标</p>
+<details class="quiz"><summary>为什么不能只用某一步的奖励来评价策略？</summary><div class="quiz-a">因为策略影响的是整条决策序列，某一步奖励高不代表后续累计收益高；需要用回报这种累计量来衡量。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=137" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p137 1.4 决策：强化学习中的策略</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=136" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p136 1.3 强化学习的回报</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%B4%A7%E5%B8%81%E6%97%B6%E9%97%B4%E4%BB%B7%E5%80%BC.html">货币时间价值</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%8D%B3%E6%97%B6%E5%A5%96%E5%8A%B1.html">即时奖励</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%9C%9F%E6%9C%9B%E5%9B%9E%E6%8A%A5%EF%BC%88Expected%20Return%EF%BC%89.html">期望回报（Expected Return）</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96%E7%9B%AE%E6%A0%87.html">策略优化目标</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%EF%BC%88policy%EF%BC%89.html">策略（policy）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%88%E6%AD%A2%E7%8A%B6%E6%80%81.html">终止状态</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%88%E7%AB%AF%E7%8A%B6%E6%80%81.html">终端状态</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%BD%A8%E8%BF%B9%EF%BC%88Trajectory%EF%BC%89.html">轨迹（Trajectory）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%81%AB%E6%98%9F%E8%BD%A6%E7%A4%BA%E4%BE%8B%EF%BC%88Mars%20rover%EF%BC%89.html">火星车示例（Mars rover）</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%9B%9E%E5%BD%92%E6%A0%91.html"><small>上一张</small>回归树</a><a class="next" href="../c/%E5%9E%83%E5%9C%BE%E9%82%AE%E4%BB%B6%E5%88%86%E7%B1%BB.html"><small>下一张</small>垃圾邮件分类</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

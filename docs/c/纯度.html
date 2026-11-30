@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="节点内样本类别的一致程度，全部属于同一类时纯度最高。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>纯度 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>纯度</h1><div class="aliases">Purity · purity · 节点纯度</div><p class="lede">节点内样本类别的一致程度，全部属于同一类时纯度最高。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>纯度衡量一个子集“有多干净”：全是 cat 或全是 not cat 就是完全纯。决策树每次分裂都在追求更高的纯度，因为子集越纯，叶节点上的多数类预测就越可靠。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断节点是否可以停止分裂</li><li>评价一次分裂的好坏</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>完全纯 = 100% 同一类别，可直接生成叶节点</li><li>纯度是不纯度的反面，二者只需用一个来度量</li><li>分裂带来的纯度提升太小时，不值得继续分</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>小样本子集容易“看起来纯”（如 1/1 全是 cat），并不能说明分裂真的有效。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%B8%8D%E7%BA%AF%E5%BA%A6.html">不纯度</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%8F%B6%E8%8A%82%E7%82%B9.html">叶节点</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%88%86%E8%A3%82.html">分裂</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个节点有 3 个样本，其中 2 个 dog、1 个 cat，它纯吗？继续按某特征分裂一定更好吗？</summary><div class="quiz-a">不纯（2/3 为 dog）。继续分裂未必更好——样本太少，切出来的子集不可靠，通常直接生成叶节点预测 not cat 更稳妥。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=93" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p93 1.2 学习过程</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%B8%8D%E7%BA%AF%E5%BA%A6.html">不纯度</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%88%86%E8%A3%82%E6%9D%A1%E4%BB%B6.html">停止分裂条件</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%88%86%E8%A3%82.html">分裂</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html"><small>上一张</small>精确率-召回率权衡</a><a class="next" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html"><small>下一张</small>线性回归</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="通过删减或增加输入特征改变模型灵活性，分别应对高方差与高偏差。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>特征数量调整 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>特征数量调整</h1><div class="aliases">增减特征 · try a smaller set of features · get additional features · 特征集大小</div><p class="lede">通过删减或增加输入特征改变模型灵活性，分别应对高方差与高偏差。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>特征越多、越高阶，模型越灵活，容易拟合出弯曲复杂的边界而过拟合；特征不足则模型缺少关键信息，连训练集都拟合不好。所以“减特征治方差、加特征治偏差”是同一根旋钮的两个方向。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>怀疑存在冗余特征或高阶项时减少特征以降低方差</li><li>怀疑信息不足导致欠拟合时补充关键特征</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>删掉 x²、x³ 等高阶项或少用冗余特征，可降低模型复杂度与方差</li><li>只用房屋面积预测房价效果差，是高偏差的典型例子</li><li>补充卧室数、楼层数、房龄等信息后模型才能拟合训练集</li><li>删特征前确认其确实无关，避免误删有效信息</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若问题出在关系非线性而非特征数量，优先添加多项式特征，而非堆更多原始特征。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E7%89%B9%E5%BE%81.html">多项式特征</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html">偏差方差改进措施</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>同样叫“改特征”，什么情况下该加特征、什么情况下该删特征？</summary><div class="quiz-a">J_train 高（欠拟合、高偏差）时加特征补信息；J_train 低但 J_CV 高（过拟合、高方差）时删特征降复杂度。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=82" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p82 2.5 （修订）决定下一步做什么</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.html"><small>上一张</small>特征工程</a><a class="next" href="../c/%E7%89%B9%E5%BE%81%E6%A3%80%E6%B5%8B%E5%99%A8.html"><small>下一张</small>特征检测器</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

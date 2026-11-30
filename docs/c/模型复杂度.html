@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型能拟合多复杂关系的能力，决定欠拟合与过拟合倾向。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>模型复杂度 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>模型复杂度</h1><div class="aliases">model complexity · 模型容量 · capacity · 有效复杂度</div><p class="lede">模型能拟合多复杂关系的能力，决定欠拟合与过拟合倾向。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>复杂度可由模型结构（如多项式次数 d）或正则化强度共同调节。复杂度过低导致高偏差/欠拟合，过高导致高方差/过拟合；正则化通过惩罚大参数降低有效复杂度。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释欠拟合与过拟合</li><li>比较模型结构或正则化强度</li><li>指导超参数选择</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>复杂度低：训练误差高，易欠拟合。</li><li>复杂度高：训练误差低，易过拟合。</li><li>正则化越强，有效复杂度越低。</li><li>多项式次数 d 直接改变模型结构复杂度。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>复杂度不是单一数值；不同模型族不能只按参数量比较。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AC%A0%E6%8B%9F%E5%90%88.html">欠拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96.html">正则化</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0.html">多项式次数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>增大 λ 如何改变模型有效复杂度？</summary><div class="quiz-a">λ 越大惩罚越强，参数被压小，模型有效复杂度降低，趋向高偏差欠拟合。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在多项式回归中由次数 d 控制。复杂度太低导致高偏差欠拟合，太高导致高方差过拟合。交叉验证误差随复杂度呈 U 形，中间复杂度最优。</p>
+<p>- 复杂度↑ → J_train 通常↓</p>
+<p>- 复杂度↑ → J_cv 先降后升（U 形）</p>
+<p>- 太低 → 高偏差</p>
+<details class="quiz"><summary>模型复杂度与 J_cv 的一般关系？</summary><div class="quiz-a">U 形：太低欠拟合、太高过拟合，中间最低。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=78" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p78 2.1 通过偏差与方法进行诊断</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E2%80%94%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差—方差权衡</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0.html">多项式次数</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0%20d.html">多项式次数 d</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%A8%A1%E5%9E%8B%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7.html"><small>上一张</small>模型可解释性</a><a class="next" href="../c/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0.html"><small>下一张</small>模型评估</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

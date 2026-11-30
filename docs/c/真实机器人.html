@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在物理世界中运行的机器人硬件，其不确定性与成本远高于仿真环境。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>真实机器人 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>机器人</span></nav><article class="card"><h1>真实机器人</h1><div class="aliases">real robot · real-world robot · 真机</div><p class="lede">在物理世界中运行的机器人硬件，其不确定性与成本远高于仿真环境。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>真实机器人面对传感器噪声、磨损、光照与动力学误差等仿真难以完全复现的因素，因此策略在真机上的表现常显著差于仿真。吴恩达强调，让强化学习在仿真或电子游戏中奏效，比让它在真实机器人上奏效容易得多。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断研究成果能否真正部署</li><li>设计 sim-to-real 迁移方案时的目标端</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>真机试错成本高，出错可能损坏设备或造成安全事故</li><li>传感器噪声、延迟与动力学偏差是仿真难复现的主要来源</li><li>仿真成功不代表真机成功，需在真机上单独验证有效性</li><li>转录中的 “rural robot” 应为 real robot 的识别错误</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不要把“仿真里跑通”等同于“真机可用”；也不要把真机失败简单归因于算法，环境建模误差往往才是主因。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%8E%B0%E5%AE%9E%E8%BF%81%E7%A7%BB.html">仿真到现实迁移</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6.html">机器人控制</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%8E%AF%E5%A2%83%EF%BC%88Environment%EF%BC%89.html">环境（Environment）</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么强化学习在电子游戏里容易成功，在真机上却很难？</summary><div class="quiz-a">游戏环境是确定的、可无限重置的模拟器，而真机存在噪声、延迟、磨损和不可逆的试错代价。</div></details>
+<details class="quiz"><summary>仿真中策略得分很高，能否直接宣布项目成功？</summary><div class="quiz-a">不能，必须补充真机验证，确认迁移后性能可接受。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=149" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p149 3.7 强化学习的状态</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E4%BA%BA%E6%8E%A7%E5%88%B6.html">机器人控制</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%A9%E7%90%86%E5%BC%95%E6%93%8E.html"><small>上一张</small>物理引擎</a><a class="next" href="../c/%E7%9C%9F%E5%AE%9E%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>下一张</small>真实机器人强化学习</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

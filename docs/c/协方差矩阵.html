@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="由各特征两两协方差构成的对称矩阵，刻画特征的分散与线性相关。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>协方差矩阵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html" title="返回数据分析"><span aria-hidden="true">↑</span>数据分析</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html">数据分析</a> <span class="sep">/</span> <span>统计</span></nav><article class="card"><h1>协方差矩阵</h1><div class="aliases">covariance matrix · Σ · Sigma matrix</div><p class="lede">由各特征两两协方差构成的对称矩阵，刻画特征的分散与线性相关。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>数据零均值化后可写为 Σ=(1/m)Σx^(i)x^(i)T。对角线元素是各特征自身的方差，非对角元素是特征间的协方差；PCA 的主成分方向就是它的特征向量。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>PCA 求解主成分的核心输入</li><li>衡量多维特征间的相关结构</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>是对称半正定矩阵，一定可以正交对角化</li><li>零均值化后可写成矩阵形式 (1/m)X^T X</li><li>改用 1/(m-1) 只缩放特征值，不改变特征向量方向</li><li>对角线元素即各特征方差，非对角线为两两协方差</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只刻画线性相关，无法反映非线性依赖；未中心化时不能直接用 x x^T 求平均。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8D%8F%E6%96%B9%E5%B7%AE.html">协方差</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE.html">方差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90.html">主成分分析</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3.html">特征值分解</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>协方差矩阵的对角线元素代表什么？</summary><div class="quiz-a">各特征自身的方差。</div></details>
+<details class="quiz"><summary>为什么求 PCA 主成分要对协方差矩阵做特征分解？</summary><div class="quiz-a">它的特征向量给出方差最大的正交方向，特征值正是数据在该方向上的投影方差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=132" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p132 4.2 PCA算法（选修）</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%AD%A3%E4%BA%A4.html">正交</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%80%BC%E5%88%86%E8%A7%A3.html">特征值分解</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E4%B8%BB%E6%88%90%E5%88%86%E5%88%86%E6%9E%90.html">主成分分析</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8D%8F%E6%96%B9%E5%B7%AE.html"><small>上一张</small>协方差</a><a class="next" href="../c/%E5%AF%B9%E6%95%B0%E4%BC%BC%E7%84%B6.html"><small>下一张</small>对数似然</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

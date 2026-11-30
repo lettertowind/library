@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="线性模型中当所有特征取 0 时的基准输出值 b。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>偏置项 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>偏置项</h1><div class="aliases">bias · b · intercept · 截距</div><p class="lede">线性模型中当所有特征取 0 时的基准输出值 b。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>b 是一个标量，不乘任何特征，作用是让整条预测线整体上下平移。没有 b，模型被迫在所有特征为 0 时输出 0，实际业务中往往不合理。它与权重一起被统称为模型参数。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>房价预测中作为基准价</li><li>避免模型被强制过原点</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>b 是单个标量，不参与 w·x 的点积</li><li>示例 b=80：面积等全为 0 时基准价约 80 千美元</li><li>b 没有对应的输入特征，与权重性质不同</li><li>深度学习里 b 与权重一起统称参数（parameters）</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>统计教材多称截距 intercept；常与 w 统称参数，但 b 不是权重，不衡量任何特征的影响。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8F%82%E6%95%B0.html">参数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%85%83%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">多元线性回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">线性回归</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>f=0.1x1+4x2+80 中的 80 是什么？删掉它会怎样？</summary><div class="quiz-a">是偏置项，即 x1=x2=0 时的基准预测值；删掉后模型被强制过原点，预测整体偏低。</div></details>
+<details class="quiz"><summary>为什么不能说 b 是“特征 0 的权重”？</summary><div class="quiz-a">因为不存在取值恒为 1 之外意义的特征 0，b 是独立于特征的平移量，不由数据特征驱动。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在 f(x)=wx+b 中，b 是 x=0 时的预测值，也就是直线的 y 轴截距（y-intercept）。它让直线可以整体上下平移，而不必被强制穿过原点。有了 b，模型即使输入为 0 也能输出非零值。</p>
+<p>- f(0)=b，即 b 就是 x=0 处的预测值。</p>
+<p>- w=0、b=1.5 时模型退化为常数预测 1.5。</p>
+<p>- 改变 b 只平移直线，不改变斜率。</p>
+<details class="quiz"><summary>只看 b 能否判断直线的陡峭程度？</summary><div class="quiz-a">不能。陡峭程度由斜率 w 决定，b 只决定直线在 y 轴上的位置。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=11" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p11 3.3 代价函数公式</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=21" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p21 第二周 1.1 多维特征</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%81%8F%E7%BD%AE%E5%8F%82%E6%95%B0.html"><small>上一张</small>偏置参数</a><a class="next" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html"><small>下一张</small>停止准则</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

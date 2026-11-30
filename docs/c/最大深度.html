@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="决策树允许生长的最大层数，是控制模型复杂度的超参数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>最大深度 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>最大深度</h1><div class="aliases">maximum depth · max_depth · 最大树深</div><p class="lede">决策树允许生长的最大层数，是控制模型复杂度的超参数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>最大深度越大，树能表达的分支组合越多，拟合能力越强，但越容易过拟合训练数据；这与使用更高次多项式或更大神经网络是同一类复杂度调节。可在验证集上用交叉验证挑选取值。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>限制决策树复杂度</li><li>作为调参对象在验证集上选择</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>深度越大表达力越强，过拟合风险也越高</li><li>与多项式次数、网络规模属于同类复杂度旋钮</li><li>可用交叉验证在不同取值中选择表现最好的一个</li><li>开源库通常已提供较合理的默认值</li><li>可与其他停止准则（增益阈值、最小样本数）配合使用</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>它只限制树的深度，不直接限制宽度或单次分裂的质量，因此常需与其他停止准则一起使用。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html">停止准则</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把 max_depth 从 3 调到 20，训练误差和验证误差通常如何变化？</summary><div class="quiz-a">训练误差持续下降，验证误差可能先降后升——深度过大时模型开始记住训练集噪声，即过拟合。</div></details>
+<details class="quiz"><summary>为什么不能仅凭训练集上的信息增益大小来选最大深度？</summary><div class="quiz-a">信息增益是在训练数据上算的局部指标，深度越大天然越容易在训练集上继续降低不确定性；要判断泛化能力需看验证集表现。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>最大深度是对树规模的硬性上限，防止树无限生长而记住训练集。判定时要结合深度的定义：根节点深度为 0，其子节点为 1；若最大深度设为 2，则深度为 2 的节点不再分裂，从而不会出现深度 3 的节点。</p>
+<p>- 根节点深度为 0，每下降一层深度加 1</p>
+<p>- 最大深度 = 2 时，深度为 2 的节点不再分裂</p>
+<p>- 深度上限越小，偏差越大、方差越小</p>
+<details class="quiz"><summary>最大深度设为 2 时，深度为 1 的节点还能分裂吗？深度为 2 的呢？</summary><div class="quiz-a">深度 1 的节点可以分裂，其子节点深度为 2；深度 2 的节点不能再分裂，否则树会达到深度 3。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=93" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p93 1.2 学习过程</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=96" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p96 2.3 整合</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81.html">交叉验证</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%87%86%E5%88%99.html">停止准则</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E5%81%9C%E6%AD%A2%E5%88%86%E8%A3%82%E6%9D%A1%E4%BB%B6.html">停止分裂条件</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%B7%B1%E5%BA%A6.html">深度</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%9C%80%E4%BD%B3%E6%8B%9F%E5%90%88%E7%9B%B4%E7%BA%BF.html"><small>上一张</small>最佳拟合直线</a><a class="next" href="../c/%E6%9C%88%E7%90%83%E7%9D%80%E9%99%86%E5%99%A8.html"><small>下一张</small>月球着陆器</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

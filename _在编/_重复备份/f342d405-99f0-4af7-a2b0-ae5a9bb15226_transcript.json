@@ -1,0 +1,741 @@
+{
+  "language": "en",
+  "full_text": "Let's look at some more visualizations of W and B. Here's one example. Over here, you have a piscuit point on the graph J. For this point, W equals about negative point 1.5 and B equals about 800. So this point corresponds to one pair of values for W and B that corresponds to this function, f of x, which is this line you can see on the left. This line intersects the vertical axis at 800 because B equals 800 and this slope of the line is negative point 1.5 because W equals negative point 1.5. Now, if you look at the data points in the training set, you may notice that if you look at the data points in the training set, you may notice that this line is not the good fit to the data. For this function f of x, with these values of W and B, many of the predictions for the value of y are quite far from the actual target value of y that is in the training data. Because this line is not a good fit, if you look at the graph of J, the cost of this line is out here, which is pretty far from the minimum. There's a pretty high cost because this choice of W and B is just not that good fit to the training set. Now, let's look at another example with the different choice of W and B. Now, here is another function that is, you know, still not a great fit for the data, but maybe slightly less bad. So, this point here represents the cost of this particular pair of W and B that creates that line. The value of W is equal to zero and the value of B is about 360. This pair of parameters corresponds to this function, which is a flat line because f of x equals zero times x plus 360. I hope that makes sense. Let's look at yet another example. Here's one more choice for W and B, and with these values, you end up with this line f of x. Again, not a great fit to the data. There's actually further away from the minimum compared to the previous example. And remember that the minimum is at the center of that smallest lips. Last example, if you look at f of x on the left, this looks like a pretty good fit to the training set. You can see on the right, this point representing the cost is very close to the center of the smaller lips. It's not quite exactly the minimum, but it's pretty close. For this value of W and B, you get this line f of x. You can see that if you measure the vertical distances between the data points and the predicted values on the straight line, you get the error for each data point. To sum up squared errors for all of these data points, there's pretty close to the minimum possible sum of squared errors among all possible straight line fits. I hope that by looking at these figures, you can get a better sense of how different choices of the parameters affect the line f of x and how this corresponds to different values for the cost j. And hopefully you can see how the better fit lines correspond to points on the graph of j that are closer to the minimum possible cost for this cost function j of W and B. In the optional lab that follows this video, you get to run some code and remember all the code is given, so you just need to hit shift enter to run it and take a look at it. And the lab will show you how the cost function is implemented in code. And given a small training set and different choices for the parameters, you'll be able to see how the cost varies depending on how well the model fits to data. In the optional lab, you also can play with an interactive control plot, factors out. You can use your mouse cursor to click anywhere on the control plot, and you will see the straight line defined by the values you chose for the parameters W and B. You see a dot appear also on the 3D surface plot showing the cost. Finally, the optional lab also has a 3D surface plot that you can manually rotate and spin around using your mouse cursor to take a better look at what the cost function looks like. I hope you enjoyed playing with the optional lab. Now, in linear regression, rather than having to manually try to read the control plot for the best value for W and B, which is a really good procedure and also won't work once we get to more complex machine learning models. What you really want is an efficient algorithm that you can write in code for automatically finding the values of parameters W and B, they give you the best fit line that minimizes the cost function J. There is an algorithm for doing this called gradient descent. This algorithm is one of the most important algorithms in machine learning. Gradient descent and variations on gradient descent are used to train not just linear regression, but some of the biggest and most complex models in all of AI. So, let's go to the next video to dive into this really important algorithm called gradient descent.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 11.0,
+      "text": "Let's look at some more visualizations of W and B. Here's one example. Over here, you"
+    },
+    {
+      "start": 11.0,
+      "end": 19.0,
+      "text": "have a piscuit point on the graph J. For this point, W equals about negative point 1.5"
+    },
+    {
+      "start": 19.0,
+      "end": 28.0,
+      "text": "and B equals about 800. So this point corresponds to one pair of values for W and B that"
+    },
+    {
+      "start": 28.0,
+      "end": 35.0,
+      "text": "corresponds to this function, f of x, which is this line you can see on the left."
+    },
+    {
+      "start": 35.0,
+      "end": 39.0,
+      "text": "This line intersects the vertical axis at 800 because B equals 800 and this slope of the line"
+    },
+    {
+      "start": 39.0,
+      "end": 45.0,
+      "text": "is negative point 1.5 because W equals negative point 1.5. Now, if you look at the data points"
+    },
+    {
+      "start": 45.0,
+      "end": 53.0,
+      "text": "in the training set, you may notice that if you look at the data points in the training set,"
+    },
+    {
+      "start": 53.0,
+      "end": 63.0,
+      "text": "you may notice that this line is not the good fit to the data. For this function f of x,"
+    },
+    {
+      "start": 63.0,
+      "end": 73.0,
+      "text": "with these values of W and B, many of the predictions for the value of y are quite far from the actual target value of y"
+    },
+    {
+      "start": 73.0,
+      "end": 80.0,
+      "text": "that is in the training data. Because this line is not a good fit, if you look at the graph of J,"
+    },
+    {
+      "start": 80.0,
+      "end": 89.0,
+      "text": "the cost of this line is out here, which is pretty far from the minimum. There's a pretty high cost"
+    },
+    {
+      "start": 89.0,
+      "end": 97.0,
+      "text": "because this choice of W and B is just not that good fit to the training set. Now, let's look at another example"
+    },
+    {
+      "start": 97.0,
+      "end": 104.0,
+      "text": "with the different choice of W and B. Now, here is another function that is, you know,"
+    },
+    {
+      "start": 104.0,
+      "end": 111.0,
+      "text": "still not a great fit for the data, but maybe slightly less bad. So, this point here represents"
+    },
+    {
+      "start": 111.0,
+      "end": 119.0,
+      "text": "the cost of this particular pair of W and B that creates that line. The value of W is equal to zero"
+    },
+    {
+      "start": 119.0,
+      "end": 128.0,
+      "text": "and the value of B is about 360. This pair of parameters corresponds to this function, which is a flat line"
+    },
+    {
+      "start": 128.0,
+      "end": 138.0,
+      "text": "because f of x equals zero times x plus 360. I hope that makes sense. Let's look at yet another example."
+    },
+    {
+      "start": 138.0,
+      "end": 145.0,
+      "text": "Here's one more choice for W and B, and with these values, you end up with this line f of x."
+    },
+    {
+      "start": 145.0,
+      "end": 152.0,
+      "text": "Again, not a great fit to the data. There's actually further away from the minimum compared to the previous example."
+    },
+    {
+      "start": 153.0,
+      "end": 159.0,
+      "text": "And remember that the minimum is at the center of that smallest lips."
+    },
+    {
+      "start": 159.0,
+      "end": 167.0,
+      "text": "Last example, if you look at f of x on the left, this looks like a pretty good fit to the training set."
+    },
+    {
+      "start": 167.0,
+      "end": 176.0,
+      "text": "You can see on the right, this point representing the cost is very close to the center of the smaller lips."
+    },
+    {
+      "start": 176.0,
+      "end": 186.0,
+      "text": "It's not quite exactly the minimum, but it's pretty close. For this value of W and B, you get this line f of x."
+    },
+    {
+      "start": 186.0,
+      "end": 198.0,
+      "text": "You can see that if you measure the vertical distances between the data points and the predicted values on the straight line, you get the error for each data point."
+    },
+    {
+      "start": 198.0,
+      "end": 210.0,
+      "text": "To sum up squared errors for all of these data points, there's pretty close to the minimum possible sum of squared errors among all possible straight line fits."
+    },
+    {
+      "start": 210.0,
+      "end": 224.0,
+      "text": "I hope that by looking at these figures, you can get a better sense of how different choices of the parameters affect the line f of x and how this corresponds to different values for the cost j."
+    },
+    {
+      "start": 225.0,
+      "end": 241.0,
+      "text": "And hopefully you can see how the better fit lines correspond to points on the graph of j that are closer to the minimum possible cost for this cost function j of W and B."
+    },
+    {
+      "start": 241.0,
+      "end": 253.0,
+      "text": "In the optional lab that follows this video, you get to run some code and remember all the code is given, so you just need to hit shift enter to run it and take a look at it."
+    },
+    {
+      "start": 253.0,
+      "end": 258.0,
+      "text": "And the lab will show you how the cost function is implemented in code."
+    },
+    {
+      "start": 258.0,
+      "end": 269.0,
+      "text": "And given a small training set and different choices for the parameters, you'll be able to see how the cost varies depending on how well the model fits to data."
+    },
+    {
+      "start": 269.0,
+      "end": 275.0,
+      "text": "In the optional lab, you also can play with an interactive control plot, factors out."
+    },
+    {
+      "start": 275.0,
+      "end": 285.0,
+      "text": "You can use your mouse cursor to click anywhere on the control plot, and you will see the straight line defined by the values you chose for the parameters W and B."
+    },
+    {
+      "start": 285.0,
+      "end": 291.0,
+      "text": "You see a dot appear also on the 3D surface plot showing the cost."
+    },
+    {
+      "start": 291.0,
+      "end": 304.0,
+      "text": "Finally, the optional lab also has a 3D surface plot that you can manually rotate and spin around using your mouse cursor to take a better look at what the cost function looks like."
+    },
+    {
+      "start": 304.0,
+      "end": 307.0,
+      "text": "I hope you enjoyed playing with the optional lab."
+    },
+    {
+      "start": 308.0,
+      "end": 321.0,
+      "text": "Now, in linear regression, rather than having to manually try to read the control plot for the best value for W and B, which is a really good procedure and also won't work once we get to more complex machine learning models."
+    },
+    {
+      "start": 321.0,
+      "end": 334.0,
+      "text": "What you really want is an efficient algorithm that you can write in code for automatically finding the values of parameters W and B, they give you the best fit line that minimizes the cost function J."
+    },
+    {
+      "start": 335.0,
+      "end": 338.0,
+      "text": "There is an algorithm for doing this called gradient descent."
+    },
+    {
+      "start": 338.0,
+      "end": 343.0,
+      "text": "This algorithm is one of the most important algorithms in machine learning."
+    },
+    {
+      "start": 343.0,
+      "end": 353.0,
+      "text": "Gradient descent and variations on gradient descent are used to train not just linear regression, but some of the biggest and most complex models in all of AI."
+    },
+    {
+      "start": 353.0,
+      "end": 360.0,
+      "text": "So, let's go to the next video to dive into this really important algorithm called gradient descent."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9959439635276794,
+    "duration": 360.32725,
+    "duration_after_vad": 360.32725,
+    "all_language_probs": [
+      [
+        "en",
+        0.9959439635276794
+      ],
+      [
+        "la",
+        0.000712510896846652
+      ],
+      [
+        "ja",
+        0.0005066635785624385
+      ],
+      [
+        "cy",
+        0.0004407547530718148
+      ],
+      [
+        "zh",
+        0.0003630061401054263
+      ],
+      [
+        "nn",
+        0.00029936598730273545
+      ],
+      [
+        "ms",
+        0.00018666041432879865
+      ],
+      [
+        "fr",
+        0.00017135523376055062
+      ],
+      [
+        "pt",
+        0.0001476923789596185
+      ],
+      [
+        "km",
+        0.00010076317994389683
+      ],
+      [
+        "th",
+        9.391301136929542e-05
+      ],
+      [
+        "ko",
+        8.489190076943487e-05
+      ],
+      [
+        "ar",
+        6.731185567332432e-05
+      ],
+      [
+        "tl",
+        6.5001288021449e-05
+      ],
+      [
+        "sv",
+        6.18467602180317e-05
+      ],
+      [
+        "nl",
+        6.148660031612962e-05
+      ],
+      [
+        "es",
+        5.3963456593919545e-05
+      ],
+      [
+        "el",
+        4.653640280594118e-05
+      ],
+      [
+        "bo",
+        4.4542295654537156e-05
+      ],
+      [
+        "haw",
+        4.0533795981900766e-05
+      ],
+      [
+        "vi",
+        3.82199723389931e-05
+      ],
+      [
+        "pl",
+        3.219915015506558e-05
+      ],
+      [
+        "ru",
+        3.0032837457838468e-05
+      ],
+      [
+        "fi",
+        2.9196040486567654e-05
+      ],
+      [
+        "jw",
+        2.794708234432619e-05
+      ],
+      [
+        "sl",
+        2.6884163162321784e-05
+      ],
+      [
+        "hu",
+        2.6024763428722508e-05
+      ],
+      [
+        "he",
+        2.2496667952509597e-05
+      ],
+      [
+        "fa",
+        1.917008739837911e-05
+      ],
+      [
+        "hi",
+        1.8890079445554875e-05
+      ],
+      [
+        "it",
+        1.861265263869427e-05
+      ],
+      [
+        "ur",
+        1.4888672922097612e-05
+      ],
+      [
+        "tr",
+        1.486023120378377e-05
+      ],
+      [
+        "de",
+        1.4824659956502728e-05
+      ],
+      [
+        "id",
+        1.290499494643882e-05
+      ],
+      [
+        "my",
+        1.2185550986032467e-05
+      ],
+      [
+        "sw",
+        1.186059853353072e-05
+      ],
+      [
+        "mi",
+        8.673998308950104e-06
+      ],
+      [
+        "sn",
+        8.226211321016308e-06
+      ],
+      [
+        "br",
+        7.909245141490828e-06
+      ],
+      [
+        "da",
+        7.908739462436642e-06
+      ],
+      [
+        "bn",
+        7.269201887538657e-06
+      ],
+      [
+        "sa",
+        7.2525203904660884e-06
+      ],
+      [
+        "uk",
+        6.7955852500745095e-06
+      ],
+      [
+        "ml",
+        6.495248726423597e-06
+      ],
+      [
+        "si",
+        6.4080468291649595e-06
+      ],
+      [
+        "af",
+        6.1780697251379024e-06
+      ],
+      [
+        "no",
+        5.813038114865776e-06
+      ],
+      [
+        "yo",
+        5.612593668047339e-06
+      ],
+      [
+        "sq",
+        4.826071744901128e-06
+      ],
+      [
+        "bg",
+        4.737969902635086e-06
+      ],
+      [
+        "ro",
+        4.600882220984204e-06
+      ],
+      [
+        "mn",
+        4.437843927007634e-06
+      ],
+      [
+        "ta",
+        4.360129878477892e-06
+      ],
+      [
+        "mt",
+        4.281730070943013e-06
+      ],
+      [
+        "cs",
+        2.9349062060646247e-06
+      ],
+      [
+        "yi",
+        2.565670456533553e-06
+      ],
+      [
+        "lv",
+        2.2209469534573145e-06
+      ],
+      [
+        "te",
+        1.9288452222099295e-06
+      ],
+      [
+        "fo",
+        1.322225102740049e-06
+      ],
+      [
+        "ht",
+        1.2930439652336645e-06
+      ],
+      [
+        "oc",
+        1.2521251164798741e-06
+      ],
+      [
+        "gl",
+        1.242125108547043e-06
+      ],
+      [
+        "is",
+        9.797684015211416e-07
+      ],
+      [
+        "bs",
+        8.570863201384782e-07
+      ],
+      [
+        "hr",
+        7.784674380673096e-07
+      ],
+      [
+        "ps",
+        6.642785592703149e-07
+      ],
+      [
+        "pa",
+        5.696568337043573e-07
+      ],
+      [
+        "eu",
+        5.639578262162104e-07
+      ],
+      [
+        "as",
+        5.333562853593321e-07
+      ],
+      [
+        "hy",
+        4.898797101304808e-07
+      ],
+      [
+        "az",
+        4.837810365643236e-07
+      ],
+      [
+        "lt",
+        4.7529022140224697e-07
+      ],
+      [
+        "ne",
+        4.700150668668357e-07
+      ],
+      [
+        "mk",
+        4.1272946305070946e-07
+      ],
+      [
+        "sr",
+        3.379537076853012e-07
+      ],
+      [
+        "et",
+        3.022068142399803e-07
+      ],
+      [
+        "lo",
+        2.519475685858197e-07
+      ],
+      [
+        "ca",
+        2.1313231002295652e-07
+      ],
+      [
+        "sk",
+        2.0908393594254449e-07
+      ],
+      [
+        "sd",
+        1.848914763513676e-07
+      ],
+      [
+        "am",
+        1.2724818532205973e-07
+      ],
+      [
+        "mr",
+        1.248441208190343e-07
+      ],
+      [
+        "be",
+        8.941491813629909e-08
+      ],
+      [
+        "ka",
+        6.359555015933438e-08
+      ],
+      [
+        "ln",
+        5.6096979506037314e-08
+      ],
+      [
+        "kn",
+        5.456054097408014e-08
+      ],
+      [
+        "kk",
+        4.9269161195297784e-08
+      ],
+      [
+        "so",
+        4.855363044953265e-08
+      ],
+      [
+        "gu",
+        4.704318712356326e-08
+      ],
+      [
+        "tt",
+        1.162509910557219e-08
+      ],
+      [
+        "tg",
+        9.499428799131238e-09
+      ],
+      [
+        "lb",
+        8.450353305988756e-09
+      ],
+      [
+        "ha",
+        6.413576336683491e-09
+      ],
+      [
+        "su",
+        2.2286008594107898e-09
+      ],
+      [
+        "mg",
+        1.445014996548366e-09
+      ],
+      [
+        "ba",
+        9.560553460019605e-10
+      ],
+      [
+        "tk",
+        8.402998852297117e-10
+      ],
+      [
+        "uz",
+        1.5892064053613097e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

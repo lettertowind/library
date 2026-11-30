@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在状态 s 采取动作 a、此后按最优策略行动的期望折扣回报。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>状态-动作价值函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>状态-动作价值函数</h1><div class="aliases">Q函数 · Q(s · a) · Q_SA · state-action value function · action value function</div><p class="lede">在状态 s 采取动作 a、此后按最优策略行动的期望折扣回报。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它为每个“状态-动作”对打分，是强化学习中比较动作优劣的直接依据。相比只看状态好坏的状值函数，它多了一维动作，因此能在同一状态内排序不同动作。最优策略与最优回报都可以由它直接导出。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>比较同一状态下不同动作的优劣</li><li>由取最大值导出最优策略与最优回报</li><li>作为 Q-learning 等算法的学习目标</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>定义为按最优策略 π* 行动时的期望折扣回报，含折扣因子 γ</li><li>π*(s) = argmax_a Q(s,a)，策略即逐状态对 Q 取最大</li><li>V*(s) = max_a Q(s,a)，最优回报是最大的动作价值</li><li>数值随奖励函数与 γ 改变，不是固定不变的数值表</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与状态价值函数 V(s) 混淆：V 只评估状态，Q 评估状态-动作对，只有 Q 能直接用于选动作。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0.html">奖励函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态价值函数</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%9C%80%E4%BC%98%E7%AD%96%E7%95%A5.html">最优策略</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>在状态 5 上 Q(s5,left)=6.25、Q(s5,right)=5，最优策略在该状态选哪个动作？依据是什么？</summary><div class="quiz-a">选 left，因为最优策略是对 Q 取最大值，6.25 &gt; 5。</div></details>
+<details class="quiz"><summary>为什么 Q(s,a) 不能被当成一张固定的查找表？</summary><div class="quiz-a">它由奖励函数和折扣因子决定，参数一改，数值和由它导出的最优策略都可能翻转。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>随机 MDP 中 Q_π(s,a) 需要对下一状态 s&#x27; 按转移概率求和，并对之后动作按策略 π 加权。Q* 则用 max_a&#x27; 代替策略平均，表示先做 a、之后最优行动的期望回报。</p>
+<p>- Q_π(s,a)=R(s,a)+γΣ_s&#x27;P(s&#x27;|s,a)Σ_a&#x27;π(a&#x27;|s&#x27;)Q_π(s&#x27;,a&#x27;)</p>
+<p>- Q*(s,a)=R(s,a)+γΣ_s&#x27;P(s&#x27;|s,a)max_a&#x27;Q*(s&#x27;,a&#x27;)</p>
+<p>- 随机环境下 Q 值是期望，需对 s&#x27; 求期望</p>
+<details class="quiz"><summary>Q*(s,a) 的贝尔曼最优方程中为什么有 max_a&#x27;？</summary><div class="quiz-a">因为执行 a 后，后续动作按最优策略选择，取最大值表示之后采取最优行为。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=142" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p142 2.4 random stochastic environment（可选）</a> · 2026-11-30</p>
+<p>Q(s,a) 把动作 a 的即时后果与后续最优行为合并成一个数值，用来衡量状态-动作对的条件价值。知道所有 Q 值后，只需对每个状态取最大 Q 值即可得到最优动作。定义表面依赖最优策略而显得循环，后续强化学习算法会在未得到 π* 前估计 Q。</p>
+<p>- Q(s,a) 中动作 a 只强制执行一次，之后必须按 π* 行动。</p>
+<p>- 期望形式：Q(s,a)=E[G_t|S_t=s,A_t=a]。</p>
+<p>- 文献中 Q* 或 optimal Q function 指同一个最优 Q 函数。</p>
+<details class="quiz"><summary>Q(s,a) 定义中，执行动作 a 之后为什么必须按最优策略行动？</summary><div class="quiz-a">因为它报告的是“先做 a、之后最优”的条件回报，而不是任意后续策略下的回报。</div></details>
+<details class="quiz"><summary>已知 Q(2,left)=50、Q(2,right)=12.5，在 state 2 应选哪个动作？</summary><div class="quiz-a">left，因为 π*(s)=argmax_a Q(s,a)，50&gt;12.5。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=139" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p139 2.1 状态-动作价值函数定义</a> · 2026-11-30</p>
+<p>Q(S,A) 衡量在状态 S 下采取某个动作 A 的长期价值，而不是只看即时奖励。若已知所有 Q 值，最优策略就是在每个状态选 Q 值最大的动作。本讲强调其定义要求之后按最优策略行动。</p>
+<p>- 定义为先执行 A 一次，再从下一状态起按最优策略行动</p>
+<p>- 确定性 MDP 中可直接按折扣奖励序列求和</p>
+<p>- 一般强化学习中 Q(S,A) 是期望回报</p>
+<details class="quiz"><summary>Q(S,A) 定义中，执行 A 之后按什么策略行动？</summary><div class="quiz-a">按最优策略行动，而不是任意策略。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=141" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p141 2.3 贝尔曼方程</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=140" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p140 2.2 状态-动作价值函数示例</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%CE%B5-%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">ε-贪婪策略</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0.html">奖励函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%A2%E7%B4%A2%E4%B8%8E%E5%88%A9%E7%94%A8%E6%9D%83%E8%A1%A1.html">探索与利用权衡</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%80%E4%BC%98%E7%AD%96%E7%95%A5.html">最优策略</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态价值函数</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%EF%BC%88policy%EF%BC%89.html">策略（policy）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%88%E7%AB%AF%E7%8A%B6%E6%80%81.html">终端状态</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%B4%9D%E5%B0%94%E6%9B%BC%E6%96%B9%E7%A8%8B.html">贝尔曼方程</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%B4%AA%E5%A9%AA%E7%AD%96%E7%95%A5.html">贪婪策略</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%B4%AA%E5%BF%83%E7%AD%96%E7%95%A5.html">贪心策略</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%8A%B6%E6%80%81.html"><small>上一张</small>状态</a><a class="next" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0%EF%BC%88Q%E5%87%BD%E6%95%B0%EF%BC%89.html"><small>下一张</small>状态-动作价值函数（Q函数）</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

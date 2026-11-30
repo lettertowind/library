@@ -1,0 +1,1021 @@
+{
+  "language": "en",
+  "full_text": "Let's see if you've trained the machine learning model, how do you evaluate that model's performance? You find that having a systematic way to evaluate performance will also help paint a clearer path for how to then improve this performance. So let's take a look at how to evaluate a model. Let's take the example of learning to predict housing prices as a function of the size. Let's say you've trained the model to predict housing prices as a function of the size X. And for the model, that is a fourth-order polynomial. So a features X, X, X, X, X, X, and X to the fourth. Because we've fit a fourth-order polynomial to a training set with five data points, this fits the training data really well. But we don't like this model very much, because even though the model fits the training data well, we think it will fail to generalize to new examples that aren't in the training set. So when you are predicting prices just a single feature at the size of the house, you could plot the model like this and we could see that the curve is very wiggly, so we know this priority isn't a good model. But if you were fitting this model with even more features, say we had X1, the size of the house, number of bedrooms, the number of fours of the house, also the age of the home in years, then it becomes much harder to plot F because F is now a function of X1 through X4 and how do you plot a four-dimensional function? So in order to tell if your model is doing well, especially for applications we have more than one or two features, which makes it difficult to plot F of X, we need some more systematic way to evaluate how well your model is doing, here's a technique that you can use. If you have a training set and this is a small training set with just ten examples in the state here, rather than taking all your data to train the parameters w and b of the model, you can instead split the training set into two subsets, I'm going to draw a line here and let's put 70% of the data into the first part and I'm going to call that the training set and the second part of the data, let's say 30% of the data, I'm going to put into a test set and what we're going to do is train the model's parameters on the training sets on the first 70% or so the data and then we'll test this performance on this test set. In notation, I'm going to use X1, Y1, same as before, to denote the training examples through XM, YM, except that now to make explicit, so in this low example, we would have seven training examples and to introduce one new piece of notation, I'm going to use M subscript training, M training is a number of training examples which in this small data set is seven, so the subscript train just emphasizes if we're looking at the training set portion of the data and for the test set, I'm going to use the notation, X1, subscript test, comma, Y1, subscript test to denote the first test example and this goes all the way to XM test, subscript test, YM test, subscript test and M test is the number of test examples which in this case is three and is not in common to split your data set according to maybe a 70-30 splits or 80-20 splits with most of your data going into the training set and then a smaller fraction going into the test set, so in order to train a model and evaluate it, this is what it would look like if you're using linear regression with a squared error cost, start off by fitting the parameters by minimizing the cost function j of wb, so this is a usual cost function minimize over wb of this squared error cost plus regularization term, longer over 2m times sum of the wj squared and then to tell how well this model is doing you a compute j test of wb which is equal to the average error on the test set and that's just equal to 1 over 2 times M test, that's the number of test examples and then of sum over all the examples from i equals 1 to the number of test examples of the squared error on each of the test examples like so, so it's a prediction on the i test example input minus the actual price of the house on the i test example squared and notice that the test error formula j test it does not include that regularization term and this will give you a sense of how well you're learning our room is doing, what let the quantity this often useful to compute as well is the training error which is a measure of how well you're learning our room is doing on the training set, so let me define j train of wb to be equal to the average over the training set 1 over 2m or 1 over 2m subscript train of sum over your training set of this squared error term and once again this does not include the regularization term unlike the cost function that you are minimizing to fit the parameters, so in the model like what we saw earlier in this video, j train of wb will be low because the average error on your training examples will be 0 of very close to 0, so j train will be very close to 0 but if you had a few additional examples in your test set that the average had not trained on then those test examples might look like these and there's a large gap between what the average predicting as the estimated housing price and the actual value of those housing prices and so j test will be high, so seeing that j test is high on this model gives you a way to realize that even though it does great on the training set, it's actually not so good at generalizing to new examples to new data points that were not in the training set, so that was regression with squared error costs, now let's take a look at how you apply the procedure to a classification problem, for example if you were classifying between hamilton digits that are either 0 or 1, so same as before you fit the parameters by minimizing the cost function to find the parameters wb, for example if you were training logistic regression then this would be the cost function j of wb where this is the usual logistic loss function and then plus also the regularization term and to compute the test error j test is then the average over your test examples that's that 30% of the data that was in the training set of the logistic loss on your test set and the training error you could also compute using this formula, the C average logistic loss on your training data that the algorithm was using to minimize the cost function j of wb, while when I describe here will work okay for figuring out if you're learning algorithm is doing well I think how was doing in terms of test error, when applying machine learning to classification problems there's actually one other definition of j test and j train that is maybe even more commonly which is instead of using the logistic loss to compute the test error and the training error to instead measure what's the fraction of the test set and the fraction of the training set that the algorithm has misclassified, so specifically on the test set you can have the algorithm make a prediction one or zero on every test example, so recall why hat would we would predict us one if f of x is greater than equal 0.5 and zero if it's less than 0.5 and you can then count up in the test set the fraction of examples where y hat is not equal to the actual ground truth label y in the test set, so concretely if you are a classifying handwritten digits 0.1 binary classification task then j test would be the fraction of that test set where 0 was classified as one or one classified as 0 and similarly j train is the fraction of the training set that has been misclassified, taking a data set and splitting it into a training set and the separate test set gives you a way to systematically evaluate how well you're learning our from doing, by computing both j tests and j train you can now measure how we're doing on the test set and on the training set, this procedure is one step to what you being able to automatically choose one model to use for a given machine learning application, for example if you're trying to predict housing prices should you fit a straight line to your data or fit a second order polynomial or third order or fourth order polynomial, it turns out that with one third of the refinement to the idea you saw in this video you'll be able to have an algorithm help you to automatically make that type of decision well, let's take a look at how they do that in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.84,
+      "text": "Let's see if you've trained the machine learning model, how do you evaluate that model's"
+    },
+    {
+      "start": 5.84,
+      "end": 6.84,
+      "text": "performance?"
+    },
+    {
+      "start": 6.84,
+      "end": 11.56,
+      "text": "You find that having a systematic way to evaluate performance will also help paint a"
+    },
+    {
+      "start": 11.56,
+      "end": 14.76,
+      "text": "clearer path for how to then improve this performance."
+    },
+    {
+      "start": 14.76,
+      "end": 17.76,
+      "text": "So let's take a look at how to evaluate a model."
+    },
+    {
+      "start": 17.76,
+      "end": 24.84,
+      "text": "Let's take the example of learning to predict housing prices as a function of the size."
+    },
+    {
+      "start": 24.84,
+      "end": 30.08,
+      "text": "Let's say you've trained the model to predict housing prices as a function of the size"
+    },
+    {
+      "start": 30.08,
+      "end": 31.08,
+      "text": "X."
+    },
+    {
+      "start": 31.08,
+      "end": 36.08,
+      "text": "And for the model, that is a fourth-order polynomial."
+    },
+    {
+      "start": 36.08,
+      "end": 40.28,
+      "text": "So a features X, X, X, X, X, X, and X to the fourth."
+    },
+    {
+      "start": 40.28,
+      "end": 46.08,
+      "text": "Because we've fit a fourth-order polynomial to a training set with five data points,"
+    },
+    {
+      "start": 46.08,
+      "end": 50.28,
+      "text": "this fits the training data really well."
+    },
+    {
+      "start": 50.28,
+      "end": 56.74,
+      "text": "But we don't like this model very much, because even though the model fits the training"
+    },
+    {
+      "start": 56.74,
+      "end": 62.0,
+      "text": "data well, we think it will fail to generalize to new examples that aren't in the training"
+    },
+    {
+      "start": 62.0,
+      "end": 63.88,
+      "text": "set."
+    },
+    {
+      "start": 63.88,
+      "end": 69.54,
+      "text": "So when you are predicting prices just a single feature at the size of the house, you could"
+    },
+    {
+      "start": 69.54,
+      "end": 75.52000000000001,
+      "text": "plot the model like this and we could see that the curve is very wiggly, so we know this"
+    },
+    {
+      "start": 75.52,
+      "end": 77.8,
+      "text": "priority isn't a good model."
+    },
+    {
+      "start": 77.8,
+      "end": 82.75999999999999,
+      "text": "But if you were fitting this model with even more features, say we had X1, the size of"
+    },
+    {
+      "start": 82.75999999999999,
+      "end": 86.92,
+      "text": "the house, number of bedrooms, the number of fours of the house, also the age of the"
+    },
+    {
+      "start": 86.92,
+      "end": 95.92,
+      "text": "home in years, then it becomes much harder to plot F because F is now a function of X1 through"
+    },
+    {
+      "start": 95.92,
+      "end": 102.92,
+      "text": "X4 and how do you plot a four-dimensional function?"
+    },
+    {
+      "start": 102.92,
+      "end": 108.4,
+      "text": "So in order to tell if your model is doing well, especially for applications we have more"
+    },
+    {
+      "start": 108.4,
+      "end": 114.88,
+      "text": "than one or two features, which makes it difficult to plot F of X, we need some more systematic"
+    },
+    {
+      "start": 114.88,
+      "end": 121.48,
+      "text": "way to evaluate how well your model is doing, here's a technique that you can use."
+    },
+    {
+      "start": 121.48,
+      "end": 125.6,
+      "text": "If you have a training set and this is a small training set with just ten examples in"
+    },
+    {
+      "start": 125.6,
+      "end": 131.2,
+      "text": "the state here, rather than taking all your data to train the parameters w and b of"
+    },
+    {
+      "start": 131.2,
+      "end": 136.6,
+      "text": "the model, you can instead split the training set into two subsets, I'm going to draw"
+    },
+    {
+      "start": 136.6,
+      "end": 145.83999999999997,
+      "text": "a line here and let's put 70% of the data into the first part and I'm going to call that"
+    },
+    {
+      "start": 145.83999999999997,
+      "end": 151.72,
+      "text": "the training set and the second part of the data, let's say 30% of the data, I'm going"
+    },
+    {
+      "start": 151.72,
+      "end": 159.0,
+      "text": "to put into a test set and what we're going to do is train the model's parameters"
+    },
+    {
+      "start": 159.0,
+      "end": 165.36,
+      "text": "on the training sets on the first 70% or so the data and then we'll test this performance"
+    },
+    {
+      "start": 165.36,
+      "end": 168.08,
+      "text": "on this test set."
+    },
+    {
+      "start": 168.08,
+      "end": 177.56,
+      "text": "In notation, I'm going to use X1, Y1, same as before, to denote the training examples through"
+    },
+    {
+      "start": 177.56,
+      "end": 189.0,
+      "text": "XM, YM, except that now to make explicit, so in this low example, we would have seven"
+    },
+    {
+      "start": 189.0,
+      "end": 195.96,
+      "text": "training examples and to introduce one new piece of notation, I'm going to use M subscript"
+    },
+    {
+      "start": 195.96,
+      "end": 203.16,
+      "text": "training, M training is a number of training examples which in this small data set is seven,"
+    },
+    {
+      "start": 203.16,
+      "end": 208.35999999999999,
+      "text": "so the subscript train just emphasizes if we're looking at the training set portion of the"
+    },
+    {
+      "start": 208.35999999999999,
+      "end": 217.16,
+      "text": "data and for the test set, I'm going to use the notation, X1, subscript test, comma, Y1,"
+    },
+    {
+      "start": 217.16,
+      "end": 226.44,
+      "text": "subscript test to denote the first test example and this goes all the way to XM test, subscript"
+    },
+    {
+      "start": 226.68,
+      "end": 233.72,
+      "text": "test, YM test, subscript test and M test is the number of test examples which in this"
+    },
+    {
+      "start": 233.72,
+      "end": 241.96,
+      "text": "case is three and is not in common to split your data set according to maybe a 70-30"
+    },
+    {
+      "start": 241.96,
+      "end": 247.56,
+      "text": "splits or 80-20 splits with most of your data going into the training set and then a smaller"
+    },
+    {
+      "start": 247.56,
+      "end": 255.64,
+      "text": "fraction going into the test set, so in order to train a model and evaluate it, this is"
+    },
+    {
+      "start": 255.64000000000001,
+      "end": 259.96000000000004,
+      "text": "what it would look like if you're using linear regression with a squared error cost,"
+    },
+    {
+      "start": 261.0,
+      "end": 267.24,
+      "text": "start off by fitting the parameters by minimizing the cost function j of wb, so this is a usual"
+    },
+    {
+      "start": 267.24,
+      "end": 275.88,
+      "text": "cost function minimize over wb of this squared error cost plus regularization term,"
+    },
+    {
+      "start": 275.88,
+      "end": 283.64,
+      "text": "longer over 2m times sum of the wj squared and then to tell how well this model is doing"
+    },
+    {
+      "start": 283.64,
+      "end": 293.56,
+      "text": "you a compute j test of wb which is equal to the average error on the test set and that's just"
+    },
+    {
+      "start": 293.56,
+      "end": 301.64,
+      "text": "equal to 1 over 2 times M test, that's the number of test examples and then of sum over all the"
+    },
+    {
+      "start": 301.64,
+      "end": 308.84,
+      "text": "examples from i equals 1 to the number of test examples of the squared error on each of the test"
+    },
+    {
+      "start": 308.84000000000003,
+      "end": 317.8,
+      "text": "examples like so, so it's a prediction on the i test example input minus the actual price of the"
+    },
+    {
+      "start": 317.8,
+      "end": 327.40000000000003,
+      "text": "house on the i test example squared and notice that the test error formula j test it does not include"
+    },
+    {
+      "start": 327.40000000000003,
+      "end": 333.48,
+      "text": "that regularization term and this will give you a sense of how well you're learning our"
+    },
+    {
+      "start": 333.48,
+      "end": 340.68,
+      "text": "room is doing, what let the quantity this often useful to compute as well is the training error"
+    },
+    {
+      "start": 340.68,
+      "end": 344.92,
+      "text": "which is a measure of how well you're learning our room is doing on the training set,"
+    },
+    {
+      "start": 346.04,
+      "end": 353.40000000000003,
+      "text": "so let me define j train of wb to be equal to the average over the training set 1 over 2m or"
+    },
+    {
+      "start": 353.40000000000003,
+      "end": 361.40000000000003,
+      "text": "1 over 2m subscript train of sum over your training set of this squared error term and once again"
+    },
+    {
+      "start": 361.40000000000003,
+      "end": 367.32000000000005,
+      "text": "this does not include the regularization term unlike the cost function that you are minimizing to fit the"
+    },
+    {
+      "start": 367.32000000000005,
+      "end": 377.16,
+      "text": "parameters, so in the model like what we saw earlier in this video, j train of wb will be low"
+    },
+    {
+      "start": 377.16,
+      "end": 385.40000000000003,
+      "text": "because the average error on your training examples will be 0 of very close to 0, so j train will be"
+    },
+    {
+      "start": 385.40000000000003,
+      "end": 391.24,
+      "text": "very close to 0 but if you had a few additional examples in your test set that the average"
+    },
+    {
+      "start": 391.24,
+      "end": 397.96000000000004,
+      "text": "had not trained on then those test examples might look like these and there's a large gap between"
+    },
+    {
+      "start": 397.96000000000004,
+      "end": 403.96000000000004,
+      "text": "what the average predicting as the estimated housing price and the actual value of those housing"
+    },
+    {
+      "start": 403.96000000000004,
+      "end": 413.64000000000004,
+      "text": "prices and so j test will be high, so seeing that j test is high on this model gives you a way"
+    },
+    {
+      "start": 413.71999999999997,
+      "end": 418.36,
+      "text": "to realize that even though it does great on the training set, it's actually not so good at"
+    },
+    {
+      "start": 418.36,
+      "end": 426.52,
+      "text": "generalizing to new examples to new data points that were not in the training set, so that was regression"
+    },
+    {
+      "start": 426.52,
+      "end": 431.64,
+      "text": "with squared error costs, now let's take a look at how you apply the procedure to a"
+    },
+    {
+      "start": 431.64,
+      "end": 437.8,
+      "text": "classification problem, for example if you were classifying between hamilton digits that are either"
+    },
+    {
+      "start": 437.8,
+      "end": 444.28000000000003,
+      "text": "0 or 1, so same as before you fit the parameters by minimizing the cost function to find the"
+    },
+    {
+      "start": 444.28000000000003,
+      "end": 450.28000000000003,
+      "text": "parameters wb, for example if you were training logistic regression then this would be the"
+    },
+    {
+      "start": 450.28000000000003,
+      "end": 459.72,
+      "text": "cost function j of wb where this is the usual logistic loss function and then plus also the"
+    },
+    {
+      "start": 459.72,
+      "end": 469.40000000000003,
+      "text": "regularization term and to compute the test error j test is then the average over your test"
+    },
+    {
+      "start": 469.40000000000003,
+      "end": 476.92,
+      "text": "examples that's that 30% of the data that was in the training set of the logistic loss on your"
+    },
+    {
+      "start": 476.92,
+      "end": 484.44000000000005,
+      "text": "test set and the training error you could also compute using this formula, the C average logistic"
+    },
+    {
+      "start": 484.44,
+      "end": 490.68,
+      "text": "loss on your training data that the algorithm was using to minimize the cost function j of wb,"
+    },
+    {
+      "start": 491.64,
+      "end": 497.72,
+      "text": "while when I describe here will work okay for figuring out if you're learning algorithm is doing"
+    },
+    {
+      "start": 497.72,
+      "end": 504.28,
+      "text": "well I think how was doing in terms of test error, when applying machine learning to classification"
+    },
+    {
+      "start": 504.28,
+      "end": 511.24,
+      "text": "problems there's actually one other definition of j test and j train that is maybe even more commonly"
+    },
+    {
+      "start": 512.12,
+      "end": 516.92,
+      "text": "which is instead of using the logistic loss to compute the test error and the training error"
+    },
+    {
+      "start": 517.48,
+      "end": 523.64,
+      "text": "to instead measure what's the fraction of the test set and the fraction of the training set"
+    },
+    {
+      "start": 523.64,
+      "end": 532.76,
+      "text": "that the algorithm has misclassified, so specifically on the test set you can have the algorithm"
+    },
+    {
+      "start": 532.76,
+      "end": 540.6,
+      "text": "make a prediction one or zero on every test example, so recall why hat would we would predict"
+    },
+    {
+      "start": 540.6,
+      "end": 548.2,
+      "text": "us one if f of x is greater than equal 0.5 and zero if it's less than 0.5 and you can then"
+    },
+    {
+      "start": 548.2,
+      "end": 555.24,
+      "text": "count up in the test set the fraction of examples where y hat is not equal to the actual ground"
+    },
+    {
+      "start": 555.24,
+      "end": 563.5600000000001,
+      "text": "truth label y in the test set, so concretely if you are a classifying handwritten digits 0.1"
+    },
+    {
+      "start": 563.5600000000001,
+      "end": 570.04,
+      "text": "binary classification task then j test would be the fraction of that test set where 0 was"
+    },
+    {
+      "start": 570.04,
+      "end": 576.04,
+      "text": "classified as one or one classified as 0 and similarly j train is the fraction of the training set"
+    },
+    {
+      "start": 576.04,
+      "end": 582.44,
+      "text": "that has been misclassified, taking a data set and splitting it into a training set and the separate"
+    },
+    {
+      "start": 582.44,
+      "end": 587.5600000000001,
+      "text": "test set gives you a way to systematically evaluate how well you're learning our from doing,"
+    },
+    {
+      "start": 587.5600000000001,
+      "end": 593.1600000000001,
+      "text": "by computing both j tests and j train you can now measure how we're doing on the test set"
+    },
+    {
+      "start": 593.1600000000001,
+      "end": 599.72,
+      "text": "and on the training set, this procedure is one step to what you being able to automatically choose"
+    },
+    {
+      "start": 599.72,
+      "end": 605.48,
+      "text": "one model to use for a given machine learning application, for example if you're trying to predict"
+    },
+    {
+      "start": 605.48,
+      "end": 610.5200000000001,
+      "text": "housing prices should you fit a straight line to your data or fit a second order polynomial"
+    },
+    {
+      "start": 610.68,
+      "end": 615.56,
+      "text": "or third order or fourth order polynomial, it turns out that with one third of the refinement"
+    },
+    {
+      "start": 615.56,
+      "end": 619.96,
+      "text": "to the idea you saw in this video you'll be able to have an algorithm help you to automatically"
+    },
+    {
+      "start": 619.96,
+      "end": 625.0799999999999,
+      "text": "make that type of decision well, let's take a look at how they do that in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9927573204040527,
+    "duration": 625.313375,
+    "duration_after_vad": 625.313375,
+    "all_language_probs": [
+      [
+        "en",
+        0.9927573204040527
+      ],
+      [
+        "zh",
+        0.0020157683175057173
+      ],
+      [
+        "la",
+        0.0011142751900479198
+      ],
+      [
+        "ja",
+        0.0006793030188418925
+      ],
+      [
+        "cy",
+        0.00037473769043572247
+      ],
+      [
+        "nl",
+        0.0003142226196359843
+      ],
+      [
+        "ko",
+        0.00030156655702739954
+      ],
+      [
+        "ms",
+        0.0002971104404423386
+      ],
+      [
+        "fr",
+        0.0002719966578297317
+      ],
+      [
+        "pt",
+        0.00022021752374712378
+      ],
+      [
+        "th",
+        0.00019994434842374176
+      ],
+      [
+        "sv",
+        0.00018809277389664203
+      ],
+      [
+        "sl",
+        0.0001431128039257601
+      ],
+      [
+        "bo",
+        0.00012218180927447975
+      ],
+      [
+        "nn",
+        0.00011341795470798388
+      ],
+      [
+        "no",
+        9.404203592566773e-05
+      ],
+      [
+        "ar",
+        7.249230111483485e-05
+      ],
+      [
+        "fi",
+        6.680099613731727e-05
+      ],
+      [
+        "vi",
+        5.4253952839644626e-05
+      ],
+      [
+        "pl",
+        5.0246140745002776e-05
+      ],
+      [
+        "da",
+        4.8729449190432206e-05
+      ],
+      [
+        "it",
+        4.087035631528124e-05
+      ],
+      [
+        "km",
+        4.002576315542683e-05
+      ],
+      [
+        "hu",
+        3.137379826512188e-05
+      ],
+      [
+        "id",
+        2.9922015528427437e-05
+      ],
+      [
+        "de",
+        2.8213740733917803e-05
+      ],
+      [
+        "sq",
+        2.7255375243839808e-05
+      ],
+      [
+        "tl",
+        2.4099164875224233e-05
+      ],
+      [
+        "el",
+        2.302558277733624e-05
+      ],
+      [
+        "bg",
+        2.1761818061349913e-05
+      ],
+      [
+        "cs",
+        1.8008107872447e-05
+      ],
+      [
+        "es",
+        1.7333430150756612e-05
+      ],
+      [
+        "my",
+        1.566309219924733e-05
+      ],
+      [
+        "ru",
+        1.554646405566018e-05
+      ],
+      [
+        "fa",
+        1.4837001799605787e-05
+      ],
+      [
+        "he",
+        1.4184486644808203e-05
+      ],
+      [
+        "af",
+        1.1249824638071004e-05
+      ],
+      [
+        "tr",
+        1.0402949556009844e-05
+      ],
+      [
+        "uk",
+        1.0331880730518606e-05
+      ],
+      [
+        "jw",
+        9.349586434836965e-06
+      ],
+      [
+        "haw",
+        8.581381734984461e-06
+      ],
+      [
+        "yo",
+        7.1283070610661525e-06
+      ],
+      [
+        "mn",
+        5.674078693118645e-06
+      ],
+      [
+        "mt",
+        5.6344556469412055e-06
+      ],
+      [
+        "is",
+        5.464733021653956e-06
+      ],
+      [
+        "br",
+        5.247779881756287e-06
+      ],
+      [
+        "lv",
+        4.892900960840052e-06
+      ],
+      [
+        "ro",
+        4.566434654407203e-06
+      ],
+      [
+        "mi",
+        4.200133844278753e-06
+      ],
+      [
+        "sw",
+        4.07540392188821e-06
+      ],
+      [
+        "sn",
+        3.6240651297703153e-06
+      ],
+      [
+        "bn",
+        3.217324774595909e-06
+      ],
+      [
+        "yi",
+        2.412327376077883e-06
+      ],
+      [
+        "hi",
+        2.3184175006463192e-06
+      ],
+      [
+        "ur",
+        2.2867266125103924e-06
+      ],
+      [
+        "si",
+        2.204524435001076e-06
+      ],
+      [
+        "oc",
+        2.079431169477175e-06
+      ],
+      [
+        "bs",
+        1.8920711681857938e-06
+      ],
+      [
+        "hr",
+        1.7906289713209844e-06
+      ],
+      [
+        "az",
+        1.5978030205587856e-06
+      ],
+      [
+        "hy",
+        1.573616486894025e-06
+      ],
+      [
+        "mk",
+        1.4146140756565728e-06
+      ],
+      [
+        "ml",
+        1.3167168617655989e-06
+      ],
+      [
+        "ta",
+        1.3070134627923835e-06
+      ],
+      [
+        "fo",
+        1.1404159749872633e-06
+      ],
+      [
+        "ps",
+        1.13321834760427e-06
+      ],
+      [
+        "et",
+        1.0931529459412559e-06
+      ],
+      [
+        "sr",
+        1.0334200624129153e-06
+      ],
+      [
+        "lt",
+        1.007649643725017e-06
+      ],
+      [
+        "eu",
+        9.754215852808557e-07
+      ],
+      [
+        "ht",
+        9.515900387668808e-07
+      ],
+      [
+        "sa",
+        9.242216378879675e-07
+      ],
+      [
+        "ca",
+        8.27048324936186e-07
+      ],
+      [
+        "gl",
+        5.78935384965007e-07
+      ],
+      [
+        "as",
+        5.598784582616645e-07
+      ],
+      [
+        "sk",
+        4.093217853551323e-07
+      ],
+      [
+        "te",
+        2.8294817866481026e-07
+      ],
+      [
+        "am",
+        2.462329575791955e-07
+      ],
+      [
+        "lo",
+        2.23974126356552e-07
+      ],
+      [
+        "pa",
+        1.7353706027734006e-07
+      ],
+      [
+        "ne",
+        1.6332377583694324e-07
+      ],
+      [
+        "kk",
+        1.493121004614295e-07
+      ],
+      [
+        "be",
+        1.0112862014466373e-07
+      ],
+      [
+        "ka",
+        8.631415227000616e-08
+      ],
+      [
+        "lb",
+        4.772342521164319e-08
+      ],
+      [
+        "ln",
+        4.647071705221606e-08
+      ],
+      [
+        "tt",
+        4.641579920416916e-08
+      ],
+      [
+        "sd",
+        4.410581055935836e-08
+      ],
+      [
+        "mr",
+        3.427385664167559e-08
+      ],
+      [
+        "so",
+        2.9239590304541707e-08
+      ],
+      [
+        "tg",
+        2.0134846678843132e-08
+      ],
+      [
+        "gu",
+        1.9389176486583892e-08
+      ],
+      [
+        "kn",
+        1.08952153965447e-08
+      ],
+      [
+        "ha",
+        1.0409165973612744e-08
+      ],
+      [
+        "mg",
+        3.2572724517621054e-09
+      ],
+      [
+        "su",
+        3.0476225987285943e-09
+      ],
+      [
+        "ba",
+        2.1711774600419176e-09
+      ],
+      [
+        "tk",
+        1.636117130665582e-09
+      ],
+      [
+        "uz",
+        2.975694690654507e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

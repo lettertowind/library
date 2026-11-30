@@ -2,8 +2,10 @@
 term: Optional labs
 aliases: [Optional lab, 可选实验]
 kind: concept
-domain: 计算机/AI/机器学习
-tags: [概念/concept, 领域/计算机]
+domain: 机器学习
+tags: [概念/concept, 领域/机器学习]
+stage: "P8 · 2.6 Jupyter notebooks"
+order: 8
 created: 2026-11-30
 updated: 2026-11-30
 ---

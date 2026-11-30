@@ -1,0 +1,846 @@
+{
+  "language": "en",
+  "full_text": "In this video, you see a very useful idea called vectorization. When you're implementing a learning algorithm, using vectorization, we'll both make your code shorter, and also make it run much more efficiently. Learning how to write vectorized code will allow you to also take advantage of modern numerical linear algebra libraries, as well as maybe even GPU hardware that sends your graphics process as unit. This is hardware originally designed to speed up computer graphics in your computer, but turns out can be used when you write vectorized code to also help you execute your code much more quickly. Let's look at the concrete example of what vectorization means. Here's an example with parameters W and B where W is a vector with three numbers, and you also have a vector of features x with also three numbers. So here n is equal to three. So notice that in linear algebra, the index or the counting starts from 1, and so the first value is substituted W1 and x1. In Python code, you can define these variables WB and x using arrays like this. Here, I'm actually using a numerical linear algebra library in Python called NumPy, which is by far the most widely used numerical linear algebra library in Python and in machine learning. Because in Python, the indexing of arrays while counting in arrays starts from zero, you would access the first value of W using W square bracket zero. The second value using W square bracket 1 and the third using W square bracket 2. So the indexing here goes from zero, 1 to 2, rather than 1, 2 to 3. Similarly, to access individual features of x, you would use x0, x1, and x2. Many programming languages, including Python, start counting from zero, rather than 1. Now, let's look at an implementation with our vectorization for computing the model's prediction. In code, it would look like this. You take each parameter W and multiply it by a associated feature. Now, you could register code like this, but what if n is in 3, but instead n is 100, or 100,000, is both inefficient for you the code and inefficient for your computer to compute. So here's another way, so without using vectorization, but using a full loop. In math, you can use a summation operator to add all the products of Wj and xj for j equals 1 through n. Then, outside the summation, you add b at the end. So, the summation goes from j equals 1 up to and including n for n equals 3, j therefore goes from 1 to 3. In code, you can initialize f to 0, then for j and range from 0 to n, this actually makes j go from 0 to n minus 1. So from 0, 1 to 2, you can then add to f the products of Wj times xj. Finally, outside the full loop, you add b. Notice that in Python, the range 0 to n means that j goes from 0 all the way to n minus 1, and does not include n itself. And while commonly, this is written range n in Python, but in this video, I added a 0 here just to emphasize that it starts from 0. While this implementation is better than the first one, it still doesn't use vectorization and isn't that efficient. Now, let's look at how you can do this using vectorization. This is the math expression of the function f, which is the dot products of W and x plus b. And now, you can implement this with a single line of code. By computing, fp equals np dot to dot, I said dot dot because the first dot is the period and the second dot is the function or the method called DOT. But it's fp equals np dot dot, W comma x. And this implements the mathematical dot products between the vectors W and x. And then finally, you can add b to it at the end. This numpy dot function is a vectorized implementation of the dot product operation between two vectors. And especially when in this launch, this will run much faster than the two previous code examples. I want to emphasize that vectorization actually has two distinct benefits. First, it makes a code shorter. It's now just one line of code is not cool. And second, it also results in your code running much faster than either of the two previous implementations that did not use vectorization. And the reason that the vectorized implementation is much faster is behind the scenes. The numpy dot function is able to use parallel hardware in your computer. And this is true whether you're running this on a normal computer. That is on a normal computer CPU. Or if you are using a GPU, a graphics processor unit that's often used to accelerate machine learning jobs. And the ability of the numpy dot function to use parallel hardware makes it much more efficient than the full loop or the sequential calculation that we saw previously. Now, this version is much more practical when in this launch because you are not typing W0 times x0 plus W1 times x1 plus boss of additional terms like you would have had for the previous version. But while this saves a lot on the typing, it's still not that completely efficient because it still doesn't use vectorization. So to recap, vectorization makes you code shorter, so hopefully easier to write and easier for you or others to read. And it also makes it run much faster. But this is magic behind vectorization that mixes run so much faster. Let's take a look at what your computer is actually doing behind the scenes to make vectorized code run so much faster.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "In this video, you see a very useful idea called vectorization."
+    },
+    {
+      "start": 7.0,
+      "end": 12.0,
+      "text": "When you're implementing a learning algorithm, using vectorization, we'll both make your code"
+    },
+    {
+      "start": 12.0,
+      "end": 16.0,
+      "text": "shorter, and also make it run much more efficiently."
+    },
+    {
+      "start": 16.0,
+      "end": 21.0,
+      "text": "Learning how to write vectorized code will allow you to also take advantage of modern"
+    },
+    {
+      "start": 21.0,
+      "end": 27.0,
+      "text": "numerical linear algebra libraries, as well as maybe even GPU hardware that sends"
+    },
+    {
+      "start": 27.0,
+      "end": 32.0,
+      "text": "your graphics process as unit. This is hardware originally designed to speed up computer"
+    },
+    {
+      "start": 32.0,
+      "end": 36.0,
+      "text": "graphics in your computer, but turns out can be used when you write vectorized code"
+    },
+    {
+      "start": 36.0,
+      "end": 39.0,
+      "text": "to also help you execute your code much more quickly."
+    },
+    {
+      "start": 39.0,
+      "end": 43.0,
+      "text": "Let's look at the concrete example of what vectorization means."
+    },
+    {
+      "start": 43.0,
+      "end": 50.0,
+      "text": "Here's an example with parameters W and B where W is a vector with three numbers,"
+    },
+    {
+      "start": 50.0,
+      "end": 56.0,
+      "text": "and you also have a vector of features x with also three numbers."
+    },
+    {
+      "start": 56.0,
+      "end": 59.0,
+      "text": "So here n is equal to three."
+    },
+    {
+      "start": 59.0,
+      "end": 65.0,
+      "text": "So notice that in linear algebra, the index or the counting starts from 1,"
+    },
+    {
+      "start": 65.0,
+      "end": 70.0,
+      "text": "and so the first value is substituted W1 and x1."
+    },
+    {
+      "start": 70.0,
+      "end": 78.0,
+      "text": "In Python code, you can define these variables WB and x using arrays like this."
+    },
+    {
+      "start": 78.0,
+      "end": 84.0,
+      "text": "Here, I'm actually using a numerical linear algebra library in Python called NumPy,"
+    },
+    {
+      "start": 84.0,
+      "end": 91.0,
+      "text": "which is by far the most widely used numerical linear algebra library in Python and in machine learning."
+    },
+    {
+      "start": 91.0,
+      "end": 99.0,
+      "text": "Because in Python, the indexing of arrays while counting in arrays starts from zero,"
+    },
+    {
+      "start": 99.0,
+      "end": 104.0,
+      "text": "you would access the first value of W using W square bracket zero."
+    },
+    {
+      "start": 104.0,
+      "end": 112.0,
+      "text": "The second value using W square bracket 1 and the third using W square bracket 2."
+    },
+    {
+      "start": 112.0,
+      "end": 120.0,
+      "text": "So the indexing here goes from zero, 1 to 2, rather than 1, 2 to 3."
+    },
+    {
+      "start": 120.0,
+      "end": 128.0,
+      "text": "Similarly, to access individual features of x, you would use x0, x1, and x2."
+    },
+    {
+      "start": 128.0,
+      "end": 135.0,
+      "text": "Many programming languages, including Python, start counting from zero, rather than 1."
+    },
+    {
+      "start": 135.0,
+      "end": 141.0,
+      "text": "Now, let's look at an implementation with our vectorization for computing the model's prediction."
+    },
+    {
+      "start": 141.0,
+      "end": 150.0,
+      "text": "In code, it would look like this. You take each parameter W and multiply it by a associated feature."
+    },
+    {
+      "start": 150.0,
+      "end": 158.0,
+      "text": "Now, you could register code like this, but what if n is in 3, but instead n is 100, or 100,000,"
+    },
+    {
+      "start": 158.0,
+      "end": 163.0,
+      "text": "is both inefficient for you the code and inefficient for your computer to compute."
+    },
+    {
+      "start": 163.0,
+      "end": 169.0,
+      "text": "So here's another way, so without using vectorization, but using a full loop."
+    },
+    {
+      "start": 169.0,
+      "end": 180.0,
+      "text": "In math, you can use a summation operator to add all the products of Wj and xj for j equals 1 through n."
+    },
+    {
+      "start": 180.0,
+      "end": 185.0,
+      "text": "Then, outside the summation, you add b at the end."
+    },
+    {
+      "start": 185.0,
+      "end": 196.0,
+      "text": "So, the summation goes from j equals 1 up to and including n for n equals 3, j therefore goes from 1 to 3."
+    },
+    {
+      "start": 196.0,
+      "end": 208.0,
+      "text": "In code, you can initialize f to 0, then for j and range from 0 to n, this actually makes j go from 0 to n minus 1."
+    },
+    {
+      "start": 208.0,
+      "end": 216.0,
+      "text": "So from 0, 1 to 2, you can then add to f the products of Wj times xj."
+    },
+    {
+      "start": 216.0,
+      "end": 220.0,
+      "text": "Finally, outside the full loop, you add b."
+    },
+    {
+      "start": 220.0,
+      "end": 229.0,
+      "text": "Notice that in Python, the range 0 to n means that j goes from 0 all the way to n minus 1, and does not include n itself."
+    },
+    {
+      "start": 229.0,
+      "end": 240.0,
+      "text": "And while commonly, this is written range n in Python, but in this video, I added a 0 here just to emphasize that it starts from 0."
+    },
+    {
+      "start": 240.0,
+      "end": 248.0,
+      "text": "While this implementation is better than the first one, it still doesn't use vectorization and isn't that efficient."
+    },
+    {
+      "start": 248.0,
+      "end": 254.0,
+      "text": "Now, let's look at how you can do this using vectorization."
+    },
+    {
+      "start": 254.0,
+      "end": 262.0,
+      "text": "This is the math expression of the function f, which is the dot products of W and x plus b."
+    },
+    {
+      "start": 262.0,
+      "end": 266.0,
+      "text": "And now, you can implement this with a single line of code."
+    },
+    {
+      "start": 266.0,
+      "end": 277.0,
+      "text": "By computing, fp equals np dot to dot, I said dot dot because the first dot is the period and the second dot is the function or the method called DOT."
+    },
+    {
+      "start": 277.0,
+      "end": 283.0,
+      "text": "But it's fp equals np dot dot, W comma x."
+    },
+    {
+      "start": 283.0,
+      "end": 291.0,
+      "text": "And this implements the mathematical dot products between the vectors W and x."
+    },
+    {
+      "start": 291.0,
+      "end": 295.0,
+      "text": "And then finally, you can add b to it at the end."
+    },
+    {
+      "start": 295.0,
+      "end": 302.0,
+      "text": "This numpy dot function is a vectorized implementation of the dot product operation between two vectors."
+    },
+    {
+      "start": 302.0,
+      "end": 309.0,
+      "text": "And especially when in this launch, this will run much faster than the two previous code examples."
+    },
+    {
+      "start": 309.0,
+      "end": 314.0,
+      "text": "I want to emphasize that vectorization actually has two distinct benefits."
+    },
+    {
+      "start": 314.0,
+      "end": 316.0,
+      "text": "First, it makes a code shorter."
+    },
+    {
+      "start": 316.0,
+      "end": 319.0,
+      "text": "It's now just one line of code is not cool."
+    },
+    {
+      "start": 319.0,
+      "end": 328.0,
+      "text": "And second, it also results in your code running much faster than either of the two previous implementations that did not use vectorization."
+    },
+    {
+      "start": 329.0,
+      "end": 335.0,
+      "text": "And the reason that the vectorized implementation is much faster is behind the scenes."
+    },
+    {
+      "start": 335.0,
+      "end": 340.0,
+      "text": "The numpy dot function is able to use parallel hardware in your computer."
+    },
+    {
+      "start": 340.0,
+      "end": 344.0,
+      "text": "And this is true whether you're running this on a normal computer."
+    },
+    {
+      "start": 344.0,
+      "end": 346.0,
+      "text": "That is on a normal computer CPU."
+    },
+    {
+      "start": 346.0,
+      "end": 354.0,
+      "text": "Or if you are using a GPU, a graphics processor unit that's often used to accelerate machine learning jobs."
+    },
+    {
+      "start": 354.0,
+      "end": 367.0,
+      "text": "And the ability of the numpy dot function to use parallel hardware makes it much more efficient than the full loop or the sequential calculation that we saw previously."
+    },
+    {
+      "start": 367.0,
+      "end": 382.0,
+      "text": "Now, this version is much more practical when in this launch because you are not typing W0 times x0 plus W1 times x1 plus boss of additional terms like you would have had for the previous version."
+    },
+    {
+      "start": 382.0,
+      "end": 392.0,
+      "text": "But while this saves a lot on the typing, it's still not that completely efficient because it still doesn't use vectorization."
+    },
+    {
+      "start": 392.0,
+      "end": 400.0,
+      "text": "So to recap, vectorization makes you code shorter, so hopefully easier to write and easier for you or others to read."
+    },
+    {
+      "start": 400.0,
+      "end": 403.0,
+      "text": "And it also makes it run much faster."
+    },
+    {
+      "start": 403.0,
+      "end": 408.0,
+      "text": "But this is magic behind vectorization that mixes run so much faster."
+    },
+    {
+      "start": 408.0,
+      "end": 414.0,
+      "text": "Let's take a look at what your computer is actually doing behind the scenes to make vectorized code run so much faster."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9931065440177917,
+    "duration": 414.6851875,
+    "duration_after_vad": 414.6851875,
+    "all_language_probs": [
+      [
+        "en",
+        0.9931065440177917
+      ],
+      [
+        "zh",
+        0.0014452763134613633
+      ],
+      [
+        "la",
+        0.0010149721056222916
+      ],
+      [
+        "ko",
+        0.000726053025573492
+      ],
+      [
+        "ja",
+        0.00045621246681548655
+      ],
+      [
+        "th",
+        0.00043169691343791783
+      ],
+      [
+        "ms",
+        0.0003988737880717963
+      ],
+      [
+        "cy",
+        0.00032579601975157857
+      ],
+      [
+        "nn",
+        0.0003003125893883407
+      ],
+      [
+        "km",
+        0.00023139751283451915
+      ],
+      [
+        "de",
+        0.00019941663776990026
+      ],
+      [
+        "nl",
+        0.00013040997146163136
+      ],
+      [
+        "ar",
+        0.00010871281119761989
+      ],
+      [
+        "bo",
+        9.752112237038091e-05
+      ],
+      [
+        "fr",
+        8.409404836129397e-05
+      ],
+      [
+        "tl",
+        8.350266580237076e-05
+      ],
+      [
+        "sv",
+        8.307905227411538e-05
+      ],
+      [
+        "fi",
+        6.898545689182356e-05
+      ],
+      [
+        "pt",
+        6.685624248348176e-05
+      ],
+      [
+        "hu",
+        5.300483462633565e-05
+      ],
+      [
+        "jw",
+        4.71718558401335e-05
+      ],
+      [
+        "vi",
+        4.455607631825842e-05
+      ],
+      [
+        "sl",
+        4.452311623026617e-05
+      ],
+      [
+        "haw",
+        4.1370025428477675e-05
+      ],
+      [
+        "es",
+        3.244885738240555e-05
+      ],
+      [
+        "id",
+        3.038848990399856e-05
+      ],
+      [
+        "ru",
+        3.01953696180135e-05
+      ],
+      [
+        "pl",
+        2.653442061273381e-05
+      ],
+      [
+        "fa",
+        2.5925661248038523e-05
+      ],
+      [
+        "my",
+        2.2749380150344223e-05
+      ],
+      [
+        "hi",
+        1.8442715372657403e-05
+      ],
+      [
+        "da",
+        1.6568228602409363e-05
+      ],
+      [
+        "tr",
+        1.4755790289200377e-05
+      ],
+      [
+        "no",
+        1.4547832506650593e-05
+      ],
+      [
+        "mn",
+        1.4119593288342003e-05
+      ],
+      [
+        "sn",
+        1.1945034202653915e-05
+      ],
+      [
+        "si",
+        1.1132509825984016e-05
+      ],
+      [
+        "ur",
+        1.0868217941606417e-05
+      ],
+      [
+        "af",
+        1.035782497638138e-05
+      ],
+      [
+        "uk",
+        8.21248977445066e-06
+      ],
+      [
+        "he",
+        8.206891834561247e-06
+      ],
+      [
+        "yi",
+        7.912771252449602e-06
+      ],
+      [
+        "sa",
+        7.056366939650616e-06
+      ],
+      [
+        "el",
+        6.4313139773730654e-06
+      ],
+      [
+        "cs",
+        6.121173100837041e-06
+      ],
+      [
+        "yo",
+        6.006460807839176e-06
+      ],
+      [
+        "mi",
+        5.795138804387534e-06
+      ],
+      [
+        "lv",
+        5.772562417405425e-06
+      ],
+      [
+        "bn",
+        5.671178314514691e-06
+      ],
+      [
+        "br",
+        5.3698804549640045e-06
+      ],
+      [
+        "it",
+        4.765892299474217e-06
+      ],
+      [
+        "fo",
+        3.4373297239653766e-06
+      ],
+      [
+        "mt",
+        3.235159965697676e-06
+      ],
+      [
+        "sw",
+        3.2083253245218657e-06
+      ],
+      [
+        "is",
+        2.746639893302927e-06
+      ],
+      [
+        "bg",
+        2.2490228275273694e-06
+      ],
+      [
+        "ta",
+        2.206076032962301e-06
+      ],
+      [
+        "hy",
+        2.106160991388606e-06
+      ],
+      [
+        "ml",
+        2.029498773481464e-06
+      ],
+      [
+        "sq",
+        1.7909649159264518e-06
+      ],
+      [
+        "ro",
+        1.6922315353440354e-06
+      ],
+      [
+        "az",
+        1.64574032623932e-06
+      ],
+      [
+        "ht",
+        1.4930345741959172e-06
+      ],
+      [
+        "oc",
+        1.3203643902670592e-06
+      ],
+      [
+        "hr",
+        1.2211701232445193e-06
+      ],
+      [
+        "bs",
+        9.46165812365507e-07
+      ],
+      [
+        "ne",
+        8.646890137242735e-07
+      ],
+      [
+        "eu",
+        7.890063216109411e-07
+      ],
+      [
+        "te",
+        7.885121249273652e-07
+      ],
+      [
+        "lt",
+        7.662963525945088e-07
+      ],
+      [
+        "ps",
+        7.065514751047886e-07
+      ],
+      [
+        "lo",
+        6.519040312014113e-07
+      ],
+      [
+        "pa",
+        6.140774644336489e-07
+      ],
+      [
+        "sk",
+        5.370666258386336e-07
+      ],
+      [
+        "et",
+        5.362641104511567e-07
+      ],
+      [
+        "as",
+        5.116248189551698e-07
+      ],
+      [
+        "sr",
+        4.7046324880284374e-07
+      ],
+      [
+        "gl",
+        3.5393921393733763e-07
+      ],
+      [
+        "sd",
+        3.1236635322784423e-07
+      ],
+      [
+        "mk",
+        3.1177023629425094e-07
+      ],
+      [
+        "mr",
+        3.0861650657243445e-07
+      ],
+      [
+        "be",
+        3.018088818862452e-07
+      ],
+      [
+        "kk",
+        2.894175281653588e-07
+      ],
+      [
+        "ca",
+        2.1649390191669227e-07
+      ],
+      [
+        "am",
+        1.5404513931116526e-07
+      ],
+      [
+        "gu",
+        1.1179417214179921e-07
+      ],
+      [
+        "ka",
+        6.358926896155026e-08
+      ],
+      [
+        "kn",
+        6.190592927168836e-08
+      ],
+      [
+        "so",
+        3.8381706701784424e-08
+      ],
+      [
+        "ln",
+        2.9282251290396744e-08
+      ],
+      [
+        "lb",
+        2.419457523217261e-08
+      ],
+      [
+        "tg",
+        1.5837860800616e-08
+      ],
+      [
+        "tt",
+        1.521892478706377e-08
+      ],
+      [
+        "ha",
+        7.542009683447759e-09
+      ],
+      [
+        "su",
+        3.717889107690553e-09
+      ],
+      [
+        "mg",
+        1.6503634014952695e-09
+      ],
+      [
+        "ba",
+        1.5274956854938182e-09
+      ],
+      [
+        "tk",
+        1.436293861623028e-09
+      ],
+      [
+        "uz",
+        3.506602230807232e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

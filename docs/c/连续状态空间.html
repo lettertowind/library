@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="状态可在连续区间内取任意值或任意实向量。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>连续状态空间 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>连续状态空间</h1><div class="aliases">continuous state space · 连续状态 · continuous state</div><p class="lede">状态可在连续区间内取任意值或任意实向量。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>离散状态空间里状态只能取有限个可枚举的值；连续状态空间里状态可以取区间内的任意实数，或由多个实数组成向量。机器人控制（自动驾驶车、直升机、月球着陆器）几乎都是连续状态空间。它带来的核心变化是：不能再为每个状态单独存一行价值，必须用函数近似来表示策略和价值。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断一个强化学习任务是表格型还是函数近似型</li><li>机器人/控制类任务建模时描述状态</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>一维位置 p ∈ [0,6] km 就已经是连续状态空间，连续≠高维</li><li>实际系统状态常是多维向量，如车辆 6 维、直升机 12 维</li><li>各分量常受物理范围约束，如角度 0°~360°、位置区间</li><li>连续状态通常配合函数近似（如神经网络）而非查表</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>连续状态 ≠ 连续动作。本节只讨论状态空间连续，动作空间是否连续是另一回事。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%EF%BC%88state%EF%BC%89.html">状态（state）</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html">离散状态空间</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E5%90%91%E9%87%8F.html">状态向量</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html">连续状态马尔可夫决策过程</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>一个火星车只能停在一条直线上 0~6 km 的任意位置，它的状态空间是离散还是连续？为什么？</summary><div class="quiz-a">连续。位置可取区间内任意实数（如 2.7、4.8），不是有限可枚举集合。</div></details>
+<details class="quiz"><summary>状态是连续的就一定意味着状态是高维的吗？</summary><div class="quiz-a">不是。一维位置 p ∈ [0,6] 已经是连续状态空间，维数高低与是否连续无关。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=143" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p143 3.1 示例：连续状态空间应用</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html">离散状态空间</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html">连续状态马尔可夫决策过程</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A7%BF%E6%80%81%E8%A7%92.html">姿态角</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%87%AA%E4%B8%BB%E7%9B%B4%E5%8D%87%E6%9C%BA.html">自主直升机</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%BF%9E%E7%BB%AD%E7%89%B9%E5%BE%81.html"><small>上一张</small>连续特征</a><a class="next" href="../c/%E8%BF%9E%E7%BB%AD%E7%8A%B6%E6%80%81%E9%A9%AC%E5%B0%94%E5%8F%AF%E5%A4%AB%E5%86%B3%E7%AD%96%E8%BF%87%E7%A8%8B.html"><small>下一张</small>连续状态马尔可夫决策过程</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

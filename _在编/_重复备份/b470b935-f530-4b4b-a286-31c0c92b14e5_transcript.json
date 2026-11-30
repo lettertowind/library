@@ -1,0 +1,911 @@
+{
+  "language": "en",
+  "full_text": "In the last video, you saw how to use a test set to evaluate the performance of a model. Let's make one-third of the refinement of that idea in this video, which allow you to use the technique to automatically choose a good model for your machine learning algorithm. One thing we've seen is that once the model's parameters W and B have been fit to the training set, the training error may not be a good indicator of how well the algorithm will do or how well it will generalize to new examples that we're not in the training set. In particular, for this example, the training error will be pretty much zero, and that's likely much lower than the actual generalization error. By that I mean the average error on new examples that we're not in the training set. And what you saw in the last video is a J test, the performance of the algorithm on examples is not trained on that that will be a better indicator of how well the model will likely do on new data. And by that I mean other data that's not in the training set. Let's take a look at how this affects how we might use a test set to choose a model for a given machine learning application. So if a fitting a function to predict housing prices or some of the regression problem, one model you might consider is to fit a linear model like this. And this is a first or the polynomial, and we're going to use D equals one on this slide to denote fitting a one or first or the polynomial. If you were to fit a model like this to your training set, you get some parameters W and B, and you can then compute J tests to estimate how well the generalize to new data. And on this slide, I'm going to use W1, B1, super strip there, to denote that these are the parameters you get if you were to fit a first or the polynomial or degree one D equals one polynomial. Now, you might also consider a fitting a second order polynomial or quadratic model. So this is the model. And if you were to fit this to your training set, you would get some parameters W2, B2, and you can then similarly evaluate those parameters on your test set and get J tests W2, B2. And this would give you a sense of how well the second order polynomial does. And you can go on to try D equals three, that's a third order or a degree three polynomial that looks like this, and fit parameters and similarly get J tests. And you might keep doing this until say you try up to a tenth order polynomial, and you end up with J tests of W10, B10. That gives you a sense of how well the tenth order polynomial is doing. So one procedure you could try, this turns out not to be the best procedure, but one thing you could try is, look at all of these J tests and see which one gives you the lowest value. And say you find that J tests for the fifth order polynomial for W5, B5 turns out to be the lowest. If that's the case, then you might decide that the fifth order polynomial equals five does best and choose that model for your application. And if you want to estimate how well this model performs, one thing you could do, but this turns out to be a slightly four procedure is to report the test at error, J tests W5, B5. The reason this procedure is flawed is, J tests of W5, B5 is likely to be an optimistic estimate of the generalization error. In other words, it is likely to be lower than the actual generalization error. And the reason is, in the procedure we talked about on the slide, we basically fit one extra parameter, which is D, the degree of polynomial, and we chose this parameter, using the test set. So on the previous slide, we saw that if you were to fit WB to the training data, then the training data would be an overly optimistic estimate of generalization error. And it turns out, too, that if you want to choose the parameter, D using the test set, then the test set, J tests is now an overly optimistic, that is lower than actual estimate of the generalization error. So, the procedure on this particular slide is flawed, and I don't recommend using this. Instead, if you want to automatically choose a model, such as decide what degree polynomial to use, here's how you modify the training and testing procedure in order to carry out model selection. Where by model selection, I mean choosing amongst different models such as these 10 different models that you might contemplate using for your machine learning application. The way we modify the procedure is instead of splitting your data into just two subsets, the training set and the test set, we're going to split your data into three different subsets, which we're going to call the training set, the cross validation set, and then also the test set. So, using our example from before of these 10 training examples, we might split it into putting 60% of the data into the training set, and so the notation will use for the training set portion will be the same as before, except that now M train, the number training examples will be six, and we might put 20% of the data into the cross validation set, and the notation I'm going to use is XCV of one comma YCV of one for the first cross validation example, so CV sense with cross validation, all the way down to XCV of MCV and YCV of MCV. We hear MCV equals two in this example is the number of cross validation examples, and then finally we have the test set same as before, so X1 through XM test, and Y1 through YM test, where M test here is equal to two. This is the number of test examples, we'll see on the next slide how to use the cross validation set, so the way we'll modify the procedure is you've already seen the training set and the test set, and we're going to introduce a new subset of the data called the cross validation set. The name cross validation refers to that this is an extra data set that we're going to use to check or cross check the validity or really the accuracy of different models, I don't think it's a great name, but that is what people machine learning have gotten to call this extra data set. You may also hear people call this the validation set for short, just few syllables, then cross validation, or in some applications people also call this the development set, means basically the same thing, or for short sometimes you hear people call this the dev set, but all of these terms mean the same thing as cross validation set. I personally use the term dev set the most often because it's the shortest fastest way to say it, but cross validation is pretty used a little bit more often by machine learning practitioners. So, on to these three subsets of the data training set cross validation set and test set, you can then compute the training error, the cross validation error, and the test error using these three formulas, whereas usual none of these terms include the regularization term that is included into training objective. And this new term in the middle of the cross validation error is just the average over your MCV cross validation examples of the average say squared error. And this term in addition to being called cross validation error is also commonly called the validation error for short or even the development set error or the dev error. Along with these three measures of learning algorithm performance, this is how you can then go about carrying out model selection. You can with the 10 models same as earlier on the slide with D equals one equals two all the way up to a tenth degree or the tenth or the polynomial. You can then fit the parameters w1, b1, but instead of evaluating this on your test set, you would instead evaluate these parameters on your cross validation set and compute jcv of w1, b1 and similarly for the second model, you get jcv of w2, b2 and all the way down to jcv of w10, b10. Then in order to choose a model, you would look at which model has the lowest cross validation error. And concretely, let's say that jcv of w4, b4, is lowest, then what that means is you would pick this four for the polynomial as the model you will use for this application. Finally, if you want to report out an estimate of the generalization error of how well this model will do on new data, you would do so using that third subset of the data, the test set and you report out jcv of w4, b4. And you notice that throughout this entire procedure, you have fit these parameters using the training set, you then chose the parameter d or chose the degree of polynomial using the cross validation set. And so, up until this point, you have not fit any parameters, either w or b or d to the test set. And that's why j tests, in this example, will be a fair estimate of the generalization error of this model that is parameters w4, b4. So, this gives a better procedure for model selection, unless you automatically make a decision like what other polynomial to choose for your linear regression model. This model selection procedure also works for choosing among other types of models, for example, choosing a neural network architecture. If you are fitting a model for handwritten digit recognition, you might consider three models like these, maybe even a larger set of models than just three, but you're a few different neural networks of small, somewhat larger, and then even larger. So, hope you decide how many layers should you neural network have, and how many hidden units per layer should you have. You can then train all three of these models and end up with parameters w1, b1, for the first model w2, b2, for the second model, and w3, b3, for the third model. And you can then evaluate the neural networks performance using jcv using your cross validation set. And with a classification problem, jcv can be the percentage of examples. And since this is a classification problem, jcv, the most common choice would be to compute this as a fraction of cross validation examples that the algorithm has misclassified. And you would compute this using all three models and then pick the model with the lowest cross validation error. So, if in this example, this has the lowest cross validation error, you would then pick the second neural network and use parameters trained on this model. And finally, if you want to report out an estimate of the generalization error, you then use the test set to estimate how well the neural network that you just chose will do. So, in machine learning practice, it's considered best practice to make all the decisions you want to make, regarding your learning algorithm, such as how to choose parameters, what did we call the number to use, but make decisions only looking at the training set and the cross validation set. And to not use the test set at all, to make decisions about your model, and only after you've made all those decisions, then finally take the model you have designed and evaluated on your test set. And that procedure ensures that you haven't accidentally fit anything to the test set, so that your test set becomes still a fair and not overly optimistic estimate of the generalization error of your algorithm. So, it's considered best practice in machine learning that if you have to make decisions about your model, such as fitting parameters or choosing the model architecture, such as neural network architecture or degree of polynomial with your fitting linear regression. To make all those decisions only using your training set and your cross validation set and to not look at the test set at all, what you're still making decisions regarding your learning algorithm. And as only after you've come up with one model that's your final model, to only then, evaluated on the test set. And because you haven't made any decisions using the test set, that ensures that your test set is a fair and not overly optimistic estimate of how well your model would generalize to new data. So, that's model selection and this is actually a very wide use procedure I use this all the time to automatically choose what model to use for a given machine learning application. Now, early this week I mentioned running diagnostics to decide how to improve the performance of a learning algorithm. Now that you have a way to evaluate learning algorithms and even automatically choose a model, let's dive more deeply into examples of some diagnostics. The most powerful diagnosis that I know of and that I use for a lot of machine learning applications is one called bias and variance. Let's take a look at what that means in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "In the last video, you saw how to use a test set to evaluate the performance of a model."
+    },
+    {
+      "start": 7.0,
+      "end": 17.0,
+      "text": "Let's make one-third of the refinement of that idea in this video, which allow you to use the technique to automatically choose a good model for your machine learning algorithm."
+    },
+    {
+      "start": 17.0,
+      "end": 29.0,
+      "text": "One thing we've seen is that once the model's parameters W and B have been fit to the training set, the training error may not be a good indicator of how well the algorithm will do"
+    },
+    {
+      "start": 29.0,
+      "end": 34.0,
+      "text": "or how well it will generalize to new examples that we're not in the training set."
+    },
+    {
+      "start": 34.0,
+      "end": 44.0,
+      "text": "In particular, for this example, the training error will be pretty much zero, and that's likely much lower than the actual generalization error."
+    },
+    {
+      "start": 44.0,
+      "end": 51.0,
+      "text": "By that I mean the average error on new examples that we're not in the training set."
+    },
+    {
+      "start": 51.0,
+      "end": 63.0,
+      "text": "And what you saw in the last video is a J test, the performance of the algorithm on examples is not trained on that that will be a better indicator of how well the model will likely do on new data."
+    },
+    {
+      "start": 63.0,
+      "end": 67.0,
+      "text": "And by that I mean other data that's not in the training set."
+    },
+    {
+      "start": 67.0,
+      "end": 76.0,
+      "text": "Let's take a look at how this affects how we might use a test set to choose a model for a given machine learning application."
+    },
+    {
+      "start": 76.0,
+      "end": 85.0,
+      "text": "So if a fitting a function to predict housing prices or some of the regression problem, one model you might consider is to fit a linear model like this."
+    },
+    {
+      "start": 85.0,
+      "end": 95.0,
+      "text": "And this is a first or the polynomial, and we're going to use D equals one on this slide to denote fitting a one or first or the polynomial."
+    },
+    {
+      "start": 96.0,
+      "end": 108.0,
+      "text": "If you were to fit a model like this to your training set, you get some parameters W and B, and you can then compute J tests to estimate how well the generalize to new data."
+    },
+    {
+      "start": 108.0,
+      "end": 122.0,
+      "text": "And on this slide, I'm going to use W1, B1, super strip there, to denote that these are the parameters you get if you were to fit a first or the polynomial or degree one D equals one polynomial."
+    },
+    {
+      "start": 123.0,
+      "end": 131.0,
+      "text": "Now, you might also consider a fitting a second order polynomial or quadratic model. So this is the model."
+    },
+    {
+      "start": 131.0,
+      "end": 147.0,
+      "text": "And if you were to fit this to your training set, you would get some parameters W2, B2, and you can then similarly evaluate those parameters on your test set and get J tests W2, B2."
+    },
+    {
+      "start": 147.0,
+      "end": 151.0,
+      "text": "And this would give you a sense of how well the second order polynomial does."
+    },
+    {
+      "start": 151.0,
+      "end": 163.0,
+      "text": "And you can go on to try D equals three, that's a third order or a degree three polynomial that looks like this, and fit parameters and similarly get J tests."
+    },
+    {
+      "start": 163.0,
+      "end": 173.0,
+      "text": "And you might keep doing this until say you try up to a tenth order polynomial, and you end up with J tests of W10, B10."
+    },
+    {
+      "start": 173.0,
+      "end": 177.0,
+      "text": "That gives you a sense of how well the tenth order polynomial is doing."
+    },
+    {
+      "start": 177.0,
+      "end": 191.0,
+      "text": "So one procedure you could try, this turns out not to be the best procedure, but one thing you could try is, look at all of these J tests and see which one gives you the lowest value."
+    },
+    {
+      "start": 191.0,
+      "end": 201.0,
+      "text": "And say you find that J tests for the fifth order polynomial for W5, B5 turns out to be the lowest."
+    },
+    {
+      "start": 201.0,
+      "end": 211.0,
+      "text": "If that's the case, then you might decide that the fifth order polynomial equals five does best and choose that model for your application."
+    },
+    {
+      "start": 211.0,
+      "end": 224.0,
+      "text": "And if you want to estimate how well this model performs, one thing you could do, but this turns out to be a slightly four procedure is to report the test at error, J tests W5, B5."
+    },
+    {
+      "start": 224.0,
+      "end": 235.0,
+      "text": "The reason this procedure is flawed is, J tests of W5, B5 is likely to be an optimistic estimate of the generalization error."
+    },
+    {
+      "start": 235.0,
+      "end": 241.0,
+      "text": "In other words, it is likely to be lower than the actual generalization error."
+    },
+    {
+      "start": 241.0,
+      "end": 253.0,
+      "text": "And the reason is, in the procedure we talked about on the slide, we basically fit one extra parameter, which is D, the degree of polynomial, and we chose this parameter,"
+    },
+    {
+      "start": 253.0,
+      "end": 255.0,
+      "text": "using the test set."
+    },
+    {
+      "start": 255.0,
+      "end": 268.0,
+      "text": "So on the previous slide, we saw that if you were to fit WB to the training data, then the training data would be an overly optimistic estimate of generalization error."
+    },
+    {
+      "start": 268.0,
+      "end": 281.0,
+      "text": "And it turns out, too, that if you want to choose the parameter, D using the test set, then the test set, J tests is now an overly optimistic, that is lower than actual estimate of the generalization error."
+    },
+    {
+      "start": 282.0,
+      "end": 287.0,
+      "text": "So, the procedure on this particular slide is flawed, and I don't recommend using this."
+    },
+    {
+      "start": 287.0,
+      "end": 294.0,
+      "text": "Instead, if you want to automatically choose a model, such as decide what degree polynomial to use,"
+    },
+    {
+      "start": 294.0,
+      "end": 300.0,
+      "text": "here's how you modify the training and testing procedure in order to carry out model selection."
+    },
+    {
+      "start": 300.0,
+      "end": 311.0,
+      "text": "Where by model selection, I mean choosing amongst different models such as these 10 different models that you might contemplate using for your machine learning application."
+    },
+    {
+      "start": 311.0,
+      "end": 328.0,
+      "text": "The way we modify the procedure is instead of splitting your data into just two subsets, the training set and the test set, we're going to split your data into three different subsets, which we're going to call the training set, the cross validation set, and then also the test set."
+    },
+    {
+      "start": 329.0,
+      "end": 357.0,
+      "text": "So, using our example from before of these 10 training examples, we might split it into putting 60% of the data into the training set, and so the notation will use for the training set portion will be the same as before, except that now M train, the number training examples will be six, and we might put 20% of the data into"
+    },
+    {
+      "start": 357.0,
+      "end": 377.0,
+      "text": "the cross validation set, and the notation I'm going to use is XCV of one comma YCV of one for the first cross validation example, so CV sense with cross validation, all the way down to XCV of MCV and YCV of MCV."
+    },
+    {
+      "start": 377.0,
+      "end": 398.0,
+      "text": "We hear MCV equals two in this example is the number of cross validation examples, and then finally we have the test set same as before, so X1 through XM test, and Y1 through YM test, where M test here is equal to two."
+    },
+    {
+      "start": 398.0,
+      "end": 418.0,
+      "text": "This is the number of test examples, we'll see on the next slide how to use the cross validation set, so the way we'll modify the procedure is you've already seen the training set and the test set, and we're going to introduce a new subset of the data called the cross validation set."
+    },
+    {
+      "start": 418.0,
+      "end": 437.0,
+      "text": "The name cross validation refers to that this is an extra data set that we're going to use to check or cross check the validity or really the accuracy of different models, I don't think it's a great name, but that is what people machine learning have gotten to call this extra data set."
+    },
+    {
+      "start": 437.0,
+      "end": 458.0,
+      "text": "You may also hear people call this the validation set for short, just few syllables, then cross validation, or in some applications people also call this the development set, means basically the same thing, or for short sometimes you hear people call this the dev set, but all of these terms mean the same thing as cross validation set."
+    },
+    {
+      "start": 458.0,
+      "end": 469.0,
+      "text": "I personally use the term dev set the most often because it's the shortest fastest way to say it, but cross validation is pretty used a little bit more often by machine learning practitioners."
+    },
+    {
+      "start": 469.0,
+      "end": 490.0,
+      "text": "So, on to these three subsets of the data training set cross validation set and test set, you can then compute the training error, the cross validation error, and the test error using these three formulas, whereas usual none of these terms include the regularization term that is included into training objective."
+    },
+    {
+      "start": 490.0,
+      "end": 501.0,
+      "text": "And this new term in the middle of the cross validation error is just the average over your MCV cross validation examples of the average say squared error."
+    },
+    {
+      "start": 501.0,
+      "end": 513.0,
+      "text": "And this term in addition to being called cross validation error is also commonly called the validation error for short or even the development set error or the dev error."
+    },
+    {
+      "start": 513.0,
+      "end": 522.0,
+      "text": "Along with these three measures of learning algorithm performance, this is how you can then go about carrying out model selection."
+    },
+    {
+      "start": 522.0,
+      "end": 534.0,
+      "text": "You can with the 10 models same as earlier on the slide with D equals one equals two all the way up to a tenth degree or the tenth or the polynomial."
+    },
+    {
+      "start": 534.0,
+      "end": 561.0,
+      "text": "You can then fit the parameters w1, b1, but instead of evaluating this on your test set, you would instead evaluate these parameters on your cross validation set and compute jcv of w1, b1 and similarly for the second model, you get jcv of w2, b2 and all the way down to jcv of w10, b10."
+    },
+    {
+      "start": 561.0,
+      "end": 570.0,
+      "text": "Then in order to choose a model, you would look at which model has the lowest cross validation error."
+    },
+    {
+      "start": 570.0,
+      "end": 584.0,
+      "text": "And concretely, let's say that jcv of w4, b4, is lowest, then what that means is you would pick this four for the polynomial as the model you will use for this application."
+    },
+    {
+      "start": 584.0,
+      "end": 602.0,
+      "text": "Finally, if you want to report out an estimate of the generalization error of how well this model will do on new data, you would do so using that third subset of the data, the test set and you report out jcv of w4, b4."
+    },
+    {
+      "start": 602.0,
+      "end": 616.0,
+      "text": "And you notice that throughout this entire procedure, you have fit these parameters using the training set, you then chose the parameter d or chose the degree of polynomial using the cross validation set."
+    },
+    {
+      "start": 616.0,
+      "end": 623.0,
+      "text": "And so, up until this point, you have not fit any parameters, either w or b or d to the test set."
+    },
+    {
+      "start": 623.0,
+      "end": 635.0,
+      "text": "And that's why j tests, in this example, will be a fair estimate of the generalization error of this model that is parameters w4, b4."
+    },
+    {
+      "start": 635.0,
+      "end": 647.0,
+      "text": "So, this gives a better procedure for model selection, unless you automatically make a decision like what other polynomial to choose for your linear regression model."
+    },
+    {
+      "start": 647.0,
+      "end": 655.0,
+      "text": "This model selection procedure also works for choosing among other types of models, for example, choosing a neural network architecture."
+    },
+    {
+      "start": 655.0,
+      "end": 672.0,
+      "text": "If you are fitting a model for handwritten digit recognition, you might consider three models like these, maybe even a larger set of models than just three, but you're a few different neural networks of small, somewhat larger, and then even larger."
+    },
+    {
+      "start": 672.0,
+      "end": 679.0,
+      "text": "So, hope you decide how many layers should you neural network have, and how many hidden units per layer should you have."
+    },
+    {
+      "start": 679.0,
+      "end": 695.0,
+      "text": "You can then train all three of these models and end up with parameters w1, b1, for the first model w2, b2, for the second model, and w3, b3, for the third model."
+    },
+    {
+      "start": 695.0,
+      "end": 704.0,
+      "text": "And you can then evaluate the neural networks performance using jcv using your cross validation set."
+    },
+    {
+      "start": 704.0,
+      "end": 711.0,
+      "text": "And with a classification problem, jcv can be the percentage of examples."
+    },
+    {
+      "start": 711.0,
+      "end": 723.0,
+      "text": "And since this is a classification problem, jcv, the most common choice would be to compute this as a fraction of cross validation examples that the algorithm has misclassified."
+    },
+    {
+      "start": 723.0,
+      "end": 733.0,
+      "text": "And you would compute this using all three models and then pick the model with the lowest cross validation error."
+    },
+    {
+      "start": 733.0,
+      "end": 746.0,
+      "text": "So, if in this example, this has the lowest cross validation error, you would then pick the second neural network and use parameters trained on this model."
+    },
+    {
+      "start": 746.0,
+      "end": 757.0,
+      "text": "And finally, if you want to report out an estimate of the generalization error, you then use the test set to estimate how well the neural network that you just chose will do."
+    },
+    {
+      "start": 757.0,
+      "end": 776.0,
+      "text": "So, in machine learning practice, it's considered best practice to make all the decisions you want to make, regarding your learning algorithm, such as how to choose parameters, what did we call the number to use, but make decisions only looking at the training set and the cross validation set."
+    },
+    {
+      "start": 776.0,
+      "end": 789.0,
+      "text": "And to not use the test set at all, to make decisions about your model, and only after you've made all those decisions, then finally take the model you have designed and evaluated on your test set."
+    },
+    {
+      "start": 789.0,
+      "end": 803.0,
+      "text": "And that procedure ensures that you haven't accidentally fit anything to the test set, so that your test set becomes still a fair and not overly optimistic estimate of the generalization error of your algorithm."
+    },
+    {
+      "start": 803.0,
+      "end": 818.0,
+      "text": "So, it's considered best practice in machine learning that if you have to make decisions about your model, such as fitting parameters or choosing the model architecture, such as neural network architecture or degree of polynomial with your fitting linear regression."
+    },
+    {
+      "start": 818.0,
+      "end": 830.0,
+      "text": "To make all those decisions only using your training set and your cross validation set and to not look at the test set at all, what you're still making decisions regarding your learning algorithm."
+    },
+    {
+      "start": 830.0,
+      "end": 838.0,
+      "text": "And as only after you've come up with one model that's your final model, to only then, evaluated on the test set."
+    },
+    {
+      "start": 838.0,
+      "end": 851.0,
+      "text": "And because you haven't made any decisions using the test set, that ensures that your test set is a fair and not overly optimistic estimate of how well your model would generalize to new data."
+    },
+    {
+      "start": 851.0,
+      "end": 863.0,
+      "text": "So, that's model selection and this is actually a very wide use procedure I use this all the time to automatically choose what model to use for a given machine learning application."
+    },
+    {
+      "start": 863.0,
+      "end": 872.0,
+      "text": "Now, early this week I mentioned running diagnostics to decide how to improve the performance of a learning algorithm."
+    },
+    {
+      "start": 872.0,
+      "end": 881.0,
+      "text": "Now that you have a way to evaluate learning algorithms and even automatically choose a model, let's dive more deeply into examples of some diagnostics."
+    },
+    {
+      "start": 881.0,
+      "end": 892.0,
+      "text": "The most powerful diagnosis that I know of and that I use for a lot of machine learning applications is one called bias and variance. Let's take a look at what that means in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9857186675071716,
+    "duration": 892.6911875,
+    "duration_after_vad": 892.6911875,
+    "all_language_probs": [
+      [
+        "en",
+        0.9857186675071716
+      ],
+      [
+        "zh",
+        0.004852758254855871
+      ],
+      [
+        "cy",
+        0.001902822987176478
+      ],
+      [
+        "ja",
+        0.0014051345642656088
+      ],
+      [
+        "la",
+        0.0009205470560118556
+      ],
+      [
+        "ms",
+        0.0005357994232326746
+      ],
+      [
+        "th",
+        0.0005258882883936167
+      ],
+      [
+        "sv",
+        0.00040321869892068207
+      ],
+      [
+        "fr",
+        0.00036069980706088245
+      ],
+      [
+        "nl",
+        0.000356536969775334
+      ],
+      [
+        "ko",
+        0.0002847243449650705
+      ],
+      [
+        "pt",
+        0.0002586725167930126
+      ],
+      [
+        "nn",
+        0.00021926175395492464
+      ],
+      [
+        "ar",
+        0.00020057978690601885
+      ],
+      [
+        "vi",
+        0.00019150631851516664
+      ],
+      [
+        "es",
+        0.00017623856547288597
+      ],
+      [
+        "fi",
+        0.00017355324234813452
+      ],
+      [
+        "km",
+        0.00012338755186647177
+      ],
+      [
+        "de",
+        0.00011114622611785308
+      ],
+      [
+        "mi",
+        0.00010986631968989968
+      ],
+      [
+        "da",
+        0.00010645318252500147
+      ],
+      [
+        "bo",
+        0.00010307489719707519
+      ],
+      [
+        "no",
+        8.254481508629397e-05
+      ],
+      [
+        "jw",
+        7.839065074222162e-05
+      ],
+      [
+        "tl",
+        7.495225872844458e-05
+      ],
+      [
+        "hu",
+        7.095518958522007e-05
+      ],
+      [
+        "it",
+        7.091135194059461e-05
+      ],
+      [
+        "id",
+        4.6945679059717804e-05
+      ],
+      [
+        "my",
+        4.179251482128166e-05
+      ],
+      [
+        "sl",
+        3.8554859202122316e-05
+      ],
+      [
+        "sw",
+        3.744139030459337e-05
+      ],
+      [
+        "pl",
+        3.6981902667321265e-05
+      ],
+      [
+        "haw",
+        3.507411383907311e-05
+      ],
+      [
+        "af",
+        3.219376958440989e-05
+      ],
+      [
+        "fa",
+        2.7650708943838254e-05
+      ],
+      [
+        "ru",
+        2.4139308152371086e-05
+      ],
+      [
+        "br",
+        2.2163116227602586e-05
+      ],
+      [
+        "sn",
+        1.972230529645458e-05
+      ],
+      [
+        "he",
+        1.8098411601386033e-05
+      ],
+      [
+        "uk",
+        1.7608190319151618e-05
+      ],
+      [
+        "el",
+        1.7376680261804722e-05
+      ],
+      [
+        "tr",
+        1.6227428204729222e-05
+      ],
+      [
+        "yo",
+        1.2113293450966012e-05
+      ],
+      [
+        "hi",
+        1.0084942914545536e-05
+      ],
+      [
+        "is",
+        9.295771633333061e-06
+      ],
+      [
+        "mt",
+        9.059607691597193e-06
+      ],
+      [
+        "mn",
+        8.750151209824253e-06
+      ],
+      [
+        "ur",
+        6.714158189424779e-06
+      ],
+      [
+        "cs",
+        6.103809482738143e-06
+      ],
+      [
+        "si",
+        5.880100161448354e-06
+      ],
+      [
+        "ro",
+        5.663310275849653e-06
+      ],
+      [
+        "ml",
+        5.218952992436243e-06
+      ],
+      [
+        "bn",
+        5.048459570389241e-06
+      ],
+      [
+        "yi",
+        4.991747118765488e-06
+      ],
+      [
+        "sq",
+        4.89530066261068e-06
+      ],
+      [
+        "oc",
+        4.770586656377418e-06
+      ],
+      [
+        "fo",
+        4.37088647231576e-06
+      ],
+      [
+        "sa",
+        4.262625225237571e-06
+      ],
+      [
+        "bg",
+        4.151534085394815e-06
+      ],
+      [
+        "ht",
+        3.950118752982235e-06
+      ],
+      [
+        "eu",
+        3.879162250086665e-06
+      ],
+      [
+        "lv",
+        3.618878054112429e-06
+      ],
+      [
+        "ta",
+        3.3700657695590053e-06
+      ],
+      [
+        "gl",
+        2.7315450097376015e-06
+      ],
+      [
+        "ca",
+        2.709680529733305e-06
+      ],
+      [
+        "hy",
+        2.6399732178106206e-06
+      ],
+      [
+        "et",
+        2.092906470352318e-06
+      ],
+      [
+        "ps",
+        1.8045062688543112e-06
+      ],
+      [
+        "bs",
+        1.7316601770289708e-06
+      ],
+      [
+        "az",
+        1.4173798490446643e-06
+      ],
+      [
+        "hr",
+        1.260100475519721e-06
+      ],
+      [
+        "lt",
+        1.176423893411993e-06
+      ],
+      [
+        "ne",
+        8.690361141816538e-07
+      ],
+      [
+        "te",
+        6.86445446262951e-07
+      ],
+      [
+        "lo",
+        6.281564992605126e-07
+      ],
+      [
+        "am",
+        5.759599730481568e-07
+      ],
+      [
+        "as",
+        5.012691985939455e-07
+      ],
+      [
+        "mk",
+        4.870645398113993e-07
+      ],
+      [
+        "sr",
+        4.083042597358144e-07
+      ],
+      [
+        "pa",
+        2.736771307354502e-07
+      ],
+      [
+        "be",
+        2.436053136989358e-07
+      ],
+      [
+        "sk",
+        2.286734570589033e-07
+      ],
+      [
+        "kk",
+        1.6975717187506234e-07
+      ],
+      [
+        "so",
+        1.4310823814867035e-07
+      ],
+      [
+        "mr",
+        1.263424422859316e-07
+      ],
+      [
+        "ln",
+        1.1440516800576006e-07
+      ],
+      [
+        "ka",
+        1.0181269516351676e-07
+      ],
+      [
+        "sd",
+        7.77824880060507e-08
+      ],
+      [
+        "kn",
+        4.7536779845813726e-08
+      ],
+      [
+        "gu",
+        4.341990944567442e-08
+      ],
+      [
+        "lb",
+        4.30086934954943e-08
+      ],
+      [
+        "ha",
+        2.8649857597429218e-08
+      ],
+      [
+        "tt",
+        2.4332308612429188e-08
+      ],
+      [
+        "tg",
+        2.0116441845630106e-08
+      ],
+      [
+        "mg",
+        4.460642522019498e-09
+      ],
+      [
+        "su",
+        3.937344672522158e-09
+      ],
+      [
+        "ba",
+        2.394121789706105e-09
+      ],
+      [
+        "tk",
+        1.8546268965025092e-09
+      ],
+      [
+        "uz",
+        2.884761318711071e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

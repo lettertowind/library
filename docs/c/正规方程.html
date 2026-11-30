@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用线性代数一次性解出线性回归参数的闭式求解方法，无需迭代。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>正规方程 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>正规方程</h1><div class="aliases">Normal Equation · normal equation · 正规方程方法</div><p class="lede">用线性代数一次性解出线性回归参数的闭式求解方法，无需迭代。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>正规方程绕过梯度下降，直接通过线性代数库解方程得到使代价最小的 w 和 b。它的优点是无需选择学习率、无需迭代；缺点是只对线性回归成立，且特征数很大时求解很慢，所以实践中很少自己实现，但成熟库的线性回归后端可能用它。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>特征数不大的线性回归问题快速求解</li><li>理解库函数背后的求解方式</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>一步求解，不需要迭代，也不用选学习率 α</li><li>只适用于线性回归，不能推广到逻辑回归、神经网络</li><li>特征数 n 很大时非常慢，不再实用</li><li>实践中不应自己实现，调库即可；面试听到 normal equation 即指此方法</li><li>梯度下降是通用优化方法，正规方程只是线性回归的特例解法</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不是通用机器学习算法；把它当万能求解器是常见误解。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">线性回归</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么不能用正规方程训练神经网络？</summary><div class="quiz-a">正规方程依赖线性回归的闭式解；其他模型（如逻辑回归、神经网络）的代价函数没有这种解析解，只能用梯度下降等迭代方法。</div></details>
+<details class="quiz"><summary>特征数极大时，正规方程的主要问题是什么？</summary><div class="quiz-a">计算量随特征数急剧增长（涉及大矩阵求逆），求解非常慢。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=24" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p24 1.4 用于多元线性回归的梯度下降法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%A4%9A%E5%85%83%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.html">多元线性回归</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%AD%A3%E7%B1%BB%E6%AF%94%E4%BE%8B.html"><small>上一张</small>正类比例</a><a class="next" href="../c/%E6%B3%9B%E5%8C%96.html"><small>下一张</small>泛化</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

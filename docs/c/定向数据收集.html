@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="按误差分析指出的高错误子集，集中补充该类样本而非泛化地扩大数据。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>定向数据收集 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>定向数据收集</h1><div class="aliases">Targeted data collection · targeted collection · 定向采集</div><p class="lede">按误差分析指出的高错误子集，集中补充该类样本而非泛化地扩大数据。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>模型性能差往往集中在少数几类样本上。定向数据收集先用误差分析找出这些薄弱子集，再在已有未标注数据中筛选、或专门采集该子集样本并标注，用较少的数据量和成本换取较大的性能提升。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>误差分析发现某一类样本错误率明显偏高时</li><li>已有大量未标注数据、只需补标注薄弱类别时</li><li>采集全部类型数据太慢太贵，需要控制成本时</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>第一步永远是误差分析，先定位错误集中的类别或子集</li><li>在已有未标注数据中筛选目标样本再人工标注，通常最省成本</li><li>只补薄弱子集，比无差别扩大全部数据更高效</li><li>效果依赖误差分析定位是否准确，定位错了补数据也无效</li><li>获取所有类型的更多数据本身没错，只是慢且贵</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若该子集样本本身稀缺、也无未标注数据可筛，则此方法受限，需转向数据合成或迁移学习。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%AF%AF%E5%B7%AE%E5%88%86%E6%9E%90.html">误差分析</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA.html">数据增强</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90.html">数据合成</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E4%BB%A5%E6%95%B0%E6%8D%AE%E4%B8%BA%E4%B8%AD%E5%BF%83%E7%9A%84%E6%96%B9%E6%B3%95.html">以数据为中心的方法</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%9E%83%E5%9C%BE%E9%82%AE%E4%BB%B6%E5%88%86%E7%B1%BB.html">垃圾邮件分类</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>误差分析显示模型在某类药品推销垃圾邮件上错误最多，下一步最有效的动作是什么？</summary><div class="quiz-a">定向收集并在已有未标注邮件中筛选标注该类垃圾邮件，而不是笼统地再收集各种邮件。</div></details>
+<details class="quiz"><summary>为什么定向收集通常比“把各类数据都多收一遍”更划算？</summary><div class="quiz-a">因为性能瓶颈集中在少数子集，补这些子集的边际收益高、数据量小、采集与标注成本低。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=86" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p86 3.3 添加更多数据</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BB%A5%E6%95%B0%E6%8D%AE%E4%B8%BA%E4%B8%AD%E5%BF%83%E7%9A%84%E6%96%B9%E6%B3%95.html">以数据为中心的方法</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA.html">数据增强</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%BF%81%E7%A7%BB%E5%AD%A6%E4%B9%A0.html">迁移学习</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87%E6%89%AB%E6%8F%8F.html"><small>上一张</small>学习率扫描</a><a class="next" href="../c/%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1.html"><small>下一张</small>密度估计</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

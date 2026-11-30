@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把用户参数与物品特征放在一起学习的平方误差加正则化目标函数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>协同过滤代价函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>协同过滤代价函数</h1><div class="aliases">collaborative filtering cost function · J(w · b · x) · 协同过滤成本函数 · 协同过滤目标函数</div><p class="lede">把用户参数与物品特征放在一起学习的平方误差加正则化目标函数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它由「学习用户参数」和「学习物品特征」两个代价函数合并而来，形式为对已评分对的平方误差加上对 w_j 与 x_i 的 L2 惩罚。与普通回归不同，这里的自变量既包含模型参数 w、b，也包含通常被视为输入的物品特征 x，三者同属待优化变量。最小化它即可同时得到用户偏好向量和物品特征向量。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练协同过滤模型</li><li>推导 w、b、x 的梯度下降更新式</li><li>解释为何协同过滤不需要人工设计物品特征</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>只对 r_ij=1 的用户—物品对求平方误差，未评分位置没有 y_ij 不参与求和</li><li>正则化同时作用于用户参数 w_j 和物品特征 x_i，偏置 b_j 通常不正则化</li><li>三种求和写法等价：Σ_j Σ_{i:r=1} = Σ_i Σ_{j:r=1} = Σ_{(i,j):r=1}</li><li>对 w_j、b_j、x_i 分别求偏导后按学习率 α 更新，可交替更新也可整体梯度下降</li><li>预测式为 ŷ_ij = w_jᵀx_i + b_j，误差项 e_ij = ŷ_ij − y_ij 是三个梯度公式的公共因子</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>若某物品没有任何评分，其特征学不出来；若某用户没有任何评分，其参数也学不出来。评分矩阵过于稀疏时该目标函数退化，需借助正则项、全局均值或冷启动策略兜底。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html">协同过滤</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%94%A8%E6%88%B7%E5%8F%82%E6%95%B0.html">用户参数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%A9%E5%93%81%E7%89%B9%E5%BE%81.html">物品特征</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E9%A1%B9.html">正则化项</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8C%87%E7%A4%BA%E5%8F%98%E9%87%8F%20r_ij.html">指示变量 r_ij</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么这个代价函数只对 r_ij=1 的样本对求和，而不是对全部用户—电影组合求和？</summary><div class="quiz-a">未评分处没有真实评分 y_ij，误差项无法定义；只有真实观测过的对才能提供监督信号。</div></details>
+<details class="quiz"><summary>如果把协同过滤代价函数里的 x_i 换成固定输入，它就退化成了什么模型？</summary><div class="quiz-a">退化成每个用户各训练一个线性回归（给定特征、只学 w_j 和 b_j）。</div></details>
+<details class="quiz"><summary>为什么偏置 b_j 一般不加正则项？</summary><div class="quiz-a">偏置只控制整体平移，不决定模型对特征的敏感度，惩罚它对防止过拟合几乎没有作用，还可能引入系统偏差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=121" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p121 1.3 协同过滤算法</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html"><small>上一张</small>协同过滤</a><a class="next" href="../c/%E5%9F%BA%E4%BA%8E%E5%86%85%E5%AE%B9%E7%9A%84%E8%BF%87%E6%BB%A4.html"><small>下一张</small>基于内容的过滤</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

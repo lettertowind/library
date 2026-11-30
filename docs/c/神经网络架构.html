@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="由隐藏层数量和每层神经元数量决定的网络结构">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>神经网络架构 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习</span></nav><article class="card"><h1>神经网络架构</h1><div class="aliases">Network architecture · architecture · 网络结构</div><p class="lede">由隐藏层数量和每层神经元数量决定的网络结构</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>构建网络前必须做出的结构选择：用几个隐藏层、每个隐藏层放几个神经元。这些选择直接影响学习算法的表现，属于需要经验与实验来决定的超参数层面决策。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>设计神经网络时确定层数与宽度</li><li>比较不同结构的模型效果</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>两个核心维度：隐藏层个数、每层神经元个数</li><li>架构不同，同一份数据的表现可能差别很大</li><li>架构选择没有唯一公式，依赖实验与经验</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>本节只指出架构重要，未给出具体的选择准则</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%B1%82%E6%84%9F%E7%9F%A5%E6%9C%BA.html">多层感知机</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>架构选择主要包含哪两个维度？</summary><div class="quiz-a">使用多少个隐藏层，以及每个隐藏层包含多少个神经元。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>架构选择是模型选择的一种。候选网络分别在训练集训练，用验证集比较 J_cv，选出后再用测试集评估。</p>
+<p>- 层数和每层隐藏单元数都属于架构</p>
+<p>- 不同架构用训练集分别拟合参数</p>
+<p>- 用验证集 J_cv 选择架构</p>
+<details class="quiz"><summary>三个候选神经网络应依据什么选最终架构？</summary><div class="quiz-a">验证集上的 J_cv 最低者。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=77" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p77 1.3 模型选择&amp;交叉验证测试集的训练方法</a> · 2026-11-30</p>
+<p>神经网络架构决定输入输出如何组织、信息如何流动。在 DQN 中，架构差异会显著影响推理次数和训练效率。原架构输入状态与动作、输出单个 Q 值；改进架构输入状态、输出所有离散动作的 Q 值向量。</p>
+<p>- DQN 原架构输入状态+动作，输出单个 Q 值</p>
+<p>- 改进架构输入状态，输出所有离散动作的 Q 值向量</p>
+<p>- 改进后每个状态动作选择只需 1 次推理</p>
+<details class="quiz"><summary>DQN 的两种网络架构在输入和输出上有什么核心区别？</summary><div class="quiz-a">原架构输入状态+动作、输出单个 Q；改进架构输入仅状态、输出全部动作的 Q 向量。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=146" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p146 3.4 算法改进：改进的神经网络架构</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=45" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p45 1.3 需求预测</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%A4%9A%E8%BE%93%E5%87%BA%20Q%20%E7%BD%91%E7%BB%9C.html">多输出 Q 网络</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%8F%8C%E5%A1%94%E6%A8%A1%E5%9E%8B.html">双塔模型</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%B1%82.html"><small>上一张</small>神经网络层</a><a class="next" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A1%A8%E8%BE%BE%E8%83%BD%E5%8A%9B.html"><small>下一张</small>神经网络表达能力</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

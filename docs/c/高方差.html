@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型对训练样本过度敏感，训练集稍有变化预测就大幅波动的状态。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>高方差 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>高方差</h1><div class="aliases">High variance · high variance</div><p class="lede">模型对训练样本过度敏感，训练集稍有变化预测就大幅波动的状态。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当模型自由度极高时，它会尽力穿过每一个训练点，于是把样本的随机扰动也学进去了。换一份略微不同的训练数据，拟合出的函数可能完全不同——这就是「预测的高变动性」，对应过拟合。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释过拟合模型为何不稳定、不可靠</li><li>判断增加数据量是否有帮助（对方差问题帮助大）</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>在本课程语境中，high variance ≈ 过拟合</li><li>两个工程师用略微不同的数据拟合同一高阶模型，会得到完全不同的预测</li><li>根源是自由度太高、把噪声当成规律学了进去</li><li>增加训练数据通常能显著缓解高方差</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>这里的「方差」指模型预测随训练集变化的波动性，不是统计学中随机变量的方差 σ²，也不是 Numpy/Pandas 里的方差计算。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%AB%98%E5%81%8F%E5%B7%AE.html">高偏差</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%8B%9F%E5%90%88.html">拟合</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>同一个四阶多项式，两份几乎一样的房价数据训练出的曲线差别巨大，说明什么？</summary><div class="quiz-a">说明模型具有高方差：它对训练集的细微扰动极度敏感，把噪声也拟合了，预测缺乏稳定性。</div></details>
+<details class="quiz"><summary>对高方差问题，增加数据量和减少特征哪个更对症？</summary><div class="quiz-a">两者都有效，但增加数据直接压制了「过度贴合个别样本」的倾向；减少特征或正则化则是从模型容量侧下手。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>高方差说明模型把训练集的噪声也学了进去，泛化能力差。它的信号不是 J_cv 的绝对值，而是 J_cv 与 J_train 之间的落差。</p>
+<p>- 判据：J_train 已达标，而 J_cv 明显更高、差距大</p>
+<p>- 解法一：获取更多训练数据</p>
+<p>- 解法二：加强正则化（如增大 L2 的 λ）</p>
+<details class="quiz"><summary>J_train = 1%，J_cv = 11%，这是哪一类问题？该怎么办？</summary><div class="quiz-a">高方差：训练误差已达到目标而交叉验证误差差距大，应优先收集更多数据或加强正则化。</div></details>
+<details class="quiz"><summary>为什么「继续加大网络」不是高方差的正确处方？</summary><div class="quiz-a">加大网络主要降低偏差（提高拟合能力），对已经过拟合的模型只会进一步放大方差，除非同时加强正则化。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=83" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p83 2.6 方差与偏差</a> · 2026-11-30</p>
+<p>高方差说明模型在训练集上表现较好，但泛化到交叉验证集时明显变差。通常用方差差距 J_cv − J_train 较大来识别，对应过拟合问题。</p>
+<p>- 核心信号：J_cv − J_train 大</p>
+<p>- 训练误差接近 baseline 时更值得关注</p>
+<p>- 可通过更多数据、正则化缓解</p>
+<details class="quiz"><summary>训练误差接近 baseline，但验证误差明显更高，主要问题是什么？</summary><div class="quiz-a">主要问题是高方差，因为模型泛化到验证集时误差显著上升。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=80" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p80 2.3 制定一个用于性能评估的基准</a> · 2026-11-30</p>
+<p>判据是 J_cv 远大于 J_train（≫）。训练集表现好、未见样本表现差，说明模型对训练数据噪声敏感。多项式次数太大是典型来源。</p>
+<p>- 核心判据：J_cv ≫ J_train</p>
+<p>- J_train 通常很低</p>
+<p>- 等价于过拟合</p>
+<details class="quiz"><summary>高方差的关键判据是什么？</summary><div class="quiz-a">J_cv 远大于 J_train。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=78" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p78 2.1 通过偏差与方法进行诊断</a> · 2026-11-30</p>
+<p>高方差时模型把训练集记得太死，学习曲线表现为 J_train 保持很低（甚至为 0、低于人类水平），而 J_cv 显著更高，两者之间存在大缺口。把曲线向右外推，J_cv 预期下降并逐渐逼近 J_train，因此增加训练数据是有效的改进方向。</p>
+<p>- 曲线特征：J_train 低，J_cv 显著高，缺口大</p>
+<p>- J_train 可能为 0 或低于人类水平，这是过拟合假象而非真超越</p>
+<p>- 外推曲线：J_cv 随 m_train 增大下降并趋近 J_train</p>
+<details class="quiz"><summary>某模型 J_train 低于人类水平但 J_cv 很高，可以直接说它超越人类了吗？</summary><div class="quiz-a">不能。低于人类水平的训练误差是过拟合造成的假象，泛化表现由 J_cv 决定。</div></details>
+<details class="quiz"><summary>高方差情形下为什么增加数据比高偏差情形更可能有效？</summary><div class="quiz-a">因为曲线外推显示 J_cv 会随 m_train 增大而下降并逼近 J_train，缺口可以被更多数据填平。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=81" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p81 2.4 学习曲线</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=37" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p37 4.1 过拟合问题</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE-%E6%96%B9%E5%B7%AE%E8%AF%8A%E6%96%AD%E9%85%8D%E6%96%B9.html">偏差-方差诊断配方</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E2%80%94%E6%96%B9%E5%B7%AE%E6%9D%83%E8%A1%A1.html">偏差—方差权衡</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%E6%96%B9%E5%B7%AE%E6%94%B9%E8%BF%9B%E6%8E%AA%E6%96%BD.html">偏差方差改进措施</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%90%8C%E6%97%B6%E5%AD%98%E5%9C%A8%E9%AB%98%E5%81%8F%E5%B7%AE%E4%B8%8E%E9%AB%98%E6%96%B9%E5%B7%AE.html">同时存在高偏差与高方差</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E6%AC%A1%E6%95%B0.html">多项式次数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%94%B6%E9%9B%86%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE.html">收集更多训练数据</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE%E5%B7%AE%E8%B7%9D.html">方差差距</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%8E%B7%E5%8F%96%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html">获取更多训练样本</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BF%87%E6%8B%9F%E5%90%88.html">过拟合</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%AB%98%E5%81%8F%E5%B7%AE.html">高偏差</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%AB%98%E5%81%8F%E5%B7%AE.html"><small>上一张</small>高偏差</a><a class="next" href="../c/%E9%B2%81%E6%A3%92%E6%80%A7.html"><small>下一张</small>鲁棒性</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

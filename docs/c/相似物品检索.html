@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用物品向量的平方欧氏距离，从目录中找出与目标最相似的若干物品。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>相似物品检索 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>相似物品检索</h1><div class="aliases">similar items retrieval · find similar items · 相关物品推荐 · 找相似物品</div><p class="lede">用物品向量的平方欧氏距离，从目录中找出与目标最相似的若干物品。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>模型训练完成后，电影向量本身就编码了『这部电影是什么样』。给定一部电影，遍历目录算它与其他电影向量的平方欧氏距离，取最小的前若干个，就得到相似电影列表。这个过程不需要重新训练，只是对已有向量做一次近邻搜索。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>用户正在浏览某物品时展示『相似推荐』</li><li>为大规模目录构建离线相似度表</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>检索准则：k* = argmin ‖v_m^(k) − v_m^(i)‖²，距离越小越相似</li><li>不需要重新训练模型，仅依赖已学到的物品向量</li><li>在线只展示前 10 或前 20 个最相似物品</li><li>是否用内积还是欧氏距离取决于向量是否已归一化，两者结论不一定一致</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>目录极大时逐一遍历成本高，实际系统会用近似最近邻索引替代精确扫描。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F.html">嵌入向量</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/L2%20%E8%8C%83%E6%95%B0.html">L2 范数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E7%A6%BB%E7%BA%BF%E9%A2%84%E8%AE%A1%E7%AE%97.html">离线预计算</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%9F%BA%E4%BA%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4%E7%9A%84%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95.html">基于内容过滤的深度学习方法</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么相似物品检索可以在模型训练完之后单独做，而不必改训练目标？</summary><div class="quiz-a">它不改变模型参数，只是利用已经学好的物品向量做一次几何近邻查询，属于推理阶段的后处理。</div></details>
+<details class="quiz"><summary>如果一个目录有百万部电影，逐对算距离会有什么问题？该如何应对？</summary><div class="quiz-a">计算量是平方级的，在线算不动；应离线批量预计算并缓存，或改用近似最近邻索引。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>协同过滤训练完成后，每个物品 i 都有一个学到的特征向量 x_i。要找与物品 i 相关的物品，就计算每个候选物品 k 与 i 的距离 d(i,k)=‖x_k−x_i‖²，按距离从小到大排序，取最小的 5 个或 10 个作为「相似商品/相关电影」推荐。</p>
+<p>- 距离公式：d(i,k)=Σ_l (x_k^(l) − x_i^(l))²，即 ‖x_k−x_i‖²</p>
+<p>- 距离越小越相似，排序后取 Top-K（如 5 或 10 个）</p>
+<p>- 前提是所有向量维度相同，x_k, x_i ∈ R^n</p>
+<details class="quiz"><summary>物品 i 的特征向量与某个候选 k 距离很小，能推出什么？</summary><div class="quiz-a">说明两者在学到的特征空间里位置接近，倾向于被同类用户喜欢，因此可作为相关物品推荐——但不代表某一维特征语义相同。</div></details>
+<details class="quiz"><summary>如果要找最相似的 10 个而不是 1 个，算法要改吗？</summary><div class="quiz-a">不用改，仍算全部距离，只是排序后取前 10 个，即 Top-K 检索。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=125" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p125 2.3 寻找相关特征</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=127" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p127 3.2 基于内容过滤的深度学习方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%9F%BA%E4%BA%8E%E5%86%85%E5%AE%B9%E8%BF%87%E6%BB%A4%E7%9A%84%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%96%B9%E6%B3%95.html">基于内容过滤的深度学习方法</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%A6%BB%E7%BA%BF%E9%A2%84%E8%AE%A1%E7%AE%97.html">离线预计算</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%94%B5%E5%BD%B1%E8%AF%84%E5%88%86%E9%A2%84%E6%B5%8B.html"><small>上一张</small>电影评分预测</a><a class="next" href="../c/%E7%A6%BB%E7%BA%BF%E9%A2%84%E8%AE%A1%E7%AE%97.html"><small>下一张</small>离线预计算</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="给参数加一个小扰动 ε，用代价变化量除以 ε 来估计偏导、验证解析梯度的方法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>数值梯度检查 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>数值梯度检查</h1><div class="aliases">gradient checking · numerical gradient check · 有限差分 · finite difference · 数值扰动法</div><p class="lede">给参数加一个小扰动 ε，用代价变化量除以 ε 来估计偏导、验证解析梯度的方法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>对某个参数单独加 ε 后重算前向代价，用 ΔJ/ε 近似该参数的偏导，再与反向传播算出的解析梯度对比。它实现简单、结果可信，但每个参数都要多算一次前向，训练时不可行，只用于调试和抽查。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>验证手写反向传播或自动微分实现是否正确</li><li>教学演示中直观展示偏导数的含义</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>用 ΔJ/ε 近似 ∂J/∂w，ε 通常取 0.01 量级</li><li>逐参数扰动复杂度约为 n×p，训练时不可接受</li><li>只用于梯度检查，不用于参数更新</li><li>ε 过大引入高阶项误差，过小则受数值精度影响</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只能验证梯度数值是否合理，不能替代反向传播做训练；对不可微点需谨慎。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">反向传播</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%AF%BC%E6%95%B0.html">偏导数</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把 w₁ 从 2 增到 2.01 后 J 从 2 增到约 2.06，据此估计 ∂J/∂w₁ 是多少？</summary><div class="quiz-a">约 6，因为 ΔJ/ε = 0.06/0.01 = 6。</div></details>
+<details class="quiz"><summary>为什么训练大型网络时不用数值扰动法求梯度？</summary><div class="quiz-a">每个参数都要额外做一次前向计算，参数多时开销约 n×p，远慢于反向传播的一次反向。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=74" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p74 5.3 大型神经网络案例（选修）</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%94%B6%E9%9B%86%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE.html"><small>上一张</small>收集更多训练数据</a><a class="next" href="../c/%E6%95%B0%E5%80%BC%E6%A2%AF%E5%BA%A6%E6%A3%80%E9%AA%8C.html"><small>下一张</small>数值梯度检验</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

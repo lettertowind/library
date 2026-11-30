@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="给定上文预测下一个词的自监督训练目标，形式上最大化条件概率对数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>下一词预测 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>自然语言处理</span></nav><article class="card"><h1>下一词预测</h1><div class="aliases">Next word prediction · next-token prediction · 语言建模目标</div><p class="lede">给定上文预测下一个词的自监督训练目标，形式上最大化条件概率对数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>下一词预测把语言建模写成最大化 ∑log P(w_t | 上下文)。视频强调它不是浅层的词频统计：要做好预测，模型必须掌握句法结构、语义角色和世界知识。但它也不等于解决所有 AI 问题。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练自回归语言模型</li><li>作为评估语言模型能力的核心目标</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>目标形式：最大化给定上下文时下一词的条件概率对数</li><li>高质量预测隐含句法、语义与世界知识</li><li>「只会统计下一词所以没有理解」是不完整的说法</li><li>不能解决数学洞察、三维机械推理等非语言问题</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>下一词预测擅长语言分布建模，但不等同于通用推理能力。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">自监督学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/GPT.html">GPT</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8E%A9%E7%A0%81%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html">掩码语言模型</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>如果有人主张「下一词预测只是统计词频，模型不可能理解语言」，你会怎么反驳？</summary><div class="quiz-a">要准确预测下一词，模型必须隐式掌握句法搭配、语义角色和常识（否则在长尾上下文上预测失败），因此该目标对表示能力的要求远高于词频统计；但也要承认它不覆盖所有 AI 问题。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=105" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p105 （选修）Andrew Ng 和 Chris Manning 谈自然语言处理</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A9%E7%A0%81%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html">掩码语言模型</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/NAIRR%EF%BC%88%E5%9B%BD%E5%AE%B6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E7%A0%94%E7%A9%B6%E8%B5%84%E6%BA%90%EF%BC%89.html"><small>上一张</small>NAIRR（国家人工智能研究资源）</a><a class="next" href="../c/%E6%8E%A9%E7%A0%81%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html"><small>下一张</small>掩码语言模型</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="模型在训练集上的平均损失，衡量对已见数据的拟合程度。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>训练误差 J_train · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>训练误差 J_train</h1><div class="aliases">J_train · training error · Jtrain</div><p class="lede">模型在训练集上的平均损失，衡量对已见数据的拟合程度。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>它是诊断偏差的主要信号：J_train 相对基线很高，说明模型连训练数据都没拟合好，属于高偏差/欠拟合。单独看它没有意义，必须与 J_cv 或基线比较。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断是否高偏差（欠拟合）</li><li>与 J_cv 对比判断是否高方差</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>随正则化参数 λ 增大，J_train 倾向上升</li><li>J_train 高 ≈ 高偏差；J_train 低而 J_cv 高 ≈ 高方差</li><li>不同任务、不同数据规模的 J_train 数值不可直接比较</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不能单独用来评价模型好坏，也不宜跨数据集横向比较绝对数值。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE%20J_cv.html">交叉验证误差 J_cv</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%81%8F%E5%B7%AE%EF%BC%88Bias%EF%BC%89.html">偏差（Bias）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8B%9F%E5%90%88.html">拟合</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>J_train 很高但 J_cv 也很高且两者接近，说明什么问题？</summary><div class="quiz-a">高偏差、欠拟合——模型太简单或正则化过强，加数据没用，应增大模型复杂度或减小 λ。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=79" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p79 2.2 正则化、偏差、方差</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BA%A4%E5%8F%89%E9%AA%8C%E8%AF%81%E8%AF%AF%E5%B7%AE%20J_cv.html">交叉验证误差 J_cv</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%9F%BA%E5%87%86%E6%80%A7%E8%83%BD%E6%B0%B4%E5%B9%B3.html">基准性能水平</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%AD%E7%BB%83%E8%AF%AF%E5%B7%AE.html"><small>上一张</small>训练误差</a><a class="next" href="../c/%E8%AE%AD%E7%BB%83%E9%9B%86.html"><small>下一张</small>训练集</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

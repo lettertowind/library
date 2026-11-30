@@ -1,0 +1,1006 @@
+{
+  "language": "en",
+  "full_text": "In some applications, when you take an action, the outcome is not always completely reliable. For example, if you command your Mars rover to go left, maybe there's a little bit of a rock slide, or maybe the floor's really slippery, and so it slips and goes in the wrong direction. In practice, many robots don't always manage to do exactly what you tell them, because the wind blowing and off-course and the wheels slipping or something else. So there's a generalization of the reinforcement learning framework we've talked about so far, which models random or still costly environments. In this optional video, we'll talk about how these reinforcement learning problems work. Continuing with our simplified Mars rover example, let's say you take the action and command it to go left. Once the time will succeed, but what if 10% of the time or 0.1 to the time, it actually ends up accidentally slipping and going in the opposite direction. So if you command it to go left, it has a 90% chance with 0.9 chance of correctly going in the left direction, but the 0.1 chance of actually heading to the right. So that it has a 90% chance of ending up in the state. We, in this example, and a 10% chance of ending up in state 5. Conversely, if you were to command it to go right and take the action right, it has a 0.9 chance of ending up in state 5 and a 0.1 chance of ending up in state 3. This would be an example of a stochastic environment. Let's see what happens in this reinforcement learning problem. Let's say you use this policy shown here where you go left in state 2, 3 and 4 and go right or try to go right in state 5. If you were to start in state 4 and you were to follow this policy, then the actual sequence of states you visit may be random. For example, in state 4 you will go left and maybe you're a little bit lucky and it actually gets a state 3 and then you try to go left again and maybe it actually gets there. You try to go left again and it gets to that state. If this is what happens, you end up with the sequence of a was 0, 0, 0, 100. But if you were to try this exact same policy a second time, maybe you are a little less lucky. The second time you start here, try to go left and say it succeeds. So get 0 from state 4, 0 from state 3, here you're tired to go left but you got unlucky this time and the robot slips and ends up heading back to state 4 instead and then you are tired to go left, then left, then left and eventually gets to that reward of 100. In that case, this will be the sequence of rewards you observe because 1, 4, 3, back to 4, 3, 2, then 1. Or as even possible, if you tell it from state 4 to go left following the policy, you may get unlucky even on the first step and you end up going to state 5 because it slipped and then state 5 you command it to go right and it succeeds as you end up here and in this case, the sequence of rewards you see will be 0, 0, 40 because you went from 4 to 5 and then state 6. We had previously written out the return as this sum of discounted rewards but when the reinforcement learning problem is so cost-take, there isn't one sequence of rewards that you see for sure instead you see the sequence of different rewards. So in a stochastic reinforcement learning problem, what we're interested in is not maximizing the return because that's a random number. What we're interested in is maximizing the average value of the sum of discounted rewards and by average value, I mean if you were to take your policy and try it out a thousand times or a hundred thousand times or a million times, you get lots of different rewards sequences like that and if you were to take the average overall of these different sequences of the sum of discounted rewards, then that's what we call the expected return. Is statistics the term expected is just another way of saying average, but what this means is we want to maximize what we expect to get. Now on average, in terms of the sum of discounted rewards, the mathematical notation for this is to write this as e, e says the expected value of r1 plus gamma r2 plus and so on. So the job of reinforcement learning algorithm is to choose a policy pie to maximize the average or the expected sum of discounted rewards. So to summarize, when you have a stochastic reinforcement learning problem or a stochastic mark-off decision process, the goal is to choose a policy that is when action A to take and state S, so it's a maximize the expected return. So the last way that this changes what we've talked about is it modifies domain equation a little bit. So here's domain equation, exactly as we've written down, but the difference now is that when you take the action A and state S, the next state S prime you get to is random. When you're in state V and you try to go left, the next state S prime, it could be the state 2 or it could be the state 4. So S prime is now random, which is why we also put an average operator or an expected operator here. So we say that the total return from state S taking action A once in a behaving optimally is equal to the reward you get right away, also called the immediate reward plus the discomfort to gamma plus what you expect to get on average of the future returns. If you want to shop a new intuition about what happens with these stochastic reinforcement learning problems, you go back to the optional lab that I showed you just now, where this parameter misstep problem, this step probability is the probability of you must rover going in the opposite direction, then you had commanded it to. So if we set the step prompt to be 0.1 and we execute the notebook and so these numbers appear, the optimal return, if you were to take the best possible actions, take this optal policy, but the robot were to step in the wrong direction 10% of the time and these are the queue values for the stochastic on dp. Notice that these values are now a little bit lower, because you can't control the robot as well as before, the queue values as well as the optal returns have gone down a bit. And in fact, if you were to increase the misstep probability, say 40% of the time, the robot doesn't even go into the direction you're commanded it to, only 60% of the time, it goes when you told it to, then these values end up even lower, because the degree of control over the robot has decreased. So, encourage you to play with the optional lab and change the value of the misstep probability and see how the effects the optal return or the optal expected return as well as the queue values queue of SA. Now, in everything we've done so far we've been using this Markov decision process, this Mars rover, with just six states. For many practical applications, the number of states will be much larger. In the next video, we'll take the reinforcement learning or Markov decision process framework with talk about so far and generalize it to this much richer and maybe even more interesting to the problems with much larger and the physical with continuous SA spaces. Let's take a look at that in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 9.0,
+      "text": "In some applications, when you take an action, the outcome is not always completely reliable."
+    },
+    {
+      "start": 9.0,
+      "end": 13.84,
+      "text": "For example, if you command your Mars rover to go left, maybe there's a little bit of"
+    },
+    {
+      "start": 13.84,
+      "end": 17.76,
+      "text": "a rock slide, or maybe the floor's really slippery, and so it slips and goes in the"
+    },
+    {
+      "start": 17.76,
+      "end": 19.32,
+      "text": "wrong direction."
+    },
+    {
+      "start": 19.32,
+      "end": 24.92,
+      "text": "In practice, many robots don't always manage to do exactly what you tell them, because"
+    },
+    {
+      "start": 24.92,
+      "end": 28.76,
+      "text": "the wind blowing and off-course and the wheels slipping or something else."
+    },
+    {
+      "start": 28.76,
+      "end": 33.32,
+      "text": "So there's a generalization of the reinforcement learning framework we've talked about so"
+    },
+    {
+      "start": 33.32,
+      "end": 38.08,
+      "text": "far, which models random or still costly environments."
+    },
+    {
+      "start": 38.08,
+      "end": 43.160000000000004,
+      "text": "In this optional video, we'll talk about how these reinforcement learning problems work."
+    },
+    {
+      "start": 43.160000000000004,
+      "end": 48.52,
+      "text": "Continuing with our simplified Mars rover example, let's say you take the action and"
+    },
+    {
+      "start": 48.52,
+      "end": 51.2,
+      "text": "command it to go left."
+    },
+    {
+      "start": 51.2,
+      "end": 57.160000000000004,
+      "text": "Once the time will succeed, but what if 10% of the time or 0.1 to the time, it actually"
+    },
+    {
+      "start": 57.160000000000004,
+      "end": 63.120000000000005,
+      "text": "ends up accidentally slipping and going in the opposite direction."
+    },
+    {
+      "start": 63.120000000000005,
+      "end": 69.24000000000001,
+      "text": "So if you command it to go left, it has a 90% chance with 0.9 chance of correctly going"
+    },
+    {
+      "start": 69.24000000000001,
+      "end": 74.84,
+      "text": "in the left direction, but the 0.1 chance of actually heading to the right."
+    },
+    {
+      "start": 74.84,
+      "end": 78.36,
+      "text": "So that it has a 90% chance of ending up in the state."
+    },
+    {
+      "start": 78.36,
+      "end": 83.0,
+      "text": "We, in this example, and a 10% chance of ending up in state 5."
+    },
+    {
+      "start": 83.0,
+      "end": 88.36,
+      "text": "Conversely, if you were to command it to go right and take the action right, it has"
+    },
+    {
+      "start": 88.36,
+      "end": 96.44,
+      "text": "a 0.9 chance of ending up in state 5 and a 0.1 chance of ending up in state 3."
+    },
+    {
+      "start": 96.44,
+      "end": 101.03999999999999,
+      "text": "This would be an example of a stochastic environment."
+    },
+    {
+      "start": 101.03999999999999,
+      "end": 105.28,
+      "text": "Let's see what happens in this reinforcement learning problem."
+    },
+    {
+      "start": 105.28,
+      "end": 113.88,
+      "text": "Let's say you use this policy shown here where you go left in state 2, 3 and 4 and"
+    },
+    {
+      "start": 113.88,
+      "end": 117.08,
+      "text": "go right or try to go right in state 5."
+    },
+    {
+      "start": 117.08,
+      "end": 124.08,
+      "text": "If you were to start in state 4 and you were to follow this policy, then the actual sequence"
+    },
+    {
+      "start": 124.08,
+      "end": 127.44,
+      "text": "of states you visit may be random."
+    },
+    {
+      "start": 127.44,
+      "end": 134.44,
+      "text": "For example, in state 4 you will go left and maybe you're a little bit lucky and it actually"
+    },
+    {
+      "start": 134.44,
+      "end": 139.92,
+      "text": "gets a state 3 and then you try to go left again and maybe it actually gets there."
+    },
+    {
+      "start": 139.92,
+      "end": 143.72,
+      "text": "You try to go left again and it gets to that state."
+    },
+    {
+      "start": 143.72,
+      "end": 151.16,
+      "text": "If this is what happens, you end up with the sequence of a was 0, 0, 0, 100."
+    },
+    {
+      "start": 151.16,
+      "end": 156.48,
+      "text": "But if you were to try this exact same policy a second time, maybe you are a little less"
+    },
+    {
+      "start": 156.48,
+      "end": 157.48,
+      "text": "lucky."
+    },
+    {
+      "start": 157.48,
+      "end": 161.76,
+      "text": "The second time you start here, try to go left and say it succeeds."
+    },
+    {
+      "start": 161.76,
+      "end": 167.04,
+      "text": "So get 0 from state 4, 0 from state 3, here you're tired to go left but you got unlucky"
+    },
+    {
+      "start": 167.04,
+      "end": 172.67999999999998,
+      "text": "this time and the robot slips and ends up heading back to state 4 instead and then you"
+    },
+    {
+      "start": 172.67999999999998,
+      "end": 178.64,
+      "text": "are tired to go left, then left, then left and eventually gets to that reward of 100."
+    },
+    {
+      "start": 178.64,
+      "end": 184.39999999999998,
+      "text": "In that case, this will be the sequence of rewards you observe because 1, 4, 3, back"
+    },
+    {
+      "start": 184.39999999999998,
+      "end": 187.12,
+      "text": "to 4, 3, 2, then 1."
+    },
+    {
+      "start": 187.12,
+      "end": 192.16,
+      "text": "Or as even possible, if you tell it from state 4 to go left following the policy, you"
+    },
+    {
+      "start": 192.16,
+      "end": 197.76,
+      "text": "may get unlucky even on the first step and you end up going to state 5 because it slipped"
+    },
+    {
+      "start": 197.76,
+      "end": 202.36,
+      "text": "and then state 5 you command it to go right and it succeeds as you end up here and in"
+    },
+    {
+      "start": 202.36,
+      "end": 208.92000000000002,
+      "text": "this case, the sequence of rewards you see will be 0, 0, 40 because you went from 4 to 5"
+    },
+    {
+      "start": 208.92000000000002,
+      "end": 210.8,
+      "text": "and then state 6."
+    },
+    {
+      "start": 210.84,
+      "end": 219.88000000000002,
+      "text": "We had previously written out the return as this sum of discounted rewards but when the"
+    },
+    {
+      "start": 219.88000000000002,
+      "end": 225.0,
+      "text": "reinforcement learning problem is so cost-take, there isn't one sequence of rewards"
+    },
+    {
+      "start": 225.0,
+      "end": 229.96,
+      "text": "that you see for sure instead you see the sequence of different rewards."
+    },
+    {
+      "start": 229.96,
+      "end": 237.32000000000002,
+      "text": "So in a stochastic reinforcement learning problem, what we're interested in is not maximizing"
+    },
+    {
+      "start": 237.32000000000002,
+      "end": 240.24,
+      "text": "the return because that's a random number."
+    },
+    {
+      "start": 240.24,
+      "end": 246.88,
+      "text": "What we're interested in is maximizing the average value of the sum of discounted rewards"
+    },
+    {
+      "start": 246.88,
+      "end": 253.08,
+      "text": "and by average value, I mean if you were to take your policy and try it out a thousand times"
+    },
+    {
+      "start": 253.08,
+      "end": 257.40000000000003,
+      "text": "or a hundred thousand times or a million times, you get lots of different rewards sequences"
+    },
+    {
+      "start": 257.40000000000003,
+      "end": 263.04,
+      "text": "like that and if you were to take the average overall of these different sequences of the"
+    },
+    {
+      "start": 263.04,
+      "end": 269.12,
+      "text": "sum of discounted rewards, then that's what we call the expected return."
+    },
+    {
+      "start": 269.12,
+      "end": 276.12,
+      "text": "Is statistics the term expected is just another way of saying average, but what this means"
+    },
+    {
+      "start": 276.12,
+      "end": 280.8,
+      "text": "is we want to maximize what we expect to get."
+    },
+    {
+      "start": 280.8,
+      "end": 286.44,
+      "text": "Now on average, in terms of the sum of discounted rewards, the mathematical notation for"
+    },
+    {
+      "start": 286.44,
+      "end": 297.44,
+      "text": "this is to write this as e, e says the expected value of r1 plus gamma r2 plus and so on."
+    },
+    {
+      "start": 297.48,
+      "end": 303.32,
+      "text": "So the job of reinforcement learning algorithm is to choose a policy pie to maximize"
+    },
+    {
+      "start": 303.32,
+      "end": 307.88,
+      "text": "the average or the expected sum of discounted rewards."
+    },
+    {
+      "start": 307.88,
+      "end": 313.12,
+      "text": "So to summarize, when you have a stochastic reinforcement learning problem or a stochastic"
+    },
+    {
+      "start": 313.12,
+      "end": 318.52,
+      "text": "mark-off decision process, the goal is to choose a policy that is when action A to take"
+    },
+    {
+      "start": 318.52,
+      "end": 322.4,
+      "text": "and state S, so it's a maximize the expected return."
+    },
+    {
+      "start": 322.40000000000003,
+      "end": 328.36,
+      "text": "So the last way that this changes what we've talked about is it modifies domain equation"
+    },
+    {
+      "start": 328.36,
+      "end": 329.72,
+      "text": "a little bit."
+    },
+    {
+      "start": 329.72,
+      "end": 335.00000000000006,
+      "text": "So here's domain equation, exactly as we've written down, but the difference now is that"
+    },
+    {
+      "start": 335.00000000000006,
+      "end": 340.64000000000004,
+      "text": "when you take the action A and state S, the next state S prime you get to is random."
+    },
+    {
+      "start": 340.64000000000004,
+      "end": 345.20000000000005,
+      "text": "When you're in state V and you try to go left, the next state S prime, it could be the"
+    },
+    {
+      "start": 345.2,
+      "end": 349.12,
+      "text": "state 2 or it could be the state 4."
+    },
+    {
+      "start": 349.12,
+      "end": 356.32,
+      "text": "So S prime is now random, which is why we also put an average operator or an expected"
+    },
+    {
+      "start": 356.32,
+      "end": 358.15999999999997,
+      "text": "operator here."
+    },
+    {
+      "start": 358.15999999999997,
+      "end": 365.2,
+      "text": "So we say that the total return from state S taking action A once in a behaving optimally"
+    },
+    {
+      "start": 365.2,
+      "end": 370.32,
+      "text": "is equal to the reward you get right away, also called the immediate reward plus the"
+    },
+    {
+      "start": 370.4,
+      "end": 378.64,
+      "text": "discomfort to gamma plus what you expect to get on average of the future returns."
+    },
+    {
+      "start": 378.64,
+      "end": 385.2,
+      "text": "If you want to shop a new intuition about what happens with these stochastic reinforcement"
+    },
+    {
+      "start": 385.2,
+      "end": 391.52,
+      "text": "learning problems, you go back to the optional lab that I showed you just now, where this"
+    },
+    {
+      "start": 391.52,
+      "end": 398.15999999999997,
+      "text": "parameter misstep problem, this step probability is the probability of you must rover going"
+    },
+    {
+      "start": 398.16,
+      "end": 401.28000000000003,
+      "text": "in the opposite direction, then you had commanded it to."
+    },
+    {
+      "start": 401.28000000000003,
+      "end": 408.88000000000005,
+      "text": "So if we set the step prompt to be 0.1 and we execute the notebook and so these numbers"
+    },
+    {
+      "start": 408.88000000000005,
+      "end": 416.88,
+      "text": "appear, the optimal return, if you were to take the best possible actions, take this"
+    },
+    {
+      "start": 416.88,
+      "end": 424.56,
+      "text": "optal policy, but the robot were to step in the wrong direction 10% of the time and these are"
+    },
+    {
+      "start": 424.56,
+      "end": 427.52,
+      "text": "the queue values for the stochastic on dp."
+    },
+    {
+      "start": 427.52,
+      "end": 432.64,
+      "text": "Notice that these values are now a little bit lower, because you can't control the robot"
+    },
+    {
+      "start": 432.64,
+      "end": 438.32,
+      "text": "as well as before, the queue values as well as the optal returns have gone down a bit."
+    },
+    {
+      "start": 438.32,
+      "end": 444.8,
+      "text": "And in fact, if you were to increase the misstep probability, say 40% of the time, the robot"
+    },
+    {
+      "start": 444.8,
+      "end": 449.6,
+      "text": "doesn't even go into the direction you're commanded it to, only 60% of the time, it goes"
+    },
+    {
+      "start": 449.6,
+      "end": 455.20000000000005,
+      "text": "when you told it to, then these values end up even lower, because the degree of control"
+    },
+    {
+      "start": 455.20000000000005,
+      "end": 460.96000000000004,
+      "text": "over the robot has decreased. So, encourage you to play with the optional lab and change"
+    },
+    {
+      "start": 460.96000000000004,
+      "end": 467.36,
+      "text": "the value of the misstep probability and see how the effects the optal return or the optal"
+    },
+    {
+      "start": 467.36,
+      "end": 475.04,
+      "text": "expected return as well as the queue values queue of SA. Now, in everything we've done so far"
+    },
+    {
+      "start": 475.12,
+      "end": 481.04,
+      "text": "we've been using this Markov decision process, this Mars rover, with just six states."
+    },
+    {
+      "start": 481.6,
+      "end": 486.32,
+      "text": "For many practical applications, the number of states will be much larger."
+    },
+    {
+      "start": 486.32,
+      "end": 491.92,
+      "text": "In the next video, we'll take the reinforcement learning or Markov decision process framework"
+    },
+    {
+      "start": 491.92,
+      "end": 496.96000000000004,
+      "text": "with talk about so far and generalize it to this much richer and maybe even more interesting"
+    },
+    {
+      "start": 496.96000000000004,
+      "end": 502.32000000000005,
+      "text": "to the problems with much larger and the physical with continuous SA spaces."
+    },
+    {
+      "start": 502.32000000000005,
+      "end": 504.40000000000003,
+      "text": "Let's take a look at that in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9961203932762146,
+    "duration": 504.778625,
+    "duration_after_vad": 504.778625,
+    "all_language_probs": [
+      [
+        "en",
+        0.9961203932762146
+      ],
+      [
+        "cy",
+        0.000929730711504817
+      ],
+      [
+        "zh",
+        0.0007580877281725407
+      ],
+      [
+        "ko",
+        0.00033891561906784773
+      ],
+      [
+        "ms",
+        0.00028772777295671403
+      ],
+      [
+        "la",
+        0.00026460454682819545
+      ],
+      [
+        "ja",
+        0.000262241082964465
+      ],
+      [
+        "nn",
+        0.00014828254643362015
+      ],
+      [
+        "pt",
+        0.0001024677258101292
+      ],
+      [
+        "fr",
+        8.462561527267098e-05
+      ],
+      [
+        "de",
+        8.359974162885919e-05
+      ],
+      [
+        "pl",
+        5.890717511647381e-05
+      ],
+      [
+        "th",
+        5.5346979934256524e-05
+      ],
+      [
+        "nl",
+        4.59213370049838e-05
+      ],
+      [
+        "km",
+        3.599594492698088e-05
+      ],
+      [
+        "es",
+        3.4876688005169854e-05
+      ],
+      [
+        "bo",
+        3.437837222008966e-05
+      ],
+      [
+        "fi",
+        2.960632264148444e-05
+      ],
+      [
+        "mi",
+        2.6087873266078532e-05
+      ],
+      [
+        "tl",
+        2.5831835955614224e-05
+      ],
+      [
+        "vi",
+        2.5624456611694768e-05
+      ],
+      [
+        "hu",
+        2.359883910685312e-05
+      ],
+      [
+        "ar",
+        1.936525950441137e-05
+      ],
+      [
+        "sv",
+        1.7588536138646305e-05
+      ],
+      [
+        "haw",
+        1.4940158507670276e-05
+      ],
+      [
+        "id",
+        1.3389691957854666e-05
+      ],
+      [
+        "it",
+        1.2671919648710173e-05
+      ],
+      [
+        "ru",
+        1.2172574315627571e-05
+      ],
+      [
+        "hi",
+        1.155063000624068e-05
+      ],
+      [
+        "sl",
+        9.287195098295342e-06
+      ],
+      [
+        "da",
+        8.814298780635e-06
+      ],
+      [
+        "jw",
+        8.710678230272606e-06
+      ],
+      [
+        "no",
+        8.545465789211448e-06
+      ],
+      [
+        "tr",
+        6.678498721157666e-06
+      ],
+      [
+        "el",
+        5.465208687382983e-06
+      ],
+      [
+        "my",
+        5.163131390872877e-06
+      ],
+      [
+        "fa",
+        5.144714123161975e-06
+      ],
+      [
+        "he",
+        4.956057182425866e-06
+      ],
+      [
+        "bn",
+        4.794440883415518e-06
+      ],
+      [
+        "ur",
+        4.573425940179732e-06
+      ],
+      [
+        "uk",
+        3.941813702112995e-06
+      ],
+      [
+        "sn",
+        3.9003289202810265e-06
+      ],
+      [
+        "af",
+        3.6151632230030373e-06
+      ],
+      [
+        "cs",
+        3.1046561161929276e-06
+      ],
+      [
+        "ta",
+        2.4456448954879306e-06
+      ],
+      [
+        "br",
+        2.4311391371156787e-06
+      ],
+      [
+        "mn",
+        1.9273663838248467e-06
+      ],
+      [
+        "yi",
+        1.900337565530208e-06
+      ],
+      [
+        "sw",
+        1.8445649629938998e-06
+      ],
+      [
+        "lv",
+        1.7746300500220968e-06
+      ],
+      [
+        "bg",
+        1.7661089941611863e-06
+      ],
+      [
+        "ro",
+        1.7034240045177285e-06
+      ],
+      [
+        "yo",
+        1.6869132650754182e-06
+      ],
+      [
+        "sa",
+        1.5681201830375358e-06
+      ],
+      [
+        "is",
+        1.3906069398217369e-06
+      ],
+      [
+        "bs",
+        1.2547366168291774e-06
+      ],
+      [
+        "ca",
+        1.2278467238502344e-06
+      ],
+      [
+        "si",
+        1.1261199688306078e-06
+      ],
+      [
+        "az",
+        8.37393827168853e-07
+      ],
+      [
+        "fo",
+        8.304153311655682e-07
+      ],
+      [
+        "hr",
+        8.266802069556434e-07
+      ],
+      [
+        "sq",
+        6.782651098546921e-07
+      ],
+      [
+        "hy",
+        5.94375023865723e-07
+      ],
+      [
+        "et",
+        5.621899390462204e-07
+      ],
+      [
+        "ml",
+        5.26244775755913e-07
+      ],
+      [
+        "sr",
+        4.954150654157274e-07
+      ],
+      [
+        "eu",
+        4.947233378516103e-07
+      ],
+      [
+        "mt",
+        4.921479330732836e-07
+      ],
+      [
+        "ht",
+        4.823988319913042e-07
+      ],
+      [
+        "ne",
+        4.77194475934084e-07
+      ],
+      [
+        "lt",
+        4.531493118520302e-07
+      ],
+      [
+        "ps",
+        4.239041402342991e-07
+      ],
+      [
+        "gl",
+        4.1340456391480984e-07
+      ],
+      [
+        "oc",
+        3.798269005983457e-07
+      ],
+      [
+        "te",
+        2.627498645324522e-07
+      ],
+      [
+        "sk",
+        2.3224508538532973e-07
+      ],
+      [
+        "pa",
+        1.677855436810205e-07
+      ],
+      [
+        "mk",
+        1.5580573631268635e-07
+      ],
+      [
+        "mr",
+        1.4686330018776061e-07
+      ],
+      [
+        "be",
+        1.32585313394884e-07
+      ],
+      [
+        "lo",
+        1.0742115108541839e-07
+      ],
+      [
+        "as",
+        8.492786207625613e-08
+      ],
+      [
+        "am",
+        7.525827783183558e-08
+      ],
+      [
+        "gu",
+        6.988933876073133e-08
+      ],
+      [
+        "kk",
+        6.384237138945537e-08
+      ],
+      [
+        "sd",
+        6.066789381975468e-08
+      ],
+      [
+        "ka",
+        3.74864228547267e-08
+      ],
+      [
+        "kn",
+        1.8470856844032824e-08
+      ],
+      [
+        "so",
+        1.3974589485599154e-08
+      ],
+      [
+        "ln",
+        1.1539183830677757e-08
+      ],
+      [
+        "tt",
+        6.106536609706836e-09
+      ],
+      [
+        "lb",
+        5.653884915801655e-09
+      ],
+      [
+        "tg",
+        3.964582884208312e-09
+      ],
+      [
+        "ha",
+        2.0433124081620235e-09
+      ],
+      [
+        "su",
+        1.0950234052842234e-09
+      ],
+      [
+        "mg",
+        5.385226153897804e-10
+      ],
+      [
+        "ba",
+        3.1058047800236466e-10
+      ],
+      [
+        "tk",
+        2.9079219587835325e-10
+      ],
+      [
+        "uz",
+        5.468650879358883e-11
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="混淆矩阵中按预测正误与真实类别组合出的四个样本计数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>TPFPFNTN 四项计数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>TPFPFNTN 四项计数</h1><div class="aliases">TP · FP · FN · TN · true positive · false positive · 真阳性 · 假阳性 · 假阴性 · 真阴性</div><p class="lede">混淆矩阵中按预测正误与真实类别组合出的四个样本计数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>TP 是预测正且真实正，FP 是预测正但真实负（误报），FN 是预测负但真实正（漏报），TN 是预测负且真实负。命名规则是：第一个词表示预测对不对，第二个词表示预测成了什么类。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>手工统计小数据集上的模型表现</li><li>推导 precision、recall、accuracy 的分子分母</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>TP=#{Y=1, Ŷ=1}；TN=#{Y=0, Ŷ=0}</li><li>FP=#{Y=0, Ŷ=1}，即误报、假警报</li><li>FN=#{Y=1, Ŷ=0}，即漏报，罕见病场景中最危险</li><li>校验恒等式：TP+FP+FN+TN=样本总数</li><li>实际正类数=TP+FN；预测正类数=TP+FP</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>命名以「预测结果」为主语，容易与真实类别混淆；记法是 True/False 修饰 Positive/Negative。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5.html">混淆矩阵</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>患者实际没病但模型预测有病，属于哪一项？对 precision 还是 recall 有害？</summary><div class="quiz-a">FP（假阳性），它会拉低 precision（进入分母 TP+FP），不影响 recall。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=90" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p90 4.1 倾斜数据集的误差指标</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/Softmax%20%E5%9B%9E%E5%BD%92.html"><small>上一张</small>Softmax 回归</a><a class="next" href="../c/XGBoost.html"><small>下一张</small>XGBoost</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

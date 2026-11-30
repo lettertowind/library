@@ -1,0 +1,891 @@
+{
+  "language": "en",
+  "full_text": "In order to implement the linear regression, the first key step is for us to define something called a cost function. This is something we'll build in this video. And the cost function will tell us how well the model is doing so that we can try to get it to do better. Let's look at what this means. Recall that you have a training set that contains input features x and output targets y. And the model you're going to use to fit this training set is this linear function fwp of x equals w times x plus b. To introduce a little bit more terminology, the w and b are called the parameters of the model. In machine learning, parameters of the model are the variables you can adjust during training in order to improve the model. Sometimes, you also hear the parameters w and b referred to as coefficients or as weights. Now, let's take a look at what these parameters w and b do. Depending on the values you chosen for w and b, you get a different function f of x, which generates a different line on the ground. And remember that we can write f of x as a short hand for fwp of x. We're going to take a look at some plots of f of x on the chart. Maybe you're already familiar with drawing lines on charts, but even if this is a review for you, I hope this will help you build intuition on how w and b the parameters determine f. When w is equal to 0 and b is equal to 1.5, then f looks like this horizontal line. In this case, the function f of x is 0 times x plus 1.5. So f is always a constant value. It always predicts 1.5 for the estimated value of y. So y hat is always equal to b. And here b is also called the y into set, because that's where crosses the vertical axis or the y axis on the graph. As a second example, if w is 0.5 and b is equal to 0, then f of x is 0.5 times x. When x is 0, the prediction is also 0. And when x is 2, then the prediction is 0.5 times 2, which is 1. So you get a line that looks like this. And notice that the slope is 0.5 divided by 1. So the value of w gives you the slope of the line, which is 0.5. And finally, if w equals 0.5 and b equals 1, then f of x is 0.5 times x plus 1. And when x is 0, then f of x equals b, which is 1. So the line intersects the vertical axis at b, the y into set. Also, when x is 2, then f of x is 2. So the line looks like this. Again, the slope is 0.5 divided by 1. So the value of w gives you the slope, which is 0.5. Recall that you have a training set, like the one shown here. With linear regression, what you want to do is to choose values for the parameters w and b. So the straight line you get from the function f, somehow fits the data well, like maybe this line shown here. And when I say that the line fits the data, visually you can think of this to mean that the line defined by f is roughly passing through or somewhat close to the training examples has compared to other possible lines, the notice close to these points. And just to remind you of some notation, a training example, like this point here, is defined by x super strip i, y super strip i, where y is the target. For a given input x i, the function f also makes a predictive value for y, and the value that it predicts for y is y hat i shown here. For our choice of a model, f of x i is w times x i plus b. State it differently, the prediction y hat i is f of w b of x i, where for the model we're using, f of x i is equal to w x i plus b. So now the question is, how do you find values for w and b so the prediction y hat i is close to the true target y i for may or may be all training examples x i y i. To answer that question, let's first take a look at how to measure how well a line fits the training data. To do that, we're going to construct our cost function. The cost function takes the prediction y hat and compares it to the target y by taking y hat minus y. This difference is called the error. We're measuring how far off the prediction is from the target. Next, let's compute the square of this error. Also, we're going to want to compute to this term for different training examples i and the training set. So, when measuring the error for example i will compute this squared error term. Finally, we want to measure the error across the entire training set. In particular, this sum up to square errors like this will sum from i equals 1, 2, 3 all the way up to m. And remember that m is the number of training examples, which is 47 for this dataset. Notice that if we have more training examples, m is larger, and your cost function will calculate a bigger number. This is something over more examples. So, to build a cost function that doesn't automatically get bigger as a training set size gets larger. By convention, we will compute the average square error instead of the total square error, and we do that by dividing by m like this. Okay, we're nearly there. Just one last thing. By convention, the cost function that machine learning people use actually device by 2 times m. The extra division by 2 is just meant to make some of our later calculations a little bit need to, but the cost function still works when you include this division by 2 or not. So, this expression right here is the cost function, and we're going to write j of w b to refer to the cost function. This is also called the squared error cost function, and it's called this because you're taking the square of these error terms. In machine learning, different people will use different cost functions for different applications. But the squared error cost function is by far the most commonly used one for linear regression, and for that matter for all regression problems, where it seems to give good results for many applications. So, just as a reminder, the prediction y hat is equal to the output of the model f at x. So, we can rewrite the cost function j of w b as 1 over 2 m times the sum from i equals 1 to m of f of x i minus y i the quantity squared. Eventually, we're going to want to find values of w and b that make the cost function small. But before going there, let's first gain more intuition about what j of w b is really computing. At this point, you might be thinking, we'll done a whole lot of nav to define the cost function, but what exactly is it doing? Let's go into the next video where it will step through one example of what the cost function is really computing. The hope will help you build intuition about what it means if j of w b is large versus if the cost j is small. Let's go on to the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.32,
+      "text": "In order to implement the linear regression, the first key step is for us to define something"
+    },
+    {
+      "start": 6.32,
+      "end": 11.68,
+      "text": "called a cost function. This is something we'll build in this video. And the cost function"
+    },
+    {
+      "start": 11.68,
+      "end": 17.68,
+      "text": "will tell us how well the model is doing so that we can try to get it to do better. Let's"
+    },
+    {
+      "start": 17.68,
+      "end": 22.88,
+      "text": "look at what this means. Recall that you have a training set that contains input features"
+    },
+    {
+      "start": 22.88,
+      "end": 30.4,
+      "text": "x and output targets y. And the model you're going to use to fit this training set is this"
+    },
+    {
+      "start": 30.4,
+      "end": 39.68,
+      "text": "linear function fwp of x equals w times x plus b. To introduce a little bit more terminology,"
+    },
+    {
+      "start": 39.68,
+      "end": 48.0,
+      "text": "the w and b are called the parameters of the model. In machine learning, parameters of the model"
+    },
+    {
+      "start": 48.0,
+      "end": 52.96,
+      "text": "are the variables you can adjust during training in order to improve the model."
+    },
+    {
+      "start": 53.84,
+      "end": 61.36,
+      "text": "Sometimes, you also hear the parameters w and b referred to as coefficients or as weights."
+    },
+    {
+      "start": 62.4,
+      "end": 69.6,
+      "text": "Now, let's take a look at what these parameters w and b do. Depending on the values you"
+    },
+    {
+      "start": 69.6,
+      "end": 76.24000000000001,
+      "text": "chosen for w and b, you get a different function f of x, which generates a different line on the"
+    },
+    {
+      "start": 77.19999999999999,
+      "end": 83.91999999999999,
+      "text": "ground. And remember that we can write f of x as a short hand for fwp of x."
+    },
+    {
+      "start": 84.72,
+      "end": 91.03999999999999,
+      "text": "We're going to take a look at some plots of f of x on the chart. Maybe you're already familiar"
+    },
+    {
+      "start": 91.03999999999999,
+      "end": 95.91999999999999,
+      "text": "with drawing lines on charts, but even if this is a review for you, I hope this will help you"
+    },
+    {
+      "start": 95.91999999999999,
+      "end": 105.84,
+      "text": "build intuition on how w and b the parameters determine f. When w is equal to 0 and b is equal"
+    },
+    {
+      "start": 105.84,
+      "end": 116.16,
+      "text": "to 1.5, then f looks like this horizontal line. In this case, the function f of x is 0 times x plus"
+    },
+    {
+      "start": 116.16,
+      "end": 125.04,
+      "text": "1.5. So f is always a constant value. It always predicts 1.5 for the estimated value of y."
+    },
+    {
+      "start": 125.68,
+      "end": 133.04,
+      "text": "So y hat is always equal to b. And here b is also called the y into set, because that's where"
+    },
+    {
+      "start": 133.04,
+      "end": 143.2,
+      "text": "crosses the vertical axis or the y axis on the graph. As a second example, if w is 0.5"
+    },
+    {
+      "start": 143.2,
+      "end": 152.16,
+      "text": "and b is equal to 0, then f of x is 0.5 times x. When x is 0, the prediction is also 0."
+    },
+    {
+      "start": 152.16,
+      "end": 160.56,
+      "text": "And when x is 2, then the prediction is 0.5 times 2, which is 1. So you get a line that looks like this."
+    },
+    {
+      "start": 160.56,
+      "end": 170.4,
+      "text": "And notice that the slope is 0.5 divided by 1. So the value of w gives you the slope of the line,"
+    },
+    {
+      "start": 170.4,
+      "end": 183.2,
+      "text": "which is 0.5. And finally, if w equals 0.5 and b equals 1, then f of x is 0.5 times x plus 1."
+    },
+    {
+      "start": 184.16000000000003,
+      "end": 191.84000000000003,
+      "text": "And when x is 0, then f of x equals b, which is 1. So the line intersects the vertical axis"
+    },
+    {
+      "start": 191.84000000000003,
+      "end": 200.96,
+      "text": "at b, the y into set. Also, when x is 2, then f of x is 2. So the line looks like this."
+    },
+    {
+      "start": 200.96,
+      "end": 208.16000000000003,
+      "text": "Again, the slope is 0.5 divided by 1. So the value of w gives you the slope, which is 0.5."
+    },
+    {
+      "start": 209.12,
+      "end": 215.04,
+      "text": "Recall that you have a training set, like the one shown here. With linear regression,"
+    },
+    {
+      "start": 215.04,
+      "end": 220.96,
+      "text": "what you want to do is to choose values for the parameters w and b. So the straight line you get"
+    },
+    {
+      "start": 220.96,
+      "end": 226.07999999999998,
+      "text": "from the function f, somehow fits the data well, like maybe this line shown here."
+    },
+    {
+      "start": 226.88,
+      "end": 232.72,
+      "text": "And when I say that the line fits the data, visually you can think of this to mean that the"
+    },
+    {
+      "start": 232.72,
+      "end": 239.76,
+      "text": "line defined by f is roughly passing through or somewhat close to the training examples"
+    },
+    {
+      "start": 239.76,
+      "end": 243.84,
+      "text": "has compared to other possible lines, the notice close to these points."
+    },
+    {
+      "start": 245.44,
+      "end": 250.88,
+      "text": "And just to remind you of some notation, a training example, like this point here,"
+    },
+    {
+      "start": 251.76,
+      "end": 259.68,
+      "text": "is defined by x super strip i, y super strip i, where y is the target."
+    },
+    {
+      "start": 260.56,
+      "end": 270.71999999999997,
+      "text": "For a given input x i, the function f also makes a predictive value for y, and the value that it"
+    },
+    {
+      "start": 270.71999999999997,
+      "end": 280.8,
+      "text": "predicts for y is y hat i shown here. For our choice of a model, f of x i is w times x i plus b."
+    },
+    {
+      "start": 281.44,
+      "end": 291.2,
+      "text": "State it differently, the prediction y hat i is f of w b of x i, where for the model we're using,"
+    },
+    {
+      "start": 292.0,
+      "end": 304.56,
+      "text": "f of x i is equal to w x i plus b. So now the question is, how do you find values for w and b"
+    },
+    {
+      "start": 304.56,
+      "end": 313.92,
+      "text": "so the prediction y hat i is close to the true target y i for may or may be all training"
+    },
+    {
+      "start": 313.92,
+      "end": 321.68,
+      "text": "examples x i y i. To answer that question, let's first take a look at how to measure"
+    },
+    {
+      "start": 321.68,
+      "end": 327.36,
+      "text": "how well a line fits the training data. To do that, we're going to construct our"
+    },
+    {
+      "start": 327.36,
+      "end": 336.16,
+      "text": "cost function. The cost function takes the prediction y hat and compares it to the target y"
+    },
+    {
+      "start": 336.16,
+      "end": 344.24,
+      "text": "by taking y hat minus y. This difference is called the error. We're measuring how far off"
+    },
+    {
+      "start": 344.24,
+      "end": 351.68,
+      "text": "the prediction is from the target. Next, let's compute the square of this error."
+    },
+    {
+      "start": 352.64,
+      "end": 358.24,
+      "text": "Also, we're going to want to compute to this term for different training examples i and the training"
+    },
+    {
+      "start": 358.24,
+      "end": 364.64,
+      "text": "set. So, when measuring the error for example i will compute this squared error term."
+    },
+    {
+      "start": 365.68,
+      "end": 371.92,
+      "text": "Finally, we want to measure the error across the entire training set. In particular, this sum up"
+    },
+    {
+      "start": 371.92,
+      "end": 381.36,
+      "text": "to square errors like this will sum from i equals 1, 2, 3 all the way up to m. And remember that m"
+    },
+    {
+      "start": 381.36,
+      "end": 386.88,
+      "text": "is the number of training examples, which is 47 for this dataset. Notice that if we have more"
+    },
+    {
+      "start": 386.88,
+      "end": 393.36,
+      "text": "training examples, m is larger, and your cost function will calculate a bigger number. This is"
+    },
+    {
+      "start": 393.36,
+      "end": 400.0,
+      "text": "something over more examples. So, to build a cost function that doesn't automatically get bigger"
+    },
+    {
+      "start": 400.08,
+      "end": 408.0,
+      "text": "as a training set size gets larger. By convention, we will compute the average square error instead"
+    },
+    {
+      "start": 408.0,
+      "end": 416.4,
+      "text": "of the total square error, and we do that by dividing by m like this. Okay, we're nearly there."
+    },
+    {
+      "start": 417.2,
+      "end": 423.6,
+      "text": "Just one last thing. By convention, the cost function that machine learning people use actually"
+    },
+    {
+      "start": 423.6,
+      "end": 430.56,
+      "text": "device by 2 times m. The extra division by 2 is just meant to make some of our later"
+    },
+    {
+      "start": 430.56,
+      "end": 435.76000000000005,
+      "text": "calculations a little bit need to, but the cost function still works when you include this division"
+    },
+    {
+      "start": 435.76000000000005,
+      "end": 442.16,
+      "text": "by 2 or not. So, this expression right here is the cost function, and we're going to write j"
+    },
+    {
+      "start": 442.88,
+      "end": 451.92,
+      "text": "of w b to refer to the cost function. This is also called the squared error cost function,"
+    },
+    {
+      "start": 452.08000000000004,
+      "end": 458.96000000000004,
+      "text": "and it's called this because you're taking the square of these error terms. In machine learning,"
+    },
+    {
+      "start": 458.96000000000004,
+      "end": 463.44,
+      "text": "different people will use different cost functions for different applications. But the"
+    },
+    {
+      "start": 463.44,
+      "end": 470.24,
+      "text": "squared error cost function is by far the most commonly used one for linear regression, and for"
+    },
+    {
+      "start": 470.24,
+      "end": 475.68,
+      "text": "that matter for all regression problems, where it seems to give good results for many applications."
+    },
+    {
+      "start": 476.56,
+      "end": 484.72,
+      "text": "So, just as a reminder, the prediction y hat is equal to the output of the model f at x."
+    },
+    {
+      "start": 485.76,
+      "end": 496.24,
+      "text": "So, we can rewrite the cost function j of w b as 1 over 2 m times the sum from i equals 1 to m"
+    },
+    {
+      "start": 497.04,
+      "end": 502.24,
+      "text": "of f of x i minus y i the quantity squared."
+    },
+    {
+      "start": 502.56,
+      "end": 509.12,
+      "text": "Eventually, we're going to want to find values of w and b that make the cost function small."
+    },
+    {
+      "start": 510.0,
+      "end": 517.84,
+      "text": "But before going there, let's first gain more intuition about what j of w b is really computing."
+    },
+    {
+      "start": 518.4,
+      "end": 524.08,
+      "text": "At this point, you might be thinking, we'll done a whole lot of nav to define the cost function,"
+    },
+    {
+      "start": 524.08,
+      "end": 530.48,
+      "text": "but what exactly is it doing? Let's go into the next video where it will step through one example"
+    },
+    {
+      "start": 530.5600000000001,
+      "end": 536.08,
+      "text": "of what the cost function is really computing. The hope will help you build intuition about what"
+    },
+    {
+      "start": 536.08,
+      "end": 543.44,
+      "text": "it means if j of w b is large versus if the cost j is small. Let's go on to the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9953991770744324,
+    "duration": 544.7865625,
+    "duration_after_vad": 544.7865625,
+    "all_language_probs": [
+      [
+        "en",
+        0.9953991770744324
+      ],
+      [
+        "zh",
+        0.0009704512776806951
+      ],
+      [
+        "ja",
+        0.0006745108985342085
+      ],
+      [
+        "cy",
+        0.0006463033496402204
+      ],
+      [
+        "ko",
+        0.0003036104026250541
+      ],
+      [
+        "ms",
+        0.00026458196225576103
+      ],
+      [
+        "nn",
+        0.00019770573999267071
+      ],
+      [
+        "la",
+        0.00018780413665808737
+      ],
+      [
+        "nl",
+        0.00012544920900836587
+      ],
+      [
+        "pt",
+        0.00012004468590021133
+      ],
+      [
+        "ar",
+        0.00011886209540534765
+      ],
+      [
+        "km",
+        8.901103137759492e-05
+      ],
+      [
+        "th",
+        7.754283433314413e-05
+      ],
+      [
+        "es",
+        7.330351218115538e-05
+      ],
+      [
+        "tl",
+        7.195475336629897e-05
+      ],
+      [
+        "fr",
+        6.924066110514104e-05
+      ],
+      [
+        "ru",
+        6.417365511879325e-05
+      ],
+      [
+        "de",
+        5.6663575378479436e-05
+      ],
+      [
+        "fi",
+        5.288778629619628e-05
+      ],
+      [
+        "sv",
+        5.201403837418184e-05
+      ],
+      [
+        "jw",
+        4.3292235204717144e-05
+      ],
+      [
+        "pl",
+        3.456904596532695e-05
+      ],
+      [
+        "id",
+        3.231532173231244e-05
+      ],
+      [
+        "haw",
+        3.0157809305819683e-05
+      ],
+      [
+        "da",
+        2.031709300354123e-05
+      ],
+      [
+        "el",
+        1.8905566321336664e-05
+      ],
+      [
+        "vi",
+        1.6428244634880684e-05
+      ],
+      [
+        "bo",
+        1.4593910236726515e-05
+      ],
+      [
+        "tr",
+        1.2740609236061573e-05
+      ],
+      [
+        "hu",
+        1.1852901479869615e-05
+      ],
+      [
+        "uk",
+        1.0083545021188911e-05
+      ],
+      [
+        "no",
+        9.60501711233519e-06
+      ],
+      [
+        "mi",
+        9.117094123212155e-06
+      ],
+      [
+        "it",
+        8.499524483340792e-06
+      ],
+      [
+        "ur",
+        7.555287538707489e-06
+      ],
+      [
+        "hi",
+        7.361963980656583e-06
+      ],
+      [
+        "af",
+        7.357156391663011e-06
+      ],
+      [
+        "he",
+        6.338679668260738e-06
+      ],
+      [
+        "sn",
+        6.220170234882971e-06
+      ],
+      [
+        "sl",
+        6.028352800058201e-06
+      ],
+      [
+        "mn",
+        5.570855591940926e-06
+      ],
+      [
+        "bn",
+        4.632826858141925e-06
+      ],
+      [
+        "yo",
+        4.353835720394272e-06
+      ],
+      [
+        "fa",
+        4.008302767033456e-06
+      ],
+      [
+        "my",
+        3.914819444617024e-06
+      ],
+      [
+        "lv",
+        3.668896169983782e-06
+      ],
+      [
+        "si",
+        3.589409971027635e-06
+      ],
+      [
+        "br",
+        3.56539180756954e-06
+      ],
+      [
+        "ml",
+        3.4098545711458428e-06
+      ],
+      [
+        "ta",
+        3.3011456253007054e-06
+      ],
+      [
+        "yi",
+        3.201667823304888e-06
+      ],
+      [
+        "is",
+        2.2787060061091324e-06
+      ],
+      [
+        "sa",
+        2.2243941657507094e-06
+      ],
+      [
+        "sw",
+        2.0085437881789403e-06
+      ],
+      [
+        "bg",
+        1.9316271391289774e-06
+      ],
+      [
+        "mt",
+        1.7256406863452867e-06
+      ],
+      [
+        "cs",
+        1.702270083114854e-06
+      ],
+      [
+        "ro",
+        1.6632193364785053e-06
+      ],
+      [
+        "ca",
+        1.5291229829017539e-06
+      ],
+      [
+        "fo",
+        1.3975956107969978e-06
+      ],
+      [
+        "sq",
+        9.877724096440943e-07
+      ],
+      [
+        "te",
+        9.619220691092778e-07
+      ],
+      [
+        "az",
+        9.032105481310282e-07
+      ],
+      [
+        "gl",
+        8.56923861647374e-07
+      ],
+      [
+        "eu",
+        8.416993182436272e-07
+      ],
+      [
+        "ht",
+        8.310931320920645e-07
+      ],
+      [
+        "et",
+        6.431309884646907e-07
+      ],
+      [
+        "hr",
+        5.957384701105184e-07
+      ],
+      [
+        "hy",
+        5.839389700668107e-07
+      ],
+      [
+        "bs",
+        4.979589789400052e-07
+      ],
+      [
+        "ps",
+        4.916997227155662e-07
+      ],
+      [
+        "lt",
+        4.687895227561967e-07
+      ],
+      [
+        "mr",
+        4.660458330363326e-07
+      ],
+      [
+        "ne",
+        4.592534423863981e-07
+      ],
+      [
+        "oc",
+        4.2615113216015743e-07
+      ],
+      [
+        "as",
+        3.04949423934886e-07
+      ],
+      [
+        "be",
+        2.582810338935815e-07
+      ],
+      [
+        "mk",
+        1.9222980540689605e-07
+      ],
+      [
+        "sr",
+        1.786123107194726e-07
+      ],
+      [
+        "pa",
+        1.7368054727739946e-07
+      ],
+      [
+        "sk",
+        1.316974476139876e-07
+      ],
+      [
+        "lo",
+        1.2486557920965424e-07
+      ],
+      [
+        "kk",
+        1.0045812359749107e-07
+      ],
+      [
+        "sd",
+        9.374574005960312e-08
+      ],
+      [
+        "am",
+        8.209230628608566e-08
+      ],
+      [
+        "ka",
+        5.566373317833495e-08
+      ],
+      [
+        "gu",
+        4.590622637579145e-08
+      ],
+      [
+        "kn",
+        4.5398756753911584e-08
+      ],
+      [
+        "so",
+        2.48926514956338e-08
+      ],
+      [
+        "ln",
+        1.85590103285449e-08
+      ],
+      [
+        "tt",
+        7.989015671228117e-09
+      ],
+      [
+        "lb",
+        6.844768307701088e-09
+      ],
+      [
+        "tg",
+        3.896774458667096e-09
+      ],
+      [
+        "ha",
+        3.359069244979196e-09
+      ],
+      [
+        "su",
+        1.4381771329396997e-09
+      ],
+      [
+        "mg",
+        5.739241859537003e-10
+      ],
+      [
+        "ba",
+        3.9954103914219274e-10
+      ],
+      [
+        "tk",
+        3.7874281488825545e-10
+      ],
+      [
+        "uz",
+        9.367535913629155e-11
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

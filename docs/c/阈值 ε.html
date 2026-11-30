@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把连续异常分数 p(x) 切分为「正常/异常」的判定边界值。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>阈值 ε · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>阈值 ε</h1><div class="aliases">threshold epsilon · epsilon · 判定阈值 · epsilon 阈值</div><p class="lede">把连续异常分数 p(x) 切分为「正常/异常」的判定边界值。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>算法算出 p(x) 后，用 p(x)&lt;ε 判为异常。ε 调大则判定更敏感、误报增多；调小则更保守、漏报增多。它是该算法唯一需要人为确定的超参数，通常依靠含少量异常样本的验证集来调。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>控制异常检测的灵敏度</li><li>把概率密度转换为二值判定</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>判定规则：p(x)&lt;ε 判为异常，否则正常</li><li>ε 偏大 → 召回高、误报多；ε 偏小 → 精确高、漏报多</li><li>一般用带少量异常的验证集来挑选 ε</li><li>本算法没有代价函数，ε 是唯一需要外部确定的超参数</li><li>教学示例中 ε=0.02，p=0.04 判正常、p=0.0021 判异常</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>p(x) 的数值范围随特征数量、量纲变化极大，ε 不能跨数据集或跨模型复用。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">异常检测</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1.html">密度估计</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把 ε 从 0.02 调到 0.05，误报和漏报会怎么变化？</summary><div class="quiz-a">更多样本落入 p(x)&lt;ε 被标为异常，误报增加、漏报减少。</div></details>
+<details class="quiz"><summary>为什么不能用梯度下降直接学出 ε？</summary><div class="quiz-a">判定是阶跃式的，目标不可微；算法本身也没有显式代价函数，ε 只能靠验证集调。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在收敛判断中，它给出「下降多少算不再下降」的量化标准：当 J⁽ᵗ⁾ − J⁽ᵗ⁺¹⁾ &lt; ε 时可认为进入平坦区。ε 本身不带单位语义，含义完全取决于被比较的量是什么。</p>
+<p>- ε 的选择很困难：过小迟迟不判定，过大则过早停止。</p>
+<p>- 同样的符号 ε 在不同场景（收敛判定、异常检测）含义完全不同，不可混用。</p>
+<p>- 用 ε 做判据时必须先确认被比较的量方向正确（如 J 确实在下降）。</p>
+<details class="quiz"><summary>同一个 ε=10⁻³，既用于判断收敛又用于异常检测，为什么不能互相套用？</summary><div class="quiz-a">两者比较的量不同：收敛判据比较的是代价的逐轮下降量，异常检测比较的是概率值，量纲与量级完全不同，合适的阈值必须各自确定。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=27" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p27 2.3 判断梯度下降是否收敛</a> · 2026-11-30</p>
+<p>异常检测把 p(x_test) 与一个小正数 ε 比较来做决策。ε 是一个需要人为设定的超参数：它把连续的密度值切成了「正常」与「异常」两段，也决定了系统愿意承担多少误报和漏报。</p>
+<p>- ε 设得过小容易漏报，设得过大容易误报</p>
+<p>- 应结合误报与漏报的业务代价来选，而非随手取值</p>
+<p>- 本节未给出自动选择 ε 的算法，属后续实践内容</p>
+<details class="quiz"><summary>把 ε 调小后，误报和漏报分别怎么变？</summary><div class="quiz-a">漏报增多（更少样本被报警），误报减少（报警更保守）。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=113" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p113 3.1 发现异常事件</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=115" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p115 3.3 异常检测算法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E6%94%B6%E6%95%9B%E6%B5%8B%E8%AF%95.html">自动收敛测试</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%88%AA%E7%A9%BA%E5%8F%91%E5%8A%A8%E6%9C%BA%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">航空发动机异常检测</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%A3%9E%E6%9C%BA%E5%BC%95%E6%93%8E%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E7%A4%BA%E4%BE%8B.html">飞机引擎异常检测示例</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%98%88%E5%80%BC.html"><small>上一张</small>阈值</a><a class="next" href="../c/%E9%98%88%E5%80%BC%E5%8C%96.html"><small>下一张</small>阈值化</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

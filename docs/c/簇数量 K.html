@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="K-means 运行前必须人为指定的、要把数据划分成的簇个数。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>簇数量 K · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>簇数量 K</h1><div class="aliases">number of clusters · K值 · 聚类个数 · 簇数</div><p class="lede">K-means 运行前必须人为指定的、要把数据划分成的簇个数。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>K 是 K-means 唯一的超参数：算法不自己去发现有多少组，而是被要求「找出 K 个簇」。示例中人为设定 K=2，于是所有后续的分配与更新都围绕两个中心展开。K 取多少直接改变最终划分方式和代价函数取值。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>聚类前设定分组数量</li><li>控制聚类结果的粒度</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>K 必须预先给定，算法本身不会输出簇的个数</li><li>同一份数据用不同 K 会得到完全不同的划分</li><li>如何选 K（如看代价函数随 K 的变化拐点）是独立问题</li><li>K 也决定簇中心的个数与代价函数的项数</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与「最优簇数」易混：K-means 只负责在给定 K 下求解，不负责判断 K 是否合理。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/K-means%20%E7%AE%97%E6%B3%95.html">K-means 算法</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%B0%87%E4%B8%AD%E5%BF%83.html">簇中心</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">K-means 代价函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把同一份数据分别用 K=2 和 K=4 跑 K-means，代价函数值能否直接比较？</summary><div class="quiz-a">不能。K 越大，样本到中心的总平方距离通常越小，不同 K 下的 J 不在同一尺度上，不能只看 J 大小选 K。</div></details>
+<details class="quiz"><summary>为什么说 K 是「用户给的假设」而不是「算法学到的结论」？</summary><div class="quiz-a">因为算法只做在 K 个中心下的最优分配与均值更新，簇的个数从头到尾由外部指定。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>K 是 K-means 的超参数，决定最终输出多少个质心与簇。它必须小于训练样本数 M，否则无法让每个质心至少对应一个训练样本，划分失去意义。</p>
+<p>- K 需人为给定，算法不会自动确定</p>
+<p>- 必须满足 K&lt;M，K&gt;M 无实际意义</p>
+<p>- K 与初始质心个数一致，每次初始化都随机选 K 个样本</p>
+<details class="quiz"><summary>数据集只有 5 个样本，设 K=6 会出现什么问题？</summary><div class="quiz-a">至少有一个质心找不到属于它的训练样本，簇分配和失真代价失去意义，因此 K 必须小于样本数 M。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=111" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p111 2.5 初始化 K-means</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=108" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p108 2.2 K-means直观理解</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%B0%87%E5%88%86%E9%85%8D%E7%B4%A2%E5%BC%95.html"><small>上一张</small>簇分配索引</a><a class="next" href="../c/%E7%B1%BB%E5%88%AB%E4%B8%8D%E5%B9%B3%E8%A1%A1.html"><small>下一张</small>类别不平衡</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

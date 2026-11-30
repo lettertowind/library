@@ -1,0 +1,1174 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=26\n\n# 特征缩放（Feature Scaling）课程笔记\n\n## 1. 主题与符号约定\n\n本节主题是 **feature scaling**：当不同特征取值的量级差异很大时，通过缩放使它们具有可比较的数值范围，从而让 **gradient descent** 运行得更快、更稳定。\n\n- 原始特征记为 $x_1, x_2, \\dots$。\n- 缩放后的特征记为 $x_j^{(\\text{scaled})}$。\n- 训练集上第 $j$ 个特征的均值记为 $\\mu_j$。\n- 第 $j$ 个特征的标准差记为 $\\sigma_j$，常使用小写希腊字母 $\\sigma$ 表示。\n- 特征最大值与最小值分别记为 $\\max(x_j)$、$\\min(x_j)$。\n\n核心结论：当特征量级差异明显时，执行 feature scaling 通常有益；缩放本身几乎不会带来坏处，因此不确定时建议执行。\n\n---\n\n## 2. 方法一：按最大值缩放\n\n- **目标**：将原始特征按其最大值缩放到大致 $[0,1]$ 的范围，使不同量级特征具有可比尺度。\n- **假设**：特征的量级可由最大值代表，且示例中的特征主要取正值；缩放参数由训练数据中的最大值确定。\n- **步骤**：对每个特征使用\n  $$x_j^{(\\text{scaled})}=\\frac{x_j}{\\max(x_j)}$$\n  将每个原始值除以该特征的最大值。\n- **代价函数**：该变换不改变模型或代价函数 $J(\\theta)$ 的形式，只改变输入特征的数值尺度；其目的是加速 gradient descent。\n- **适用条件**：适用于特征量级差异较大、且最大值能较好代表尺度的情况。示例中 $x_1$ 与 $x_2$ 均采用此方法。\n\n示例：\n\n- 对 $x_1$，按后续演算其有效范围为 $[300,2000]$，最大值为 $2000$，因此\n  $$x_1^{(\\text{scaled})}=\\frac{x_1}{2000}$$\n  当 $x_1=300$ 时，$300/2000=0.15$；当 $x_1=2000$ 时，$2000/2000=1$。缩放后范围约为 $[0.15,1]$。\n- 对 $x_2$，范围为 $[0,5]$，最大值为 $5$，因此\n  $$x_2^{(\\text{scaled})}=\\frac{x_2}{5}$$\n  缩放后范围为 $[0,1]$。\n\n---\n\n## 3. 方法二：均值归一化（Mean Normalization）\n\n- **目标**：将特征重新缩放到以 $0$ 为中心，使数据同时具有负值与正值，并落在较小区间内。\n- **假设**：特征的均值偏离 $0$，需要先减去均值；同时用最大值与最小值之差作为尺度。\n- **步骤**：先计算训练集上该特征的均值 $\\mu_j$，再计算\n  $$x_j^{(\\text{mean})}=\\frac{x_j-\\mu_j}{\\max(x_j)-\\min(x_j)}$$\n  即先减去均值，再除以特征范围。\n- **代价函数**：同样不改变原代价函数 $J(\\theta)$ 的形式，只改变输入特征的尺度，从而影响 gradient descent 的优化速度。\n- **适用条件**：适用于希望特征以 $0$ 为中心、且特征范围可由 $\\max-\\min$ 表示的场景。\n\n示例：\n\n- 对 $x_1$，均值 $\\mu_1=600$，最大值 $2000$，最小值 $300$，因此\n  $$x_1^{(\\text{mean})}=\\frac{x_1-600}{2000-300}=\\frac{x_1-600}{1700}$$\n  当 $x_1=300$ 时，\n  $$\\frac{300-600}{1700}\\approx -0.18$$\n  当 $x_1=2000$ 时，\n  $$\\frac{2000-600}{1700}\\approx 0.82$$\n  因此均值归一化后的 $x_1$ 范围约为 $[-0.18,0.82]$。\n\n- 对 $x_2$，均值 $\\mu_2=2.3$，最大值 $5$，最小值 $0$，因此\n  $$x_2^{(\\text{mean})}=\\frac{x_2-2.3}{5-0}$$\n  当 $x_2=0$ 时，\n  $$\\frac{0-2.3}{5}=-0.46$$\n  当 $x_2=5$ 时，\n  $$\\frac{5-2.3}{5}=0.54$$\n  因此均值归一化后的 $x_2$ 范围约为 $[-0.46,0.54]$。\n\n---\n\n## 4. 方法三：Z-score 归一化（Z-score Normalization）\n\n- **目标**：使用均值和标准差对特征进行标准化，使特征按标准差尺度缩放。\n- **假设**：可以获得每个特征的均值 $\\mu_j$ 与标准差 $\\sigma_j$；若不了解 standard deviation，本节不要求深入掌握。\n- **步骤**：对每个特征计算\n  $$x_j^{(z)}=\\frac{x_j-\\mu_j}{\\sigma_j}$$\n  即先减去均值，再除以标准差。\n- **代价函数**：不改变原代价函数 $J(\\theta)$ 的形式；通过改变特征尺度加速 gradient descent。\n- **适用条件**：适用于希望按标准差尺度标准化特征的场景。讲师提到，如果听说过 normal distribution、bell-shaped curve 或 Gaussian distribution，可借此理解 standard deviation；若没有听说过，也不影响本节使用。\n\n示例：\n\n- 对 $x_1$，均值 $\\mu_1=600$，标准差 $\\sigma_1=450$，因此\n  $$x_1^{(z)}=\\frac{x_1-600}{450}$$\n  当 $x_1=300$ 时，\n  $$\\frac{300-600}{450}\\approx -0.67$$\n  当 $x_1=2000$ 时，\n  $$\\frac{2000-600}{450}\\approx 3.1$$\n  因此 z-score 归一化后的 $x_1$ 范围约为 $[-0.67,3.1]$。\n\n- 对 $x_2$，均值 $\\mu_2=2.3$，标准差 $\\sigma_2=1.4$，因此\n  $$x_2^{(z)}=\\frac{x_2-2.3}{1.4}$$\n  当 $x_2=0$ 时，\n  $$\\frac{0-2.3}{1.4}\\approx -1.6$$\n  当 $x_2=5$ 时，\n  $$\\frac{5-2.3}{1.4}\\approx 1.9$$\n  因此 z-score 归一化后的 $x_2$ 范围约为 $[-1.6,1.9]$。\n\n注意：z-score 归一化后的范围不一定严格落在 $[-1,1]$，示例中 $x_1$ 的上界达到约 $3.1$。\n\n---\n\n## 5. 经验范围与边界情况\n\n进行 feature scaling 时，经验上可尝试让每个特征大致落在 $-1$ 到 $+1$ 附近，但这一范围是宽松的。\n\n- 若特征范围约为 $[-3,3]$ 或 $[-0.3,0.3]$，通常都可以接受。\n- 若特征 $x_1$ 的范围为 $[0,3]$，不缩放通常也可以正常工作；若要缩放也可以。\n- 若特征 $x_2$ 的范围为 $[-2,0.5]$，通常也可以接受；不缩放可能仍然可以工作。\n- 若特征 $x_3$ 的范围为 $[-100,100]$，其量级与 $[-1,1]$ 差异很大，最好进行缩放，使其接近 $[-1,1]$。\n- 若特征 $x_4$ 的范围为 $[-0.001,0.001]$，数值过小，也建议进行缩放。\n- 若特征 $x_5$ 表示医院病人体温，范围为 $[98.6,105]$ 华氏度，数值约在 $100$ 附近，相对于其他缩放后的特征偏大，会导致 gradient descent 运行更慢，因此通常应进行 feature scaling。\n\n结论：feature scaling 几乎从不带来坏处；当不确定是否需要缩放时，建议执行缩放。\n\n---\n\n## 6. 常见误解与注意事项\n\n- 误解一：缩放后特征必须严格落在 $[-1,1]$。实际不必如此；$[-3,3]$、$[-0.3,0.3]$、$[0,3]$ 等范围通常也可接受。\n- 误解二：所有特征都必须缩放。若某些特征已在 $[0,3]$ 或 $[-2,0.5]$ 等可接受范围内，不缩放也可能正常工作。\n- 误解三：z-score 归一化后一定在 $[-1,1]$。示例中 $x_1^{(z)}$ 约为 $[-0.67,3.1]$，$x_2^{(z)}$ 约为 $[-1.6,1.9]$，并不严格位于 $[-1,1]$。\n- 边界情况：范围过大，如 $[-100,100]$，应缩放；范围过小，如 $[-0.001,0.001]$，也应缩放；数值整体过大，如体温约 $100$ 华氏度，会拖慢 gradient descent，建议缩放。\n- 讲师强调：feature scaling 是一个小技巧，但通常能显著加快 gradient descent。\n\n---\n\n## 7. 课程衔接\n\n本节说明了如何执行 feature scaling。后续内容将讨论：\n\n- 如何判断 gradient descent 是否真正收敛，是否找到全局最小值或接近全局最小值；\n- 在此基础上如何选择合适的学习率 learning rate。",
+  "transcript": {
+    "language": "en",
+    "full_text": "Let's look at how you can implement feature scaling to take features that take on very different ranges of values and scale them to have comparable ranges of value to each other. So, how do you actually scale features? Well, if X1 ranges from 3 to 2000, one way to get a scale version of X1 is to take each original X1 value and divide by 2000 the maximum of the range. For the scale X1, we'll range from 0.15 up to 1. Similarly, since X2 ranges from 0 to 5, you can calculate a scale version of X2 by taking each original X2 and dividing by 5, which is again the maximum. So, the scale X2 will now range from 0 to 1. So, if you plot the scale X1 and X2 on a graph, it might look like this. In addition to dividing by the maximum, you can also do what's called mean normalization. So, what this looks like is, you start to the original features and then you rescale them so that both of them are centered around 0. So, whereas before, they only had values greater than 0. Now, they have both negative and positive values, but maybe usually between negative 1 and plus 1. So, to calculate the mean normalization of X1, first find the average also called the mean of X1 on your training set, and let's call this mean mu1. With this being the Greek alphabet mu. For example, you may find that the average of feature 1, mu1 is 600 square feet. So, let's take each X1, subtract the mean mu1, and then let's divide by the difference, 2,000-300, where 2,000 is the maximum and 300, the minimum. And if you do this, you get the normalization X1 to range from negative 0.18 to 0.82. Similarly, to mean normalized X2, you can calculate the average of feature 2, and, for instance, mu2 may be 2.3. Then you can take each X2, subtract mu2, and divide by 5-0, again, the max 5-the-min, which is 0, the mean normalized X2, now ranges from negative 0.46 to 0.54. So, if you plot the training data using the mean normalized X1 and X2, it might look like this. This one wants common rescaling method called z-score normalization. To implement z-score normalization, you need to calculate something called the standard deviation of each feature. If you don't know what the standard deviation is, don't worry about it, you won't need to know it for this class. Or if you've heard of the normal distribution or the bell-shaped curve, sometimes also called the Gaussian distribution, this is what the standard deviation for the normal distribution looks like, but if you haven't heard of this, you don't need to worry about that either. But if you do know what the standard deviation, then to implement a z-score normalization, you first calculate the mean mu as well as the standard deviation, which is often denoted by the lowercase Greek alphabet sigma of each feature. So, for instance, maybe feature 1 has a standard deviation of 450 and mean 600, then to z-score normalize X1, take each X1, subtract mu1, and then divide by the standard deviation, which I'm going to denote as sigma 1. And what you might find is that the z-score normalize X1 now ranges from negative 0.67 to 3.1. Similarly, if you calculate the second feature's standard deviation to be 1.4 and mean to be 2.3, then you can compute x2 minus mu2 divided by sigma 2, and in this case, the z-score normalize by X2 by now range from negative 1.6 to 1.9. So, if you plot the training data on the normalize X1 and X2 on a graph, it might look like this. As a rule of thumb, when performing feature scaling, you might want to aim for getting the features to range from maybe anywhere around negative 1 to somewhere around plus 1. for each feature X. But these values negative 1 and plus 1 can be a little bit loose. So, if the features range from negative 3 to plus 3 or negative 0.3 to plus 0.3, all of these are completely okay. So, if you have a feature X1 that winds up being between 0 and 3, that's not a problem. And you can rescale it if you want, but if you don't rescale it, it should work okay too. Or if you have a different feature, X2, whose values are between negative 2 and plus 0.5, again, that's okay. No harm rescale in it, but it might be okay if you leave it alone as well. But if another feature, like X3 here, ranges from negative 100 to plus 100, then this takes on a very different range of values than something from around negative 1 to plus 1. So, you're probably better off resgaling this feature X3, so that ranges from something closer to negative 1 to plus 1. Similarly, if you have a feature X4 that takes on really small values, say between negative 0.001 and plus 0.001, then these values are so small. That means you may want to rescale it as well. Finally, what if your feature X5, such as measurements of a hospital patient's body temperature, ranges from 98.6 to 105 degrees Fahrenheit? In this case, these values are around 100, which is actually pretty large compared to other scale features, and this will actually cause gradient descent to run more slowly. So, in this case, feature resgaling will likely help. There's almost never any harm to carrying out feature resgaling, so when in doubt I encourage you to just carry it out. And that's it for feature scaling. With this little technique, you often be able to get gradient descent to run much faster. So, that's feature scaling. And with or without feature scaling, when you run gradient descent, how can you know how can you check if gradient descent is really working? If it is finding you the global minimum or something close to it. In the next video, let's take a look at how to recognize if gradient descent is converging, and then in the video of that, this will lead to discussion of how to choose a good learning rate for gradient descent.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 12.0,
+        "text": "Let's look at how you can implement feature scaling to take features that take on very different ranges of values and scale them to have comparable ranges of value to each other."
+      },
+      {
+        "start": 12.0,
+        "end": 15.0,
+        "text": "So, how do you actually scale features?"
+      },
+      {
+        "start": 15.0,
+        "end": 29.0,
+        "text": "Well, if X1 ranges from 3 to 2000, one way to get a scale version of X1 is to take each original X1 value and divide by 2000 the maximum of the range."
+      },
+      {
+        "start": 29.0,
+        "end": 34.0,
+        "text": "For the scale X1, we'll range from 0.15 up to 1."
+      },
+      {
+        "start": 34.0,
+        "end": 47.0,
+        "text": "Similarly, since X2 ranges from 0 to 5, you can calculate a scale version of X2 by taking each original X2 and dividing by 5, which is again the maximum."
+      },
+      {
+        "start": 47.0,
+        "end": 52.0,
+        "text": "So, the scale X2 will now range from 0 to 1."
+      },
+      {
+        "start": 52.0,
+        "end": 58.0,
+        "text": "So, if you plot the scale X1 and X2 on a graph, it might look like this."
+      },
+      {
+        "start": 59.0,
+        "end": 65.0,
+        "text": "In addition to dividing by the maximum, you can also do what's called mean normalization."
+      },
+      {
+        "start": 65.0,
+        "end": 73.0,
+        "text": "So, what this looks like is, you start to the original features and then you rescale them so that both of them are centered around 0."
+      },
+      {
+        "start": 73.0,
+        "end": 77.0,
+        "text": "So, whereas before, they only had values greater than 0."
+      },
+      {
+        "start": 77.0,
+        "end": 85.0,
+        "text": "Now, they have both negative and positive values, but maybe usually between negative 1 and plus 1."
+      },
+      {
+        "start": 85.0,
+        "end": 96.0,
+        "text": "So, to calculate the mean normalization of X1, first find the average also called the mean of X1 on your training set, and let's call this mean mu1."
+      },
+      {
+        "start": 96.0,
+        "end": 99.0,
+        "text": "With this being the Greek alphabet mu."
+      },
+      {
+        "start": 99.0,
+        "end": 106.0,
+        "text": "For example, you may find that the average of feature 1, mu1 is 600 square feet."
+      },
+      {
+        "start": 106.0,
+        "end": 121.0,
+        "text": "So, let's take each X1, subtract the mean mu1, and then let's divide by the difference, 2,000-300, where 2,000 is the maximum and 300, the minimum."
+      },
+      {
+        "start": 121.0,
+        "end": 131.0,
+        "text": "And if you do this, you get the normalization X1 to range from negative 0.18 to 0.82."
+      },
+      {
+        "start": 131.0,
+        "end": 140.0,
+        "text": "Similarly, to mean normalized X2, you can calculate the average of feature 2, and, for instance, mu2 may be 2.3."
+      },
+      {
+        "start": 140.0,
+        "end": 160.0,
+        "text": "Then you can take each X2, subtract mu2, and divide by 5-0, again, the max 5-the-min, which is 0, the mean normalized X2, now ranges from negative 0.46 to 0.54."
+      },
+      {
+        "start": 160.0,
+        "end": 168.0,
+        "text": "So, if you plot the training data using the mean normalized X1 and X2, it might look like this."
+      },
+      {
+        "start": 168.0,
+        "end": 174.0,
+        "text": "This one wants common rescaling method called z-score normalization."
+      },
+      {
+        "start": 174.0,
+        "end": 180.0,
+        "text": "To implement z-score normalization, you need to calculate something called the standard deviation of each feature."
+      },
+      {
+        "start": 180.0,
+        "end": 186.0,
+        "text": "If you don't know what the standard deviation is, don't worry about it, you won't need to know it for this class."
+      },
+      {
+        "start": 186.0,
+        "end": 201.0,
+        "text": "Or if you've heard of the normal distribution or the bell-shaped curve, sometimes also called the Gaussian distribution, this is what the standard deviation for the normal distribution looks like, but if you haven't heard of this, you don't need to worry about that either."
+      },
+      {
+        "start": 201.0,
+        "end": 212.0,
+        "text": "But if you do know what the standard deviation, then to implement a z-score normalization, you first calculate the mean mu as well as the standard deviation,"
+      },
+      {
+        "start": 212.0,
+        "end": 218.0,
+        "text": "which is often denoted by the lowercase Greek alphabet sigma of each feature."
+      },
+      {
+        "start": 218.0,
+        "end": 239.0,
+        "text": "So, for instance, maybe feature 1 has a standard deviation of 450 and mean 600, then to z-score normalize X1, take each X1, subtract mu1, and then divide by the standard deviation, which I'm going to denote as sigma 1."
+      },
+      {
+        "start": 240.0,
+        "end": 250.0,
+        "text": "And what you might find is that the z-score normalize X1 now ranges from negative 0.67 to 3.1."
+      },
+      {
+        "start": 250.0,
+        "end": 266.0,
+        "text": "Similarly, if you calculate the second feature's standard deviation to be 1.4 and mean to be 2.3, then you can compute x2 minus mu2 divided by sigma 2,"
+      },
+      {
+        "start": 266.0,
+        "end": 275.0,
+        "text": "and in this case, the z-score normalize by X2 by now range from negative 1.6 to 1.9."
+      },
+      {
+        "start": 275.0,
+        "end": 283.0,
+        "text": "So, if you plot the training data on the normalize X1 and X2 on a graph, it might look like this."
+      },
+      {
+        "start": 283.0,
+        "end": 295.0,
+        "text": "As a rule of thumb, when performing feature scaling, you might want to aim for getting the features to range from maybe anywhere around negative 1 to somewhere around plus 1."
+      },
+      {
+        "start": 295.0,
+        "end": 302.0,
+        "text": "for each feature X. But these values negative 1 and plus 1 can be a little bit loose."
+      },
+      {
+        "start": 302.0,
+        "end": 312.0,
+        "text": "So, if the features range from negative 3 to plus 3 or negative 0.3 to plus 0.3, all of these are completely okay."
+      },
+      {
+        "start": 312.0,
+        "end": 318.0,
+        "text": "So, if you have a feature X1 that winds up being between 0 and 3, that's not a problem."
+      },
+      {
+        "start": 319.0,
+        "end": 325.0,
+        "text": "And you can rescale it if you want, but if you don't rescale it, it should work okay too."
+      },
+      {
+        "start": 325.0,
+        "end": 333.0,
+        "text": "Or if you have a different feature, X2, whose values are between negative 2 and plus 0.5, again, that's okay."
+      },
+      {
+        "start": 333.0,
+        "end": 339.0,
+        "text": "No harm rescale in it, but it might be okay if you leave it alone as well."
+      },
+      {
+        "start": 339.0,
+        "end": 346.0,
+        "text": "But if another feature, like X3 here, ranges from negative 100 to plus 100,"
+      },
+      {
+        "start": 346.0,
+        "end": 352.0,
+        "text": "then this takes on a very different range of values than something from around negative 1 to plus 1."
+      },
+      {
+        "start": 352.0,
+        "end": 362.0,
+        "text": "So, you're probably better off resgaling this feature X3, so that ranges from something closer to negative 1 to plus 1."
+      },
+      {
+        "start": 362.0,
+        "end": 375.0,
+        "text": "Similarly, if you have a feature X4 that takes on really small values, say between negative 0.001 and plus 0.001, then these values are so small."
+      },
+      {
+        "start": 375.0,
+        "end": 379.0,
+        "text": "That means you may want to rescale it as well."
+      },
+      {
+        "start": 379.0,
+        "end": 392.0,
+        "text": "Finally, what if your feature X5, such as measurements of a hospital patient's body temperature, ranges from 98.6 to 105 degrees Fahrenheit?"
+      },
+      {
+        "start": 392.0,
+        "end": 400.0,
+        "text": "In this case, these values are around 100, which is actually pretty large compared to other scale features,"
+      },
+      {
+        "start": 400.0,
+        "end": 404.0,
+        "text": "and this will actually cause gradient descent to run more slowly."
+      },
+      {
+        "start": 404.0,
+        "end": 408.0,
+        "text": "So, in this case, feature resgaling will likely help."
+      },
+      {
+        "start": 408.0,
+        "end": 416.0,
+        "text": "There's almost never any harm to carrying out feature resgaling, so when in doubt I encourage you to just carry it out."
+      },
+      {
+        "start": 416.0,
+        "end": 425.0,
+        "text": "And that's it for feature scaling. With this little technique, you often be able to get gradient descent to run much faster."
+      },
+      {
+        "start": 425.0,
+        "end": 427.0,
+        "text": "So, that's feature scaling."
+      },
+      {
+        "start": 427.0,
+        "end": 436.0,
+        "text": "And with or without feature scaling, when you run gradient descent, how can you know how can you check if gradient descent is really working?"
+      },
+      {
+        "start": 436.0,
+        "end": 440.0,
+        "text": "If it is finding you the global minimum or something close to it."
+      },
+      {
+        "start": 440.0,
+        "end": 446.0,
+        "text": "In the next video, let's take a look at how to recognize if gradient descent is converging,"
+      },
+      {
+        "start": 446.0,
+        "end": 454.0,
+        "text": "and then in the video of that, this will lead to discussion of how to choose a good learning rate for gradient descent."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9972521662712097,
+      "duration": 454.159125,
+      "duration_after_vad": 454.159125,
+      "all_language_probs": [
+        [
+          "en",
+          0.9972521662712097
+        ],
+        [
+          "zh",
+          0.0004414103168528527
+        ],
+        [
+          "ja",
+          0.00033654915750958025
+        ],
+        [
+          "la",
+          0.00033228009124286473
+        ],
+        [
+          "ko",
+          0.0002635208365973085
+        ],
+        [
+          "cy",
+          0.000252343132160604
+        ],
+        [
+          "pt",
+          0.00016453921853099018
+        ],
+        [
+          "fr",
+          0.00012086375500075519
+        ],
+        [
+          "nn",
+          0.00011215058475499973
+        ],
+        [
+          "nl",
+          0.00010380446474300697
+        ],
+        [
+          "ar",
+          7.297832780750468e-05
+        ],
+        [
+          "es",
+          5.661054456140846e-05
+        ],
+        [
+          "ms",
+          4.979642835678533e-05
+        ],
+        [
+          "sv",
+          4.032199285575189e-05
+        ],
+        [
+          "ru",
+          3.4520355256972834e-05
+        ],
+        [
+          "km",
+          3.0707433325005695e-05
+        ],
+        [
+          "th",
+          2.8697066227323376e-05
+        ],
+        [
+          "bo",
+          2.1201378331170417e-05
+        ],
+        [
+          "fi",
+          1.9986471670563333e-05
+        ],
+        [
+          "de",
+          1.9222983610234223e-05
+        ],
+        [
+          "tl",
+          1.89914590009721e-05
+        ],
+        [
+          "vi",
+          1.56827754835831e-05
+        ],
+        [
+          "pl",
+          1.544163933431264e-05
+        ],
+        [
+          "he",
+          1.522577258583624e-05
+        ],
+        [
+          "id",
+          1.4197084965417162e-05
+        ],
+        [
+          "tr",
+          1.3948908417660277e-05
+        ],
+        [
+          "haw",
+          1.368674656987423e-05
+        ],
+        [
+          "it",
+          1.2746760148729663e-05
+        ],
+        [
+          "hu",
+          9.088681508728769e-06
+        ],
+        [
+          "jw",
+          9.088646947930101e-06
+        ],
+        [
+          "el",
+          8.54099835123634e-06
+        ],
+        [
+          "no",
+          7.565743544546422e-06
+        ],
+        [
+          "sl",
+          7.511693183914758e-06
+        ],
+        [
+          "da",
+          7.362948053923901e-06
+        ],
+        [
+          "fa",
+          6.819499049015576e-06
+        ],
+        [
+          "uk",
+          6.254147137951804e-06
+        ],
+        [
+          "hi",
+          5.838736797159072e-06
+        ],
+        [
+          "mi",
+          5.2236423471185844e-06
+        ],
+        [
+          "sn",
+          4.782150881510461e-06
+        ],
+        [
+          "my",
+          4.187263584753964e-06
+        ],
+        [
+          "bn",
+          4.141781118960353e-06
+        ],
+        [
+          "sw",
+          3.703223455886473e-06
+        ],
+        [
+          "af",
+          3.6743592772836564e-06
+        ],
+        [
+          "ur",
+          3.464722112767049e-06
+        ],
+        [
+          "yo",
+          2.3099246391211636e-06
+        ],
+        [
+          "yi",
+          2.2966771666688146e-06
+        ],
+        [
+          "ro",
+          2.2420072127715684e-06
+        ],
+        [
+          "br",
+          1.984659320442006e-06
+        ],
+        [
+          "bg",
+          1.8239389873997425e-06
+        ],
+        [
+          "si",
+          1.5070137351358426e-06
+        ],
+        [
+          "mn",
+          1.5054982895890134e-06
+        ],
+        [
+          "cs",
+          1.4702210364703205e-06
+        ],
+        [
+          "mt",
+          1.4458794339589076e-06
+        ],
+        [
+          "lv",
+          1.377427565785183e-06
+        ],
+        [
+          "ml",
+          1.3084661532047903e-06
+        ],
+        [
+          "sq",
+          1.1262517318755272e-06
+        ],
+        [
+          "sa",
+          1.0379417290096171e-06
+        ],
+        [
+          "ht",
+          7.55626501813822e-07
+        ],
+        [
+          "lt",
+          6.990229053371877e-07
+        ],
+        [
+          "ta",
+          6.797891956011881e-07
+        ],
+        [
+          "is",
+          6.703775170535664e-07
+        ],
+        [
+          "hr",
+          6.037354864929512e-07
+        ],
+        [
+          "fo",
+          5.724513698623923e-07
+        ],
+        [
+          "oc",
+          4.394892130221706e-07
+        ],
+        [
+          "az",
+          4.235072026403941e-07
+        ],
+        [
+          "ps",
+          2.9242920618344215e-07
+        ],
+        [
+          "eu",
+          2.7330438001627044e-07
+        ],
+        [
+          "bs",
+          2.562547649631597e-07
+        ],
+        [
+          "gl",
+          2.550391684508213e-07
+        ],
+        [
+          "ca",
+          2.5414226456632605e-07
+        ],
+        [
+          "hy",
+          2.2817627609583724e-07
+        ],
+        [
+          "te",
+          2.2766829488318763e-07
+        ],
+        [
+          "mk",
+          2.0205469297707168e-07
+        ],
+        [
+          "pa",
+          1.9755846381031006e-07
+        ],
+        [
+          "sk",
+          1.381024219426763e-07
+        ],
+        [
+          "et",
+          1.3718539548790432e-07
+        ],
+        [
+          "as",
+          1.1895753004864673e-07
+        ],
+        [
+          "be",
+          1.0026346330960223e-07
+        ],
+        [
+          "sr",
+          9.275578349843272e-08
+        ],
+        [
+          "ne",
+          6.925496620624472e-08
+        ],
+        [
+          "lo",
+          6.403143260058641e-08
+        ],
+        [
+          "mr",
+          6.19267197521367e-08
+        ],
+        [
+          "am",
+          5.8046637718689453e-08
+        ],
+        [
+          "sd",
+          4.9988198469463896e-08
+        ],
+        [
+          "kk",
+          4.2305892122840305e-08
+        ],
+        [
+          "ka",
+          3.311702911901193e-08
+        ],
+        [
+          "so",
+          2.181249847410527e-08
+        ],
+        [
+          "ln",
+          2.0807123135568872e-08
+        ],
+        [
+          "kn",
+          1.9350069990764496e-08
+        ],
+        [
+          "gu",
+          1.3264035203519597e-08
+        ],
+        [
+          "tt",
+          6.819957043546765e-09
+        ],
+        [
+          "lb",
+          5.430088378943765e-09
+        ],
+        [
+          "tg",
+          3.6049589979825214e-09
+        ],
+        [
+          "ha",
+          2.5360331612489517e-09
+        ],
+        [
+          "su",
+          6.693454679407296e-10
+        ],
+        [
+          "mg",
+          5.599197216987761e-10
+        ],
+        [
+          "ba",
+          3.7741670899649193e-10
+        ],
+        [
+          "tk",
+          3.040569185319697e-10
+        ],
+        [
+          "uz",
+          5.7999625935334365e-11
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p26.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p26 2.2 特征缩放-part-2",
+    "duration": 454.158,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p26",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33341,
+      "tags": [
+        "AI",
+        "PYTHON",
+        "人工智能",
+        "神经网络",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p26",
+      "_old_archive_ids": [
+        "bilibili 257977789_part26"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p26 2.2 特征缩放-part-2",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&mid=0&og=hw&uipk=5&platform=pc&trid=cb77223a5eb74047861a2c3ecb42c38u&gen=playurlv3&os=hwbv&deadline=1796042780&nbs=1&upsig=1945c5035687b7096c39d559906fdb22&uparams=e,oi,mid,og,uipk,platform,trid,gen,os,deadline,nbs&bvc=vod&nettype=0&bw=67194&lrs=-1&V=v3.1.3.3&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.17,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.17,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 3813224,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&oi=0x2408864208914feeddf9014220fb3159&mid=0&uipk=5&platform=pc&trid=cb77223a5eb74047861a2c3ecb42c38u&gen=playurlv3&os=hwbv&deadline=1796042780&og=hw&upsig=bd5b80bf0bad559cec162ffd1d18b342&uparams=e,nbs,oi,mid,uipk,platform,trid,gen,os,deadline,og&bvc=vod&nettype=0&bw=119067&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.025,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.025,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6757019,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&platform=pc&os=bdbv&og=hw&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&nbs=1&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&upsig=2fa2f7653b50bd8b4bf0d7c0b6d06712&uparams=e,mid,uipk,platform,os,og,trid,deadline,nbs,oi,gen&bvc=vod&nettype=0&bw=119067&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.025,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.025,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 6757019,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&mid=0&gen=playurlv3&os=bdbv&og=hw&oi=0x2408864208914feeddf9014220fb3159&uipk=5&platform=pc&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&upsig=bf6b403f89f1c5413e9acd0cfa750b81&uparams=e,nbs,mid,gen,os,og,oi,uipk,platform,trid,deadline&bvc=vod&nettype=0&bw=66667&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 66.658,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 66.658,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3784157,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&mid=0&gen=playurlv3&os=estgoss&uipk=5&nbs=1&oi=0x2408864208914feeddf9014220fb3159&og=ali&upsig=507c3defef31d8c73d677159ea6bcaf0&uparams=e,platform,trid,deadline,mid,gen,os,uipk,nbs,oi,og&bvc=vod&nettype=0&bw=61203&lrs=-1&V=v3.1.3.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 59.078,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 59.078,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3353843,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&uipk=5&og=hw&platform=pc&trid=cb77223a5eb74047861a2c3ecb42c38u&mid=0&gen=playurlv3&os=estgcos&deadline=1796042780&nbs=1&upsig=71760ad9a5e5826d2242bb31ef47a240&uparams=e,oi,uipk,og,platform,trid,mid,gen,os,deadline,nbs&bvc=vod&nettype=0&bw=79992&lrs=-1&V=v3.1.3.3&build=0&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 79.981,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 79.981,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4540501,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&oi=0x2408864208914feeddf9014220fb3159&os=cosbv&uipk=5&platform=pc&gen=playurlv3&og=cos&mid=0&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&upsig=f07b0ba574405794b5da3dc2059f1d2c&uparams=e,nbs,oi,os,uipk,platform,gen,og,mid,trid,deadline&bvc=vod&nettype=0&bw=90785&lrs=-1&V=v3.1.3.3&build=0&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 90.772,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 90.772,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 5153103,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&oi=0x2408864208914feeddf9014220fb3159&uipk=5&platform=pc&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&mid=0&gen=playurlv3&os=estgcos&og=cos&upsig=f29b9576377218724535e9bf406e5f05&uparams=e,nbs,oi,uipk,platform,trid,deadline,mid,gen,os,og&bvc=vod&nettype=0&bw=78465&lrs=-1&V=v3.1.3.3&build=0&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 76.337,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 76.337,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4333632,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&gen=playurlv3&os=bdbv&platform=pc&oi=0x2408864208914feeddf9014220fb3159&og=hw&mid=0&uipk=5&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&upsig=67e8d855e56d287e7f134cb7cf4e5847&uparams=e,nbs,gen,os,platform,oi,og,mid,uipk,trid,deadline&bvc=vod&nettype=0&bw=112903&lrs=-1&V=v3.1.3.3&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 112.886,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 112.886,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6408509,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          }
+        }
+      ],
+      "duration": 454.158,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=26",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=26",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p26",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p26 2.2 特征缩放-part-2",
+      "duration_string": "7:34",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035578,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=26"
+          },
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&platform=pc&os=bdbv&og=hw&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&nbs=1&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&upsig=2fa2f7653b50bd8b4bf0d7c0b6d06712&uparams=e,mid,uipk,platform,os,og,trid,deadline,nbs,oi,gen&bvc=vod&nettype=0&bw=119067&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 119.025,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 119.025,
+          "resolution": "audio only",
+          "filesize_approx": 6757019,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p26.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p26.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p26.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/84/08/761200884/761200884-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&platform=pc&os=bdbv&og=hw&trid=cb77223a5eb74047861a2c3ecb42c38u&deadline=1796042780&nbs=1&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&upsig=2fa2f7653b50bd8b4bf0d7c0b6d06712&uparams=e,mid,uipk,platform,os,og,trid,deadline,nbs,oi,gen&bvc=vod&nettype=0&bw=119067&lrs=-1&V=v3.1.3.3&dl=0&f=u_0_0&qn_dyeid=db2810ddbebfae8c00d48f6b6b0d53fc&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 119.025,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 119.025,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 6757019,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

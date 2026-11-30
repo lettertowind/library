@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="只能取有限几个类别值的特征，如 ear shape、face shape、whiskers。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>离散特征 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>离散特征</h1><div class="aliases">categorical feature · discrete feature · 类别特征</div><p class="lede">只能取有限几个类别值的特征，如 ear shape、face shape、whiskers。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>离散特征的取值是枚举型的，决策树可以直接按每个类别拉出一个分支，不需要额外搜索切分点。它是连续特征的对照面：一个是「按类分支」，一个是「按阈值二分」，但两者在节点上用同一套信息增益标准竞争。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>决策树直接按类别分支</li><li>建树前判断是否需要对特征做数值化/编码</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>取值有限且可枚举，每个类别对应一个分支</li><li>不需要阈值搜索，计算比连续特征便宜</li><li>类别数过多会导致分支爆炸，常改用 one-hot 编码</li><li>与连续特征在同一节点上按信息增益公平竞争</li><li>二值特征（0/1）是离散特征的特例，只需一次二分</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>高基数类别（如用户 ID）直接分支几乎无法泛化，需先编码或聚合。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%BF%9E%E7%BB%AD%E7%89%B9%E5%BE%81.html">连续特征</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%86%B3%E7%AD%96%E6%A0%91.html">决策树</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/One-hot%20%E7%BC%96%E7%A0%81.html">One-hot 编码</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%80%BC%E7%89%B9%E5%BE%81.html">二值特征</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>同样是二分支，处理离散特征和处理连续特征的关键差别是什么？</summary><div class="quiz-a">离散特征按类别值直接分组，连续特征要先搜出一个阈值 t 再按大小切分。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=98" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p98 2.5 连续有价值的功能</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E8%A7%84%E6%A8%A1%E6%95%88%E5%BA%94.html"><small>上一张</small>神经网络规模效应</a><a class="next" href="../c/%E7%A6%BB%E6%95%A3%E7%8A%B6%E6%80%81%E7%A9%BA%E9%97%B4.html"><small>下一张</small>离散状态空间</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

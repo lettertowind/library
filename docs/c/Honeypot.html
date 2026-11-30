@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="创建大量假邮箱并故意暴露给垃圾邮件发送者，以收集垃圾邮件样本。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Honeypot · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>安全</span> <span class="sep">/</span> <span>垃圾邮件</span></nav><article class="card"><h1>Honeypot</h1><div class="aliases">honeypot · 蜜罐 · 蜜罐邮箱</div><p class="lede">创建大量假邮箱并故意暴露给垃圾邮件发送者，以收集垃圾邮件样本。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>假邮箱收到垃圾邮件后，这些邮件可被确认为 spam，从而获得大量带标签数据。是否值得投入做 honeypot，要看模型诊断结果。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>大规模收集垃圾邮件训练数据</li><li>扩充垃圾邮件分类器数据集</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>核心是假邮箱主动诱捕垃圾邮件。</li><li>能获得大量可确认为 spam 的样本。</li><li>成本可能很高，可能需要数月。</li><li>高偏差时优先做 honeypot 可能不是最有效方向。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>主要解决数据量问题；若模型高偏差，应优先改模型或特征。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%9E%83%E5%9C%BE%E9%82%AE%E4%BB%B6%E5%88%86%E7%B1%BB.html">垃圾邮件分类</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E8%AF%8A%E6%96%AD.html">诊断</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>Honeypot 项目如何获得垃圾邮件标签？</summary><div class="quiz-a">假邮箱只用于诱捕，收到邮件可确认为 spam。</div></details>
+<details class="quiz"><summary>模型高偏差时，花数月做 honeypot 是否优先？</summary><div class="quiz-a">通常不是，应先解决偏差。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=84" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p84 3.1 机器学习开发的迭代</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/cmd%20%E5%91%BD%E4%BB%A4%E8%A1%8C.html"><small>上一张</small>cmd 命令行</a><a class="next" href="../c/Privacy-preserving%20computing.html"><small>下一张</small>Privacy-preserving computing</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

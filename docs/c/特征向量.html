@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一个训练样本的 n 个特征值按固定顺序组成的有序列表。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>特征向量 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>特征向量</h1><div class="aliases">feature vector · x^(i) · 样本向量</div><p class="lede">一个训练样本的 n 个特征值按固定顺序组成的有序列表。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>单个样本不再是一个数，而是被打包成 [x1, x2, …, xn] 的向量，例如第 2 套房是 [1416, 3, 2, 40]。模型对整条向量做加权求和，所以向量长度必须等于特征数 n。理解这一点是理解矩阵形式、向量化和批量计算的前提。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把一行样本数据喂给模型</li><li>检查特征顺序与维度是否一致</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>上标 (i) 表示第 i 个训练样本，不是第 i 个特征</li><li>写行向量 [x1,…,xn]，加箭头只为强调是向量，可省略</li><li>向量维度等于特征数 n；n=1 时退化为单个标量</li><li>行向量与列向量的区分不影响本课程对模型的理解</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易混：x^(i) 是整条样本向量（多个数），x_j^(i) 是其中第 j 个特征的单个数值（标量）。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81.html">特征</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html">训练样本</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E7%AC%A6%E5%8F%B7%E8%AE%B0%E6%B3%95.html">特征符号记法</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%90%91%E9%87%8F%E7%82%B9%E7%A7%AF.html">向量点积</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>x^(3) 和 x_3 分别指什么？</summary><div class="quiz-a">x^(3) 是第 3 个训练样本的完整特征向量；x_3 是第 3 个特征这一列变量。</div></details>
+<details class="quiz"><summary>如果特征向量写成 [3, 1416, 40, 2]，会有什么问题？</summary><div class="quiz-a">特征顺序与权重顺序对不上，w1 会乘到卧室数上，模型含义全错。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>特征向量是模型实际接收的输入形式。在图像任务中，它由像素矩阵展平而来：1000×1000 图像对应 1,000,000 维特征向量，向量维度和顺序都必须对所有样本保持一致。</p>
+<p>- 维度由原数据尺寸决定，如 1000×1000 图对应 100 万维</p>
+<p>- 同一数据集中所有样本的特征顺序必须一致</p>
+<p>- 图像场景下的特征向量由像素强度展平而来</p>
+<details class="quiz"><summary>同一批图像中，如果把其中一张的像素展平顺序换了，会有什么后果？</summary><div class="quiz-a">该样本各维度含义与其他样本错位，模型学到的权重对不上，训练和预测都会失真。</div></details>
+<details class="quiz"><summary>为什么图像任务的输入维度常常高达百万级？</summary><div class="quiz-a">因为维度等于像素总数，1000×1000 的图就是 100 万个像素，每个像素贡献一个维度。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=46" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p46 1.4 举例-图像感知</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=21" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p21 第二周 1.1 多维特征</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%94%A8%E6%88%B7%E5%8F%82%E6%95%B0.html">用户参数</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E4%BA%8C%E5%85%83%E7%89%B9%E5%BE%81.html">二元特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB.html">文本分类</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E7%AC%A6%E5%8F%B7%E8%AE%B0%E6%B3%95.html">特征符号记法</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%BE%97%E5%88%86.html">线性得分</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E8%AF%8D%E8%A2%8B%E7%89%B9%E5%BE%81.html">词袋特征</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%B5%8C%E5%85%A5%E5%90%91%E9%87%8F.html">嵌入向量</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%BE%93%E5%85%A5%E5%B1%82.html">输入层</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB.html">人脸识别</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%83%8F%E7%B4%A0%E5%BC%BA%E5%BA%A6.html">像素强度</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%9B%BE%E5%83%8F%E5%B1%95%E5%B9%B3.html">图像展平</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E5%8F%98%E6%8D%A2.html"><small>上一张</small>特征变换</a><a class="next" href="../c/%E7%89%B9%E5%BE%81%E5%B1%82%E6%AC%A1%E7%BB%93%E6%9E%84.html"><small>下一张</small>特征层次结构</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

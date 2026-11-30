@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="每一步更新都用全部 m 个训练样本计算梯度的梯度下降变体。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>批量梯度下降 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>批量梯度下降</h1><div class="aliases">Batch Gradient Descent · batch GD · 批梯度下降</div><p class="lede">每一步更新都用全部 m 个训练样本计算梯度的梯度下降变体。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>每次迭代先遍历整个训练集算出梯度，再用学习率更新一次参数。单步计算量大，但梯度方向稳定、下降轨迹平滑。名称里的 batch 指“整个训练批次”，不是小批量。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>中小数据集的线性回归、逻辑回归训练</li><li>需要稳定、确定性收敛轨迹的教学与调试场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>梯度中对全部样本求和：∑ 从 i=1 到 m</li><li>每更新一次参数就要遍历一次完整训练集，单步开销随 m 线性增长</li><li>更新式：w := w − α·(1/m)∑(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)x⁽ⁱ⁾，b 同理去掉 x⁽ⁱ⁾</li><li>求和范围是 1 到 m，这是判断是否 batch 版的关键标志</li><li>数据量大时迭代很慢，但下降曲线更平滑、抖动小</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>“batch” 容易被误读为小批量；本课语境下专指全量样本，与 mini-batch、随机梯度下降相对。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">小批量梯度下降</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6.html">梯度</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%90%8C%E6%AD%A5%E6%9B%B4%E6%96%B0.html">同步更新</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>batch gradient descent 中的“batch”指的是多少样本？</summary><div class="quiz-a">全部 m 个训练样本，每次参数更新前都遍历整个训练集。</div></details>
+<details class="quiz"><summary>训练集非常大时，批量梯度下降最突出的代价是什么？</summary><div class="quiz-a">每走一步都要遍历全部样本，单步计算开销大、整体迭代很慢。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=20" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p20 4.6 运行梯度下降</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F.html">小批量</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%B0%8F%E6%89%B9%E9%87%8F%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">小批量梯度下降</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%88%BF%E5%B1%8B%E4%BB%B7%E6%A0%BC%E9%A2%84%E6%B5%8B.html"><small>上一张</small>房屋价格预测</a><a class="next" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html"><small>下一张</small>折扣因子</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="控制着陆器点火、安全降落在两面旗标间平台的经典 RL 环境。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Luna Lander · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>应用</span></nav><article class="card"><h1>Luna Lander</h1><div class="aliases">登月器 · Lunar Lander · 月球着陆器 · 登月器问题</div><p class="lede">控制着陆器点火、安全降落在两面旗标间平台的经典 RL 环境。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Luna Lander 是一个模拟飞行器快速接近月面并着陆的小游戏式环境，被许多强化学习研究者当作基准任务。智能体每个时间步只能在四个离散动作中选一个，通过主引擎和左右侧推进器调整位置与姿态，最终停在两面黄色旗标之间的 landing pad 上，否则可能撞毁。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>教学与研究中的强化学习控制任务</li><li>作为深度强化学习的入门基准环境</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>动作 4 个：nothing、left、main、right</li><li>状态 8 维：x、y、ẋ、ẏ、θ、θ̇、L、R</li><li>折扣因子 γ=0.985，明显偏重未来奖励</li><li>奖励中等复杂：撞毁 -100，软着陆 +100，主引擎点火 -0.3，侧推 -0.03</li><li>到达 landing pad 得 100~140，靠近目标给正奖励，远离给负奖励</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>左推进器实际把着陆器推向右、右推进器推向左，方向极易记反；不点火时惯性与重力仍使它继续下沉。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%8E%AF%E5%A2%83%EF%BC%88Environment%EF%BC%89.html">环境（Environment）</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88%EF%BC%88action%20set%EF%BC%89.html">动作集合（action set）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E5%90%91%E9%87%8F.html">状态向量</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0.html">奖励函数</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么状态里要额外加入 L、R 两个二值变量？</summary><div class="quiz-a">因为水平位置差一点点就可能决定能否成功着陆，显式给出左右腿是否接地，策略才能区分「已稳着地」与「还悬着」。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=144" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p144 3.2 登月器</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0%E8%AE%BE%E8%AE%A1.html">奖励函数设计</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E5%90%91%E9%87%8F.html">状态向量</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8E%AF%E5%A2%83%EF%BC%88Environment%EF%BC%89.html">环境（Environment）</a><span class="rel rel-plain">下位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/K-means%20%E5%9B%BE%E5%83%8F%E5%8E%8B%E7%BC%A9.html"><small>上一张</small>K-means 图像压缩</a><a class="next" href="../c/T%20%E6%81%A4%E5%B0%BA%E7%A0%81%E8%AE%BE%E8%AE%A1.html"><small>下一张</small>T 恤尺码设计</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

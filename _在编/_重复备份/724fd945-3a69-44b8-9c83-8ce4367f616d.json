@@ -1,0 +1,1234 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=13\n\n## 1. 课程定位与符号定义\n\n本节定义后续讨论所用的模型、参数与代价函数符号，并说明本视频在整个 linear regression 可视化脉络中的位置。上一视频为了简化可视化，曾临时令偏置 \\(b=0\\)，从而只观察单参数 \\(w\\) 对应的代价函数 \\(J(w)\\)；本视频恢复完整模型，同时保留 \\(w\\) 与 \\(b\\)，讨论 \\(J(w,b)\\) 的二维/三维可视化。\n\n- 模型函数：单变量线性回归模型记为\n  \\[\n  f_{w,b}(x)=wx+b\n  \\]\n  其中 \\(x\\) 为输入特征，本视频中对应房屋面积；\\(w\\) 为权重/斜率；\\(b\\) 为偏置/截距；\\(f_{w,b}(x)\\) 为模型预测值。\n- 参数：本视频中模型参数为 \\(w\\) 与 \\(b\\)，因此参数空间是二维的。\n- 代价函数：记为 \\(J(w,b)\\)，表示在参数取 \\(w,b\\) 时模型在训练集上的误差度量。linear regression 的优化目标为\n  \\[\n  \\min_{w,b} J(w,b)\n  \\]\n  即选择使代价函数最小的参数 \\(w,b\\)。\n- 训练集符号：设训练集为\n  \\[\n  \\{(x^{(i)},y^{(i)})\\}_{i=1}^{m}\n  \\]\n  其中 \\(m\\) 为训练样本数，\\(x^{(i)}\\) 为第 \\(i\\) 个样本输入，\\(y^{(i)}\\) 为第 \\(i\\) 个样本真实目标值。\n- 本视频重点：不是推导求解算法，而是建立 \\(J(w,b)\\) 的几何直观，包括 3D surface plot 与 contour plot。\n\n本视频上下文中的 linear regression 标准平方误差代价函数可写为\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(wx^{(i)}+b-y^{(i)}\\right)^2.\n\\]\n其成立前提为：采用平方误差代价；训练样本数为 \\(m\\)；本段讨论的是单变量线性回归。该公式用于解释 \\(J(w,b)\\) 的碗状曲面；视频本身主要进行可视化说明，未在本段展开完整数值推导。\n\n若需要写出关键推导关系，可定义第 \\(i\\) 个样本的残差为\n\\[\ne_i=f_{w,b}(x^{(i)})-y^{(i)}=wx^{(i)}+b-y^{(i)}.\n\\]\n则\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}e_i^2.\n\\]\n对应偏导为\n\\[\n\\frac{\\partial J}{\\partial w}\n=\\frac{1}{m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x^{(i)},\n\\]\n\\[\n\\frac{\\partial J}{\\partial b}\n=\\frac{1}{m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right).\n\\]\n上述偏导形式的前提是 \\(J(w,b)\\) 采用上述平方误差定义，且 \\(m>0\\)。\n\n## 2. 从单参数 \\(J(w)\\) 到双参数 \\(J(w,b)\\)\n\n本节说明：当偏置 \\(b\\) 从固定为 0 恢复为可学习参数后，代价函数可视化由二维曲线扩展为三维曲面。上一视频中，因临时设 \\(b=0\\)，代价函数只随 \\(w\\) 变化，得到 \\(J(w)\\) 的 U 形曲线；讲师将其形状比喻为 super bowl 一类的碗状曲线。该曲线在二维平面中展示 \\(w\\) 与 \\(J(w)\\) 的关系。\n\n本视频恢复 \\(b\\neq 0\\) 后，模型有两个参数 \\(w,b\\)，因此代价函数为 \\(J(w,b)\\)，其图像成为三维曲面。讲师指出该曲面具有类似碗状或 hammock（吊床）形的结构，并用 3D surface plot 表示：\n\n- 水平轴之一：参数 \\(w\\)；\n- 水平轴之二：参数 \\(b\\)；\n- 竖直高度：代价函数值 \\(J(w,b)\\)。\n\n曲面上的任意一个点对应一组参数选择 \\((w,b)\\)，该点相对于 \\(w\\)-\\(b\\) 平面的高度就是 \\(J(w,b)\\)。例如，当 \\(w=-10\\)、\\(b=-15\\) 时，曲面对应位置的高度表示\n\\[\nJ(-10,-15).\n\\]\n这一解释建立了参数空间中的点与代价函数值之间的对应关系。\n\n需要强调的边界与对比：\n- \\(b=0\\) 只是上一视频为简化可视化而采用的临时设定，不是完整线性回归模型的必要假设。\n- 单参数情形可用二维曲线 \\(J(w)\\) 表示；双参数情形需要用三维曲面 \\(J(w,b)\\) 表示。\n- 3D 曲面在某些视角下可能因拉伸而看起来不像碗状；讲师提到可在后续可选材料中旋转 3D 曲面观察其碗状结构。\n\n## 3. 房屋价格实例与具体参数选择\n\n本节记录讲师给出的具体实例数据与参数取值，用于说明不同 \\((w,b)\\) 对模型拟合效果和代价函数位置的影响。训练集主题为 house sizes and prices，即房屋面积与房屋价格。转录中未给出训练样本数 \\(m\\) 的具体数值，也未给出各房屋面积与价格的逐条数值，因此本笔记不虚构这些数值；可确认的是该训练集用于展示房屋价格预测中的线性模型。\n\n具体参数与模型示例逐条记录如下：\n\n- 选择参数 \\(w=0.06\\)、\\(b=50\\)，得到模型\n  \\[\n  f(x)=0.06x+50.\n  \\]\n  讲师评价该模型对当前训练集而言不是一个好模型，甚至可以说是相当差的模型；其表现为持续低估房屋价格，即预测值整体低于真实价格。\n- 选择另一个参数点 \\(w=-10\\)、\\(b=-15\\)。该点对应三维曲面上的一点，其高度为\n  \\[\n  J(-10,-15).\n  \\]\n  该例用于说明曲面上的任意位置都代表一组具体参数及对应代价。\n- 在 contour plot 示例中，取三个不同的参数点。三点具有不同的 \\(w,b\\) 取值，但具有相同的代价函数值 \\(J(w,b)\\)；它们对应三条不同的模型函数 \\(f_{w,b}(x)\\)，且在该房屋价格预测例子中，这三个模型都被认为预测效果较差。\n\n本节结论是：在参数空间中，不同 \\((w,b)\\) 可以产生不同的拟合直线，也可以产生相同或不同的代价函数值；可视化工具的价值在于同时展示参数选择与代价高低之间的关系。\n\n## 4. Contour Plot 的定义与构造方法\n\n本节定义 contour plot（等高线图），并说明如何由三维代价曲面得到二维等高线表示。Contour plot 是一种在二维平面中表示三维函数 \\(J(w,b)\\) 的方法，其思想类似于地形图：地形图用等高线表示不同海拔高度，contour plot 用等高线表示代价函数值相同的参数点集合。\n\n### 4.1 严格定义与坐标记法\n\n对于固定常数 \\(c\\)，等高线可定义为满足\n\\[\n\\{(w,b)\\mid J(w,b)=c\\}\n\\]\n的参数点集合。在视频所示例子中，这些集合在 \\(w\\)-\\(b\\) 平面上呈现为椭圆或卵形曲线，转录中称为 ellipses 或 ovals。坐标轴设置为：\n\n- 横轴：参数 \\(w\\)；\n- 纵轴：参数 \\(b\\)；\n- 图中每条闭合曲线：对应同一个 \\(J(w,b)\\) 值。\n\n因此，contour plot 并不直接显示高度数值，而是通过曲线的位置和嵌套关系表示代价函数的高低。在该示例中，同心椭圆中心对应代价函数的最小值区域。\n\n### 4.2 构造步骤\n\n从 3D surface plot 构造 contour plot 的过程可概括为：\n\n- 步骤 1：取三维代价曲面 \\(J(w,b)\\)。\n- 步骤 2：用水平面或“水平刀切”的方式对该曲面做水平切片，即固定高度 \\(J(w,b)=c\\)。\n- 步骤 3：收集切片与曲面的交线上的所有点 \\((w,b)\\)。\n- 步骤 4：将这些点投影到 \\(w\\)-\\(b\\) 平面，得到一条等高线。\n- 步骤 5：对多个不同高度 \\(c\\) 重复上述过程，得到多条等高线；在视频示例中表现为一组同心椭圆或 ovals。\n\n讲师使用 Mount Fuji（富士山）地形图作类比：地形图中的 contour 是山地景观的水平切片，从正上方俯视时表现为不同高度的等高线。类似地，contour plot 是从三维代价曲面上方俯视所得的二维表示。\n\n### 4.3 俯视直觉\n\n为建立直观，讲师建议想象自己乘飞机或火箭从高处垂直俯视碗状代价曲面；也等价于将计算机屏幕平放在桌面上，让碗状曲面从屏幕中向上升起。此时：\n\n- 每个椭圆对应曲面上同一高度的水平切片；\n- 椭圆越靠内，对应高度越接近碗底；\n- 最小代价点位于最小同心椭圆的中心，即碗底对应位置。\n\n该直觉说明：contour plot 虽然只使用二维平面，但能够保留参数空间中“同代价”的几何结构，并便于定位最小值。\n\n## 5. 等高线图中点、模型与最小值的解释\n\n本节解释 contour plot 中不同点的含义，并区分“参数点”“模型函数”与“代价值”。在 contour plot 中，一个点 \\((w,b)\\) 表示一组参数选择；由该参数可确定一条模型直线\n\\[\nf_{w,b}(x)=wx+b.\n\\]\n该点所在等高线表示其代价函数值 \\(J(w,b)\\)。\n\n具体解释如下：\n\n- 同一等高线上的不同点具有相同的代价函数值，但通常具有不同的 \\(w,b\\)，因此对应不同的模型函数 \\(f_{w,b}(x)\\)。\n- 视频示例中取三个点，它们位于同一条等高线上，因此\n  \\[\n  J(w_1,b_1)=J(w_2,b_2)=J(w_3,b_3),\n  \\]\n  但 \\((w_1,b_1)\\)、\\((w_2,b_2)\\)、\\((w_3,b_3)\\) 不同，对应的三条直线不同；在该房屋价格实例中，这三条直线对房价的预测都较差。\n- 碗底位置是最小值点。视频指出，代价函数 \\(J\\) 的最小值位于同心椭圆中心；该中心对应 linear regression 优化目标\n  \\[\n  \\min_{w,b}J(w,b)\n  \\]\n  的最优点。\n- 需要避免的误解：等高线上的点不是训练数据点，而是参数点；等高线不是模型拟合直线本身，而是参数空间中具有相同代价的轨迹；椭圆上任意一点不一定是最小值，只有最内层同心结构的中心在该示例中对应最小值。\n\n## 6. Linear Regression 在本视频中的算法组织\n\n本节按“目标—假设—步骤—代价函数—适用条件”的顺序组织本视频涉及的 linear regression 设定。需要说明：本视频重点是代价函数的可视化，并未在本段展开梯度下降等完整求解算法；以下步骤限定在本段所展示的可视化与模型评估范围内。\n\n### 6.1 目标\n\n目标为选择参数 \\(w,b\\)，使代价函数最小：\n\\[\n\\min_{w,b}J(w,b).\n\\]\n在几何上，这对应于在 3D 代价曲面上寻找最低点，或在 contour plot 中寻找同心椭圆中心。\n\n### 6.2 假设\n\n- 模型假设：输入 \\(x\\) 与输出 \\(y\\) 之间用单变量线性模型\n  \\[\n  f_{w,b}(x)=wx+b\n  \\]\n  近似。\n- 数据假设：存在训练集 \\(\\{(x^{(i)},y^{(i)})\\}_{i=1}^{m}\\)，其中本视频实例为房屋面积与房屋价格。\n- 代价假设：使用平方误差型代价函数衡量预测误差；本段可视化建立在 \\(J(w,b)\\) 为碗状曲面的设定上。\n- 参数假设：本视频中 \\(b\\) 不再固定为 0，\\(w\\) 与 \\(b\\) 同时作为可调参数。\n\n### 6.3 步骤\n\n本视频范围内的可视化步骤为：\n\n- 步骤 1：给定一组参数 \\((w,b)\\)。\n- 步骤 2：由模型计算预测函数 \\(f_{w,b}(x)=wx+b\\)。\n- 步骤 3：在训练集上计算代价函数值 \\(J(w,b)\\)。\n- 步骤 4：在 3D surface plot 中定位点 \\((w,b,J(w,b))\\)，或在 contour plot 中定位参数点 \\((w,b)\\)。\n- 步骤 5：比较不同参数点对应的代价高低；最小值位于碗底或同心椭圆中心。\n- 步骤 6：下一视频将进一步可视化具体 \\(w,b\\) 选择如何改变拟合直线。\n\n### 6.4 代价函数\n\n采用平方误差代价函数时，\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(wx^{(i)}+b-y^{(i)}\\right)^2.\n\\]\n其偏导为\n\\[\n\\frac{\\partial J}{\\partial w}\n=\\frac{1}{m}\\sum_{i=1}^{m}\\left(wx^{(i)}+b-y^{(i)}\\right)x^{(i)},\n\\]\n\\[\n\\frac{\\partial J}{\\partial b}\n=\\frac{1}{m}\\sum_{i=1}^{m}\\left(wx^{(i)}+b-y^{(i)}\\right).\n\\]\n该代价函数在单变量线性回归且使用平方误差的前提下成立。\n\n### 6.5 适用条件\n\n- 适用于本段展示的单变量线性回归模型，即只有一个输入特征 \\(x\\) 和一个输出 \\(y\\)。\n- 参数数量为两个 \\(w,b\\)，因此可以直接用 3D surface plot 展示 \\(J(w,b)\\)，并用 2D contour plot 表示同一函数。\n- 若模型参数更多，则无法直接用三维曲面完整可视化所有参数维度；contour plot 的二维表示也主要适用于两个参数的情形。\n- 本段的等高线椭圆结构和碗底位置依赖具体训练集与代价函数形态；视频展示的是该房屋价格实例下的典型形态，不应误解为所有回归问题的代价曲面都完全同形。\n\n## 7. 常见误解、边界情况与对比\n\n本节集中记录讲师在可视化解释中涉及的常见误解、边界情况和方法对比。\n\n- 误解一：认为 \\(b=0\\) 是 linear regression 的固定设定。实际是上一视频为了简化可视化而临时令 \\(b=0\\)，本视频恢复 \\(b\\) 后模型为完整形式 \\(f_{w,b}(x)=wx+b\\)。\n- 误解二：认为 contour plot 中的椭圆是数据分布或模型直线。实际它们是参数空间 \\((w,b)\\) 中满足 \\(J(w,b)=c\\) 的等高线。\n- 误解三：认为同一等高线上的不同点对应同一个模型。实际它们只是代价函数值相同，参数 \\(w,b\\) 不同，因此模型函数 \\(f_{w,b}(x)\\) 不同。\n- 边界情况：3D 曲面在不同视角下可能因拉伸而不像碗状；视频指出可通过后续可选 3D 旋转观察其更明显的碗状结构。\n- 边界情况：在示例中，最内层同心椭圆的中心对应最小值；但不能把“某个椭圆上的任意点”误认为最小值点。\n- 对比一：3D surface plot 直接显示参数 \\(w,b\\) 与代价 \\(J(w,b)\\) 的高度关系，适合观察整体碗状曲面。\n- 对比二：contour plot 将同一 3D 曲面投影到二维 \\(w\\)-\\(b\\) 平面，用等高线表示相同代价，适合俯视定位最小值。\n- 对比三：单参数情形 \\(J(w)\\) 是二维 U 形曲线；双参数情形 \\(J(w,b)\\) 是三维碗状或 hammock 形曲面，后者信息更完整但可视化更复杂。\n\n## 8. 小结与下一视频衔接\n\n本节总结本视频的核心结论。代价函数 \\(J(w,b)\\) 可以在三维空间中用 surface plot 表示，其高度为代价函数值；也可以通过 contour plot 用二维等高线表示同一函数。曲面上任意一点对应一组参数 \\((w,b)\\)，同一条等高线上的不同点具有相同代价但对应不同模型。在该房屋价格实例中，代价函数呈碗状，最小值位于同心椭圆中心。\n\n下一视频将使用这些可视化工具，进一步观察具体 \\(w,b\\) 选择如何影响 linear regression 拟合出的直线，即不同参数选择对训练数据拟合效果的影响。",
+  "transcript": {
+    "language": "en",
+    "full_text": "In the last video, you saw one visualization of the cos function j of w or j of wb. Let's look at some further richer visualizations, so you can get an even better intuition about what the cos function is doing. Here is what we've seen so far. This, the model, the model's parameters w and b, the cos function j of w and b, as well as the go of linear regression, which is the minimize the cos function j of w and b over parameters w and b. In the last video, we had temporarily set b to 0 in order to simplify the visualizations. But now, let's go back to the original model with both parameters w and b, without setting b to be equal to 0. So, same as last time, we want to get a visual understanding of the model function f of x, shown here on the left, and how it relates to the cos function j of wb shown here on the right. Here's a training set of house sizes and prices. Let's see, you pick one possible function of x, like this one. Here, I've set w to 0.06 and b to 50. So f of x is 0.06 times x plus 50. Note that this is not a particularly good model for this training set. This is actually a pretty bad model. It seems to consistently underestimate housing prices. Given these values for w and b, let's look at what the cos function j of w and b, may look like. Recall what we saw last time was when you had only w because we temporarily set b to 0 to simplify things. Back then, we had come up with a plot of the cos function that looked like this as a function of w only. So when we had only one parameter w, the cos function had this new shape curve shaped a bit like a super, that sounds delicious. Now, in this housing price example that we have on this slide, we have two parameters w and b, and so the plot becomes a little more complex. It turns out that the cos function also has a similar shape, like a superbowt, except in three dimensions instead of two. In fact, depending on your training set, the cos function will look something like this. To me, this looks like a superbowt, maybe because I'm a little bit unhappy. Or maybe to you, it looks like a curve-dinniplate or a hammock. Actually, that sounds relaxing too, and there's your coconut drink. Maybe when you're done with this course, you should teach yourself to vacation and relax in the hammock like this. What you see here is a 3B surface plot where the axes are labeled w and b. So, as you're there, w and b, which are the two parameters of the model, you get different values for the cos function, j of w and b. This is a lot like the U-shaped curve you saw in the long video, except instead of having one parameter, w is in front of the j, you now have two parameters, w and b, as inputs into this superbowt or this hammock shaped function j. And I just want to point out that any single point on the surface represents a particular choice of w and b. For example, if w was minus 10 and b was minus 15, then the height of the surface above this point is the value of j when w is minus 10 and b is minus 15. Now, in order to look even more closely at specific points, there's another way of plotting the cos function j that would be useful for visualization, which is rather than using these 3B surface plots, I like to take this exact same function j, so I'm not changing the function j at all, and plot it using something called a contour plot. And if you've ever seen a topographical map showing how high different mountains are, the contours in a topographical map are basically horizontal slices of the landscape of say a mountain. This image is of Mount Fuji in Japan, I still remember in my family this name Mount Fuji when I was a teenager, it's a beautiful site. And if you fly directly above the mountain, that's what this contour map looks like. It shows all the points there at the same height for different heights. At the bottom of this slide is a 3D surface plot of the cos function j. I know it doesn't look very bow-shaped, but it is actually a bow just very stretched out, which is why it looks like that. In an optional map that is surely to follow, you'll be able to see this in 3D and spin around to surface yourself and it'll look more obviously bow-shaped there. Next, here on the upper right is a contour plot of this exact same cos function as that shown at the bottom. The two axes on this contour plot are B, on the vertical axis, and W on the horizontal axis. What each of these ovals also call ellipses shows is the center points on the 3D surface, which are at the exact same height. In other words, the center points which have the same value for the cos function j. So to get a contour plot, you take the 3D surface at the bottom, and you use a knife to slice it horizontally. You take horizontal slices of that 3D surface and get all the points they're at the same height. Therefore, each horizontal slice ends up being shown as one of these ellipses or one of these ovals. So, concretely, if you take that point and that point and that point, all of these 3 points have the same value for the cos function j, even though they have different values for W and B. And in the figure on the upper left, you see also that these 3 points correspond to different functions F, all three of which are actually pretty bad for predicting housing prices in this case. Now, the bottom of the boat where the cos function j is at a minimum is this point right here at the center of this concentric ovals. If you haven't seen contour plots much before, I'd like you to imagine, if you will, that you are flying high up above the boat in an aeroplane or in a rocket ship, and you're looking straight down at it. So, that is as if you set your computer monitor flat on your desk facing up, and the boat shape is coming directly out of your screen rising above your desk. Imagine that the boat shape grows out of your computer screen, line flat, like that. So that each of these ovals have the same height above your screen, and the minimum of the boat is right down there in the center of the smallest oval. So it turns out that the contour plots are a convenient way to visualize the 3D cos function j, but in a way, this plotted in just 2D. In this video, you saw how the 3D boat shaped surface plot can also be visualized as a contour plot. Using this visualization too, in the next video, let's visualize some specific choices of W and B in the linear version model. So you can see how these different choices affect the straight line you're fitting to the data. Let's go on to the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 8.0,
+        "text": "In the last video, you saw one visualization of the cos function j of w or j of wb."
+      },
+      {
+        "start": 8.0,
+        "end": 16.0,
+        "text": "Let's look at some further richer visualizations, so you can get an even better intuition about what the cos function is doing."
+      },
+      {
+        "start": 16.0,
+        "end": 18.0,
+        "text": "Here is what we've seen so far."
+      },
+      {
+        "start": 18.0,
+        "end": 28.0,
+        "text": "This, the model, the model's parameters w and b, the cos function j of w and b, as well as the go of linear regression,"
+      },
+      {
+        "start": 28.0,
+        "end": 34.0,
+        "text": "which is the minimize the cos function j of w and b over parameters w and b."
+      },
+      {
+        "start": 34.0,
+        "end": 42.0,
+        "text": "In the last video, we had temporarily set b to 0 in order to simplify the visualizations."
+      },
+      {
+        "start": 42.0,
+        "end": 50.0,
+        "text": "But now, let's go back to the original model with both parameters w and b, without setting b to be equal to 0."
+      },
+      {
+        "start": 50.0,
+        "end": 58.0,
+        "text": "So, same as last time, we want to get a visual understanding of the model function f of x, shown here on the left,"
+      },
+      {
+        "start": 58.0,
+        "end": 66.0,
+        "text": "and how it relates to the cos function j of wb shown here on the right."
+      },
+      {
+        "start": 66.0,
+        "end": 70.0,
+        "text": "Here's a training set of house sizes and prices."
+      },
+      {
+        "start": 70.56,
+        "end": 74.0,
+        "text": "Let's see, you pick one possible function of x, like this one."
+      },
+      {
+        "start": 74.0,
+        "end": 80.0,
+        "text": "Here, I've set w to 0.06 and b to 50."
+      },
+      {
+        "start": 80.0,
+        "end": 85.0,
+        "text": "So f of x is 0.06 times x plus 50."
+      },
+      {
+        "start": 85.0,
+        "end": 88.0,
+        "text": "Note that this is not a particularly good model for this training set."
+      },
+      {
+        "start": 88.0,
+        "end": 90.0,
+        "text": "This is actually a pretty bad model."
+      },
+      {
+        "start": 90.0,
+        "end": 94.0,
+        "text": "It seems to consistently underestimate housing prices."
+      },
+      {
+        "start": 94.0,
+        "end": 98.0,
+        "text": "Given these values for w and b, let's look at what the cos function j of w and b,"
+      },
+      {
+        "start": 98.0,
+        "end": 102.0,
+        "text": "may look like."
+      },
+      {
+        "start": 102.0,
+        "end": 112.0,
+        "text": "Recall what we saw last time was when you had only w because we temporarily set b to 0 to simplify things."
+      },
+      {
+        "start": 112.0,
+        "end": 120.0,
+        "text": "Back then, we had come up with a plot of the cos function that looked like this as a function of w only."
+      },
+      {
+        "start": 120.0,
+        "end": 128.0,
+        "text": "So when we had only one parameter w, the cos function had this new shape curve shaped a bit like a super,"
+      },
+      {
+        "start": 128.0,
+        "end": 130.0,
+        "text": "that sounds delicious."
+      },
+      {
+        "start": 130.0,
+        "end": 140.0,
+        "text": "Now, in this housing price example that we have on this slide, we have two parameters w and b,"
+      },
+      {
+        "start": 140.0,
+        "end": 144.0,
+        "text": "and so the plot becomes a little more complex."
+      },
+      {
+        "start": 144.0,
+        "end": 152.0,
+        "text": "It turns out that the cos function also has a similar shape, like a superbowt,"
+      },
+      {
+        "start": 152.0,
+        "end": 155.0,
+        "text": "except in three dimensions instead of two."
+      },
+      {
+        "start": 155.0,
+        "end": 160.0,
+        "text": "In fact, depending on your training set, the cos function will look something like this."
+      },
+      {
+        "start": 160.0,
+        "end": 165.0,
+        "text": "To me, this looks like a superbowt, maybe because I'm a little bit unhappy."
+      },
+      {
+        "start": 165.0,
+        "end": 170.0,
+        "text": "Or maybe to you, it looks like a curve-dinniplate or a hammock."
+      },
+      {
+        "start": 170.0,
+        "end": 175.0,
+        "text": "Actually, that sounds relaxing too, and there's your coconut drink."
+      },
+      {
+        "start": 175.0,
+        "end": 181.0,
+        "text": "Maybe when you're done with this course, you should teach yourself to vacation and relax in the hammock like this."
+      },
+      {
+        "start": 181.0,
+        "end": 188.0,
+        "text": "What you see here is a 3B surface plot where the axes are labeled w and b."
+      },
+      {
+        "start": 188.0,
+        "end": 199.0,
+        "text": "So, as you're there, w and b, which are the two parameters of the model, you get different values for the cos function, j of w and b."
+      },
+      {
+        "start": 199.0,
+        "end": 203.0,
+        "text": "This is a lot like the U-shaped curve you saw in the long video,"
+      },
+      {
+        "start": 203.0,
+        "end": 211.0,
+        "text": "except instead of having one parameter, w is in front of the j, you now have two parameters, w and b,"
+      },
+      {
+        "start": 211.0,
+        "end": 216.0,
+        "text": "as inputs into this superbowt or this hammock shaped function j."
+      },
+      {
+        "start": 216.0,
+        "end": 223.0,
+        "text": "And I just want to point out that any single point on the surface represents a particular choice of w and b."
+      },
+      {
+        "start": 224.0,
+        "end": 240.0,
+        "text": "For example, if w was minus 10 and b was minus 15, then the height of the surface above this point is the value of j when w is minus 10 and b is minus 15."
+      },
+      {
+        "start": 240.0,
+        "end": 250.0,
+        "text": "Now, in order to look even more closely at specific points, there's another way of plotting the cos function j that would be useful for visualization,"
+      },
+      {
+        "start": 250.0,
+        "end": 263.0,
+        "text": "which is rather than using these 3B surface plots, I like to take this exact same function j, so I'm not changing the function j at all, and plot it using something called a contour plot."
+      },
+      {
+        "start": 263.0,
+        "end": 277.0,
+        "text": "And if you've ever seen a topographical map showing how high different mountains are, the contours in a topographical map are basically horizontal slices of the landscape of say a mountain."
+      },
+      {
+        "start": 277.0,
+        "end": 287.0,
+        "text": "This image is of Mount Fuji in Japan, I still remember in my family this name Mount Fuji when I was a teenager, it's a beautiful site."
+      },
+      {
+        "start": 287.0,
+        "end": 294.0,
+        "text": "And if you fly directly above the mountain, that's what this contour map looks like."
+      },
+      {
+        "start": 294.0,
+        "end": 299.0,
+        "text": "It shows all the points there at the same height for different heights."
+      },
+      {
+        "start": 299.0,
+        "end": 305.0,
+        "text": "At the bottom of this slide is a 3D surface plot of the cos function j."
+      },
+      {
+        "start": 305.0,
+        "end": 313.0,
+        "text": "I know it doesn't look very bow-shaped, but it is actually a bow just very stretched out, which is why it looks like that."
+      },
+      {
+        "start": 313.0,
+        "end": 324.0,
+        "text": "In an optional map that is surely to follow, you'll be able to see this in 3D and spin around to surface yourself and it'll look more obviously bow-shaped there."
+      },
+      {
+        "start": 324.0,
+        "end": 332.0,
+        "text": "Next, here on the upper right is a contour plot of this exact same cos function as that shown at the bottom."
+      },
+      {
+        "start": 332.0,
+        "end": 341.0,
+        "text": "The two axes on this contour plot are B, on the vertical axis, and W on the horizontal axis."
+      },
+      {
+        "start": 341.0,
+        "end": 352.0,
+        "text": "What each of these ovals also call ellipses shows is the center points on the 3D surface, which are at the exact same height."
+      },
+      {
+        "start": 352.0,
+        "end": 358.0,
+        "text": "In other words, the center points which have the same value for the cos function j."
+      },
+      {
+        "start": 358.0,
+        "end": 368.0,
+        "text": "So to get a contour plot, you take the 3D surface at the bottom, and you use a knife to slice it horizontally."
+      },
+      {
+        "start": 368.0,
+        "end": 376.0,
+        "text": "You take horizontal slices of that 3D surface and get all the points they're at the same height."
+      },
+      {
+        "start": 376.0,
+        "end": 385.0,
+        "text": "Therefore, each horizontal slice ends up being shown as one of these ellipses or one of these ovals."
+      },
+      {
+        "start": 385.0,
+        "end": 404.0,
+        "text": "So, concretely, if you take that point and that point and that point, all of these 3 points have the same value for the cos function j, even though they have different values for W and B."
+      },
+      {
+        "start": 404.0,
+        "end": 418.0,
+        "text": "And in the figure on the upper left, you see also that these 3 points correspond to different functions F, all three of which are actually pretty bad for predicting housing prices in this case."
+      },
+      {
+        "start": 418.0,
+        "end": 431.0,
+        "text": "Now, the bottom of the boat where the cos function j is at a minimum is this point right here at the center of this concentric ovals."
+      },
+      {
+        "start": 431.0,
+        "end": 446.0,
+        "text": "If you haven't seen contour plots much before, I'd like you to imagine, if you will, that you are flying high up above the boat in an aeroplane or in a rocket ship, and you're looking straight down at it."
+      },
+      {
+        "start": 446.0,
+        "end": 458.0,
+        "text": "So, that is as if you set your computer monitor flat on your desk facing up, and the boat shape is coming directly out of your screen rising above your desk."
+      },
+      {
+        "start": 458.0,
+        "end": 465.0,
+        "text": "Imagine that the boat shape grows out of your computer screen, line flat, like that."
+      },
+      {
+        "start": 465.0,
+        "end": 477.0,
+        "text": "So that each of these ovals have the same height above your screen, and the minimum of the boat is right down there in the center of the smallest oval."
+      },
+      {
+        "start": 477.0,
+        "end": 488.0,
+        "text": "So it turns out that the contour plots are a convenient way to visualize the 3D cos function j, but in a way, this plotted in just 2D."
+      },
+      {
+        "start": 488.0,
+        "end": 496.0,
+        "text": "In this video, you saw how the 3D boat shaped surface plot can also be visualized as a contour plot."
+      },
+      {
+        "start": 496.0,
+        "end": 505.0,
+        "text": "Using this visualization too, in the next video, let's visualize some specific choices of W and B in the linear version model."
+      },
+      {
+        "start": 505.0,
+        "end": 513.0,
+        "text": "So you can see how these different choices affect the straight line you're fitting to the data. Let's go on to the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9868735671043396,
+      "duration": 513.091375,
+      "duration_after_vad": 513.091375,
+      "all_language_probs": [
+        [
+          "en",
+          0.9868735671043396
+        ],
+        [
+          "zh",
+          0.005412093363702297
+        ],
+        [
+          "ms",
+          0.0013375598937273026
+        ],
+        [
+          "la",
+          0.0010651008924469352
+        ],
+        [
+          "ko",
+          0.0006559931789524853
+        ],
+        [
+          "tl",
+          0.0006476473063230515
+        ],
+        [
+          "ja",
+          0.0005294409347698092
+        ],
+        [
+          "vi",
+          0.00029835832538083196
+        ],
+        [
+          "ar",
+          0.0002850568271242082
+        ],
+        [
+          "cy",
+          0.00025484187062829733
+        ],
+        [
+          "th",
+          0.00025433299015276134
+        ],
+        [
+          "es",
+          0.0002535744570195675
+        ],
+        [
+          "pt",
+          0.0002464323188178241
+        ],
+        [
+          "nn",
+          0.00022925634402781725
+        ],
+        [
+          "id",
+          0.0001537379139335826
+        ],
+        [
+          "sl",
+          0.00013864078209735453
+        ],
+        [
+          "hu",
+          0.00011586721666390076
+        ],
+        [
+          "bo",
+          0.00011092182830907404
+        ],
+        [
+          "pl",
+          0.00010872558777919039
+        ],
+        [
+          "km",
+          9.312039765063673e-05
+        ],
+        [
+          "fr",
+          8.72394084581174e-05
+        ],
+        [
+          "fa",
+          6.721181853208691e-05
+        ],
+        [
+          "it",
+          6.696479249512777e-05
+        ],
+        [
+          "jw",
+          5.1939499826403335e-05
+        ],
+        [
+          "sv",
+          4.9095528083853424e-05
+        ],
+        [
+          "my",
+          4.546820855466649e-05
+        ],
+        [
+          "ru",
+          4.439533222466707e-05
+        ],
+        [
+          "haw",
+          4.041859210701659e-05
+        ],
+        [
+          "fi",
+          4.041080683236942e-05
+        ],
+        [
+          "el",
+          3.998165993834846e-05
+        ],
+        [
+          "nl",
+          3.184064189554192e-05
+        ],
+        [
+          "ur",
+          3.101889888057485e-05
+        ],
+        [
+          "tr",
+          2.77513299806742e-05
+        ],
+        [
+          "de",
+          2.7258596674073488e-05
+        ],
+        [
+          "he",
+          2.2074369553592987e-05
+        ],
+        [
+          "hi",
+          2.1220070266281255e-05
+        ],
+        [
+          "mt",
+          1.4295190339908004e-05
+        ],
+        [
+          "bg",
+          1.4135359378997236e-05
+        ],
+        [
+          "bn",
+          1.4094517609919421e-05
+        ],
+        [
+          "uk",
+          1.3895667507313192e-05
+        ],
+        [
+          "cs",
+          1.3380038581090048e-05
+        ],
+        [
+          "no",
+          1.325735320278909e-05
+        ],
+        [
+          "da",
+          1.2685459296335466e-05
+        ],
+        [
+          "sa",
+          1.2094534213247243e-05
+        ],
+        [
+          "af",
+          1.2077083738404326e-05
+        ],
+        [
+          "yo",
+          1.1021086720575113e-05
+        ],
+        [
+          "sq",
+          9.121791663346812e-06
+        ],
+        [
+          "ro",
+          8.010635610844474e-06
+        ],
+        [
+          "mn",
+          7.898982403276023e-06
+        ],
+        [
+          "ml",
+          7.875026312831324e-06
+        ],
+        [
+          "ta",
+          6.665002274530707e-06
+        ],
+        [
+          "si",
+          6.645706889685243e-06
+        ],
+        [
+          "sn",
+          6.580702574865427e-06
+        ],
+        [
+          "lv",
+          6.23588766757166e-06
+        ],
+        [
+          "br",
+          5.212784344621468e-06
+        ],
+        [
+          "sw",
+          5.040670203015907e-06
+        ],
+        [
+          "fo",
+          3.565838142094435e-06
+        ],
+        [
+          "yi",
+          3.2501186524314107e-06
+        ],
+        [
+          "mi",
+          2.8854244646936422e-06
+        ],
+        [
+          "as",
+          2.4922637749114074e-06
+        ],
+        [
+          "gl",
+          2.438562205497874e-06
+        ],
+        [
+          "oc",
+          2.394136799921398e-06
+        ],
+        [
+          "te",
+          1.956668484126567e-06
+        ],
+        [
+          "ht",
+          1.9110525499854703e-06
+        ],
+        [
+          "is",
+          1.8993895309904474e-06
+        ],
+        [
+          "hy",
+          1.8744540284387767e-06
+        ],
+        [
+          "hr",
+          1.7888468164528604e-06
+        ],
+        [
+          "bs",
+          1.7080287761928048e-06
+        ],
+        [
+          "lt",
+          1.5682365983593627e-06
+        ],
+        [
+          "az",
+          1.1760309917008271e-06
+        ],
+        [
+          "eu",
+          1.058080329130462e-06
+        ],
+        [
+          "sr",
+          9.719819900055882e-07
+        ],
+        [
+          "sk",
+          9.570222800903139e-07
+        ],
+        [
+          "et",
+          8.971746865427122e-07
+        ],
+        [
+          "mk",
+          8.872382863955863e-07
+        ],
+        [
+          "ps",
+          8.417340495725512e-07
+        ],
+        [
+          "lo",
+          6.22995230514789e-07
+        ],
+        [
+          "pa",
+          5.841791903549165e-07
+        ],
+        [
+          "ca",
+          5.772841404905193e-07
+        ],
+        [
+          "mr",
+          5.084462486593111e-07
+        ],
+        [
+          "ne",
+          4.985416239833285e-07
+        ],
+        [
+          "sd",
+          4.204700587706611e-07
+        ],
+        [
+          "am",
+          3.3440159086239873e-07
+        ],
+        [
+          "kk",
+          2.697179581900855e-07
+        ],
+        [
+          "so",
+          1.624853211978916e-07
+        ],
+        [
+          "gu",
+          1.1095254848214609e-07
+        ],
+        [
+          "be",
+          1.0795608318403538e-07
+        ],
+        [
+          "kn",
+          1.010165107118155e-07
+        ],
+        [
+          "ka",
+          8.931933592748464e-08
+        ],
+        [
+          "ln",
+          7.19094614964888e-08
+        ],
+        [
+          "tt",
+          4.9738549279254585e-08
+        ],
+        [
+          "tg",
+          3.9556070419166645e-08
+        ],
+        [
+          "ha",
+          2.5799785419167165e-08
+        ],
+        [
+          "lb",
+          1.7986058864494225e-08
+        ],
+        [
+          "su",
+          1.656172976538528e-08
+        ],
+        [
+          "mg",
+          4.964137545471203e-09
+        ],
+        [
+          "ba",
+          3.4158551542873283e-09
+        ],
+        [
+          "tk",
+          3.082579524971152e-09
+        ],
+        [
+          "uz",
+          6.839284694137859e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p13.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p13 3.5 可视化代价函数",
+    "duration": 513.09,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p13",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "神经网络",
+        "PYTHON",
+        "人工智能",
+        "AI",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p13",
+      "_old_archive_ids": [
+        "bilibili 257977789_part13"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p13 3.5 可视化代价函数",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&nbs=1&mid=0&deadline=1796041633&uipk=5&trid=48afac96fcc24ec084d8db3c995d3efu&os=estghw&oi=0x2408864208914feeddf9014220fb3159&platform=pc&gen=playurlv3&og=hw&upsig=b7a9d58b80fe040add390aec64394f7d&uparams=e,nbs,mid,deadline,uipk,trid,os,oi,platform,gen,og&bvc=vod&nettype=0&bw=67175&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.163,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.163,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 4307582,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorcos.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=cos&deadline=1796041633&oi=0x2408864208914feeddf9014220fb3159&uipk=5&mid=0&platform=pc&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&gen=playurlv3&os=cosbv&upsig=dbb551ce527230d27101c3a1ee196b63&uparams=e,og,deadline,oi,uipk,mid,platform,trid,nbs,gen,os&bvc=vod&nettype=0&bw=120041&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.02,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.02,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 7697632,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&deadline=1796041633&gen=playurlv3&oi=0x2408864208914feeddf9014220fb3159&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&mid=0&os=estgcos&og=hw&upsig=9407832267278a1b6128b31ca0d51514&uparams=e,uipk,platform,deadline,gen,oi,trid,nbs,mid,os,og&bvc=vod&nettype=0&bw=120041&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.02,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.02,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 7697632,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&mid=0&gen=playurlv3&deadline=1796041633&os=estgcos&og=hw&oi=0x2408864208914feeddf9014220fb3159&upsig=146883559855007fcfbc43451ad2dc6a&uparams=e,uipk,platform,trid,nbs,mid,gen,deadline,os,og,oi&bvc=vod&nettype=0&bw=86979&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 86.979,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 86.979,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 5578506,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=estgoss&uipk=5&mid=0&og=ali&platform=pc&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&deadline=1796041633&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&upsig=26f79837e8b3c0b72aa475ef4507ec41&uparams=e,os,uipk,mid,og,platform,trid,nbs,deadline,oi,gen&bvc=vod&nettype=0&bw=76618&lrs=-1&V=v3.1.3&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 74.504,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 74.504,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4778407,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&deadline=1796041633&gen=playurlv3&og=hw&platform=pc&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&oi=0x2408864208914feeddf9014220fb3159&uipk=5&os=estghw&upsig=98bfafd56b28bedaa95b223069730795&uparams=e,mid,deadline,gen,og,platform,trid,nbs,oi,uipk,os&bvc=vod&nettype=0&bw=104820&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 104.82,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 104.82,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 6722761,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&og=cos&oi=0x2408864208914feeddf9014220fb3159&trid=48afac96fcc24ec084d8db3c995d3efu&gen=playurlv3&os=estgcos&nbs=1&mid=0&deadline=1796041633&uipk=5&upsig=8b013d7d04eccd1be87ca1fc575e14f0&uparams=e,platform,og,oi,trid,gen,os,nbs,mid,deadline,uipk&bvc=vod&nettype=0&bw=122400&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 122.4,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 122.4,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 7850277,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgoss.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&trid=48afac96fcc24ec084d8db3c995d3efu&mid=0&deadline=1796041633&oi=0x2408864208914feeddf9014220fb3159&nbs=1&gen=playurlv3&os=estgoss&og=ali&upsig=ea572e7b95502d2c5091a2816044f2bf&uparams=e,uipk,platform,trid,mid,deadline,oi,nbs,gen,os,og&bvc=vod&nettype=0&bw=98625&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 96.509,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 96.509,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6189725,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&uipk=5&platform=pc&nbs=1&gen=playurlv3&os=estghw&trid=48afac96fcc24ec084d8db3c995d3efu&mid=0&deadline=1796041633&og=hw&upsig=3e8ebb5d44a21d58b2084230740793bd&uparams=e,oi,uipk,platform,nbs,gen,os,trid,mid,deadline,og&bvc=vod&nettype=0&bw=151573&lrs=-1&V=v3.1.3&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 151.573,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 151.573,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 9721323,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          }
+        }
+      ],
+      "duration": 513.09,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=13",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=13",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p13",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p13 3.5 可视化代价函数",
+      "duration_string": "8:33",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796034431,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=13"
+          },
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&deadline=1796041633&gen=playurlv3&oi=0x2408864208914feeddf9014220fb3159&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&mid=0&os=estgcos&og=hw&upsig=9407832267278a1b6128b31ca0d51514&uparams=e,uipk,platform,deadline,gen,oi,trid,nbs,mid,os,og&bvc=vod&nettype=0&bw=120041&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.02,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.02,
+          "resolution": "audio only",
+          "filesize_approx": 7697632,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p13.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p13.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p13.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/77/94/761199477/761199477-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&platform=pc&deadline=1796041633&gen=playurlv3&oi=0x2408864208914feeddf9014220fb3159&trid=48afac96fcc24ec084d8db3c995d3efu&nbs=1&mid=0&os=estgcos&og=hw&upsig=9407832267278a1b6128b31ca0d51514&uparams=e,uipk,platform,deadline,gen,oi,trid,nbs,mid,os,og&bvc=vod&nettype=0&bw=120041&lrs=-1&V=v3.1.3&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=887d5a48af0811f400258f5c6b0d4f81&agrr=1&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 120.02,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 120.02,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 7697632,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="以用户和物品为行列、记录评分的稀疏矩阵，未评分位置缺失。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>用户-物品评分矩阵 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/AI.html" title="返回AI"><span aria-hidden="true">↑</span>AI</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>应用</span> <span class="sep">/</span> <span>推荐系统</span></nav><article class="card"><h1>用户-物品评分矩阵</h1><div class="aliases">User-Item Rating Matrix · 评分矩阵 · 用户物品矩阵</div><p class="lede">以用户和物品为行列、记录评分的稀疏矩阵，未评分位置缺失。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>推荐系统的标准数据表示：行对应物品（如电影），列对应用户，元素 y_ij 表示用户 j 对物品 i 的评分。实际矩阵高度稀疏，每个用户只评价少量物品，未评分位置不能填 0。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>建模推荐系统输入</li><li>分析用户偏好与物品评分分布</li><li>处理稀疏评分数据</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>行对应物品（电影），列对应用户，元素 y_ij 为用户 j 对物品 i 的评分。</li><li>未评分位置不是 0 分，而是缺失，需用指示变量 r_ij 标记。</li><li>实际场景矩阵高度稀疏，每个用户只评价少量物品。</li><li>示例：4 用户 × 5 电影，评分范围 0–5 星。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>不能把缺失项直接填 0 当作负样本；0 分是用户明确给出的最低评分。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F.html">推荐系统</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%8C%87%E7%A4%BA%E5%8F%98%E9%87%8F%20r_ij.html">指示变量 r_ij</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%94%B5%E5%BD%B1%E8%AF%84%E5%88%86%E9%A2%84%E6%B5%8B.html">电影评分预测</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%BC%BA%E5%A4%B1%E5%80%BC%E5%A4%84%E7%90%86.html">缺失值处理</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>评分矩阵中 ? 和 0 有何区别？</summary><div class="quiz-a">? 表示用户未评价，0 表示用户明确给了 0 星。</div></details>
+<details class="quiz"><summary>为什么说评分矩阵通常是稀疏的？</summary><div class="quiz-a">因为每个用户通常只评价极少部分物品，大部分位置没有观测评分。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>推荐问题的原始数据形态：只有部分 (用户, 物品) 对有评分。缺失不代表 0 分，而是没有观测，因此损失函数只在有评分的位置累加，这也是推荐区别于普通回归的关键。</p>
+<p>- 缺失项只是无观测，不能填 0 参与平方误差</p>
+<p>- 用指示变量 r(i,j)=1 标记已评分位置</p>
+<p>- 用户 j 的样本数 m_j = Σ_i r(i,j)，各用户大小不同</p>
+<details class="quiz"><summary>评分矩阵中的空位该填 0 还是保留为空？</summary><div class="quiz-a">保留为空。填 0 会把「没看过」误当成「评了 0 分」，训练出的预测会被系统性拉低。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=120" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p120 1.2 使用每个特征</a> · 2026-11-30</p>
+<p>矩阵中每个元素 y^(i,j) 是用户 j 对物品 i 的评分，未评分项为缺失值（常记问号）。协同过滤只利用已评分项训练；均值归一化可按行（电影）或按列（用户）中心化，行归一化更常用于解决新用户问题。</p>
+<p>- 已评分项 y^(i,j) 参与损失，缺失项不参与。</p>
+<p>- 指示变量 r(i,j)=1 表示用户 j 已评价电影 i。</p>
+<p>- 行归一化按电影减均值，列归一化按用户减均值。</p>
+<details class="quiz"><summary>评分矩阵中缺失项在计算电影均值时如何处理？</summary><div class="quiz-a">保持缺失，不参与平均，不能当 0。</div></details>
+<details class="quiz"><summary>行归一化和列归一化分别按什么维度减均值？</summary><div class="quiz-a">行按电影，列按用户。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=123" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p123 2.1 均值归一化</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=119" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p119 第二周 1.1 提出建议</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8D%8F%E5%90%8C%E8%BF%87%E6%BB%A4.html">协同过滤</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%8C%87%E7%A4%BA%E5%8F%98%E9%87%8F%20r_ij.html">指示变量 r_ij</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%94%B5%E5%BD%B1%E8%AF%84%E5%88%86%E9%A2%84%E6%B5%8B.html">电影评分预测</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%A9%E5%93%81%E7%89%B9%E5%BE%81.html"><small>上一张</small>物品特征</a><a class="next" href="../c/%E7%94%A8%E6%88%B7%E5%8F%82%E6%95%B0.html"><small>下一张</small>用户参数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

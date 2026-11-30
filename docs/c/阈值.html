@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="把模型输出的概率映射为 0/1 预测的临界值。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>阈值 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>阈值</h1><div class="aliases">threshold · 分类阈值 · decision threshold · t</div><p class="lede">把模型输出的概率映射为 0/1 预测的临界值。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>逻辑回归等模型输出的是 0~1 之间的概率 f(x)，要得到二分类标签必须再切一刀：f(x) ≥ t 判为正类，否则判为负类。默认的 0.5 只是习惯值，并不是最优值；阈值决定了模型在精确率与召回率之间的工作点。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把概率输出转成最终分类决策</li><li>在误报代价与漏报代价之间调节模型行为</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>提高阈值：精确率上升，召回率下降</li><li>降低阈值：精确率下降，召回率上升</li><li>0.5 只是默认值，不保证适合具体应用</li><li>最优阈值取决于 FP 与 FN 的相对代价，通常需人工设定</li><li>阈值不应仅靠交叉验证自动挑选</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>阈值只影响决策，不改变模型本身学到的概率；它适用于输出连续分数的分类器，不适用于直接输出类别的模型。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87.html">精确率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%8F%AC%E5%9B%9E%E7%8E%87.html">召回率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html">精确率-召回率权衡</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/P-R%20%E6%9B%B2%E7%BA%BF.html">P-R 曲线</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把阈值从 0.5 提到 0.9，精确率和召回率会如何变化？为什么？</summary><div class="quiz-a">精确率上升、召回率下降。因为只有模型非常有把握时才判正类，判正类的次数变少但更可能正确，同时更多真实正例被漏掉。</div></details>
+<details class="quiz"><summary>为什么不能用交叉验证直接选出最佳阈值？</summary><div class="quiz-a">交叉验证只能评估泛化性能，而最佳阈值取决于业务上误报与漏报的相对代价，这是数据里没有的信息，必须由人来定。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>模型输出的是概率，落地使用时常需离散化：概率 ≥ 阈值判为 1，否则判为 0。阈值的选取直接影响精确率与召回率的权衡。</p>
+<p>- 多标签分类中要对每个输出节点分别比较阈值，而不是整向量归一化</p>
+<p>- 常用默认值 τ=0.5，代表等权看待两类错误</p>
+<p>- 阈值不是模型参数，不参与梯度下降训练</p>
+<details class="quiz"><summary>多标签模型输出 [0.9, 0.4, 0.6]，阈值 0.5 下离散结果是什么？调到 0.7 后呢？</summary><div class="quiz-a">阈值 0.5 得 [1,0,1]；阈值 0.7 得 [1,0,0]，调高阈值会更保守、少报正例。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=69" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p69 3.5 多个输出的分类</a> · 2026-11-30</p>
+<p>在决策树处理连续特征时，阈值不是人为拍定，而是与特征一起被搜索出来的超参数式选择：对每个候选 t 计算信息增益，取最优者。同一特征在不同节点上会有不同阈值。</p>
+<p>- 阈值由信息增益选出，不是固定值也不是随意指定</p>
+<p>- 候选值取排序后相邻样本值的中点</p>
+<p>- 每个节点独立选择阈值，全树不共用</p>
+<details class="quiz"><summary>决策树里的阈值 t 是谁定的？</summary><div class="quiz-a">算法搜索出来的：在候选阈值中选信息增益最大的那个。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=98" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p98 2.5 连续有价值的功能</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=91" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p91 4.2 精确率与召回率的权衡</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/P-R%20%E6%9B%B2%E7%BA%BF.html">P-R 曲线</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%80%99%E9%80%89%E9%98%88%E5%80%BC.html">候选阈值</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E7%B2%BE%E7%A1%AE%E7%8E%87-%E5%8F%AC%E5%9B%9E%E7%8E%87%E6%9D%83%E8%A1%A1.html">精确率-召回率权衡</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%87%8D%E6%9E%84.html"><small>上一张</small>重构</a><a class="next" href="../c/%E9%98%88%E5%80%BC%20%CE%B5.html"><small>下一张</small>阈值 ε</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

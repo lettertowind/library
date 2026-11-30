@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="深层网络逐层把低层简单模式组合成高层语义概念的表示结构。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>特征层次结构 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>特征层次结构</h1><div class="aliases">Feature hierarchy · hierarchical features · 层次化特征 · 特征层次</div><p class="lede">深层网络逐层把低层简单模式组合成高层语义概念的表示结构。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>边缘到部件再到完整物体，是一条层层组合的链条。它解释了为什么深度模型可以省掉手工特征工程：特征不是人写好的，而是网络为了完成任务，在训练中自己一层层堆出来的。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>解释深度模型为什么需要多层而非单层</li><li>理解迁移学习中浅层特征通用、深层特征任务相关</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>层越深，语义越抽象、对应原图区域越大</li><li>浅层特征通用，深层特征与任务和数据类型绑定</li><li>整个层次由数据驱动学出，不需人工指定</li><li>同一算法换数据，高层特征随之改变</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>层次化是可解释性上的一种经验规律，并非所有网络和任务都有清晰、可命名的层级语义。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%90%E8%97%8F%E5%B1%82.html">隐藏层</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E6%A3%80%E6%B5%8B%E5%99%A8.html">特征检测器</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%84%9F%E5%8F%97%E9%87%8E.html">感受野</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么同样的算法在人脸和汽车数据上会得到不同的高层特征？</summary><div class="quiz-a">因为高层特征是为降低该任务损失而学出来的，数据的类别和结构决定什么组合最有用。</div></details>
+<details class="quiz"><summary>迁移学习时为什么常冻结浅层、只微调深层？</summary><div class="quiz-a">浅层学的是边缘、色块这类通用底层特征，换任务仍适用；深层编码的是原任务的语义，需要按新数据重学。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=46" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p46 1.4 举例-图像感知</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E6%A3%80%E6%B5%8B%E5%99%A8.html">特征检测器</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%84%9F%E5%8F%97%E9%87%8E.html">感受野</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F.html"><small>上一张</small>特征向量</a><a class="next" href="../c/%E7%89%B9%E5%BE%81%E5%B7%A5%E7%A8%8B.html"><small>下一张</small>特征工程</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

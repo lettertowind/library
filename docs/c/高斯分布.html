@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="由均值 μ 与方差 σ² 两个参数完全确定的对称钟形连续概率分布。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>高斯分布 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html" title="返回数据分析"><span aria-hidden="true">↑</span>数据分析</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90.html">数据分析</a> <span class="sep">/</span> <span>统计</span></nav><article class="card"><h1>高斯分布</h1><div class="aliases">Gaussian distribution · 正态分布 · Normal distribution</div><p class="lede">由均值 μ 与方差 σ² 两个参数完全确定的对称钟形连续概率分布。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>高斯分布的形状像一口钟，中心落在均值 μ 上，宽窄由标准差 σ 决定。异常检测用它给每一个特征单独建模：正常数据集中在 μ 附近，偏离越远越罕见。这样只要把新样本的特征值代入密度函数，就能得到一个「这个取值有多正常」的分数。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>为单个特征刻画正常取值范围</li><li>构造概率密度函数给样本打异常分</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>两个参数：μ 决定中心位置，σ 决定曲线宽窄</li><li>密度公式 p(x)=1/(√(2π)σ)·exp(-(x-μ)²/(2σ²))</li><li>取值离 μ 越远，p(x) 越小，这正是异常判定的依据</li><li>约 68% 数据落在 μ±σ 内，95% 落在 μ±2σ 内</li><li>σ 越小，同样的偏移被惩罚得越重，越容易判为异常</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适合近似单峰、对称的特征分布；强偏态特征直接套用会失真，可先做对数等变换。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%96%B9%E5%B7%AE.html">方差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A0%87%E5%87%86%E5%B7%AE.html">标准差</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%AE%97%E6%9C%AF%E5%B9%B3%E5%9D%87%E6%95%B0.html">算术平均数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%81%8F%E6%80%81%E5%88%86%E5%B8%83.html">偏态分布</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1.html">密度估计</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B.html">异常检测</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某特征的 σ 很小，新样本在该特征上偏移 3 个单位，p(x_j) 会怎么变化？</summary><div class="quiz-a">因为 (x-μ)²/(2σ²) 被放大，p(x_j) 指数级下降，该样本很容易被判为异常。</div></details>
+<details class="quiz"><summary>为什么异常检测要给每个特征分别拟合一个高斯分布，而不是所有特征共用一个？</summary><div class="quiz-a">不同特征量级和离散程度不同（如 x1 范围大、x2 范围小），各自的 μ、σ 才能准确刻画其正常范围。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>连续随机变量 X 服从高斯分布记作 X ~ N(μ, σ²)。μ 决定曲线的中心位置，σ 决定曲线的宽度，σ² 是方差。概率密度函数为 1/(√(2π)σ)·exp(−(x−μ)²/(2σ²))，曲线下面积恒为 1，所以曲线越窄就必须越高、越宽就越矮。它是异常检测中对单个特征建模的默认选择。</p>
+<p>- 高斯分布、正态分布、钟形分布在本课程中指同一类分布</p>
+<p>- μ 控制中心位置，σ 控制宽度，σ² 是方差（σ=0.5 → σ²=0.25，σ=2 → σ²=4）</p>
+<p>- 曲线下面积恒为 1，宽度与高度互相补偿</p>
+<details class="quiz"><summary>把 σ 从 1 改到 0.5，曲线为什么变高？</summary><div class="quiz-a">曲线下面积必须恒为 1，宽度减半后只能靠提高高度来补偿面积。</div></details>
+<details class="quiz"><summary>给定 11 个训练样本，如何得到可用于打分的高斯模型？</summary><div class="quiz-a">先算样本均值作为 μ̂，再算 (x⁽ⁱ⁾−μ̂)² 的平均值作为 σ̂²，代入密度函数即得 p(x)。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=114" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p114 3.2 高斯正态分布</a> · 2026-11-30</p>
+<p>高斯分布是最常见的连续分布，中间高、两侧对称衰减。异常检测常为每个特征单独拟合高斯模型，因此特征直方图越接近钟形，概率密度估计就越贴合真实数据。</p>
+<p>- 由均值 μ（位置）与方差 σ²（宽度）两个参数完全刻画，记作 N(μ, σ²)。</p>
+<p>- 特征直方图接近对称钟形时，用高斯模型拟合最合适。</p>
+<p>- 长尾、右偏的特征（金额、计数）通常先做 log 或幂变换再拟合。</p>
+<details class="quiz"><summary>异常检测中为什么希望特征尽量接近高斯分布？</summary><div class="quiz-a">因为常用高斯模型为每个特征估计 p(x)，分布越接近钟形，模型对正常样本概率的刻画越准确，异常判定才可靠。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=118" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p118 3.6 选择使用什么特征</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=115" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p115 3.3 异常检测算法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E8%BF%9E%E4%B9%98%E7%AC%A6%E5%8F%B7%20%E2%88%8F.html">连乘符号 ∏</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BB%9F%E8%AE%A1%E7%8B%AC%E7%AB%8B.html">统计独立</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%80%E5%A4%A7%E4%BC%BC%E7%84%B6%E4%BC%B0%E8%AE%A1.html">最大似然估计</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%A6%82%E7%8E%87%E5%AF%86%E5%BA%A6%E5%87%BD%E6%95%B0.html">概率密度函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%86%E5%BA%A6%E4%BC%B0%E8%AE%A1.html">密度估计</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%AF%B9%E6%95%B0%E5%8F%98%E6%8D%A2.html">对数变换</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%89%B9%E5%BE%81%E5%8F%98%E6%8D%A2.html">特征变换</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%A3%9E%E6%9C%BA%E5%BC%95%E6%93%8E%E5%BC%82%E5%B8%B8%E6%A3%80%E6%B5%8B%E7%A4%BA%E4%BE%8B.html">飞机引擎异常检测示例</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%A2%91%E6%95%B0%E5%AF%86%E5%BA%A6.html"><small>上一张</small>频数密度</a><a class="next" href="../c/Adam.html"><small>下一张</small>Adam</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

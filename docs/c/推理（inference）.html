@@ -19,11 +19,37 @@
   </nav>
 </header>
 <main>
-<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>大模型</span></nav><article class="card"><h1>推理（inference）</h1><div class="aliases">inference · 模型推理</div><p class="lede">用训练好的参数计算一次并生成回答的过程，与训练相对。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>推理指训练完成后，你每发一次消息，模型就用训练好的参数计算一次并生成回答。训练是造模型，推理是用模型。它与「推理（reasoning）」中文同名但含义完全不同。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>理解 API 调用成本来源</li><li>区分训练与使用阶段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>训练是造模型，推理是用模型</li><li>每次对话都触发一次推理</li><li>推理成本按 Token 计费</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与「推理（reasoning，思考过程）」混淆，两者中文同名但无关。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B.html">推理模型</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E9%A2%84%E8%AE%AD%E7%BB%83.html">预训练</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>「推理」在 AI 语境下可能指哪两件完全不同的事？</summary><div class="quiz-a">一是指用模型计算生成回答（inference），二是指模型先思考再回答的思考过程（reasoning）。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1VQWb6eEeo?p=1" target="_blank" rel="noopener noreferrer">全网最详细的 AI 入门课：一期视频搞懂 58 个 AI 术语，从大模型到 Agent、MCP、Skill</a> · 2026-11-17</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B.html">推理模型</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B.html"><small>上一张</small>推理模型</a><a class="next" href="../c/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2.html"><small>下一张</small>本地部署</a></nav></article>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/AI.html">AI</a> <span class="sep">/</span> <span>大模型</span></nav><article class="card"><h1>推理（inference）</h1><div class="aliases">inference · 模型推理</div><p class="lede">用训练好的参数计算一次并生成回答的过程，与训练相对。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>推理指训练完成后，你每发一次消息，模型就用训练好的参数计算一次并生成回答。训练是造模型，推理是用模型。它与「推理（reasoning）」中文同名但含义完全不同。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>理解 API 调用成本来源</li><li>区分训练与使用阶段</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>训练是造模型，推理是用模型</li><li>每次对话都触发一次推理</li><li>推理成本按 Token 计费</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>易与「推理（reasoning，思考过程）」混淆，两者中文同名但无关。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B.html">推理模型</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E9%A2%84%E8%AE%AD%E7%BB%83.html">预训练</a><span class="rel rel-vs">对比项</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>「推理」在 AI 语境下可能指哪两件完全不同的事？</summary><div class="quiz-a">一是指用模型计算生成回答（inference），二是指模型先思考再回答的思考过程（reasoning）。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在神经网络中，推理就是执行一次前向传播：参数固定，输入 x 逐层计算得到 f(x)。它与训练相对，训练需要反向传播和参数更新。</p>
+<p>- 推理时参数 W、b 固定不变</p>
+<p>- 神经网络推理通常对应一次前向传播</p>
+<p>- 不计算梯度，也不更新参数</p>
+<details class="quiz"><summary>推理阶段会更新权重吗？</summary><div class="quiz-a">不会，推理使用固定参数计算输出。</div></details>
+<details class="quiz"><summary>神经网络的推理通常由哪个算法实现？</summary><div class="quiz-a">前向传播。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=49" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p49 2.3 神经网络前向传播</a> · 2026-11-30</p>
+<p>推理不更新参数，只把特征向量 x 逐层前向传播到输出 ŷ。TensorFlow 中通过依次调用各 Dense 层对象实现。</p>
+<p>- 推理只做前向计算，不进行反向传播</p>
+<p>- 不定义也不优化代价函数</p>
+<p>- TensorFlow 实现是构造 x、定义 Dense 层、逐层调用</p>
+<details class="quiz"><summary>推理阶段会通过代价函数更新权重吗？</summary><div class="quiz-a">不会，推理只做前向计算。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=50" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p50 3.1 如何用代码实现推理</a> · 2026-11-30</p>
+<p>在本课程第1周，inference 特指下载他人已训练并公开的神经网络参数，直接用于预测。它与第2周从带标签数据训练参数相对：训练得到参数，推理使用参数。</p>
+<p>- 本课程第1周特指使用他人已训练并公开的参数做预测。</p>
+<p>- 与训练相对：训练得到参数，推理使用参数。</p>
+<p>- 第2周才转向从带标签数据训练自己的网络参数。</p>
+<details class="quiz"><summary>用他人公开的已训练参数直接预测，属于训练还是推理？</summary><div class="quiz-a">推理（inference）。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=43" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p43 第二课 第一周1.1 欢迎</a> · 2026-11-30</p>
+<p>推理就是一次前向传播，不涉及参数更新。在 DQN 中，推理次数直接决定动作选择和 Bellman 目标计算的效率。多输出架构把每个动作一次推理合并为每个状态一次推理。</p>
+<p>- 一次 inference 指一次完整前向传播</p>
+<p>- 原 DQN 架构每个动作需一次 inference</p>
+<p>- 多输出架构一次 inference 得到全部动作 Q 值</p>
+<details class="quiz"><summary>多输出 Q 网络下一次 inference 能得到什么？</summary><div class="quiz-a">给定状态下所有离散动作的 Q 值向量。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=146" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p146 3.4 算法改进：改进的神经网络架构</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1VQWb6eEeo?p=1" target="_blank" rel="noopener noreferrer">全网最详细的 AI 入门课：一期视频搞懂 58 个 AI 术语，从大模型到 Agent、MCP、Skill</a> · 2026-11-17</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B.html">推理模型</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E8%BE%93%E5%87%BA%20Q%20%E7%BD%91%E7%BB%9C.html">多输出 Q 网络</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0%E7%B3%BB%E7%BB%9F.html">机器学习系统</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%AE%AD%E7%BB%83%EF%BC%88Training%EF%BC%89.html">训练（Training）</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E9%98%88%E5%80%BC%E5%8C%96.html">阈值化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/TensorFlow.html">TensorFlow</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/model.predict.html">model.predict</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.html">端侧推理</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%E6%9C%8D%E5%8A%A1%E5%99%A8.html">推理服务器</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%83%A8%E7%BD%B2.html">部署</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%8E%A8%E7%90%86%E6%A8%A1%E5%9E%8B.html"><small>上一张</small>推理模型</a><a class="next" href="../c/%E6%9C%AC%E5%9C%B0%E9%83%A8%E7%BD%B2.html"><small>下一张</small>本地部署</a></nav></article>
 </main>
 <footer class="foot">
   <span>知识库</span>
-  <span>更新于 2026-11-30 18:24</span>
+  <span>更新于 2026-11-30 22:38</span>
 </footer>
 <script src="../assets/app.js?v=c99d81a0" defer></script>
 </body>

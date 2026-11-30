@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="命令机器人朝某方向时实际滑向相反方向的概率。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>滑步概率（Misstep Probability） · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>滑步概率（Misstep Probability）</h1><div class="aliases">misstep probability · 滑步概率 · 误步概率</div><p class="lede">命令机器人朝某方向时实际滑向相反方向的概率。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>在火星车示例中，misstep probability=0.1 表示 90% 按指令、10% 反向；增大到 0.4 则控制可靠性下降。它把环境随机性参数化，便于实验观察对最优期望回报和 Q 值的影响。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>参数化随机环境的动作可靠性</li><li>实验分析随机性对最优策略价值的影响</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>值越大，动作执行越不可靠</li><li>越大通常使最优期望回报与 Q(s,a) 降低</li><li>趋近 0 时随机 MDP 退化为确定性 MDP</li><li>在 optional lab 中可直接修改该参数观察变化</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>该参数是示例中的简化建模，只描述“按指令/反向”二项结果，不覆盖所有真实扰动。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E7%8E%AF%E5%A2%83%EF%BC%88Stochastic%20Environment%EF%BC%89.html">随机环境（Stochastic Environment）</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html">状态转移概率</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%81%AB%E6%98%9F%E8%BD%A6%E7%A4%BA%E4%BE%8B%EF%BC%88Mars%20rover%EF%BC%89.html">火星车示例（Mars rover）</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把 misstep probability 从 0.1 调到 0.4，最优期望回报通常会怎样变化，为什么？</summary><div class="quiz-a">通常下降，因为机器人按指令运动的概率从 90% 降到 60%，控制能力变弱。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=142" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p142 2.4 random stochastic environment（可选）</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E9%9A%8F%E6%9C%BA%E7%8E%AF%E5%A2%83%EF%BC%88Stochastic%20Environment%EF%BC%89.html">随机环境（Stochastic Environment）</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%BA%90%E4%BB%BB%E5%8A%A1.html"><small>上一张</small>源任务</a><a class="next" href="../c/%E6%BF%80%E6%B4%BB%E5%80%BC.html"><small>下一张</small>激活值</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

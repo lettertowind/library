@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="给状态或状态转移赋予即时数值反馈的函数，用来定义智能体要追求什么。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>奖励函数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>奖励函数</h1><div class="aliases">reward function · R · 奖励 · reward</div><p class="lede">给状态或状态转移赋予即时数值反馈的函数，用来定义智能体要追求什么。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>奖励函数是任务目标的编码：Mars Rover 中用左终端约 100、右终端 40、中间状态 0 来刻画“往哪边走更值”。它的任何改动都会通过 Q(s,a) 传导到最优策略上。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把任务目标翻译成可优化的数值信号</li><li>通过调整奖励设计改变智能体行为</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>形式包括终端奖励、中间状态奖励、每步惩罚等</li><li>奖励决定“什么值得追求”，γ 决定“多着急拿到”</li><li>小改动可致策略大变：右奖励 40→10 后全局向左</li><li>奖励与 γ 共同决定 Q(s,a) 的数值</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>奖励太稀疏或延迟过久会让学习非常困难；不要用调奖励来替代对 γ 的排查，两者作用机制不同。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>把右终端奖励从 40 改成 10 后，为什么连靠近右侧的状态 5 也选择向左？</summary><div class="quiz-a">右侧的小奖励折后价值已低于左侧远期大奖励的折后价值，取最大值时落到了向左。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>奖励函数告诉智能体什么结果有价值。本例中奖励只与当前状态有关：s1 得 100，s6 得 40，中间状态得 0。执行动作时先获得当前状态奖励，再转移到下一状态。</p>
+<p>- 本例 R(s1)=100，R(s6)=40，s2 到 s5 为 0。</p>
+<p>- 奖励属于当前状态 s，不是下一状态 s&#x27;。</p>
+<p>- 到达终止状态只获得该状态的一次奖励。</p>
+<details class="quiz"><summary>从 s4 向左走到 s3 时，先获得哪个奖励？</summary><div class="quiz-a">先获得 R(s4)=0，而不是 R(s3)。</div></details>
+<details class="quiz"><summary>到达 s1 后还能继续获得中间状态奖励吗？</summary><div class="quiz-a">不能，到达终止状态后回合结束，只获得一次 R(s1)=100。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=135" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p135 1.2 示例：火星探测器</a> · 2026-11-30</p>
+<p>奖励函数告诉智能体什么是好行为，是强化学习目标的核心。在游戏和仿真中通常容易设定，但真实机器人任务中往往难以自动获得或精确设计。奖励设计不当会导致策略走偏。</p>
+<p>- 引导智能体最大化长期累积奖励。</p>
+<p>- 游戏/仿真中容易定义，真实任务难。</p>
+<p>- 真实机器人 RL 中奖励获取是核心挑战。</p>
+<details class="quiz"><summary>为什么真实机器人任务中的奖励函数更难获得？</summary><div class="quiz-a">真实任务结果难以自动量化，很多成功标准需要人工判断或额外传感器。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=151" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p151 （选修）Andrew Ng 和 Chelsea Finn 谈人工智能和机器人技术</a> · 2026-11-30</p>
+<p>奖励函数不规定每个状态下的唯一正确动作，而是告诉算法何时做得好、何时做得差。课程用飞行良好每秒 +1、坠毁 -1000 的设定说明它如何塑造行为。</p>
+<p>- 奖励值常用 r 表示，随行为反馈正负奖励。</p>
+<p>- 直升机案例中飞行良好每秒 +1，坠毁可给 -1000。</p>
+<p>- 类似训练小狗的 good dog / bad dog 反馈。</p>
+<details class="quiz"><summary>为什么奖励函数比逐状态标注动作更灵活？</summary><div class="quiz-a">它只需说明目标好坏，算法可自行探索多种动作来实现目标。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=134" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p134 第三周 1.1 什么是强化学习</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=140" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p140 2.2 状态-动作价值函数示例</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8D%B3%E6%97%B6%E5%A5%96%E5%8A%B1.html">即时奖励</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%9B%9E%E6%8A%A5%EF%BC%88return%EF%BC%89.html">回报（Return）</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0%E8%AE%BE%E8%AE%A1.html">奖励函数设计</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%BD%A2%E5%BC%8F%E5%8C%96.html">强化学习形式化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%8A%98%E6%89%A3%E5%9B%A0%E5%AD%90.html">折扣因子</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E6%9C%88%E7%90%83%E7%9D%80%E9%99%86%E5%99%A8.html">月球着陆器</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E8%BD%AC%E7%A7%BB%E6%A6%82%E7%8E%87.html">状态转移概率</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8E%AF%E5%A2%83%EF%BC%88Environment%EF%BC%89.html">环境（Environment）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%BD%A8%E8%BF%B9.html">轨迹</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%80%86%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">逆强化学习</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/Luna%20Lander.html">Luna Lander</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%81%AB%E6%98%9F%E8%BD%A6%E7%A4%BA%E4%BE%8B.html">火星车示例</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%BA%E5%99%A8%E4%BA%BA%E7%8B%97.html">机器人狗</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%9C%9F%E5%AE%9E%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">真实机器人强化学习</a><span class="rel rel-plain">前置知识</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%A4%9A%E9%A1%B9%E5%BC%8F%E7%89%B9%E5%BE%81.html"><small>上一张</small>多项式特征</a><a class="next" href="../c/%E5%A5%96%E5%8A%B1%E5%87%BD%E6%95%B0%E8%AE%BE%E8%AE%A1.html"><small>下一张</small>奖励函数设计</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

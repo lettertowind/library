@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="以预测下一个词或恢复被掩码词为核心训练任务的模型。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>语言模型 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>大模型</span></nav><article class="card"><h1>语言模型</h1><div class="aliases">language model · LM</div><p class="lede">以预测下一个词或恢复被掩码词为核心训练任务的模型。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>给定上下文预测下一个词，训练目标可写成最大化 Σ log P(w_t | c_t)。为了把下一词预测做到足够好，模型被迫同时学习句法结构、语义角色（谁对谁做了什么）和世界知识。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>文本生成</li><li>作为下游任务的预训练底座</li><li>提供上下文相关的文本表示</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>“只是在统计下一个词”是常见误解：做好该任务需要句法与语义理解</li><li>回答“斐济用什么货币”需要事实性世界知识，只能从语料中学</li><li>训练上下文可以是左侧（预测下一词）或双侧（预测掩码词）</li><li>模型能自行发现语言结构，如英语主—动—宾顺序、日语动词句末</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>下一词预测接近但不等于 AI-complete：数学洞察、三维机械操作、身体经验无法仅靠语言获得</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html">自监督学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%A7%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B.html">大语言模型</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/GPT.html">GPT</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/BERT.html">BERT</a><span class="rel rel-down">下位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么说“模型只是统计下一个词，所以没真正理解语言”这句话既真也不真？</summary><div class="quiz-a">训练任务确实只是下一词预测；但要把它做到足够好，模型必须掌握句法结构、语义角色和世界事实，理解是被任务逼出来的副产品。</div></details>
+<details class="quiz"><summary>掩码词预测和下一词预测对上下文的使用有何不同？</summary><div class="quiz-a">掩码词预测使用被遮词左右两侧的上下文，下一词预测只使用前文（左侧）上下文。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=105" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p105 （选修）Andrew Ng 和 Chris Manning 谈自然语言处理</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/AI-complete.html">AI-complete</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%87%AA%E7%84%B6%E8%AF%AD%E8%A8%80%E5%A4%84%E7%90%86.html">自然语言处理</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/BERT.html">BERT</a><span class="rel rel-plain">上位概念</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%AB%AF%E4%BE%A7%E6%8E%A8%E7%90%86.html"><small>上一张</small>端侧推理</a><a class="next" href="../c/MLOps.html"><small>下一张</small>MLOps</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

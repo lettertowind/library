@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="约等于 2.718 的无理数，是自然对数的底，也是 e^{x} 这种指数增长的基底。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>自然常数 e · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%95%B0%E5%AD%A6.html" title="返回数学"><span aria-hidden="true">↑</span>数学</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%95%B0%E5%AD%A6.html">数学</a> <span class="sep">/</span> <span>基础</span></nav><article class="card"><h1>自然常数 e</h1><div class="aliases">Eulers number, 欧拉数, e≈2.718</div><p class="lede">约等于 2.718 的无理数，是自然对数的底，也是 e^{x} 这种指数增长的基底。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Sigmoid 函数的分母里出现 e^{-z}，正是这个常数。理解 e^{-z} 的增减方向就能理解 Sigmoid 的极限行为：z 越大 e^{-z} 越接近 0，z 越负 e^{-z} 越大。视频中把它近似记作 2.7。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>理解 Sigmoid / Softmax 等函数的形状</li><li>指数衰减、复利、增长率建模</li><li>对数与指数的换底计算</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>e≈2.718，是无理数，视频中约记为 2.7</li><li>e^{0}=1，所以 z=0 时 Sigmoid 分母为 2、输出 0.5</li><li>e^{-z} 随 z 增大而减小，是 Sigmoid 呈 S 形的关键</li><li>以 e 为底的对数即自然对数 ln</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>别与程序中科学计数法的 “e”（如 1e-3）混淆，后者表示 10 的幂。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Sigmoid%20%E5%87%BD%E6%95%B0.html">Sigmoid 函数</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么 z 很大时 Sigmoid 输出接近 1？用 e 的性质解释。</summary><div class="quiz-a">因为 e^{-z} 随 z 增大迅速趋于 0，分母 1+e^{-z} 趋于 1，于是 g(z)≈1/1=1。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=32" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p32 1.2 逻辑回归</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%8C%87%E7%A4%BA%E5%87%BD%E6%95%B0.html"><small>上一张</small>指示函数</a><a class="next" href="../c/%E5%81%8F%E5%AF%BC%E6%95%B0.html"><small>下一张</small>偏导数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="所有训练样本预测误差平方的总和 Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)²。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>平方误差和 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>平方误差和</h1><div class="aliases">SSE · Sum of Squared Errors · 误差平方和</div><p class="lede">所有训练样本预测误差平方的总和 Σ(f(x⁽ⁱ⁾)−y⁽ⁱ⁾)²。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>SSE 把每个样本的预测偏差先平方再全部相加，平方使正负偏差不会互相抵消，也让大偏差被放大惩罚。它是衡量一组参数拟合好坏最直接的总量指标，除以样本数就得到 MSE，再除以 2m 就是课程里的代价函数 J。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>衡量一组 w、b 下模型对训练集的总偏差</li><li>作为推导 MSE 与代价函数 J 的中间量</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>平方的作用：消除正负抵消并加重惩罚大误差</li><li>SSE 随样本数增大而增大，不宜跨数据集直接比较</li><li>与 MSE 只差一个 1/m 因子，与 J 只差 1/(2m) 常数因子，最小化三者等价</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>SSE 是有量纲的绝对量，样本量不同不可直接比；比较不同数据集时应换成 MSE 或 RMSE。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%B9%B3%E5%9D%87%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE.html">平均平方误差</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么误差要先平方再求和，而不是直接相加？</summary><div class="quiz-a">直接相加会让正负误差相互抵消，可能误判成零误差；平方后每项非负，反映真实偏差量级。</div></details>
+<details class="quiz"><summary>两组参数 SSE 分别是 100 和 200，能否说明前者拟合更好？</summary><div class="quiz-a">在同一训练集上是，因为样本数相同；跨不同数据集则不能，需换成 MSE 等归一化指标。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=14" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p14 3.6 可视化举例</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E5%B9%B3%E6%96%B9%E8%AF%AF%E5%B7%AE%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html"><small>上一张</small>平方误差代价函数</a><a class="next" href="../c/%E5%BA%8F%E8%B4%AF%E5%86%B3%E7%AD%96.html"><small>下一张</small>序贯决策</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

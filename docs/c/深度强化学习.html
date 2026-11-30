@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用神经网络表示策略或价值、以深度学习方式训练的强化学习。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>深度强化学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>深度强化学习</h1><div class="aliases">Deep Reinforcement Learning · Deep RL · DRL</div><p class="lede">用神经网络表示策略或价值、以深度学习方式训练的强化学习。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>当状态是连续向量、取值无限多而无法表格化时，用神经网络近似策略或价值函数，再按最大化折扣回报的目标更新网络权重。它是 Luna Lander 这类连续状态控制任务的后续求解途径。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>连续或高维状态空间的控制任务</li><li>从传感器或画面输入直接学策略</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>神经网络替代表格，输入状态向量、输出动作或价值</li><li>训练信号来自折扣回报，而不是人工标注的正确答案</li><li>样本需求大、训练不稳定，是主要工程难点</li><li>Luna Lander 的后续课程即用深度 RL 学着陆策略</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>与监督学习不同，没有标准答案可对照，只能靠奖励信号；也不适合状态极少、可表格枚举的小问题。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0.html">深度学习</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96%E7%9B%AE%E6%A0%87.html">策略优化目标</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>为什么 Luna Lander 这种任务用不了表格型方法？</summary><div class="quiz-a">状态包含位置、速度、角度等连续量，取值无限多，无法为每个状态枚举并存储动作价值。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=144" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p144 3.2 登月器</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%B7%B1%E5%BA%A6.html"><small>上一张</small>深度</a><a class="next" href="../c/%E6%B7%B7%E6%B7%86%E7%9F%A9%E9%98%B5.html"><small>下一张</small>混淆矩阵</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

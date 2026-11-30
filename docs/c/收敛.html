@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="迭代过程中参数与成本函数值逐渐稳定、趋近最优解的行为。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>收敛 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>收敛</h1><div class="aliases">convergence · 收敛性 · fail to converge</div><p class="lede">迭代过程中参数与成本函数值逐渐稳定、趋近最优解的行为。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>收敛是评价优化算法是否可用的核心标准：代价函数应随迭代单调下降并最终稳定在最小值附近。与之相对的是不收敛（fail to converge）乃至发散——代价随迭代上升、参数越跑越远。学习率的选取直接决定落入哪一种情形。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>判断训练是否正常进行</li><li>诊断训练过慢或代价震荡上升的问题</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>收敛表现为代价函数随迭代下降并逐渐趋于平稳</li><li>学习率过小仍收敛，但迭代次数极多、收敛极慢</li><li>学习率过大可能不收敛，代价震荡上升甚至发散</li><li>发散是收敛的反面：参数离最小值越来越远</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>收敛速度与是否收敛是两个不同问题；视频只讨论固定学习率下的定性行为，未给出收敛判据或迭代停止的量化标准。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E8%BF%87%E5%86%B2.html">过冲</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>训练时代价函数一直在缓慢下降但几千轮都降不到底，最可能的原因是什么？</summary><div class="quiz-a">学习率过小，每步只是极小的 baby step，收敛速度被严重拖慢。</div></details>
+<details class="quiz"><summary>『收敛慢』和『不收敛』是同一个问题吗？</summary><div class="quiz-a">不是。收敛慢仍会到达最小值附近，只是迭代多；不收敛是代价震荡或上升，始终到不了最小值。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>收敛不是「误差为零」，而是继续迭代也几乎不再改善。判断依据有两类：学习曲线趋于平坦，或一次迭代的代价下降量小于小阈值 ε。它决定了训练可以停止的时机。</p>
+<p>- 收敛表现为 J 的下降幅度变得很小，而非 J 必须等于 0。</p>
+<p>- 不同应用收敛所需迭代次数差异极大，30 次到 10 万次都可能。</p>
+<p>- J 每轮都下降是收敛的前提，若 J 上升说明训练未正常工作。</p>
+<details class="quiz"><summary>训练曲线平稳但验证集误差很差，这算收敛吗？算成功吗？</summary><div class="quiz-a">算收敛（优化过程已稳定），但不代表模型成功——可能是过拟合或特征不足，收敛只描述优化行为，不描述泛化能力。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=27" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p27 2.3 判断梯度下降是否收敛</a> · 2026-11-30</p>
+<p>在梯度下降中，收敛的直观标准是参数 w 与 b 在额外步骤中不再发生很大变化，通常意味着已到达局部最小值。若学习率等设置不当，也可能不收敛或震荡。</p>
+<p>- 梯度下降收敛时通常到达局部最小值</p>
+<p>- 视频中的判据是 w、b 每步不再大变化</p>
+<p>- 需要重复更新直到收敛</p>
+<details class="quiz"><summary>视频中判断梯度下降收敛的直观标准是什么？</summary><div class="quiz-a">参数 w 与 b 在额外步骤中不再发生很大变化</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=16" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p16 4.2 梯度下降的实现</a> · 2026-11-30</p>
+<p>在 K-means 中，每次迭代应使 distortion function 下降或保持不变；若 J 停止下降，通常可判断已收敛并停止算法。若 J 下降极慢，也可根据计算预算提前停止。</p>
+<p>- K-means 的 J 理论上不会在正常迭代中上升。</p>
+<p>- J 上升通常说明代码实现有 bug。</p>
+<p>- J 停止下降可作为收敛信号。</p>
+<details class="quiz"><summary>K-means 中如何用代价函数判断收敛？</summary><div class="quiz-a">当 distortion function 不再明显下降时，通常认为已收敛。</div></details>
+<details class="quiz"><summary>收敛是否意味着找到全局最优？</summary><div class="quiz-a">不一定，K-means 可能收敛到局部最优。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=110" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p110 2.4 优化目标</a> · 2026-11-30</p>
+<p>在 K-means 中，收敛的操作性定义是：再执行一次分配与更新，样本的簇归属和中心位置都不再改变。这一点由代价函数单调不增且有下界保证——它不可能无限严格下降，因此必然在有限步内停住。停止时的解一般是局部最优，而非全局最优。</p>
+<p>- K-means 的收敛判据是归属与中心均不再变化</p>
+<p>- J 单调不增且有下界 0，是必然收敛的保证</p>
+<p>- 收敛到的是局部最优，结果依赖初始化</p>
+<details class="quiz"><summary>为什么 K-means 一定会在有限步内收敛而不是无限震荡？</summary><div class="quiz-a">因为每轮 J 不增且有下界，而样本划分方式有限，J 无法无限严格下降，最终归属与中心必然稳定。</div></details>
+<details class="quiz"><summary>收敛后 J 仍然明显偏大，最该先怀疑什么？</summary><div class="quiz-a">先怀疑 K 取得太小或初始化不佳；可尝试增大 K 或多次随机初始化。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=108" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p108 2.2 K-means直观理解</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=18" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p18 4.4 学习率</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/K-means%20%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">K-means 代价函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/K-means%20%E5%88%9D%E5%A7%8B%E5%8C%96.html">K-means 初始化</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/epoch%EF%BC%88%E8%AE%AD%E7%BB%83%E8%BD%AE%E6%AC%A1%EF%BC%89.html">epoch（训练轮次）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E8%BF%AD%E4%BB%A3%E6%9B%B2%E7%BA%BF.html">代价函数迭代曲线</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E6%AC%A1%E9%9A%8F%E6%9C%BA%E5%88%9D%E5%A7%8B%E5%8C%96.html">多次随机初始化</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E6%9B%B2%E7%BA%BF.html">学习曲线</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E5%B1%80%E9%83%A8%E6%9C%80%E5%B0%8F%E5%80%BC.html">局部最小值</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E8%87%AA%E5%8A%A8%E6%94%B6%E6%95%9B%E6%B5%8B%E8%AF%95.html">自动收敛测试</a><span class="rel rel-plain">上位概念</span></li><li><a class="wl" href="../c/%E8%BF%87%E5%86%B2.html">过冲</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%94%AF%E6%8C%81%E5%90%91%E9%87%8F%E6%9C%BA.html"><small>上一张</small>支持向量机</a><a class="next" href="../c/%E6%94%B6%E7%BC%A9%E5%8F%82%E6%95%B0.html"><small>下一张</small>收缩参数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

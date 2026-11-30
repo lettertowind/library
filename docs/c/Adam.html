@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="一种逐参数自适应学习率的神经网络优化算法。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Adam · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>Adam</h1><div class="aliases">Adaptive Moment Estimation · Adam 优化算法 · Adam optimizer</div><p class="lede">一种逐参数自适应学习率的神经网络优化算法。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Adam 全称 Adaptive Moment Estimation，用于最小化神经网络的代价函数。它不使用单一全局学习率，而是为每个参数维护不同的有效学习率，并根据参数运动方向自动调大或调小。实践中通常比普通梯度下降训练更快，已成为神经网络训练的常用选择。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练神经网络时替代普通梯度下降</li><li>希望减少学习率调参成本并加速收敛</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>全称 Adaptive Moment Estimation，核心是逐参数自适应学习率。</li><li>为每个参数维护不同有效学习率，按运动方向自动调大或调小。</li><li>学习率太小导致慢、太大导致震荡，Adam 分别缓解。</li><li>通常比 Gradient Descent 快，是神经网络训练的事实标准。</li><li>需传入初始全局学习率，常用 10^-3，并建议少量调参。</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>Adam 的矩估计更新、β1/β2/ε 等细节不在本节；它仍对初始学习率有一定敏感性，并非完全免调参。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E8%87%AA%E9%80%82%E5%BA%94%E5%AD%A6%E4%B9%A0%E7%8E%87.html">自适应学习率</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E4%BC%98%E5%8C%96%E5%99%A8.html">优化器</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">梯度下降</a><span class="rel rel-vs">对比项</span></li><li><a class="wl" href="../c/%E5%AD%A6%E4%B9%A0%E7%8E%87.html">学习率</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>Adam 与普通梯度下降在学习率使用上的关键区别是什么？</summary><div class="quiz-a">Adam 为每个参数维护并自动调整学习率，而梯度下降使用单一全局学习率。</div></details>
+<details class="quiz"><summary>为什么 Adam 对学习率取值通常比普通梯度下降更鲁棒？</summary><div class="quiz-a">它会根据各参数的运动情况自动调大或调小学习率，降低了对单一全局学习率的依赖。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=70" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p70 4.1 高级优化方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E4%BC%98%E5%8C%96%E5%99%A8.html">优化器</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E8%87%AA%E9%80%82%E5%BA%94%E5%AD%A6%E4%B9%A0%E7%8E%87.html">自适应学习率</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/tf.GradientTape.html">tf.GradientTape</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E9%AB%98%E6%96%AF%E5%88%86%E5%B8%83.html"><small>上一张</small>高斯分布</a><a class="next" href="../c/Bagging%EF%BC%88%E8%87%AA%E5%8A%A9%E8%81%9A%E5%90%88%EF%BC%89.html"><small>下一张</small>Bagging（自助聚合）</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

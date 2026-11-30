@@ -1,0 +1,1109 @@
+{
+  "markdown": "> 来源链接：https://www.bilibili.com/video/BV1Pa411X76s?p=28\n\n# 吴恩达机器学习课程笔记：如何设置学习率（p28 2.4）\n\n## 1. 主题与核心结论\n\n本节主题是 **learning rate（学习率）\\(\\alpha\\) 的选择及其对 gradient descent（梯度下降）训练效果的影响**。讲师的核心结论是：合适的 \\(\\alpha\\) 能让学习算法运行得更好；\\(\\alpha\\) 过小会导致收敛很慢，\\(\\alpha\\) 过大则可能导致无法收敛。若绘制成本函数随迭代次数的变化曲线，发现成本有时上升、有时下降，应将其视为 gradient descent 工作不正常的明确信号；其原因可能是 \\(\\alpha\\) 过大，也可能是代码存在 bug。调试时可将 \\(\\alpha\\) 设得非常小，检查成本是否在每次迭代中下降；最终则通过扫描一组候选 \\(\\alpha\\)，选择最大可能学习率或略小于最大合理值的学习率。\n\n## 2. 术语、符号与参数更新公式\n\n本节先给出术语与符号约定，再说明正确与错误的梯度下降更新形式。\n\n- **Learning rate（学习率）\\(\\alpha\\)**：控制每次参数更新步长大小的正标量超参数。\\(\\alpha\\) 越大，单次更新步长越大；\\(\\alpha\\) 越小，单次更新步长越小。\n- **Cost function（成本函数）\\(J(\\theta)\\)**：衡量模型预测误差的优化目标。视频中以单参数 \\(W_1\\) 为例说明，因此可记成本为 \\(J(W_1)\\)；纵轴为成本 \\(J\\)，横轴为参数 \\(W_1\\)。\n- **Gradient descent（梯度下降）**：沿成本函数负梯度方向迭代更新参数的优化算法。对参数向量 \\(\\theta\\)，第 \\(t\\) 次迭代的更新为\n  \\[\n  \\theta^{(t+1)}=\\theta^{(t)}-\\alpha\\nabla_{\\theta}J(\\theta^{(t)}).\n  \\]\n  对视频中的单参数示例，可写为\n  \\[\n  W_1^{(t+1)}=W_1^{(t)}-\\alpha\\frac{\\partial J(W_1^{(t)})}{\\partial W_1}.\n  \\]\n- **Iteration（迭代）**：执行一次参数更新。\n- **Convergence（收敛）**：成本函数下降到接近稳定的低值，参数接近极小点。\n- **Overshoot（过冲）**：由于更新步长过大，参数越过极小点到达另一侧。\n\n讲师特别强调更新公式中的符号。正确形式应使用减号：\n\\[\nW_1 \\leftarrow W_1-\\alpha\\frac{\\partial J}{\\partial W_1}.\n\\]\n若错误地写成加号：\n\\[\nW_1 \\leftarrow W_1+\\alpha\\frac{\\partial J}{\\partial W_1},\n\\]\n则参数会朝使成本 \\(J\\) 增大的方向移动，导致成本在每次迭代中持续上升。讲师指出，这是因为加上导数项会使成本 \\(J\\) 远离全局最小值，而不是靠近它。\n\n## 3. 过冲与收敛速度的局部二次近似解释\n\n为解释学习率过大或过小带来的现象，可在局部二次近似下分析。设成本函数在极小点 \\(W_1^*\\) 附近近似为\n\\[\nJ(W_1)\\approx \\frac{1}{2}k(W_1-W_1^*)^2,\\qquad k>0.\n\\]\n其导数为\n\\[\n\\frac{\\partial J}{\\partial W_1}=k(W_1-W_1^*).\n\\]\n代入梯度下降更新：\n\\[\nW_1^{(t+1)}=W_1^{(t)}-\\alpha k(W_1^{(t)}-W_1^*).\n\\]\n两边减去 \\(W_1^*\\)，得\n\\[\nW_1^{(t+1)}-W_1^*=(1-\\alpha k)(W_1^{(t)}-W_1^*).\n\\]\n该推导成立的前提是：成本函数在局部可由二次函数近似、学习率 \\(\\alpha\\) 固定、梯度下降更新使用负梯度方向。\n\n由此可定性解释视频中的现象：\n\n- 若 \\(0<\\alpha k<1\\)，参数误差按因子 \\(1-\\alpha k\\) 缩小，成本单调下降；但若 \\(\\alpha\\) 很小，因子接近 1，收敛会很慢。\n- 若 \\(1<\\alpha k<2\\)，更新会跨过极小点，出现 overshoot 和震荡，但误差绝对值仍可能逐步缩小。\n- 若 \\(\\alpha k>2\\)，参数误差绝对值可能增大，导致成本上升甚至不收敛。\n- 若 \\(\\alpha\\) 过大，起点更新后可能越过最小值到另一侧，下一次更新继续过冲，因此成本可能有时上升、有时下降。\n\n视频中的图示描述为：纵轴是成本函数 \\(J\\)，横轴是参数如 \\(W_1\\)。若从某点开始且学习率过大，更新步可能越过最小值到达另一侧；下一次更新再次过冲，于是成本可能上升而不是下降。\n\n## 4. 学习率设置中的典型现象与诊断\n\n本节主题是学习率设置不当或实现错误时，成本随迭代次数变化所表现出的典型模式及诊断方法。\n\n### 4.1 学习率 \\(\\alpha\\) 过大\n\n- 现象：成本函数有时上升、有时下降；若学习率很大，成本可能持续上升；严重时甚至无法收敛。\n- 图示原因：更新步长过大导致参数反复越过极小点，即 overshoot。\n- 处理：使用更小的学习率，使更新从起点逐步下降，尽可能持续减小并到达全局最小值。\n- 注意：成本持续上升也可能不是学习率过大，而是代码存在 bug。\n\n### 4.2 学习率 \\(\\alpha\\) 过小\n\n- 现象：成本可能稳定下降，但下降速度很慢；gradient descent 需要大量迭代才能收敛。\n- 性质：\\(\\alpha\\) 过小通常不会造成成本上升，但训练效率低。\n- 注意：将 \\(\\alpha\\) 设得非常小主要是调试手段，不是实际训练模型时最有效的选择。\n\n### 4.3 代码实现错误\n\n- 典型错误：将更新写成\n  \\[\n  W_1 \\leftarrow W_1+\\alpha\\frac{\\partial J}{\\partial W_1},\n  \\]\n  而不是\n  \\[\n  W_1 \\leftarrow W_1-\\alpha\\frac{\\partial J}{\\partial W_1}.\n  \\]\n- 后果：参数更新方向与负梯度方向相反，成本可能持续增加。\n- 调试判据：若 \\(\\alpha\\) 足够小，成本函数应在每次迭代中下降；若即使 \\(\\alpha\\) 很小，\\(J\\) 仍不下降甚至上升，通常说明代码某处存在 bug。\n\n## 5. 算法一：梯度下降的参数更新\n\n**目标**：通过迭代更新模型参数，使成本函数 \\(J(\\theta)\\) 逐步减小并接近极小值。\n\n**假设**：成本函数对参数可微；学习率 \\(\\alpha\\) 固定；参数更新方向应为负梯度方向；实现中使用正确的减号。\n\n**步骤**：\n\n- 初始化参数 \\(\\theta^{(0)}\\)，或视频单参数示例中的 \\(W_1^{(0)}\\)。\n- 对第 \\(t\\) 次迭代计算梯度 \\(\\nabla_{\\theta}J(\\theta^{(t)})\\)。\n- 按负梯度方向更新参数：\n  \\[\n  \\theta^{(t+1)}=\\theta^{(t)}-\\alpha\\nabla_{\\theta}J(\\theta^{(t)}).\n  \\]\n- 单参数情形为\n  \\[\n  W_1^{(t+1)}=W_1^{(t)}-\\alpha\\frac{\\partial J(W_1^{(t)})}{\\partial W_1}.\n  \\]\n- 重复直到成本下降很小、参数变化很小或达到迭代次数上限。\n\n**代价函数**：\\(J(\\theta)\\)，视频示例中为 \\(J(W_1)\\)。在 \\(\\alpha\\) 足够小且实现正确时，应满足成本总体下降，即\n\\[\nJ(\\theta^{(t+1)})<J(\\theta^{(t)})\n\\]\n在每次迭代中成立或近似成立。\n\n**适用条件**：适用于使用 gradient descent 训练的模型；对非凸目标只能保证局部下降性质；学习率需合适，必要时配合 feature scaling；若成本不下降，应检查学习率与代码符号。\n\n## 6. 算法二：学习率 \\(\\alpha\\) 的选择与调试扫描\n\n**目标**：为 gradient descent 选择一个合适的学习率 \\(\\alpha\\)，使成本函数稳定下降，同时避免迭代次数过多。\n\n**假设**：gradient descent 实现基本正确；可以多次短程运行算法并记录成本曲线；成本函数可计算；每个候选 \\(\\alpha\\) 可使用少量迭代进行观察。\n\n**步骤**：\n\n- 步骤1：实现检查。先将 \\(\\alpha\\) 设为一个非常小的数，观察成本是否在每次迭代中下降。若仍不下降，优先排查代码 bug。\n- 步骤2：构造候选学习率序列。讲师通常从 \\(\\alpha=0.001\\) 开始尝试，然后尝试约 10 倍大的值，例如 \\(0.01\\)、\\(0.1\\) 等；实际调试中也常按约 3 倍递增，例如 \\(0.001\\)、\\(0.003\\)、\\(0.01\\)，之后继续取约 3 倍大的值。\n- 步骤3：对每个候选 \\(\\alpha\\)，仅运行少量迭代（a handful of iterations），绘制成本函数 \\(J\\) 随迭代次数变化的曲线。\n- 步骤4：定位边界。找到一个“太小”的 \\(\\alpha\\)，其成本下降很慢；再找到一个“太大”的 \\(\\alpha\\)，其成本震荡或上升。\n- 步骤5：选择最终学习率。选取最大可能的学习率，或选取略小于所找到的最大合理值的学习率。这样通常能在收敛速度与稳定性之间取得较好平衡。\n\n**代价函数**：记录每次迭代后的 \\(J(\\theta^{(t)})\\)，并绘制 \\(J\\) 随迭代次数 \\(t\\) 的曲线。对足够小的 \\(\\alpha\\)，期望\n\\[\nJ(\\theta^{(t+1)})<J(\\theta^{(t)})\n\\]\n在每次迭代中成立；若曲线震荡或上升，则说明 \\(\\alpha\\) 可能过大或实现有误。\n\n**适用条件**：适用于手动选择 gradient descent 学习率的场景；非常重要的一点是，极小 \\(\\alpha\\) 只用于调试，不是最终训练的高效选择；最终 \\(\\alpha\\) 应通过短程试验确定；feature scaling 也会影响训练表现，可在 optional lab 中观察其代码实现及不同 \\(\\alpha\\) 对训练结果的影响。\n\n讲师给出的实例数据与操作细节如下：\n\n- 起始尝试学习率 \\(0.001\\)。\n- 也尝试学习率为 \\(0.001\\) 的 10 倍，例如 \\(0.01\\) 和 \\(0.1\\) 等。\n- 实际常用做法是让每个候选值约为前一个值的 3 倍：先试 \\(0.001\\)，再试 \\(0.003\\)，再试 \\(0.01\\)，而 \\(0.01\\) 约为 \\(0.003\\) 的 3 倍。\n- 对每个 \\(\\alpha\\) 只运行少量迭代，并绘制成本函数 \\(J\\) 与迭代次数的关系图。\n- 找到过小的值和过大的值后，选择最大可能学习率，或略小于最大合理值的学习率。\n- 在 optional lab 中可查看 feature scaling 在代码中如何实现，以及不同 \\(\\alpha\\) 如何导致更好或更差的模型训练；讲师建议运行该 lab 以加深对 feature scaling 和 \\(\\alpha\\) 的直觉。\n\n## 7. 常见误解、边界情况与方法对比\n\n本节逐条总结讲师指出的常见误解、边界情况与不同原因之间的对比。\n\n- **误解一：成本上升一定只是学习率过大。**  \n  边界情况：成本持续上升可能由 \\(\\alpha\\) 过大造成，也可能是代码 bug，例如更新公式符号写反。成本有时上升、有时下降则是 gradient descent 未正常工作的明确信号，但仍需区分学习率过大与实现错误。\n\n- **误解二：学习率越小越好。**  \n  边界情况：\\(\\alpha\\) 过小会使 gradient descent 需要很多次迭代才能收敛；很小的 \\(\\alpha\\) 仅作为调试步骤，用于验证成本是否应每轮下降，不应作为最终训练效率最高的选择。\n\n- **边界情况：足够小的 \\(\\alpha\\) 应使成本每次迭代下降。**  \n  若即使 \\(\\alpha\\) 非常小，\\(J\\) 仍不逐次下降，通常说明代码存在 bug；这是讲师常用的调试技巧。\n\n- **对比：\\(\\alpha\\) 过大、\\(\\alpha\\) 过小与更新符号错误。**  \n  \\(\\alpha\\) 过大表现为过冲、震荡、成本有时上升甚至不收敛；\\(\\alpha\\) 过小表现为收敛慢；更新符号错误表现为成本可能持续上升，因为参数朝增加 \\(J\\) 的方向更新。前两者可通过调整 \\(\\alpha\\) 处理，后者必须修正代码。\n\n- **对比：调试用极小 \\(\\alpha\\) 与最终训练用 \\(\\alpha\\)。**  \n  调试用极小 \\(\\alpha\\) 的目的是检查实现是否正确；最终训练应通过扫描候选值，选择最大可能或略小于最大合理值的学习率。\n\n- **相关因素：feature scaling 与学习率选择。**  \n  视频末尾提到 optional lab 可观察 feature scaling 的代码实现，以及不同 \\(\\alpha\\) 选择如何导致更好或更差的训练结果。这说明学习率选择并非孤立问题，特征缩放等预处理也会影响训练表现。\n\n## 8. 结论与操作清单\n\n学习率 \\(\\alpha\\) 的选择是训练许多学习算法的重要组成部分。合适的学习率能使 gradient descent 更稳定、更高效地收敛；过小会导致收敛缓慢，过大可能导致过冲、震荡或不收敛；若成本不按预期下降，应同时排查学习率与代码实现。推荐操作如下：\n\n- 确认更新公式使用减号：\\(W_1 \\leftarrow W_1-\\alpha\\frac{\\partial J}{\\partial W_1}\\)。\n- 用非常小的 \\(\\alpha\\) 做调试，检查成本是否每次迭代下降；若仍不下降，排查代码 bug。\n- 从 \\(\\alpha=0.001\\) 开始，按约 3 倍或约 10 倍范围尝试候选值，例如 \\(0.001\\)、\\(0.003\\)、\\(0.01\\)、\\(0.1\\) 等。\n- 对每个候选 \\(\\alpha\\) 运行少量迭代，绘制 \\(J\\) 随迭代次数的变化曲线。\n- 找到过小与过大的边界后，选择最大可能学习率或略小于最大合理值的学习率。\n- 在 optional lab 中运行代码，观察 feature scaling 与不同 \\(\\alpha\\) 对训练结果的影响。",
+  "transcript": {
+    "language": "en",
+    "full_text": "Your learning algorithm will run much better with an appropriate choice of learning rate. There is too small, it will run very slowly, and it is too large, you may not even converge. Let's take a look at how you can choose a good learning rate for your model. Contrately, if you plot the cost for a number of iterations and notice that it costs sometimes goes up and sometimes goes down, you should take that as a clear sign that gradient descent is not working properly. This could mean that there is a bug in the code, or sometimes it could mean that you are learning rate is too large. So, here is an illustration of what might be happening. Here, the vertical axis is a cost-function J, and the horizontal axis represents a parameter like maybe W1. And if the learning rate is too big, then if you start off here, your updates step may overshoot the minimum and end up here. And in the next update step here, you are gain overshooting, so you end up here and so on. And that's why the cost can sometimes go up instead of decreasing. To fix this, you can use a smaller learning rate, so then your updates may start here and go down a little bit and down a bit. And we'll hopefully consistently decrease until it reaches the global minimum. Sometimes you may see that the cost consistently increases after each iteration, like this curve here. This is also likely due to a learning rate that is too large and it could be addressed by choosing a smaller learning rate. But learning rates like this could also be a sign of a possible bulk in the code. For example, if I wrote my code so that W1 gets updated as W1 plus alpha times this derivative term, this could result in the cost consistently increasing at each iteration. And this is because adding the derivative term moves your cost J further from the global minimum instead of close up. So remember, you want to use a minus sign, so the code should be updated W1 updated by W1 minus alpha times the derivative term. One debugging tip for a correct implementation of gradient descent is that with a small enough learning rate, the cost function should decrease on every single iteration. So if gradient descent isn't working, one thing I often do and I hope you find this tip useful too. One thing I often do is just set alpha to be a very small number and see if that causes the cost to decrease on every iteration. If even with alpha set to a very small number, J doesn't decrease on every single iteration, but instead sometimes increases, then that usually means there's a bulk somewhere in the code. Note that setting alpha to be really really small is meant here as a debugging step, and a very very small value of alpha is not going to be most efficient choice for actually training your learning algorithm. One important tradeoff is that if your learning rate is too small, then gradient descent can take a lot of iterations to converge. So when I am running gradient descent, I will usually try a range of values for the learning rate alpha, sign my start by trying a learning rate of 0.001 and then I also try learning rate as 10 times as large, say 0.01 and 0.1 and so on. And for each choice of alpha, you might run gradient descent just for a handful of iterations and plot the cost function J as a function of the number of iterations. And after trying a few different values, you might then pick the value of alpha that seems to decrease the learning rate properly, but also consistently. In fact, what I actually do is try a range of values like this. After trying 0.001, I'll then increase the learning rate of 0.003 and after that, I'll try 0.01, which is again about 3 times as large as 0.003. So these are roughly trying out gradient descent with each value of alpha being roughly 3 times bigger than the previous value. So what I'll do is try a range of values until I found the value that's too small, and then also make sure I found the value that's too large, and I'll slowly try to pick the largest possible learning rate or just something slightly smaller than the largest reasonable value that I found. And when I do that, it usually gives me a good learning rate for my model. So I hope this technique too will be useful for you to choose a good learning rate for your implementation of gradient descent. In the upcoming optional lab, you can also take a look at how feature scaling is done in code, and also see how different choices of the learning rate alpha can lead to either better or worse training of your model. I hope you have fun playing with the value of alpha and seeing the outcomes of different choices of alpha. So please take a look and run the code in the optional lab to gain a deeper intuition about feature scaling as well as the learning rate alpha. Choosing learning rates is an important part of training many learning algorithms, and I hope that this video gives you intuition about different choices and how to pick a good value for alpha. Now, the couple more ideas they can use to make multiple linear regression much more powerful, and that is choosing custom features which will also allow you to fit curves, not just a straight line to your data. Let's take a look at that in the next video.",
+    "segments": [
+      {
+        "start": 0.0,
+        "end": 7.0,
+        "text": "Your learning algorithm will run much better with an appropriate choice of learning rate."
+      },
+      {
+        "start": 7.0,
+        "end": 12.0,
+        "text": "There is too small, it will run very slowly, and it is too large, you may not even converge."
+      },
+      {
+        "start": 12.0,
+        "end": 16.0,
+        "text": "Let's take a look at how you can choose a good learning rate for your model."
+      },
+      {
+        "start": 16.0,
+        "end": 24.0,
+        "text": "Contrately, if you plot the cost for a number of iterations and notice that it costs sometimes goes up"
+      },
+      {
+        "start": 24.0,
+        "end": 31.0,
+        "text": "and sometimes goes down, you should take that as a clear sign that gradient descent is not working properly."
+      },
+      {
+        "start": 31.0,
+        "end": 38.0,
+        "text": "This could mean that there is a bug in the code, or sometimes it could mean that you are learning rate is too large."
+      },
+      {
+        "start": 38.0,
+        "end": 42.0,
+        "text": "So, here is an illustration of what might be happening."
+      },
+      {
+        "start": 42.0,
+        "end": 53.0,
+        "text": "Here, the vertical axis is a cost-function J, and the horizontal axis represents a parameter like maybe W1."
+      },
+      {
+        "start": 53.0,
+        "end": 61.0,
+        "text": "And if the learning rate is too big, then if you start off here, your updates step may overshoot the minimum and end up here."
+      },
+      {
+        "start": 61.0,
+        "end": 68.0,
+        "text": "And in the next update step here, you are gain overshooting, so you end up here and so on."
+      },
+      {
+        "start": 68.0,
+        "end": 72.0,
+        "text": "And that's why the cost can sometimes go up instead of decreasing."
+      },
+      {
+        "start": 72.0,
+        "end": 81.0,
+        "text": "To fix this, you can use a smaller learning rate, so then your updates may start here and go down a little bit and down a bit."
+      },
+      {
+        "start": 81.0,
+        "end": 86.0,
+        "text": "And we'll hopefully consistently decrease until it reaches the global minimum."
+      },
+      {
+        "start": 86.0,
+        "end": 94.0,
+        "text": "Sometimes you may see that the cost consistently increases after each iteration, like this curve here."
+      },
+      {
+        "start": 94.0,
+        "end": 101.0,
+        "text": "This is also likely due to a learning rate that is too large and it could be addressed by choosing a smaller learning rate."
+      },
+      {
+        "start": 101.0,
+        "end": 107.0,
+        "text": "But learning rates like this could also be a sign of a possible bulk in the code."
+      },
+      {
+        "start": 107.0,
+        "end": 122.0,
+        "text": "For example, if I wrote my code so that W1 gets updated as W1 plus alpha times this derivative term, this could result in the cost consistently increasing at each iteration."
+      },
+      {
+        "start": 122.0,
+        "end": 130.0,
+        "text": "And this is because adding the derivative term moves your cost J further from the global minimum instead of close up."
+      },
+      {
+        "start": 130.0,
+        "end": 142.0,
+        "text": "So remember, you want to use a minus sign, so the code should be updated W1 updated by W1 minus alpha times the derivative term."
+      },
+      {
+        "start": 142.0,
+        "end": 154.0,
+        "text": "One debugging tip for a correct implementation of gradient descent is that with a small enough learning rate, the cost function should decrease on every single iteration."
+      },
+      {
+        "start": 154.0,
+        "end": 160.0,
+        "text": "So if gradient descent isn't working, one thing I often do and I hope you find this tip useful too."
+      },
+      {
+        "start": 160.0,
+        "end": 171.0,
+        "text": "One thing I often do is just set alpha to be a very small number and see if that causes the cost to decrease on every iteration."
+      },
+      {
+        "start": 171.0,
+        "end": 183.0,
+        "text": "If even with alpha set to a very small number, J doesn't decrease on every single iteration, but instead sometimes increases, then that usually means there's a bulk somewhere in the code."
+      },
+      {
+        "start": 184.0,
+        "end": 197.0,
+        "text": "Note that setting alpha to be really really small is meant here as a debugging step, and a very very small value of alpha is not going to be most efficient choice for actually training your learning algorithm."
+      },
+      {
+        "start": 197.0,
+        "end": 206.0,
+        "text": "One important tradeoff is that if your learning rate is too small, then gradient descent can take a lot of iterations to converge."
+      },
+      {
+        "start": 206.0,
+        "end": 225.0,
+        "text": "So when I am running gradient descent, I will usually try a range of values for the learning rate alpha, sign my start by trying a learning rate of 0.001 and then I also try learning rate as 10 times as large, say 0.01 and 0.1 and so on."
+      },
+      {
+        "start": 225.0,
+        "end": 237.0,
+        "text": "And for each choice of alpha, you might run gradient descent just for a handful of iterations and plot the cost function J as a function of the number of iterations."
+      },
+      {
+        "start": 237.0,
+        "end": 247.0,
+        "text": "And after trying a few different values, you might then pick the value of alpha that seems to decrease the learning rate properly, but also consistently."
+      },
+      {
+        "start": 247.0,
+        "end": 252.0,
+        "text": "In fact, what I actually do is try a range of values like this."
+      },
+      {
+        "start": 252.0,
+        "end": 268.0,
+        "text": "After trying 0.001, I'll then increase the learning rate of 0.003 and after that, I'll try 0.01, which is again about 3 times as large as 0.003."
+      },
+      {
+        "start": 268.0,
+        "end": 277.0,
+        "text": "So these are roughly trying out gradient descent with each value of alpha being roughly 3 times bigger than the previous value."
+      },
+      {
+        "start": 277.0,
+        "end": 295.0,
+        "text": "So what I'll do is try a range of values until I found the value that's too small, and then also make sure I found the value that's too large, and I'll slowly try to pick the largest possible learning rate or just something slightly smaller than the largest reasonable value that I found."
+      },
+      {
+        "start": 295.0,
+        "end": 300.0,
+        "text": "And when I do that, it usually gives me a good learning rate for my model."
+      },
+      {
+        "start": 300.0,
+        "end": 309.0,
+        "text": "So I hope this technique too will be useful for you to choose a good learning rate for your implementation of gradient descent."
+      },
+      {
+        "start": 309.0,
+        "end": 324.0,
+        "text": "In the upcoming optional lab, you can also take a look at how feature scaling is done in code, and also see how different choices of the learning rate alpha can lead to either better or worse training of your model."
+      },
+      {
+        "start": 324.0,
+        "end": 330.0,
+        "text": "I hope you have fun playing with the value of alpha and seeing the outcomes of different choices of alpha."
+      },
+      {
+        "start": 330.0,
+        "end": 339.0,
+        "text": "So please take a look and run the code in the optional lab to gain a deeper intuition about feature scaling as well as the learning rate alpha."
+      },
+      {
+        "start": 339.0,
+        "end": 350.0,
+        "text": "Choosing learning rates is an important part of training many learning algorithms, and I hope that this video gives you intuition about different choices and how to pick a good value for alpha."
+      },
+      {
+        "start": 351.0,
+        "end": 364.0,
+        "text": "Now, the couple more ideas they can use to make multiple linear regression much more powerful, and that is choosing custom features which will also allow you to fit curves, not just a straight line to your data."
+      },
+      {
+        "start": 364.0,
+        "end": 367.0,
+        "text": "Let's take a look at that in the next video."
+      }
+    ],
+    "raw": {
+      "language": "en",
+      "language_probability": 0.9914114475250244,
+      "duration": 366.71275,
+      "duration_after_vad": 366.71275,
+      "all_language_probs": [
+        [
+          "en",
+          0.9914114475250244
+        ],
+        [
+          "zh",
+          0.0010959923965856433
+        ],
+        [
+          "la",
+          0.0010584477568045259
+        ],
+        [
+          "cy",
+          0.0008706072112545371
+        ],
+        [
+          "nn",
+          0.0006070641102269292
+        ],
+        [
+          "ja",
+          0.0004903975059278309
+        ],
+        [
+          "ko",
+          0.000427800026955083
+        ],
+        [
+          "pt",
+          0.00040362856816500425
+        ],
+        [
+          "fr",
+          0.00038613108335994184
+        ],
+        [
+          "ms",
+          0.00037029999657534063
+        ],
+        [
+          "th",
+          0.00030545395566150546
+        ],
+        [
+          "de",
+          0.0002873573685064912
+        ],
+        [
+          "ar",
+          0.00021517087589018047
+        ],
+        [
+          "nl",
+          0.00019961617363151163
+        ],
+        [
+          "mi",
+          0.00019842952315229923
+        ],
+        [
+          "bo",
+          0.00015381220146082342
+        ],
+        [
+          "km",
+          0.00013719458365812898
+        ],
+        [
+          "da",
+          0.0001262551377294585
+        ],
+        [
+          "sv",
+          0.00011623460886767134
+        ],
+        [
+          "haw",
+          9.522205800749362e-05
+        ],
+        [
+          "vi",
+          8.934644574765116e-05
+        ],
+        [
+          "ru",
+          8.58166822581552e-05
+        ],
+        [
+          "pl",
+          8.011965110199526e-05
+        ],
+        [
+          "af",
+          5.5238950153579935e-05
+        ],
+        [
+          "ur",
+          4.9014106480171904e-05
+        ],
+        [
+          "hu",
+          4.101613740203902e-05
+        ],
+        [
+          "jw",
+          3.9799455407774076e-05
+        ],
+        [
+          "fi",
+          3.772048876271583e-05
+        ],
+        [
+          "no",
+          3.549599932739511e-05
+        ],
+        [
+          "hi",
+          3.537781594786793e-05
+        ],
+        [
+          "he",
+          3.3909691410372034e-05
+        ],
+        [
+          "my",
+          3.3484218874946237e-05
+        ],
+        [
+          "uk",
+          3.1946263334248215e-05
+        ],
+        [
+          "es",
+          3.1900381145533174e-05
+        ],
+        [
+          "tr",
+          3.063873737119138e-05
+        ],
+        [
+          "fa",
+          2.567417141108308e-05
+        ],
+        [
+          "br",
+          2.518990913813468e-05
+        ],
+        [
+          "sl",
+          2.455240064591635e-05
+        ],
+        [
+          "yi",
+          2.4485103494953364e-05
+        ],
+        [
+          "it",
+          2.252803460578434e-05
+        ],
+        [
+          "sn",
+          2.1041918444097973e-05
+        ],
+        [
+          "id",
+          1.596590482222382e-05
+        ],
+        [
+          "bn",
+          1.3866551853425335e-05
+        ],
+        [
+          "tl",
+          1.2549661732919049e-05
+        ],
+        [
+          "yo",
+          1.2413880540407263e-05
+        ],
+        [
+          "el",
+          1.217567751155002e-05
+        ],
+        [
+          "sa",
+          9.933755791280419e-06
+        ],
+        [
+          "ro",
+          9.931444765243214e-06
+        ],
+        [
+          "sw",
+          9.780605978448875e-06
+        ],
+        [
+          "mn",
+          9.209240488416981e-06
+        ],
+        [
+          "fo",
+          8.433074071945157e-06
+        ],
+        [
+          "ta",
+          6.957050572964363e-06
+        ],
+        [
+          "si",
+          6.517904239444761e-06
+        ],
+        [
+          "ml",
+          6.430815119529143e-06
+        ],
+        [
+          "mt",
+          5.478449111251393e-06
+        ],
+        [
+          "sq",
+          4.8765009523776826e-06
+        ],
+        [
+          "is",
+          4.630189323506784e-06
+        ],
+        [
+          "bg",
+          3.9623751035833266e-06
+        ],
+        [
+          "ht",
+          3.708668373292312e-06
+        ],
+        [
+          "lv",
+          3.1268116345017916e-06
+        ],
+        [
+          "cs",
+          3.1220740766002564e-06
+        ],
+        [
+          "oc",
+          2.7790447347797453e-06
+        ],
+        [
+          "bs",
+          2.400010544079123e-06
+        ],
+        [
+          "hy",
+          1.9158435407007346e-06
+        ],
+        [
+          "hr",
+          1.5503970871577621e-06
+        ],
+        [
+          "ps",
+          1.2764973007506342e-06
+        ],
+        [
+          "lt",
+          1.2676860023930203e-06
+        ],
+        [
+          "be",
+          1.185614905807597e-06
+        ],
+        [
+          "gl",
+          1.1821521184174344e-06
+        ],
+        [
+          "az",
+          1.13364149001427e-06
+        ],
+        [
+          "pa",
+          1.0446165106259286e-06
+        ],
+        [
+          "ne",
+          1.0380205139881582e-06
+        ],
+        [
+          "eu",
+          9.522668733552564e-07
+        ],
+        [
+          "sr",
+          9.397187454851519e-07
+        ],
+        [
+          "te",
+          8.970895919446775e-07
+        ],
+        [
+          "et",
+          8.969972213890287e-07
+        ],
+        [
+          "sd",
+          8.360941592400195e-07
+        ],
+        [
+          "lo",
+          7.941969215607969e-07
+        ],
+        [
+          "ca",
+          7.843920002414961e-07
+        ],
+        [
+          "mr",
+          6.404738996934611e-07
+        ],
+        [
+          "mk",
+          4.990527600057248e-07
+        ],
+        [
+          "sk",
+          4.797742008122441e-07
+        ],
+        [
+          "am",
+          2.988552694205282e-07
+        ],
+        [
+          "as",
+          2.54835299529077e-07
+        ],
+        [
+          "gu",
+          2.449152702865831e-07
+        ],
+        [
+          "kk",
+          2.3398342818836682e-07
+        ],
+        [
+          "ka",
+          2.1739859334957146e-07
+        ],
+        [
+          "ln",
+          1.0253006621496752e-07
+        ],
+        [
+          "so",
+          7.76329684981647e-08
+        ],
+        [
+          "kn",
+          6.757333181894865e-08
+        ],
+        [
+          "lb",
+          3.407301818469932e-08
+        ],
+        [
+          "tt",
+          2.8897988002540842e-08
+        ],
+        [
+          "tg",
+          2.3584545871813134e-08
+        ],
+        [
+          "ha",
+          1.6765275390184797e-08
+        ],
+        [
+          "su",
+          4.808666353994795e-09
+        ],
+        [
+          "mg",
+          2.663948173164954e-09
+        ],
+        [
+          "tk",
+          1.7205484814653005e-09
+        ],
+        [
+          "ba",
+          1.621521028560835e-09
+        ],
+        [
+          "uz",
+          2.17006149161314e-10
+        ]
+      ],
+      "transcription_options": {
+        "beam_size": 5,
+        "best_of": 5,
+        "patience": 1,
+        "length_penalty": 1,
+        "repetition_penalty": 1,
+        "no_repeat_ngram_size": 0,
+        "log_prob_threshold": -1.0,
+        "no_speech_threshold": 0.6,
+        "compression_ratio_threshold": 2.4,
+        "condition_on_previous_text": true,
+        "prompt_reset_on_temperature": 0.5,
+        "temperatures": [
+          0.0,
+          0.2,
+          0.4,
+          0.6,
+          0.8,
+          1.0
+        ],
+        "initial_prompt": null,
+        "prefix": null,
+        "suppress_blank": true,
+        "suppress_tokens": [
+          1,
+          2,
+          7,
+          8,
+          9,
+          10,
+          14,
+          25,
+          26,
+          27,
+          28,
+          29,
+          31,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          90,
+          91,
+          92,
+          93,
+          359,
+          503,
+          522,
+          542,
+          873,
+          893,
+          902,
+          918,
+          922,
+          931,
+          1350,
+          1853,
+          1982,
+          2460,
+          2627,
+          3246,
+          3253,
+          3268,
+          3536,
+          3846,
+          3961,
+          4183,
+          4667,
+          6585,
+          6647,
+          7273,
+          9061,
+          9383,
+          10428,
+          10929,
+          11938,
+          12033,
+          12331,
+          12562,
+          13793,
+          14157,
+          14635,
+          15265,
+          15618,
+          16553,
+          16604,
+          18362,
+          18956,
+          20075,
+          21675,
+          22520,
+          26130,
+          26161,
+          26435,
+          28279,
+          29464,
+          31650,
+          32302,
+          32470,
+          36865,
+          42863,
+          47425,
+          49870,
+          50254,
+          50258,
+          50358,
+          50359,
+          50360,
+          50361
+        ],
+        "without_timestamps": false,
+        "max_initial_timestamp": 1.0,
+        "word_timestamps": false,
+        "prepend_punctuations": "\"'“¿([{-",
+        "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+        "multilingual": false,
+        "max_new_tokens": null,
+        "clip_timestamps": [
+          0.0
+        ],
+        "hallucination_silence_threshold": null,
+        "hotwords": null
+      },
+      "vad_options": null
+    }
+  },
+  "audio_meta": {
+    "file_path": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p28.mp3",
+    "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率",
+    "duration": 366.712,
+    "cover_url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+    "platform": "bilibili",
+    "video_id": "BV1Pa411X76s_p28",
+    "raw_info": {
+      "uploader": "啥都会一点的研究生",
+      "uploader_id": "46880349",
+      "like_count": 33342,
+      "tags": [
+        "AI",
+        "PYTHON",
+        "人工智能",
+        "神经网络",
+        "机器学习",
+        "深度学习",
+        "线上课堂"
+      ],
+      "thumbnail": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+      "description": "",
+      "timestamp": 1656683701,
+      "view_count": 2862920,
+      "comment_count": 2636,
+      "id": "BV1Pa411X76s_p28",
+      "_old_archive_ids": [
+        "bilibili 257977789_part28"
+      ],
+      "title": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率",
+      "http_headers": {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-us,en;q=0.5",
+        "Sec-Fetch-Mode": "navigate",
+        "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+      },
+      "formats": [
+        {
+          "url": "https://upos-sz-mirrorzos.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30216.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&uipk=5&trid=10de65ea42d24dbfb1314a8d4e07c80u&deadline=1796042730&nbs=1&platform=pc&os=zosbv&oi=0x2408864208914feeddf9014220fb3159&mid=0&gen=playurlv3&og=hw&upsig=f0f6fbb445181040b7004ac90a2ce5e1&uparams=e,uipk,trid,deadline,nbs,platform,os,oi,mid,gen,og&bvc=vod&nettype=0&bw=67304&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 67.173,
+          "filesize": null,
+          "format_id": "30216",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 67.173,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 3079143,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          },
+          "format": "30216 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorbd.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30232.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=10de65ea42d24dbfb1314a8d4e07c80u&og=hw&uipk=5&deadline=1796042730&nbs=1&platform=pc&oi=0x2408864208914feeddf9014220fb3159&mid=0&gen=playurlv3&os=bdbv&upsig=50d70d51ed9eb44e29dc7520233c55d0&uparams=e,trid,og,uipk,deadline,nbs,platform,oi,mid,gen,os&bvc=vod&nettype=0&bw=121126&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.891,
+          "filesize": null,
+          "format_id": "30232",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.891,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5541522,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          },
+          "format": "30232 - audio only"
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&deadline=1796042730&nbs=1&platform=pc&oi=0x2408864208914feeddf9014220fb3159&mid=0&os=hwbv&trid=10de65ea42d24dbfb1314a8d4e07c80u&uipk=5&gen=playurlv3&upsig=4b64527a1f8a68521c5c018a408de0d9&uparams=e,og,deadline,nbs,platform,oi,mid,os,trid,uipk,gen&bvc=vod&nettype=0&bw=121126&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "m4a",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.891,
+          "filesize": null,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.891,
+          "resolution": "audio only",
+          "aspect_ratio": null,
+          "filesize_approx": 5541522,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          },
+          "format": "30280 - audio only"
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30016.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&nbs=1&gen=playurlv3&os=estgcos&og=cos&oi=0x2408864208914feeddf9014220fb3159&trid=10de65ea42d24dbfb1314a8d4e07c80u&deadline=1796042730&platform=pc&upsig=d0b19340cd960acf29222c0d62cf2e54&uparams=e,mid,uipk,nbs,gen,os,og,oi,trid,deadline,platform&bvc=vod&nettype=0&bw=59961&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 640,
+          "height": 360,
+          "vcodec": "avc1.64001E",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 59.857,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30016",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 59.857,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 2743785,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          }
+        },
+        {
+          "url": "https://upos-sz-estghw.bilivideo.com/upgcxcode/22/16/761201622/761201622-1-100022.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&os=estghw&nbs=1&mid=0&trid=10de65ea42d24dbfb1314a8d4e07c80u&og=hw&deadline=1796042730&platform=pc&oi=0x2408864208914feeddf9014220fb3159&uipk=5&gen=playurlv3&upsig=2ac936527c27bacfbcf25862e7eb675c&uparams=e,os,nbs,mid,trid,og,deadline,platform,oi,uipk,gen&bvc=vod&nettype=0&bw=83685&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 640,
+          "height": 360,
+          "vcodec": "av01.0.01M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 81.417,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "100022",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 81.417,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 3732073,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/22/16/761201622/761201622-1-30011.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&trid=10de65ea42d24dbfb1314a8d4e07c80u&nbs=1&oi=0x2408864208914feeddf9014220fb3159&gen=playurlv3&og=hw&uipk=5&deadline=1796042730&platform=pc&os=estgcos&mid=0&upsig=d9a135d697a56cc0f0ec9b4cb3d77a04&uparams=e,trid,nbs,oi,gen,og,uipk,deadline,platform,os,mid&bvc=vod&nettype=0&bw=100254&lrs=-1&V=v3.1.3&build=0&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 640,
+          "height": 360,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 100.081,
+          "filesize": null,
+          "quality": 16,
+          "format_id": "30011",
+          "format": "360P 流畅",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 100.081,
+          "resolution": "640x360",
+          "aspect_ratio": 1.78,
+          "filesize_approx": 4587612,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          }
+        },
+        {
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30032.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&platform=pc&oi=0x2408864208914feeddf9014220fb3159&og=hw&deadline=1796042730&nbs=1&mid=0&uipk=5&trid=10de65ea42d24dbfb1314a8d4e07c80u&gen=playurlv3&os=hwbv&upsig=d6df70efdd4a2367adddbf73d6e694d3&uparams=e,platform,oi,og,deadline,nbs,mid,uipk,trid,gen,os&bvc=vod&nettype=0&bw=93671&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp4",
+          "fps": 29.412,
+          "width": 852,
+          "height": 480,
+          "vcodec": "avc1.64001F",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 93.509,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30032",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 93.509,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4286359,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/22/16/761201622/761201622-1-100023.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&oi=0x2408864208914feeddf9014220fb3159&mid=0&uipk=5&deadline=1796042730&nbs=1&platform=pc&gen=playurlv3&os=estgcos&trid=10de65ea42d24dbfb1314a8d4e07c80u&og=cos&upsig=8b87f01458f9aa81fbbb82d18905ce8e&uparams=e,oi,mid,uipk,deadline,nbs,platform,gen,os,trid,og&bvc=vod&nettype=0&bw=106440&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.019,
+          "width": 852,
+          "height": 480,
+          "vcodec": "av01.0.04M.08.0.110.01.01.01.0",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 104.131,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "100023",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 104.131,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 4773260,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          }
+        },
+        {
+          "url": "https://upos-sz-estgcos.bilivideo.com/upgcxcode/22/16/761201622/761201622-1-30033.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&mid=0&uipk=5&trid=10de65ea42d24dbfb1314a8d4e07c80u&deadline=1796042730&platform=pc&oi=0x2408864208914feeddf9014220fb3159&os=estgcos&nbs=1&gen=playurlv3&og=cos&upsig=87add968f9a736d04dc4bba7fe38a994&uparams=e,mid,uipk,trid,deadline,platform,oi,os,nbs,gen,og&bvc=vod&nettype=0&bw=144769&lrs=-1&V=v3.1.3&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&orderid=0,3",
+          "ext": "mp4",
+          "fps": 30.303,
+          "width": 852,
+          "height": 480,
+          "vcodec": "hev1.1.6.L120.90",
+          "acodec": "none",
+          "dynamic_range": "SDR",
+          "tbr": 144.519,
+          "filesize": null,
+          "quality": 32,
+          "format_id": "30033",
+          "format": "480P 标清",
+          "protocol": "https",
+          "video_ext": "mp4",
+          "audio_ext": "none",
+          "abr": 0,
+          "vbr": 144.519,
+          "resolution": "852x480",
+          "aspect_ratio": 1.77,
+          "filesize_approx": 6624606,
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          }
+        }
+      ],
+      "duration": 366.712,
+      "chapters": null,
+      "subtitles": {},
+      "webpage_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=28",
+      "original_url": "https://www.bilibili.com/video/BV1Pa411X76s?p=28",
+      "webpage_url_basename": "BV1Pa411X76s",
+      "webpage_url_domain": "bilibili.com",
+      "extractor": "BiliBili",
+      "extractor_key": "BiliBili",
+      "playlist": null,
+      "playlist_index": null,
+      "thumbnails": [
+        {
+          "url": "http://i1.hdslb.com/bfs/archive/772be6a2e21d8622446632eb6615178a00596d5a.png",
+          "id": "0"
+        }
+      ],
+      "display_id": "BV1Pa411X76s_p28",
+      "fulltitle": "(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p28 2.4 如何设置学习率",
+      "duration_string": "6:06",
+      "upload_date": "20220701",
+      "release_year": null,
+      "requested_subtitles": null,
+      "_has_drm": null,
+      "epoch": 1796035528,
+      "requested_downloads": [
+        {
+          "http_headers": {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "en-us,en;q=0.5",
+            "Sec-Fetch-Mode": "navigate",
+            "Referer": "https://www.bilibili.com/video/BV1Pa411X76s?p=28"
+          },
+          "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&deadline=1796042730&nbs=1&platform=pc&oi=0x2408864208914feeddf9014220fb3159&mid=0&os=hwbv&trid=10de65ea42d24dbfb1314a8d4e07c80u&uipk=5&gen=playurlv3&upsig=4b64527a1f8a68521c5c018a408de0d9&uparams=e,og,deadline,nbs,platform,oi,mid,os,trid,uipk,gen&bvc=vod&nettype=0&bw=121126&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+          "ext": "mp3",
+          "acodec": "mp4a.40.2",
+          "vcodec": "none",
+          "tbr": 120.891,
+          "format_id": "30280",
+          "protocol": "https",
+          "audio_ext": "m4a",
+          "video_ext": "none",
+          "vbr": 0,
+          "abr": 120.891,
+          "resolution": "audio only",
+          "filesize_approx": 5541522,
+          "format": "30280 - audio only",
+          "_filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p28.m4a",
+          "filename": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p28.m4a",
+          "__postprocessors": [],
+          "__real_download": true,
+          "__finaldir": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data",
+          "filepath": "C:\\Users\\Sean\\WorkBuddy\\spaces\\2026_11_16_19-04-52\\BiliNote\\backend\\data\\data\\BV1Pa411X76s_p28.mp3",
+          "__write_download_archive": true
+        }
+      ],
+      "url": "https://upos-sz-mirrorhw.bilivideo.com/upgcxcode/22/16/761201622/761201622_nb3-1-30280.m4s?e=ig8euxZM2rNcNbdlhoNvNC8BqJIzNbfqXBvEqxTEto8BTrNvN0GvT90W5JZMkX_YN0MvXg8gNEV4NC8xNEV4N03eN0B5tZlqNxTEto8BTrNvNeZVuJ10Kj_g2UB02J0mN0B5tZlqNCNEto8BTrNvNC7MTX502C8f2jmMQJ6mqF2fka1mqx6gqj0eN0B599M=&og=hw&deadline=1796042730&nbs=1&platform=pc&oi=0x2408864208914feeddf9014220fb3159&mid=0&os=hwbv&trid=10de65ea42d24dbfb1314a8d4e07c80u&uipk=5&gen=playurlv3&upsig=4b64527a1f8a68521c5c018a408de0d9&uparams=e,og,deadline,nbs,platform,oi,mid,os,trid,uipk,gen&bvc=vod&nettype=0&bw=121126&lrs=-1&V=v3.1.3&dl=0&f=u_0_0&qn_dyeid=bca752bcd51463df005212426b0d53ca&agrr=1&buvid=1DFBE750-9D50-7E93-57B8-3A778264FEE219309infoc&build=0&orderid=0,3",
+      "ext": "m4a",
+      "acodec": "mp4a.40.2",
+      "vcodec": "none",
+      "tbr": 120.891,
+      "filesize": null,
+      "format_id": "30280",
+      "protocol": "https",
+      "audio_ext": "m4a",
+      "video_ext": "none",
+      "vbr": 0,
+      "abr": 120.891,
+      "resolution": "audio only",
+      "aspect_ratio": null,
+      "filesize_approx": 5541522,
+      "format": "30280 - audio only"
+    },
+    "video_path": null
+  }
+}

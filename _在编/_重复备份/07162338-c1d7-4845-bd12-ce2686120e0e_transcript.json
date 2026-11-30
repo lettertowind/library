@@ -1,0 +1,841 @@
+{
+  "language": "en",
+  "full_text": "So, welcome back. Let's take a look at some techniques that make gradient descent work much better. In this video, you see a technique called feature scaling that will enable gradient descent to run much faster. Let's start by taking a look at the relationship between the size of a feature that is how big are the numbers for that feature and the size of a associated parameter. As a concrete example, let's predict the price of a host using two features, X1, the size of the host, and X2, the number of bedrooms. Let's say that X1 typically ranges from 300 to 2000 square feet and X2 in the data set ranges from 0 to 5 bedrooms. So for this example, X1 takes on a relatively large range of values and X2 takes on a relatively small range of values. Now, let's take an example of a host that has a size of 2000 square feet, has five bedrooms, and a price of 500 k or 500 thousand dollars. For this one training example, what do you think are reasonable values for the size of parameters W1 and W2? Well, let's look at one possible set of parameters. Say W1 is 50 and W2 is 0.1 and B is 50 for the purposes of discussion. So in this case, the estimated price in thousands of dollars is 100,000 k here, plus 0.5 k plus 50 k, which is slightly over a hundred million dollars. So that's clearly very far from the actual price of $500,000. And so this is not a very good set of parameters for W1 and W2. Now, let's take a look at another possibility. Say W1 and W2 were the other way around. W1 is 0.1 and W2 is 50 and B is still also 50. In this choice of W1 and W2, W1 is relatively small and W2 is relatively large, 50 is much bigger than 0.1. So here, the predicted price is 0.1 times 2000 plus 50 times 5 plus 50. The first term becomes 200k, the second term becomes 250k and then plus 50. So this version of the model predicts a price of $500,000, which is a much more reasonable estimate, and it happens to be the same price as the true price of the house. So hopefully you might notice that when a possible range of values of a feature is large, like the size and square feet, which goes all the way up to 2000, it's more likely that a good model will learn to choose a relatively small parameter value like 0.1. Likewise, when the possible values of a feature are small, like the number of bedrooms, then a reasonable value for as parameters will be relatively large, like 50. So how does this relate to gradient descent? Well, let's take a look at the scatter plot of the features, where the size is square feet, is the horizontal axis x1 and the number of bedrooms x2 is on the vertical axis. If you plot the training data, you notice that the horizontal axis is on a much larger scale, or much larger range of values compared to the vertical axis. Next, let's look at how the construction might look in a contour plot. You might see a contour plot where the horizontal axis has a much narrower range, say between 0 and 1, whereas the vertical axis takes on much larger values, say between 10 and 100. So the contour's form ovals or ellipses and their shorter one side and longer on the other. And this is because a very small change to W1 can have a very large impact on the estimated price, and thus a very large impact on the cost J, because W1 tends to be multiplied by a very large number, the size and square feet. In contrast, it takes a much larger change in W2 in order to change the predictions much, and thus small changes to W2, don't change the cost function nearly as much. So where does this leave us? This is what my end up happening if you were to run gradient descent, if you were to use your training data as is, because the contour's are so tall and skinny, gradient descent may end up bouncing back and forth for a long time before it can finally find its way to the global minimum. In situations like this, a useful thing to do is to scale the features. This means performing some transformation of your training data so that X1, say, might now range from 0 to 1 and X2, might also range from 0 to 1. So the data points now look more like this, and you might notice that the scale of the plot on the bottom is now quite different than the one on top. The key point is that the risk scale X1 and X2 are both now taking comparable ranges of values to each other. And if you run gradient descent on a cos function to find on this re-scaled X1 and X2, using this transform data, then the contour's will look more like this, more like circles, and less tall and skinny, and gradient descent can find a much more direct path to the global minimum. So to recap, when you have different features that take on very different ranges of values, they can cause gradient descent to run slowly. But we scale the different features so they all take on comparable range of values, can speed out gradient descent significantly. How do you actually do this? Let's take a look at that in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "text": "So, welcome back."
+    },
+    {
+      "start": 4.0,
+      "end": 8.0,
+      "text": "Let's take a look at some techniques that make gradient descent work much better."
+    },
+    {
+      "start": 8.0,
+      "end": 14.0,
+      "text": "In this video, you see a technique called feature scaling that will enable gradient descent"
+    },
+    {
+      "start": 14.0,
+      "end": 16.0,
+      "text": "to run much faster."
+    },
+    {
+      "start": 16.0,
+      "end": 20.8,
+      "text": "Let's start by taking a look at the relationship between the size of a feature that is"
+    },
+    {
+      "start": 20.8,
+      "end": 26.0,
+      "text": "how big are the numbers for that feature and the size of a associated parameter."
+    },
+    {
+      "start": 26.8,
+      "end": 32.0,
+      "text": "As a concrete example, let's predict the price of a host using two features,"
+    },
+    {
+      "start": 32.0,
+      "end": 36.32,
+      "text": "X1, the size of the host, and X2, the number of bedrooms."
+    },
+    {
+      "start": 37.2,
+      "end": 45.760000000000005,
+      "text": "Let's say that X1 typically ranges from 300 to 2000 square feet and X2 in the data set ranges from"
+    },
+    {
+      "start": 45.760000000000005,
+      "end": 52.96,
+      "text": "0 to 5 bedrooms. So for this example, X1 takes on a relatively large range of values"
+    },
+    {
+      "start": 53.6,
+      "end": 57.28,
+      "text": "and X2 takes on a relatively small range of values."
+    },
+    {
+      "start": 58.160000000000004,
+      "end": 65.28,
+      "text": "Now, let's take an example of a host that has a size of 2000 square feet, has five bedrooms,"
+    },
+    {
+      "start": 66.48,
+      "end": 70.8,
+      "text": "and a price of 500 k or 500 thousand dollars."
+    },
+    {
+      "start": 71.76,
+      "end": 77.36,
+      "text": "For this one training example, what do you think are reasonable values for the size of parameters"
+    },
+    {
+      "start": 77.36,
+      "end": 82.56,
+      "text": "W1 and W2? Well, let's look at one possible set of parameters."
+    },
+    {
+      "start": 83.76,
+      "end": 92.72,
+      "text": "Say W1 is 50 and W2 is 0.1 and B is 50 for the purposes of discussion."
+    },
+    {
+      "start": 94.08,
+      "end": 100.72,
+      "text": "So in this case, the estimated price in thousands of dollars is 100,000 k here,"
+    },
+    {
+      "start": 101.36,
+      "end": 109.44,
+      "text": "plus 0.5 k plus 50 k, which is slightly over a hundred million dollars."
+    },
+    {
+      "start": 110.32,
+      "end": 116.56,
+      "text": "So that's clearly very far from the actual price of $500,000."
+    },
+    {
+      "start": 117.52,
+      "end": 122.48,
+      "text": "And so this is not a very good set of parameters for W1 and W2."
+    },
+    {
+      "start": 123.52,
+      "end": 130.64,
+      "text": "Now, let's take a look at another possibility. Say W1 and W2 were the other way"
+    },
+    {
+      "start": 130.64000000000001,
+      "end": 139.68,
+      "text": "around. W1 is 0.1 and W2 is 50 and B is still also 50. In this choice of W1 and W2,"
+    },
+    {
+      "start": 140.32000000000002,
+      "end": 147.20000000000002,
+      "text": "W1 is relatively small and W2 is relatively large, 50 is much bigger than 0.1."
+    },
+    {
+      "start": 148.24,
+      "end": 157.52,
+      "text": "So here, the predicted price is 0.1 times 2000 plus 50 times 5 plus 50."
+    },
+    {
+      "start": 158.16,
+      "end": 165.36,
+      "text": "The first term becomes 200k, the second term becomes 250k and then plus 50."
+    },
+    {
+      "start": 165.36,
+      "end": 172.4,
+      "text": "So this version of the model predicts a price of $500,000, which is a much more reasonable estimate,"
+    },
+    {
+      "start": 172.4,
+      "end": 175.36,
+      "text": "and it happens to be the same price as the true price of the house."
+    },
+    {
+      "start": 176.48000000000002,
+      "end": 182.56,
+      "text": "So hopefully you might notice that when a possible range of values of a feature is large,"
+    },
+    {
+      "start": 182.56,
+      "end": 186.4,
+      "text": "like the size and square feet, which goes all the way up to 2000,"
+    },
+    {
+      "start": 186.4,
+      "end": 191.12,
+      "text": "it's more likely that a good model will learn to choose a relatively small"
+    },
+    {
+      "start": 191.12,
+      "end": 198.72,
+      "text": "parameter value like 0.1. Likewise, when the possible values of a feature are small,"
+    },
+    {
+      "start": 198.72,
+      "end": 204.8,
+      "text": "like the number of bedrooms, then a reasonable value for as parameters will be relatively large,"
+    },
+    {
+      "start": 204.8,
+      "end": 209.36,
+      "text": "like 50. So how does this relate to gradient descent?"
+    },
+    {
+      "start": 210.24,
+      "end": 217.28,
+      "text": "Well, let's take a look at the scatter plot of the features, where the size is square feet,"
+    },
+    {
+      "start": 217.28,
+      "end": 223.84,
+      "text": "is the horizontal axis x1 and the number of bedrooms x2 is on the vertical axis."
+    },
+    {
+      "start": 224.64000000000001,
+      "end": 230.4,
+      "text": "If you plot the training data, you notice that the horizontal axis is on a much larger scale,"
+    },
+    {
+      "start": 230.4,
+      "end": 233.92000000000002,
+      "text": "or much larger range of values compared to the vertical axis."
+    },
+    {
+      "start": 234.16000000000003,
+      "end": 240.16000000000003,
+      "text": "Next, let's look at how the construction might look in a contour plot."
+    },
+    {
+      "start": 240.96,
+      "end": 247.20000000000002,
+      "text": "You might see a contour plot where the horizontal axis has a much narrower range,"
+    },
+    {
+      "start": 247.20000000000002,
+      "end": 253.12,
+      "text": "say between 0 and 1, whereas the vertical axis takes on much larger values,"
+    },
+    {
+      "start": 253.12,
+      "end": 261.28000000000003,
+      "text": "say between 10 and 100. So the contour's form ovals or ellipses and their shorter one side"
+    },
+    {
+      "start": 261.28000000000003,
+      "end": 268.8,
+      "text": "and longer on the other. And this is because a very small change to W1 can have a very large"
+    },
+    {
+      "start": 268.8,
+      "end": 276.00000000000006,
+      "text": "impact on the estimated price, and thus a very large impact on the cost J, because W1"
+    },
+    {
+      "start": 276.00000000000006,
+      "end": 282.48,
+      "text": "tends to be multiplied by a very large number, the size and square feet. In contrast,"
+    },
+    {
+      "start": 282.48,
+      "end": 289.36,
+      "text": "it takes a much larger change in W2 in order to change the predictions much, and thus small changes"
+    },
+    {
+      "start": 289.36,
+      "end": 297.36,
+      "text": "to W2, don't change the cost function nearly as much. So where does this leave us? This is what my"
+    },
+    {
+      "start": 297.36,
+      "end": 303.68,
+      "text": "end up happening if you were to run gradient descent, if you were to use your training data as is,"
+    },
+    {
+      "start": 304.48,
+      "end": 312.0,
+      "text": "because the contour's are so tall and skinny, gradient descent may end up bouncing back and forth"
+    },
+    {
+      "start": 312.0,
+      "end": 318.64,
+      "text": "for a long time before it can finally find its way to the global minimum. In situations like this,"
+    },
+    {
+      "start": 318.8,
+      "end": 324.71999999999997,
+      "text": "a useful thing to do is to scale the features. This means performing some transformation"
+    },
+    {
+      "start": 324.71999999999997,
+      "end": 333.84,
+      "text": "of your training data so that X1, say, might now range from 0 to 1 and X2, might also range from"
+    },
+    {
+      "start": 333.84,
+      "end": 340.56,
+      "text": "0 to 1. So the data points now look more like this, and you might notice that the scale of the plot"
+    },
+    {
+      "start": 340.56,
+      "end": 347.68,
+      "text": "on the bottom is now quite different than the one on top. The key point is that the risk scale X1"
+    },
+    {
+      "start": 347.68,
+      "end": 356.40000000000003,
+      "text": "and X2 are both now taking comparable ranges of values to each other. And if you run gradient descent"
+    },
+    {
+      "start": 356.40000000000003,
+      "end": 362.56,
+      "text": "on a cos function to find on this re-scaled X1 and X2, using this transform data,"
+    },
+    {
+      "start": 363.12,
+      "end": 368.96000000000004,
+      "text": "then the contour's will look more like this, more like circles, and less tall and skinny,"
+    },
+    {
+      "start": 368.96000000000004,
+      "end": 373.36,
+      "text": "and gradient descent can find a much more direct path to the global minimum."
+    },
+    {
+      "start": 374.32,
+      "end": 379.84000000000003,
+      "text": "So to recap, when you have different features that take on very different ranges of values,"
+    },
+    {
+      "start": 379.84000000000003,
+      "end": 385.36,
+      "text": "they can cause gradient descent to run slowly. But we scale the different features so they all"
+    },
+    {
+      "start": 385.36,
+      "end": 389.76,
+      "text": "take on comparable range of values, can speed out gradient descent significantly."
+    },
+    {
+      "start": 390.56,
+      "end": 394.0,
+      "text": "How do you actually do this? Let's take a look at that in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9903419017791748,
+    "duration": 394.9714375,
+    "duration_after_vad": 394.9714375,
+    "all_language_probs": [
+      [
+        "en",
+        0.9903419017791748
+      ],
+      [
+        "zh",
+        0.0021170969121158123
+      ],
+      [
+        "ja",
+        0.0016526945400983095
+      ],
+      [
+        "la",
+        0.0007357634021900594
+      ],
+      [
+        "ms",
+        0.0006803258438594639
+      ],
+      [
+        "ko",
+        0.0005010364693589509
+      ],
+      [
+        "th",
+        0.0004892778815701604
+      ],
+      [
+        "nn",
+        0.000443394499598071
+      ],
+      [
+        "pt",
+        0.00037154697929508984
+      ],
+      [
+        "fr",
+        0.00028924684738740325
+      ],
+      [
+        "cy",
+        0.00025424829800613225
+      ],
+      [
+        "nl",
+        0.00020775060693267733
+      ],
+      [
+        "sv",
+        0.00019442908524069935
+      ],
+      [
+        "fi",
+        0.00019057541794609278
+      ],
+      [
+        "vi",
+        0.00018142185581382364
+      ],
+      [
+        "km",
+        0.00015812974015716463
+      ],
+      [
+        "id",
+        0.00010354470578022301
+      ],
+      [
+        "haw",
+        9.265697735827416e-05
+      ],
+      [
+        "bo",
+        8.725278166821226e-05
+      ],
+      [
+        "pl",
+        7.26885991753079e-05
+      ],
+      [
+        "jw",
+        6.806097371736541e-05
+      ],
+      [
+        "sl",
+        5.493431308423169e-05
+      ],
+      [
+        "hu",
+        5.3417799790622666e-05
+      ],
+      [
+        "da",
+        5.2383606089279056e-05
+      ],
+      [
+        "tl",
+        5.005166167393327e-05
+      ],
+      [
+        "ar",
+        4.563275069813244e-05
+      ],
+      [
+        "ru",
+        4.347585127106868e-05
+      ],
+      [
+        "es",
+        4.1990373574662954e-05
+      ],
+      [
+        "it",
+        4.100092701264657e-05
+      ],
+      [
+        "de",
+        3.937669680453837e-05
+      ],
+      [
+        "my",
+        3.3615277061471716e-05
+      ],
+      [
+        "no",
+        2.8772967198165134e-05
+      ],
+      [
+        "yo",
+        2.7996171411359683e-05
+      ],
+      [
+        "fa",
+        2.6075125788338482e-05
+      ],
+      [
+        "sn",
+        1.8127320799976587e-05
+      ],
+      [
+        "uk",
+        1.6909029000089504e-05
+      ],
+      [
+        "af",
+        1.2085249181836843e-05
+      ],
+      [
+        "he",
+        1.1903468475793488e-05
+      ],
+      [
+        "cs",
+        1.1867310604429804e-05
+      ],
+      [
+        "tr",
+        1.1698453818098642e-05
+      ],
+      [
+        "br",
+        1.0876511623791885e-05
+      ],
+      [
+        "el",
+        1.0431238479213789e-05
+      ],
+      [
+        "bn",
+        1.0344408110540826e-05
+      ],
+      [
+        "ro",
+        1.0151142305403482e-05
+      ],
+      [
+        "yi",
+        7.723782800894696e-06
+      ],
+      [
+        "sw",
+        7.462552730430616e-06
+      ],
+      [
+        "mi",
+        6.425115316233132e-06
+      ],
+      [
+        "mn",
+        6.075135843275348e-06
+      ],
+      [
+        "sq",
+        5.880484422959853e-06
+      ],
+      [
+        "si",
+        5.620688170893118e-06
+      ],
+      [
+        "hi",
+        5.375270120566711e-06
+      ],
+      [
+        "lv",
+        5.033899924455909e-06
+      ],
+      [
+        "ur",
+        4.824181814910844e-06
+      ],
+      [
+        "mt",
+        4.3658187678374816e-06
+      ],
+      [
+        "oc",
+        4.257097771187546e-06
+      ],
+      [
+        "ht",
+        4.203731350571616e-06
+      ],
+      [
+        "sa",
+        3.7500710732274456e-06
+      ],
+      [
+        "fo",
+        2.895369107136503e-06
+      ],
+      [
+        "bg",
+        2.857974322978407e-06
+      ],
+      [
+        "hr",
+        2.7831906663777772e-06
+      ],
+      [
+        "bs",
+        2.5403837753401604e-06
+      ],
+      [
+        "is",
+        2.419720658508595e-06
+      ],
+      [
+        "ml",
+        1.710605602056603e-06
+      ],
+      [
+        "eu",
+        1.4978677427279763e-06
+      ],
+      [
+        "as",
+        1.4971208202041453e-06
+      ],
+      [
+        "hy",
+        1.4472227576334262e-06
+      ],
+      [
+        "ta",
+        1.1755901141441427e-06
+      ],
+      [
+        "lo",
+        1.1633763961071963e-06
+      ],
+      [
+        "gl",
+        1.1314232324366458e-06
+      ],
+      [
+        "ps",
+        1.0749032526291558e-06
+      ],
+      [
+        "sr",
+        1.049502657224366e-06
+      ],
+      [
+        "mk",
+        8.259980859293137e-07
+      ],
+      [
+        "az",
+        7.854049499655957e-07
+      ],
+      [
+        "et",
+        7.32082071408513e-07
+      ],
+      [
+        "lt",
+        7.093390763657226e-07
+      ],
+      [
+        "ca",
+        6.655754987150431e-07
+      ],
+      [
+        "te",
+        6.431034194065433e-07
+      ],
+      [
+        "sk",
+        5.498152972904791e-07
+      ],
+      [
+        "ne",
+        5.263624416329549e-07
+      ],
+      [
+        "be",
+        5.12467636326619e-07
+      ],
+      [
+        "pa",
+        3.589072719023534e-07
+      ],
+      [
+        "am",
+        2.0726346861010825e-07
+      ],
+      [
+        "sd",
+        1.8092588049967162e-07
+      ],
+      [
+        "mr",
+        1.3486298655607243e-07
+      ],
+      [
+        "ln",
+        1.2565867280045495e-07
+      ],
+      [
+        "ka",
+        1.237063855796805e-07
+      ],
+      [
+        "kk",
+        1.2354097123079555e-07
+      ],
+      [
+        "gu",
+        6.666581953140849e-08
+      ],
+      [
+        "so",
+        6.61968826420889e-08
+      ],
+      [
+        "tt",
+        3.423209804509497e-08
+      ],
+      [
+        "lb",
+        2.909960095109909e-08
+      ],
+      [
+        "tg",
+        2.2536234212111594e-08
+      ],
+      [
+        "ha",
+        2.230492590626909e-08
+      ],
+      [
+        "kn",
+        1.8993526751387435e-08
+      ],
+      [
+        "su",
+        9.277385082384626e-09
+      ],
+      [
+        "mg",
+        3.2383467019059253e-09
+      ],
+      [
+        "ba",
+        2.206137716953549e-09
+      ],
+      [
+        "tk",
+        1.7948330599537599e-09
+      ],
+      [
+        "uz",
+        2.825525924343708e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Keras 模型方法，对新样本执行一次前向传播并返回网络输出。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>model.predict · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a> <span class="sep">/</span> <span>深度学习框架</span></nav><article class="card"><h1>model.predict</h1><div class="aliases">predict · 模型预测方法 · model.predict()</div><p class="lede">Keras 模型方法，对新样本执行一次前向传播并返回网络输出。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>训练完成后调用 model.predict(x_new)，TensorFlow 会按 Sequential 中已串联的层自动逐层计算激活值，直接给出最终输出，不需要手工写 a1=layer1(x)、a2=layer2(a1)。它做的计算与显式逐层前向传播完全一致，只是把循环交给框架。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>训练完成后对新样本做推理</li><li>批量预测并得到输出层激活值</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>内部执行的就是前向传播，不涉及任何参数更新</li><li>返回值即输出层激活 a^[L]，二分类 sigmoid 输出层给出 0~1 的预测概率</li><li>与手动逐层计算数学等价，区别只在代码抽象层次</li><li>输出形状由输出层单元数决定（1 个单元 → 单个概率值）</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只做前向计算，不能用来训练；参数未训练好时 predict 结果无意义。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%8E%A8%E7%90%86%EF%BC%88inference%EF%BC%89.html">推理（inference）</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/Sequential%20%E6%A8%A1%E5%9E%8B.html">Sequential 模型</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-pre">前置知识</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>模型训练好后要对一条新样本得到预测值，调用哪个方法？它在内部做了什么计算？</summary><div class="quiz-a">调用 model.predict(x_new)，内部按层顺序做一次前向传播，输出输出层激活值。</div></details>
+<details class="quiz"><summary>为什么用 model.predict 时不需要你写逐层计算的代码？</summary><div class="quiz-a">因为 Sequential 已经把层按顺序串联成模型，框架知道层间连接关系，调用时自动完成前向传播。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=52" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p52 3.3 搭建一个神经网络</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Keras%20%E5%BB%BA%E6%A8%A1%E5%B7%A5%E4%BD%9C%E6%B5%81.html">Keras 建模工作流</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/model.fit.html"><small>上一张</small>model.fit</a><a class="next" href="../c/tf.GradientTape.html"><small>下一张</small>tf.GradientTape</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

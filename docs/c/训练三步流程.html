@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="指定义输出计算、定义损失、优化最小化代价这三步，是训练监督模型的统一框架">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>训练三步流程 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>训练三步流程</h1><div class="aliases">three steps of training · 模型训练三步骤 · 训练框架三步</div><p class="lede">指定义输出计算、定义损失、优化最小化代价这三步，是训练监督模型的统一框架</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>吴恩达把逻辑回归与神经网络的训练归入同一套三步：先指定如何由输入 x 和参数算出输出（前向传播），再指定单样本损失，并由它导出训练集上的代价函数，最后用优化算法最小化代价。TensorFlow 中三步分别落地为定义网络架构、compile 指定损失、fit 执行训练。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>对照理解不同模型训练代码的共同结构</li><li>检查训练代码是否缺少某一步</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>步骤一：定义架构，即前向传播与输出计算</li><li>步骤二：指定单样本损失，自动得到平均代价</li><li>步骤三：用优化算法最小化代价函数</li><li>TensorFlow 映射：架构定义 / compile / fit</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>框架只规定逻辑顺序，具体损失、优化器与迭代策略需按任务自行选择</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD.html">前向传播</a><span class="rel rel-down">下位概念</span></li><li><a class="wl" href="../c/%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0.html">代价函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.compile.html">model.compile</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/model.fit.html">model.fit</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>三步训练流程分别对应 TensorFlow 的哪几段代码？</summary><div class="quiz-a">定义各层搭建网络架构、model.compile(loss=...) 指定损失、model.fit(x, y, epochs=...) 执行训练。</div></details>
+<details class="quiz"><summary>为什么说逻辑回归和神经网络的训练是同一件事？</summary><div class="quiz-a">两者都只需指明输出计算、损失函数和优化方式，区别只在输出计算的复杂度。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=61" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p61 1.2 模型训练细节</a> · 2026-11-30</li></ul></section><nav class="pager"><a class="prev" href="../c/%E8%AE%AD%E7%BB%83-%E6%B5%8B%E8%AF%95%E9%9B%86%E5%88%92%E5%88%86.html"><small>上一张</small>训练-测试集划分</a><a class="next" href="../c/%E8%AE%AD%E7%BB%83%E6%A0%B7%E6%9C%AC.html"><small>下一张</small>训练样本</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

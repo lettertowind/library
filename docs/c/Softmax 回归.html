@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="为每个类别算一个线性得分再用 Softmax 转成归一化概率的多分类模型。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Softmax 回归 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>Softmax 回归</h1><div class="aliases">Softmax regression · softmax 回归 · 多分类逻辑回归</div><p class="lede">为每个类别算一个线性得分再用 Softmax 转成归一化概率的多分类模型。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>Softmax 回归把逻辑回归从二分类推广到多分类：对第 j 类各设一组参数 (w_j, b_j)，先算线性得分 z_j = w_j·x + b_j，再用 Softmax 函数转成 a_j，解释为 P(y=j|x)。n 个输出按构造相加为 1，构成一个概率分布，训练时用真实类别对应的负对数损失。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>输出互斥多类别的概率预测（如手写数字 0-9、物体类别）</li><li>作为神经网络多分类任务的输出层</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>参数按类别组织：共 n 组 (w_j, b_j)，而不是共享一组</li><li>输出 a_j = e^{z_j} / Σ_k e^{z_k}，恒有 Σa_j = 1</li><li>单样本损失只算真实类别那一项 L = -log a_y</li><li>当 n = 2 时基本退化为逻辑回归，仅参数表示略有差异</li><li>预测时取概率最大的类别 argmax a_j 作为输出</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>只适用于单标签、类别互斥的多分类；一个样本同属多个类别（多标签）需用多个独立 sigmoid 而非 Softmax。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html">Softmax 函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%88%86%E7%B1%BB.html">多分类</a><span class="rel rel-up">上位概念</span></li><li><a class="wl" href="../c/%E8%B4%9F%E5%AF%B9%E6%95%B0%E6%8D%9F%E5%A4%B1.html">负对数损失</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>某 Softmax 模型四类输出为 0.30、0.20、0.15，第四类是多少？为什么能直接算出？</summary><div class="quiz-a">0.35，因为 Softmax 输出经同一分母归一化，四类概率和必为 1。</div></details>
+<details class="quiz"><summary>为什么 Softmax 回归不能用「每个类别各自一个独立 sigmoid」来替代？</summary><div class="quiz-a">独立 sigmoid 无法保证各类概率和为 1，得到的不是互斥类别的概率分布。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>Softmax 回归把 logistic 回归从『估计一个类别概率』扩展为『为 K 个类别各输出一个概率』，用于处理标签数大于 2 的分类任务。它既可以直接作为多分类模型使用，也可以作为神经网络最后一层，让网络具备多分类输出能力。</p>
+<p>- 定位：logistic 回归的推广，专治多分类。</p>
+<p>- 输出 K 个类别的概率 P(y=i|x)。</p>
+<p>- 可嵌入神经网络，使网络支持多分类。</p>
+<details class="quiz"><summary>为什么说 Softmax 回归是 logistic 回归的推广，而不是替代？</summary><div class="quiz-a">因为 K=2 时它退化为二分类情形；logistic 回归只是它在两个类别下的特例。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=65" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p65 3.1 多分类问题</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=66" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p66 3.2 Softmax</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html">Softmax 函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E5%A4%9A%E5%88%86%E7%B1%BB%E9%97%AE%E9%A2%98.html">多分类问题</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%BA%BF%E6%80%A7%E5%BE%97%E5%88%86.html">线性得分</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E8%B4%9F%E5%AF%B9%E6%95%B0%E6%8D%9F%E5%A4%B1.html">负对数损失</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92.html">逻辑回归</a><span class="rel rel-plain">对比项</span></li><li><a class="wl" href="../c/%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB.html">人脸识别</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/Softmax%20%E5%87%BD%E6%95%B0.html"><small>上一张</small>Softmax 函数</a><a class="next" href="../c/TPFPFNTN%20%E5%9B%9B%E9%A1%B9%E8%AE%A1%E6%95%B0.html"><small>下一张</small>TPFPFNTN 四项计数</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

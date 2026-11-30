@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="在每个状态都选择 Q(s,a) 最大动作的策略。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>最优策略 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>最优策略</h1><div class="aliases">π* · optimal policy · policy · 策略</div><p class="lede">在每个状态都选择 Q(s,a) 最大动作的策略。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>策略是“状态到动作”的映射，可以是确定性的也可以是随机的。当 Q 已按最优策略定义时，求最优策略就退化为每个状态对动作取最大值——一张 Q 表就能读出整个策略。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>把价值函数转成可执行的动作选择规则</li><li>观察奖励或 γ 改变后行为如何变化</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>π*(s) = argmax_a Q(s,a)</li><li>策略一旦求出，就可在每个状态确定性地执行</li><li>奖励或 γ 改变会引起 Q 改变，从而直接改变最优策略</li><li>案例：右终端奖励降到 10 后，所有状态的最优动作都变成向左</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>用“当前策略”下的 Q 取 argmax 得到的是策略改进后的新策略，不等于已经收敛的最优策略。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态价值函数</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>给定一张 Q(s,a) 表，怎么一眼读出最优策略？</summary><div class="quiz-a">对每个状态选 Q 值最大的动作，这些动作合起来就是最优策略。</div></details>
+<p>### 补充 · 2026-11-30</p>
+<p>在所有可能的“状态→动作”规则中，按回报高低排序，排在最前面的就是最优策略。它是强化学习算法最终要输出的东西：不是某个动作，而是一整套在每个状态下该怎么做的规则。</p>
+<p>- 形式化目标：π* = argmax_π Return(π)</p>
+<p>- 注意 argmax 返回的是策略本身，不是回报数值</p>
+<p>- 最优是相对回报定义而言的，回报设计变了，最优策略也会变</p>
+<details class="quiz"><summary>π* = argmax_π Return(π) 中，argmax 的搜索对象是什么？</summary><div class="quiz-a">搜索对象是所有候选策略 π，返回使 Return 最大的那个策略。</div></details>
+<details class="quiz"><summary>如果奖励函数被重新设计，原来的 π* 还是最优的吗？</summary><div class="quiz-a">不一定。最优策略依赖回报的定义，奖励改了，排序可能整体改变。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=137" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p137 1.4 决策：强化学习中的策略</a> · 2026-11-30</p>
+<p>一旦算出 Q(S,A)，最优策略就很容易得到：在每个状态挑 Q 值最大的动作。本讲把计算 Q(S,A) 作为关键步骤，因为有了 Q 值就能直接导出最优动作。注意 Q 值定义本身也要求后续按最优策略行动。</p>
+<p>- π(S)=argmax_A Q(S,A)</p>
+<p>- 需要先有 Q(S,A) 才能选最优动作</p>
+<p>- Q(S,A) 定义中后续也按最优策略行动</p>
+<details class="quiz"><summary>已知 Q(S,A) 后，最优策略如何选动作？</summary><div class="quiz-a">在每个状态 S 选择使 Q(S,A) 最大的动作 A。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=141" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p141 2.3 贝尔曼方程</a> · 2026-11-30</p>
+<p>入门课先用 f:S→A 表示由状态决定动作的映射，但尚未展开如何优化。后续才会定义最优策略并开发自动选择好动作的算法。</p>
+<p>- f:S→A 是策略的状态到动作映射形式。</p>
+<p>- 最优策略最大化长期奖励，而非只看单步奖励。</p>
+<p>- 本视频只给出问题框架，未展开算法。</p>
+<details class="quiz"><summary>f:S→A 与最优策略是什么关系？</summary><div class="quiz-a">f 是策略的状态到动作映射形式；最优策略是其中使长期奖励最大的那一个。</div></details>
+<p>- 出处：<a href="https://www.bilibili.com/video/BV1Pa411X76s?p=134" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p134 第三周 1.1 什么是强化学习</a> · 2026-11-30</p></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=140" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p140 2.2 状态-动作价值函数示例</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E5%8A%A8%E4%BD%9C%E9%9B%86%E5%90%88.html">动作集合</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E6%9C%88%E7%90%83%E7%9D%80%E9%99%86%E5%99%A8.html">月球着陆器</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E6%9C%9F%E6%9C%9B%E5%9B%9E%E6%8A%A5%EF%BC%88Expected%20Return%EF%BC%89.html">期望回报（Expected Return）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81.html">状态</a><span class="rel rel-plain">前置知识</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态-动作价值函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81-%E5%8A%A8%E4%BD%9C%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0%EF%BC%88Q%E5%87%BD%E6%95%B0%EF%BC%89.html">状态-动作价值函数（Q函数）</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%8A%B6%E6%80%81%E4%BB%B7%E5%80%BC%E5%87%BD%E6%95%B0.html">状态价值函数</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/%E7%AD%96%E7%95%A5%EF%BC%88policy%EF%BC%89.html">策略（policy）</a><span class="rel rel-plain">下位概念</span></li><li><a class="wl" href="../c/%E8%B4%AA%E5%BF%83%E7%AD%96%E7%95%A5.html">贪心策略</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%97%A0%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0.html"><small>上一张</small>无监督学习</a><a class="next" href="../c/%E6%9C%80%E4%BD%B3%E6%8B%9F%E5%90%88%E7%9B%B4%E7%BA%BF.html"><small>下一张</small>最佳拟合直线</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

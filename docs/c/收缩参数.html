@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="正则化每轮迭代把 w_j 乘以略小于 1 的因子，使参数被逐步压小的效果。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>收缩参数 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>收缩参数</h1><div class="aliases">shrinking parameters · 参数收缩 · 权重收缩</div><p class="lede">正则化每轮迭代把 w_j 乘以略小于 1 的因子，使参数被逐步压小的效果。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>把正则化梯度下降的更新式合并同类项可得 w_j := (1-αλ/m)w_j - α·(普通梯度项)。因子 (1-αλ/m) 略小于 1，所以每轮先让 w_j 缩水一点，再做常规拟合更新。这给出了“正则化为什么能抑制参数过大”的迭代层面直觉，而不是只从代价函数角度解释。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>直观解释 L2 正则化的工作机制</li><li>调试 λ 与 α 对参数规模的影响</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>收缩因子为 1-αλ/m，λ 越大或 α 越大，收缩越强</li><li>收缩发生在每次迭代中，是更新过程的性质，而不只是最终解的性质</li><li>示例 α=0.01、λ=1、m=50 时，因子约为 0.9998，收缩很小但持续累积</li><li>收缩只作用于 w_j，偏置 b 不受影响</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>这是对更新式的等价重写解读，不是独立算法；若 αλ/m 接近或超过 1，收缩过猛会导致不收敛。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">正则化线性回归的梯度下降</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E5%8F%82%E6%95%B0.html">正则化参数</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/L2%20%E6%AD%A3%E5%88%99%E5%8C%96.html">L2 正则化</a><span class="rel rel-up">上位概念</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>固定 λ 和 m，把学习率 α 调大，收缩因子如何变化？为什么不能无限调大？</summary><div class="quiz-a">α 越大，(1-αλ/m) 越小、收缩越强；但 α 过大时该因子可能变负，梯度下降会发散。</div></details>
+<details class="quiz"><summary>收缩效果是否只体现在训练结束的参数值上？</summary><div class="quiz-a">不是，每一轮更新都会先把 w_j 乘上收缩因子，是迭代过程中的持续作用。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=40" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p40 4.4 用于线性回归的正则方法</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%AD%A3%E5%88%99%E5%8C%96%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92%E7%9A%84%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D.html">正则化线性回归的梯度下降</a><span class="rel rel-plain">对比项</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%94%B6%E6%95%9B.html"><small>上一张</small>收敛</a><a class="next" href="../c/%E6%94%B6%E9%9B%86%E6%9B%B4%E5%A4%9A%E8%AE%AD%E7%BB%83%E6%95%B0%E6%8D%AE.html"><small>下一张</small>收集更多训练数据</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

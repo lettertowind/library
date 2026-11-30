@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="用单个神经网络把相机图像直接映射到关节力矩，中间不手工拆分模块。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>端到端机器人学习 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html" title="返回计算机"><span aria-hidden="true">↑</span>计算机</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E8%AE%A1%E7%AE%97%E6%9C%BA.html">计算机</a> <span class="sep">/</span> <span>AI</span> <span class="sep">/</span> <span>机器人</span></nav><article class="card"><h1>端到端机器人学习</h1><div class="aliases">End-to-end robot learning · end-to-end learning · 像素到动作</div><p class="lede">用单个神经网络把相机图像直接映射到关节力矩，中间不手工拆分模块。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>过去机器人策略多是「盲」的、不直接用相机，靠手工建模与控制堆栈。端到端学习让网络从像素直接输出控制量，把感知与控制一起优化，从而能利用大规模数据覆盖物体与环境的多样性。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>抓取、拧瓶盖、挂衣架等操作任务</li><li>物体与环境高度多样的场景</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>策略形式为 π_θ: I_t → τ_t，输入图像输出关节力矩</li><li>早期曾因「黑箱不可解释」被机器人会议拒稿</li><li>如今从图像学策略已是机器人领域主流范式之一</li><li>优势是省去手工模块设计，并可端到端利用大数据</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>数据需求大、可解释与调试性差；控制理论在受控场景中依然有效，并非全面取代。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C.html">神经网络</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89.html">计算机视觉</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html">强化学习</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>端到端方案相比「感知-规划-控制」分模块方案，主要权衡是什么？</summary><div class="quiz-a">省掉手工模块设计、能整体优化并利用大数据，但可解释性和可调试性差、数据需求大。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=151" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p151 （选修）Andrew Ng 和 Chelsea Finn 谈人工智能和机器人技术</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/Chelsea%20Finn.html">Chelsea Finn</a><span class="rel rel-plain">组合使用</span></li><li><a class="wl" href="../c/ROS.html">ROS</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E7%9C%9F%E5%AE%9E%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>上一张</small>真实机器人强化学习</a><a class="next" href="../c/%E8%87%AA%E4%B8%BB%E7%9B%B4%E5%8D%87%E6%9C%BA.html"><small>下一张</small>自主直升机</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>

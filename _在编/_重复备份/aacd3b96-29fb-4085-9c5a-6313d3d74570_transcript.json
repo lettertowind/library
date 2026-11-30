@@ -1,0 +1,736 @@
+{
+  "language": "en",
+  "full_text": "Your learning algorithm will run much better with an appropriate choice of learning rate. There is too small, it will run very slowly, and it is too large, you may not even converge. Let's take a look at how you can choose a good learning rate for your model. Contrately, if you plot the cost for a number of iterations and notice that it costs sometimes goes up and sometimes goes down, you should take that as a clear sign that gradient descent is not working properly. This could mean that there is a bug in the code, or sometimes it could mean that you are learning rate is too large. So, here is an illustration of what might be happening. Here, the vertical axis is a cost-function J, and the horizontal axis represents a parameter like maybe W1. And if the learning rate is too big, then if you start off here, your updates step may overshoot the minimum and end up here. And in the next update step here, you are gain overshooting, so you end up here and so on. And that's why the cost can sometimes go up instead of decreasing. To fix this, you can use a smaller learning rate, so then your updates may start here and go down a little bit and down a bit. And we'll hopefully consistently decrease until it reaches the global minimum. Sometimes you may see that the cost consistently increases after each iteration, like this curve here. This is also likely due to a learning rate that is too large and it could be addressed by choosing a smaller learning rate. But learning rates like this could also be a sign of a possible bulk in the code. For example, if I wrote my code so that W1 gets updated as W1 plus alpha times this derivative term, this could result in the cost consistently increasing at each iteration. And this is because adding the derivative term moves your cost J further from the global minimum instead of close up. So remember, you want to use a minus sign, so the code should be updated W1 updated by W1 minus alpha times the derivative term. One debugging tip for a correct implementation of gradient descent is that with a small enough learning rate, the cost function should decrease on every single iteration. So if gradient descent isn't working, one thing I often do and I hope you find this tip useful too. One thing I often do is just set alpha to be a very small number and see if that causes the cost to decrease on every iteration. If even with alpha set to a very small number, J doesn't decrease on every single iteration, but instead sometimes increases, then that usually means there's a bulk somewhere in the code. Note that setting alpha to be really really small is meant here as a debugging step, and a very very small value of alpha is not going to be most efficient choice for actually training your learning algorithm. One important tradeoff is that if your learning rate is too small, then gradient descent can take a lot of iterations to converge. So when I am running gradient descent, I will usually try a range of values for the learning rate alpha, sign my start by trying a learning rate of 0.001 and then I also try learning rate as 10 times as large, say 0.01 and 0.1 and so on. And for each choice of alpha, you might run gradient descent just for a handful of iterations and plot the cost function J as a function of the number of iterations. And after trying a few different values, you might then pick the value of alpha that seems to decrease the learning rate properly, but also consistently. In fact, what I actually do is try a range of values like this. After trying 0.001, I'll then increase the learning rate of 0.003 and after that, I'll try 0.01, which is again about 3 times as large as 0.003. So these are roughly trying out gradient descent with each value of alpha being roughly 3 times bigger than the previous value. So what I'll do is try a range of values until I found the value that's too small, and then also make sure I found the value that's too large, and I'll slowly try to pick the largest possible learning rate or just something slightly smaller than the largest reasonable value that I found. And when I do that, it usually gives me a good learning rate for my model. So I hope this technique too will be useful for you to choose a good learning rate for your implementation of gradient descent. In the upcoming optional lab, you can also take a look at how feature scaling is done in code, and also see how different choices of the learning rate alpha can lead to either better or worse training of your model. I hope you have fun playing with the value of alpha and seeing the outcomes of different choices of alpha. So please take a look and run the code in the optional lab to gain a deeper intuition about feature scaling as well as the learning rate alpha. Choosing learning rates is an important part of training many learning algorithms, and I hope that this video gives you intuition about different choices and how to pick a good value for alpha. Now, the couple more ideas they can use to make multiple linear regression much more powerful, and that is choosing custom features which will also allow you to fit curves, not just a straight line to your data. Let's take a look at that in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "Your learning algorithm will run much better with an appropriate choice of learning rate."
+    },
+    {
+      "start": 7.0,
+      "end": 12.0,
+      "text": "There is too small, it will run very slowly, and it is too large, you may not even converge."
+    },
+    {
+      "start": 12.0,
+      "end": 16.0,
+      "text": "Let's take a look at how you can choose a good learning rate for your model."
+    },
+    {
+      "start": 16.0,
+      "end": 24.0,
+      "text": "Contrately, if you plot the cost for a number of iterations and notice that it costs sometimes goes up"
+    },
+    {
+      "start": 24.0,
+      "end": 31.0,
+      "text": "and sometimes goes down, you should take that as a clear sign that gradient descent is not working properly."
+    },
+    {
+      "start": 31.0,
+      "end": 38.0,
+      "text": "This could mean that there is a bug in the code, or sometimes it could mean that you are learning rate is too large."
+    },
+    {
+      "start": 38.0,
+      "end": 42.0,
+      "text": "So, here is an illustration of what might be happening."
+    },
+    {
+      "start": 42.0,
+      "end": 53.0,
+      "text": "Here, the vertical axis is a cost-function J, and the horizontal axis represents a parameter like maybe W1."
+    },
+    {
+      "start": 53.0,
+      "end": 61.0,
+      "text": "And if the learning rate is too big, then if you start off here, your updates step may overshoot the minimum and end up here."
+    },
+    {
+      "start": 61.0,
+      "end": 68.0,
+      "text": "And in the next update step here, you are gain overshooting, so you end up here and so on."
+    },
+    {
+      "start": 68.0,
+      "end": 72.0,
+      "text": "And that's why the cost can sometimes go up instead of decreasing."
+    },
+    {
+      "start": 72.0,
+      "end": 81.0,
+      "text": "To fix this, you can use a smaller learning rate, so then your updates may start here and go down a little bit and down a bit."
+    },
+    {
+      "start": 81.0,
+      "end": 86.0,
+      "text": "And we'll hopefully consistently decrease until it reaches the global minimum."
+    },
+    {
+      "start": 86.0,
+      "end": 94.0,
+      "text": "Sometimes you may see that the cost consistently increases after each iteration, like this curve here."
+    },
+    {
+      "start": 94.0,
+      "end": 101.0,
+      "text": "This is also likely due to a learning rate that is too large and it could be addressed by choosing a smaller learning rate."
+    },
+    {
+      "start": 101.0,
+      "end": 107.0,
+      "text": "But learning rates like this could also be a sign of a possible bulk in the code."
+    },
+    {
+      "start": 107.0,
+      "end": 122.0,
+      "text": "For example, if I wrote my code so that W1 gets updated as W1 plus alpha times this derivative term, this could result in the cost consistently increasing at each iteration."
+    },
+    {
+      "start": 122.0,
+      "end": 130.0,
+      "text": "And this is because adding the derivative term moves your cost J further from the global minimum instead of close up."
+    },
+    {
+      "start": 130.0,
+      "end": 142.0,
+      "text": "So remember, you want to use a minus sign, so the code should be updated W1 updated by W1 minus alpha times the derivative term."
+    },
+    {
+      "start": 142.0,
+      "end": 154.0,
+      "text": "One debugging tip for a correct implementation of gradient descent is that with a small enough learning rate, the cost function should decrease on every single iteration."
+    },
+    {
+      "start": 154.0,
+      "end": 160.0,
+      "text": "So if gradient descent isn't working, one thing I often do and I hope you find this tip useful too."
+    },
+    {
+      "start": 160.0,
+      "end": 171.0,
+      "text": "One thing I often do is just set alpha to be a very small number and see if that causes the cost to decrease on every iteration."
+    },
+    {
+      "start": 171.0,
+      "end": 183.0,
+      "text": "If even with alpha set to a very small number, J doesn't decrease on every single iteration, but instead sometimes increases, then that usually means there's a bulk somewhere in the code."
+    },
+    {
+      "start": 184.0,
+      "end": 197.0,
+      "text": "Note that setting alpha to be really really small is meant here as a debugging step, and a very very small value of alpha is not going to be most efficient choice for actually training your learning algorithm."
+    },
+    {
+      "start": 197.0,
+      "end": 206.0,
+      "text": "One important tradeoff is that if your learning rate is too small, then gradient descent can take a lot of iterations to converge."
+    },
+    {
+      "start": 206.0,
+      "end": 225.0,
+      "text": "So when I am running gradient descent, I will usually try a range of values for the learning rate alpha, sign my start by trying a learning rate of 0.001 and then I also try learning rate as 10 times as large, say 0.01 and 0.1 and so on."
+    },
+    {
+      "start": 225.0,
+      "end": 237.0,
+      "text": "And for each choice of alpha, you might run gradient descent just for a handful of iterations and plot the cost function J as a function of the number of iterations."
+    },
+    {
+      "start": 237.0,
+      "end": 247.0,
+      "text": "And after trying a few different values, you might then pick the value of alpha that seems to decrease the learning rate properly, but also consistently."
+    },
+    {
+      "start": 247.0,
+      "end": 252.0,
+      "text": "In fact, what I actually do is try a range of values like this."
+    },
+    {
+      "start": 252.0,
+      "end": 268.0,
+      "text": "After trying 0.001, I'll then increase the learning rate of 0.003 and after that, I'll try 0.01, which is again about 3 times as large as 0.003."
+    },
+    {
+      "start": 268.0,
+      "end": 277.0,
+      "text": "So these are roughly trying out gradient descent with each value of alpha being roughly 3 times bigger than the previous value."
+    },
+    {
+      "start": 277.0,
+      "end": 295.0,
+      "text": "So what I'll do is try a range of values until I found the value that's too small, and then also make sure I found the value that's too large, and I'll slowly try to pick the largest possible learning rate or just something slightly smaller than the largest reasonable value that I found."
+    },
+    {
+      "start": 295.0,
+      "end": 300.0,
+      "text": "And when I do that, it usually gives me a good learning rate for my model."
+    },
+    {
+      "start": 300.0,
+      "end": 309.0,
+      "text": "So I hope this technique too will be useful for you to choose a good learning rate for your implementation of gradient descent."
+    },
+    {
+      "start": 309.0,
+      "end": 324.0,
+      "text": "In the upcoming optional lab, you can also take a look at how feature scaling is done in code, and also see how different choices of the learning rate alpha can lead to either better or worse training of your model."
+    },
+    {
+      "start": 324.0,
+      "end": 330.0,
+      "text": "I hope you have fun playing with the value of alpha and seeing the outcomes of different choices of alpha."
+    },
+    {
+      "start": 330.0,
+      "end": 339.0,
+      "text": "So please take a look and run the code in the optional lab to gain a deeper intuition about feature scaling as well as the learning rate alpha."
+    },
+    {
+      "start": 339.0,
+      "end": 350.0,
+      "text": "Choosing learning rates is an important part of training many learning algorithms, and I hope that this video gives you intuition about different choices and how to pick a good value for alpha."
+    },
+    {
+      "start": 351.0,
+      "end": 364.0,
+      "text": "Now, the couple more ideas they can use to make multiple linear regression much more powerful, and that is choosing custom features which will also allow you to fit curves, not just a straight line to your data."
+    },
+    {
+      "start": 364.0,
+      "end": 367.0,
+      "text": "Let's take a look at that in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9914114475250244,
+    "duration": 366.71275,
+    "duration_after_vad": 366.71275,
+    "all_language_probs": [
+      [
+        "en",
+        0.9914114475250244
+      ],
+      [
+        "zh",
+        0.0010959923965856433
+      ],
+      [
+        "la",
+        0.0010584477568045259
+      ],
+      [
+        "cy",
+        0.0008706072112545371
+      ],
+      [
+        "nn",
+        0.0006070641102269292
+      ],
+      [
+        "ja",
+        0.0004903975059278309
+      ],
+      [
+        "ko",
+        0.000427800026955083
+      ],
+      [
+        "pt",
+        0.00040362856816500425
+      ],
+      [
+        "fr",
+        0.00038613108335994184
+      ],
+      [
+        "ms",
+        0.00037029999657534063
+      ],
+      [
+        "th",
+        0.00030545395566150546
+      ],
+      [
+        "de",
+        0.0002873573685064912
+      ],
+      [
+        "ar",
+        0.00021517087589018047
+      ],
+      [
+        "nl",
+        0.00019961617363151163
+      ],
+      [
+        "mi",
+        0.00019842952315229923
+      ],
+      [
+        "bo",
+        0.00015381220146082342
+      ],
+      [
+        "km",
+        0.00013719458365812898
+      ],
+      [
+        "da",
+        0.0001262551377294585
+      ],
+      [
+        "sv",
+        0.00011623460886767134
+      ],
+      [
+        "haw",
+        9.522205800749362e-05
+      ],
+      [
+        "vi",
+        8.934644574765116e-05
+      ],
+      [
+        "ru",
+        8.58166822581552e-05
+      ],
+      [
+        "pl",
+        8.011965110199526e-05
+      ],
+      [
+        "af",
+        5.5238950153579935e-05
+      ],
+      [
+        "ur",
+        4.9014106480171904e-05
+      ],
+      [
+        "hu",
+        4.101613740203902e-05
+      ],
+      [
+        "jw",
+        3.9799455407774076e-05
+      ],
+      [
+        "fi",
+        3.772048876271583e-05
+      ],
+      [
+        "no",
+        3.549599932739511e-05
+      ],
+      [
+        "hi",
+        3.537781594786793e-05
+      ],
+      [
+        "he",
+        3.3909691410372034e-05
+      ],
+      [
+        "my",
+        3.3484218874946237e-05
+      ],
+      [
+        "uk",
+        3.1946263334248215e-05
+      ],
+      [
+        "es",
+        3.1900381145533174e-05
+      ],
+      [
+        "tr",
+        3.063873737119138e-05
+      ],
+      [
+        "fa",
+        2.567417141108308e-05
+      ],
+      [
+        "br",
+        2.518990913813468e-05
+      ],
+      [
+        "sl",
+        2.455240064591635e-05
+      ],
+      [
+        "yi",
+        2.4485103494953364e-05
+      ],
+      [
+        "it",
+        2.252803460578434e-05
+      ],
+      [
+        "sn",
+        2.1041918444097973e-05
+      ],
+      [
+        "id",
+        1.596590482222382e-05
+      ],
+      [
+        "bn",
+        1.3866551853425335e-05
+      ],
+      [
+        "tl",
+        1.2549661732919049e-05
+      ],
+      [
+        "yo",
+        1.2413880540407263e-05
+      ],
+      [
+        "el",
+        1.217567751155002e-05
+      ],
+      [
+        "sa",
+        9.933755791280419e-06
+      ],
+      [
+        "ro",
+        9.931444765243214e-06
+      ],
+      [
+        "sw",
+        9.780605978448875e-06
+      ],
+      [
+        "mn",
+        9.209240488416981e-06
+      ],
+      [
+        "fo",
+        8.433074071945157e-06
+      ],
+      [
+        "ta",
+        6.957050572964363e-06
+      ],
+      [
+        "si",
+        6.517904239444761e-06
+      ],
+      [
+        "ml",
+        6.430815119529143e-06
+      ],
+      [
+        "mt",
+        5.478449111251393e-06
+      ],
+      [
+        "sq",
+        4.8765009523776826e-06
+      ],
+      [
+        "is",
+        4.630189323506784e-06
+      ],
+      [
+        "bg",
+        3.9623751035833266e-06
+      ],
+      [
+        "ht",
+        3.708668373292312e-06
+      ],
+      [
+        "lv",
+        3.1268116345017916e-06
+      ],
+      [
+        "cs",
+        3.1220740766002564e-06
+      ],
+      [
+        "oc",
+        2.7790447347797453e-06
+      ],
+      [
+        "bs",
+        2.400010544079123e-06
+      ],
+      [
+        "hy",
+        1.9158435407007346e-06
+      ],
+      [
+        "hr",
+        1.5503970871577621e-06
+      ],
+      [
+        "ps",
+        1.2764973007506342e-06
+      ],
+      [
+        "lt",
+        1.2676860023930203e-06
+      ],
+      [
+        "be",
+        1.185614905807597e-06
+      ],
+      [
+        "gl",
+        1.1821521184174344e-06
+      ],
+      [
+        "az",
+        1.13364149001427e-06
+      ],
+      [
+        "pa",
+        1.0446165106259286e-06
+      ],
+      [
+        "ne",
+        1.0380205139881582e-06
+      ],
+      [
+        "eu",
+        9.522668733552564e-07
+      ],
+      [
+        "sr",
+        9.397187454851519e-07
+      ],
+      [
+        "te",
+        8.970895919446775e-07
+      ],
+      [
+        "et",
+        8.969972213890287e-07
+      ],
+      [
+        "sd",
+        8.360941592400195e-07
+      ],
+      [
+        "lo",
+        7.941969215607969e-07
+      ],
+      [
+        "ca",
+        7.843920002414961e-07
+      ],
+      [
+        "mr",
+        6.404738996934611e-07
+      ],
+      [
+        "mk",
+        4.990527600057248e-07
+      ],
+      [
+        "sk",
+        4.797742008122441e-07
+      ],
+      [
+        "am",
+        2.988552694205282e-07
+      ],
+      [
+        "as",
+        2.54835299529077e-07
+      ],
+      [
+        "gu",
+        2.449152702865831e-07
+      ],
+      [
+        "kk",
+        2.3398342818836682e-07
+      ],
+      [
+        "ka",
+        2.1739859334957146e-07
+      ],
+      [
+        "ln",
+        1.0253006621496752e-07
+      ],
+      [
+        "so",
+        7.76329684981647e-08
+      ],
+      [
+        "kn",
+        6.757333181894865e-08
+      ],
+      [
+        "lb",
+        3.407301818469932e-08
+      ],
+      [
+        "tt",
+        2.8897988002540842e-08
+      ],
+      [
+        "tg",
+        2.3584545871813134e-08
+      ],
+      [
+        "ha",
+        1.6765275390184797e-08
+      ],
+      [
+        "su",
+        4.808666353994795e-09
+      ],
+      [
+        "mg",
+        2.663948173164954e-09
+      ],
+      [
+        "tk",
+        1.7205484814653005e-09
+      ],
+      [
+        "ba",
+        1.621521028560835e-09
+      ],
+      [
+        "uz",
+        2.17006149161314e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

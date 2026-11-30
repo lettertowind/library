@@ -1,0 +1,751 @@
+{
+  "language": "en",
+  "full_text": "In the last video, you saw the loss function and the cost function for logistic regression. In this video, you see a slightly simpler way to write out the loss and cost functions, so that the implementation can be a bit simpler when we get to create intercent for fitting the parameters of logistic regression model. Let's take a look. As a reminder, here's the loss function that we had to find in the previous video for logistic regression. Now, because we're still working on the binary classification problem, why is either 0 or 1? Because why is either 0 or 1 and cannot take on any value other than 0 or 1 will be able to come up with a simpler way to write this loss function. You can write the loss function as follows. Given the prediction f of x and the target label y, the loss equals negative y times log of f minus 1 minus y times log of 1 minus f. And it turns out this equation, which we just wrote in one line, is completely equivalent to this more complex formula up here. Let's see why this is the case. Now, remember, y can only take on the values of either 1 or 0. In the first case, let's say y equals 1. This first y over here is 1, and this 1 minus y is 1 minus 1, which is therefore equal to 0. And so the loss becomes negative 1 times log of f of x minus 0 times a bunch of stuff that becomes 0 and goes away. And so, when y is equal to 1, the loss is indeed the first term on top negative log of f of x. Let's look at the second case, when y is equal to 0. In this case, this y here is equal to 0, so this first term goes away. And the second term is 1 minus 0 times that log of f of x. So the loss becomes this negative 1 times log of 1 minus f of x. And that's just equal to this second term up here. And so, in the case of y equals 0, we also get back the original loss function as defined above. So, what you see is that whether y is 1 or 0, this single expression here is equivalent to the more complex expression up here, which is why this gives us a simpler way to write the loss with just one equation without separating out these two cases, like we did on top. Using this simplified loss function, let's go back and write out the cost function for the physical regression. So here again is the simplified loss function. And we call that the cost j is just the average loss, average across the entire training set of m examples. So, is 1 of m times the sum of the loss from i equals 1 to m. Now, if you plug in a definition for the simplified loss from above, then it looks like this, 1 over m times the sum of this term above. And if you bring the negative signs and move them outside, then you end up with this expression over here. And this is the cost function. The cost function that pretty much everyone uses to train the physical regression. Now, you might be wondering why do we choose this particular function when there could be tons of other cost functions we could have chosen. Although we won't have time to go into great detail on this in this class, I just like to mention that this particular cost function is derived from statistics using a statistical principle called maximum likelihood estimation, which is an idea from statistics on how to efficiently find parameters for different models. And this cost function has the nice property that it is context. But don't worry about learning the details of maximum likelihood, this specific deeper rationale and justification behind this particular cost function. The upcoming optional lab will show you how the logistic cost function is implemented in code. I recommend taking a look at it, because you implement this later in the practice lab at the end of the week. This upcoming optional lab also shows you how two different choices of the parameters will lead to different cost calculations. So you can see in the plot that the better fitting blue decision boundary has a lower cost relative to the magenta decision boundary. So with the simplified cost function, we're now ready to jump into a flying gradient descent to which is a regression. Let's go see that in the next video.",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.0,
+      "text": "In the last video, you saw the loss function and the cost function for logistic regression."
+    },
+    {
+      "start": 8.0,
+      "end": 14.0,
+      "text": "In this video, you see a slightly simpler way to write out the loss and cost functions,"
+    },
+    {
+      "start": 14.0,
+      "end": 18.0,
+      "text": "so that the implementation can be a bit simpler when we get to create intercent"
+    },
+    {
+      "start": 18.0,
+      "end": 23.0,
+      "text": "for fitting the parameters of logistic regression model. Let's take a look."
+    },
+    {
+      "start": 23.0,
+      "end": 29.0,
+      "text": "As a reminder, here's the loss function that we had to find in the previous video"
+    },
+    {
+      "start": 29.0,
+      "end": 35.0,
+      "text": "for logistic regression. Now, because we're still working on the binary classification problem,"
+    },
+    {
+      "start": 35.0,
+      "end": 45.0,
+      "text": "why is either 0 or 1? Because why is either 0 or 1 and cannot take on any value other than 0 or 1"
+    },
+    {
+      "start": 45.0,
+      "end": 49.0,
+      "text": "will be able to come up with a simpler way to write this loss function."
+    },
+    {
+      "start": 49.0,
+      "end": 57.0,
+      "text": "You can write the loss function as follows. Given the prediction f of x and the target label y,"
+    },
+    {
+      "start": 57.0,
+      "end": 69.0,
+      "text": "the loss equals negative y times log of f minus 1 minus y times log of 1 minus f."
+    },
+    {
+      "start": 69.0,
+      "end": 77.0,
+      "text": "And it turns out this equation, which we just wrote in one line, is completely equivalent to this"
+    },
+    {
+      "start": 77.0,
+      "end": 83.0,
+      "text": "more complex formula up here. Let's see why this is the case."
+    },
+    {
+      "start": 83.0,
+      "end": 91.0,
+      "text": "Now, remember, y can only take on the values of either 1 or 0."
+    },
+    {
+      "start": 91.0,
+      "end": 103.0,
+      "text": "In the first case, let's say y equals 1. This first y over here is 1, and this 1 minus y is 1 minus 1,"
+    },
+    {
+      "start": 104.0,
+      "end": 113.0,
+      "text": "which is therefore equal to 0. And so the loss becomes negative 1 times log of f of x minus 0 times"
+    },
+    {
+      "start": 113.0,
+      "end": 118.0,
+      "text": "a bunch of stuff that becomes 0 and goes away."
+    },
+    {
+      "start": 118.0,
+      "end": 127.0,
+      "text": "And so, when y is equal to 1, the loss is indeed the first term on top negative log of f of x."
+    },
+    {
+      "start": 128.0,
+      "end": 134.0,
+      "text": "Let's look at the second case, when y is equal to 0."
+    },
+    {
+      "start": 134.0,
+      "end": 141.0,
+      "text": "In this case, this y here is equal to 0, so this first term goes away."
+    },
+    {
+      "start": 141.0,
+      "end": 149.0,
+      "text": "And the second term is 1 minus 0 times that log of f of x."
+    },
+    {
+      "start": 150.0,
+      "end": 159.0,
+      "text": "So the loss becomes this negative 1 times log of 1 minus f of x."
+    },
+    {
+      "start": 159.0,
+      "end": 164.0,
+      "text": "And that's just equal to this second term up here."
+    },
+    {
+      "start": 164.0,
+      "end": 173.0,
+      "text": "And so, in the case of y equals 0, we also get back the original loss function as defined above."
+    },
+    {
+      "start": 173.0,
+      "end": 183.0,
+      "text": "So, what you see is that whether y is 1 or 0, this single expression here is equivalent to the more complex expression up here,"
+    },
+    {
+      "start": 183.0,
+      "end": 193.0,
+      "text": "which is why this gives us a simpler way to write the loss with just one equation without separating out these two cases, like we did on top."
+    },
+    {
+      "start": 193.0,
+      "end": 201.0,
+      "text": "Using this simplified loss function, let's go back and write out the cost function for the physical regression."
+    },
+    {
+      "start": 202.0,
+      "end": 207.0,
+      "text": "So here again is the simplified loss function."
+    },
+    {
+      "start": 207.0,
+      "end": 216.0,
+      "text": "And we call that the cost j is just the average loss, average across the entire training set of m examples."
+    },
+    {
+      "start": 216.0,
+      "end": 223.0,
+      "text": "So, is 1 of m times the sum of the loss from i equals 1 to m."
+    },
+    {
+      "start": 223.0,
+      "end": 233.0,
+      "text": "Now, if you plug in a definition for the simplified loss from above, then it looks like this, 1 over m times the sum of this term above."
+    },
+    {
+      "start": 233.0,
+      "end": 241.0,
+      "text": "And if you bring the negative signs and move them outside, then you end up with this expression over here."
+    },
+    {
+      "start": 241.0,
+      "end": 243.0,
+      "text": "And this is the cost function."
+    },
+    {
+      "start": 243.0,
+      "end": 249.0,
+      "text": "The cost function that pretty much everyone uses to train the physical regression."
+    },
+    {
+      "start": 249.0,
+      "end": 258.0,
+      "text": "Now, you might be wondering why do we choose this particular function when there could be tons of other cost functions we could have chosen."
+    },
+    {
+      "start": 258.0,
+      "end": 274.0,
+      "text": "Although we won't have time to go into great detail on this in this class, I just like to mention that this particular cost function is derived from statistics using a statistical principle called maximum likelihood estimation,"
+    },
+    {
+      "start": 274.0,
+      "end": 281.0,
+      "text": "which is an idea from statistics on how to efficiently find parameters for different models."
+    },
+    {
+      "start": 281.0,
+      "end": 287.0,
+      "text": "And this cost function has the nice property that it is context."
+    },
+    {
+      "start": 287.0,
+      "end": 298.0,
+      "text": "But don't worry about learning the details of maximum likelihood, this specific deeper rationale and justification behind this particular cost function."
+    },
+    {
+      "start": 298.0,
+      "end": 305.0,
+      "text": "The upcoming optional lab will show you how the logistic cost function is implemented in code."
+    },
+    {
+      "start": 305.0,
+      "end": 314.0,
+      "text": "I recommend taking a look at it, because you implement this later in the practice lab at the end of the week."
+    },
+    {
+      "start": 314.0,
+      "end": 322.0,
+      "text": "This upcoming optional lab also shows you how two different choices of the parameters will lead to different cost calculations."
+    },
+    {
+      "start": 322.0,
+      "end": 334.0,
+      "text": "So you can see in the plot that the better fitting blue decision boundary has a lower cost relative to the magenta decision boundary."
+    },
+    {
+      "start": 334.0,
+      "end": 344.0,
+      "text": "So with the simplified cost function, we're now ready to jump into a flying gradient descent to which is a regression. Let's go see that in the next video."
+    }
+  ],
+  "raw": {
+    "language": "en",
+    "language_probability": 0.9921913743019104,
+    "duration": 344.886,
+    "duration_after_vad": 344.886,
+    "all_language_probs": [
+      [
+        "en",
+        0.9921913743019104
+      ],
+      [
+        "zh",
+        0.0015453605446964502
+      ],
+      [
+        "la",
+        0.0007185086724348366
+      ],
+      [
+        "ja",
+        0.0006400575512088835
+      ],
+      [
+        "pt",
+        0.0005155912367627025
+      ],
+      [
+        "sv",
+        0.0005031838081777096
+      ],
+      [
+        "fr",
+        0.00042018774547614157
+      ],
+      [
+        "cy",
+        0.0003548168751876801
+      ],
+      [
+        "ko",
+        0.0003296129289083183
+      ],
+      [
+        "ms",
+        0.00029662405722774565
+      ],
+      [
+        "bo",
+        0.00023404818784911186
+      ],
+      [
+        "nn",
+        0.0001646141172386706
+      ],
+      [
+        "nl",
+        0.00015261734370142221
+      ],
+      [
+        "es",
+        0.00014265769277699292
+      ],
+      [
+        "km",
+        0.00013616439537145197
+      ],
+      [
+        "ar",
+        0.00013200577814131975
+      ],
+      [
+        "fi",
+        0.00011832378368126228
+      ],
+      [
+        "da",
+        0.00010763644240796566
+      ],
+      [
+        "vi",
+        9.398681140737608e-05
+      ],
+      [
+        "hu",
+        9.337055234936997e-05
+      ],
+      [
+        "de",
+        9.100847819354385e-05
+      ],
+      [
+        "th",
+        9.025513281812891e-05
+      ],
+      [
+        "no",
+        8.161355799529701e-05
+      ],
+      [
+        "it",
+        7.24346682545729e-05
+      ],
+      [
+        "sl",
+        6.974136340431869e-05
+      ],
+      [
+        "pl",
+        5.56254708499182e-05
+      ],
+      [
+        "id",
+        5.1283990615047514e-05
+      ],
+      [
+        "el",
+        4.463293953449465e-05
+      ],
+      [
+        "my",
+        3.9256090531125665e-05
+      ],
+      [
+        "tl",
+        3.6530102079268545e-05
+      ],
+      [
+        "ur",
+        3.469138391665183e-05
+      ],
+      [
+        "bn",
+        2.938390571216587e-05
+      ],
+      [
+        "af",
+        2.9154016374377534e-05
+      ],
+      [
+        "fa",
+        2.8452113838284276e-05
+      ],
+      [
+        "hi",
+        2.7566899007069878e-05
+      ],
+      [
+        "jw",
+        2.7373562261345796e-05
+      ],
+      [
+        "haw",
+        2.6427955162944272e-05
+      ],
+      [
+        "ml",
+        2.527409560570959e-05
+      ],
+      [
+        "sw",
+        2.4469874915666878e-05
+      ],
+      [
+        "ru",
+        2.1017020117142238e-05
+      ],
+      [
+        "tr",
+        1.6964826500043273e-05
+      ],
+      [
+        "he",
+        1.3437187590170652e-05
+      ],
+      [
+        "mt",
+        1.3288646186992992e-05
+      ],
+      [
+        "sq",
+        1.2989805327379145e-05
+      ],
+      [
+        "sn",
+        1.2007420991722029e-05
+      ],
+      [
+        "yo",
+        1.1024904779333156e-05
+      ],
+      [
+        "mi",
+        1.0397267033113167e-05
+      ],
+      [
+        "ta",
+        1.0158167242479976e-05
+      ],
+      [
+        "cs",
+        9.70493238128256e-06
+      ],
+      [
+        "mn",
+        8.851799975673202e-06
+      ],
+      [
+        "ro",
+        7.334195743169403e-06
+      ],
+      [
+        "sa",
+        6.991780992393615e-06
+      ],
+      [
+        "is",
+        6.04555816607899e-06
+      ],
+      [
+        "si",
+        5.8847840591624845e-06
+      ],
+      [
+        "uk",
+        5.277622676658211e-06
+      ],
+      [
+        "br",
+        4.8976448852045e-06
+      ],
+      [
+        "ht",
+        4.000258741143625e-06
+      ],
+      [
+        "bg",
+        3.6557792100211373e-06
+      ],
+      [
+        "lv",
+        3.5592370295489673e-06
+      ],
+      [
+        "oc",
+        3.277012865510187e-06
+      ],
+      [
+        "bs",
+        3.176641257596202e-06
+      ],
+      [
+        "fo",
+        2.924665068348986e-06
+      ],
+      [
+        "gl",
+        2.8631638997467235e-06
+      ],
+      [
+        "te",
+        2.6887523745244835e-06
+      ],
+      [
+        "yi",
+        2.540176410548156e-06
+      ],
+      [
+        "hr",
+        2.2785372948419536e-06
+      ],
+      [
+        "pa",
+        2.21361915464513e-06
+      ],
+      [
+        "ps",
+        1.6063697785284603e-06
+      ],
+      [
+        "hy",
+        1.4219872355170082e-06
+      ],
+      [
+        "sr",
+        1.3956462225905852e-06
+      ],
+      [
+        "eu",
+        1.2882971986982739e-06
+      ],
+      [
+        "as",
+        1.1517183793330332e-06
+      ],
+      [
+        "lt",
+        9.890217143038171e-07
+      ],
+      [
+        "et",
+        7.99381268734578e-07
+      ],
+      [
+        "mk",
+        7.611232604176621e-07
+      ],
+      [
+        "az",
+        7.587613026771578e-07
+      ],
+      [
+        "am",
+        6.570729169652623e-07
+      ],
+      [
+        "lo",
+        5.289577416078828e-07
+      ],
+      [
+        "ca",
+        5.265589493319567e-07
+      ],
+      [
+        "sd",
+        4.889223532700271e-07
+      ],
+      [
+        "mr",
+        4.770897703565424e-07
+      ],
+      [
+        "ne",
+        4.104131505755504e-07
+      ],
+      [
+        "sk",
+        3.4697833939389966e-07
+      ],
+      [
+        "so",
+        1.5620668136762106e-07
+      ],
+      [
+        "gu",
+        1.5606701708748005e-07
+      ],
+      [
+        "be",
+        1.4890612476392562e-07
+      ],
+      [
+        "ln",
+        1.213703200164673e-07
+      ],
+      [
+        "kn",
+        1.0924188131866686e-07
+      ],
+      [
+        "kk",
+        1.076590692150603e-07
+      ],
+      [
+        "ka",
+        6.31973477993597e-08
+      ],
+      [
+        "lb",
+        4.4151853728635615e-08
+      ],
+      [
+        "tt",
+        3.3744871785756914e-08
+      ],
+      [
+        "tg",
+        3.3045132852294046e-08
+      ],
+      [
+        "ha",
+        2.8913440530686785e-08
+      ],
+      [
+        "su",
+        9.46796863132704e-09
+      ],
+      [
+        "mg",
+        6.560259890875386e-09
+      ],
+      [
+        "ba",
+        3.5706788636957754e-09
+      ],
+      [
+        "tk",
+        2.9824580582982207e-09
+      ],
+      [
+        "uz",
+        8.442934129604396e-10
+      ]
+    ],
+    "transcription_options": {
+      "beam_size": 5,
+      "best_of": 5,
+      "patience": 1,
+      "length_penalty": 1,
+      "repetition_penalty": 1,
+      "no_repeat_ngram_size": 0,
+      "log_prob_threshold": -1.0,
+      "no_speech_threshold": 0.6,
+      "compression_ratio_threshold": 2.4,
+      "condition_on_previous_text": true,
+      "prompt_reset_on_temperature": 0.5,
+      "temperatures": [
+        0.0,
+        0.2,
+        0.4,
+        0.6,
+        0.8,
+        1.0
+      ],
+      "initial_prompt": null,
+      "prefix": null,
+      "suppress_blank": true,
+      "suppress_tokens": [
+        1,
+        2,
+        7,
+        8,
+        9,
+        10,
+        14,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        90,
+        91,
+        92,
+        93,
+        359,
+        503,
+        522,
+        542,
+        873,
+        893,
+        902,
+        918,
+        922,
+        931,
+        1350,
+        1853,
+        1982,
+        2460,
+        2627,
+        3246,
+        3253,
+        3268,
+        3536,
+        3846,
+        3961,
+        4183,
+        4667,
+        6585,
+        6647,
+        7273,
+        9061,
+        9383,
+        10428,
+        10929,
+        11938,
+        12033,
+        12331,
+        12562,
+        13793,
+        14157,
+        14635,
+        15265,
+        15618,
+        16553,
+        16604,
+        18362,
+        18956,
+        20075,
+        21675,
+        22520,
+        26130,
+        26161,
+        26435,
+        28279,
+        29464,
+        31650,
+        32302,
+        32470,
+        36865,
+        42863,
+        47425,
+        49870,
+        50254,
+        50258,
+        50358,
+        50359,
+        50360,
+        50361
+      ],
+      "without_timestamps": false,
+      "max_initial_timestamp": 1.0,
+      "word_timestamps": false,
+      "prepend_punctuations": "\"'“¿([{-",
+      "append_punctuations": "\"'.。,，!！?？:：”)]}、",
+      "multilingual": false,
+      "max_new_tokens": null,
+      "clip_timestamps": [
+        0.0
+      ],
+      "hallucination_silence_threshold": null,
+      "hotwords": null
+    },
+    "vad_options": null
+  }
+}

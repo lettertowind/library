@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="从根节点到某节点所需经过的跳数，根节点深度为 0。">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>深度 · 知识库</title>
+<link rel="stylesheet" href="../assets/style.css?v=c99d81a0">
+<script>try{var t=localStorage.getItem("kb-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">知识库</a>
+  <a class="up" href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html" title="返回机器学习"><span aria-hidden="true">↑</span>机器学习</a>
+  <nav class="topnav">
+    <button id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">◐</button>
+  </nav>
+</header>
+<main>
+<nav class="crumb"><a href="../index.html">首页</a> <span class="sep">/</span> <a href="../d/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0.html">机器学习</a></nav><article class="card"><h1>深度</h1><div class="aliases">Depth · depth · 树深</div><p class="lede">从根节点到某节点所需经过的跳数，根节点深度为 0。</p><details class="toc"><summary>目录</summary><nav><a href="#解释">解释</a><a href="#有什么用">有什么用</a><a href="#关键要点">关键要点</a><a href="#边界与易混淆">边界与易混淆</a><a href="#关联">关联</a><a href="#自测">自测</a><a href="#出处">出处</a></nav></details><section class="sec"><h2 id="解释">解释</h2><p>深度用来描述节点在树中的位置层级：根为 0，其子节点为 1，再往下为 2。它比“第几层”更精确地给出树的规模度量，也直接决定最大深度这类停止条件何时触发。</p></section><section class="sec"><h2 id="有什么用">有什么用</h2><ul><li>描述节点在树中的位置</li><li>配合最大深度限制树的生长</li></ul></section><section class="sec"><h2 id="关键要点">关键要点</h2><ul><li>depth(root)=0，子节点深度 = 父节点深度 + 1</li><li>最大深度设为 2 时，深度为 2 的节点不再分裂</li><li>深度越大，树越复杂，过拟合风险越高</li></ul></section><section class="sec"><h2 id="边界与易混淆">边界与易混淆</h2><p>深度按边数计，层数按第几层计，二者相差 1，容易混淆。</p></section><section class="sec"><h2 id="关联">关联</h2><ul class="relations"><li><a class="wl" href="../c/%E6%9C%80%E5%A4%A7%E6%B7%B1%E5%BA%A6.html">最大深度</a><span class="rel rel-with">组合使用</span></li><li><a class="wl" href="../c/%E6%A0%B9%E8%8A%82%E7%82%B9.html">根节点</a><span class="rel rel-pre">前置知识</span></li><li><a class="wl" href="../c/%E9%80%92%E5%BD%92%E7%AE%97%E6%B3%95.html">递归算法</a><span class="rel rel-with">组合使用</span></li></ul></section><section class="sec"><h2 id="自测">自测</h2><p class="hint">点开看答案，先自己想一想</p><details class="quiz"><summary>根节点深度为 0，那么第 3 层节点（根为第 1 层）的深度是多少？</summary><div class="quiz-a">深度 2。深度是跳数，根到第 3 层节点走 2 跳。</div></details></section><section class="sec src"><h2 id="出处">出处</h2><ul class="sources"><li><a href="https://www.bilibili.com/video/BV1Pa411X76s?p=93" target="_blank" rel="noopener noreferrer">(强推|双字)最新吴恩达机器学习Deeplearning.ai课程 p93 1.2 学习过程</a> · 2026-11-30</li></ul></section><section class="sec backlinks"><h2>被引用</h2><p class="hint">这些卡片引用了当前概念</p><ul class="relations"><li><a class="wl" href="../c/%E6%A0%B9%E8%8A%82%E7%82%B9.html">根节点</a><span class="rel rel-plain">组合使用</span></li></ul></section><nav class="pager"><a class="prev" href="../c/%E6%B5%8B%E8%AF%95%E9%9B%86%E6%B3%84%E6%BC%8F.html"><small>上一张</small>测试集泄漏</a><a class="next" href="../c/%E6%B7%B1%E5%BA%A6%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0.html"><small>下一张</small>深度强化学习</a></nav></article>
+</main>
+<footer class="foot">
+  <span>知识库</span>
+  <span>更新于 2026-11-30 22:38</span>
+</footer>
+<script src="../assets/app.js?v=c99d81a0" defer></script>
+</body>
+</html>
